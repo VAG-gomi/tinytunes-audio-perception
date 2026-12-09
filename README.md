@@ -47,6 +47,23 @@ Each response contains `ok: true` and `result`, or `ok: false` and `error`. The 
 
 Connector hosts can launch the command as a local stdio tool. The caller remains responsible for authorization to read and analyze the audio path.
 
+## HTTP API
+
+Start the localhost API:
+
+```bash
+tinytunes-audio-perception-api --host 127.0.0.1 --port 8787
+```
+
+Endpoints:
+
+- `GET /health` checks that the service is alive.
+- `GET /v1/capabilities` returns the schema and safety bounds.
+- `POST /v1/analyze` accepts `{"audio_path":"/authorized/song.mp3","max_seconds":120}` and returns the same structured result as the CLI.
+- `GET /v1/analyze?audio_path=/authorized/song.mp3&max_seconds=120` is available for simple local clients.
+
+The API binds to `127.0.0.1` by default. Keep it localhost-only unless you add an authenticated reverse proxy and an explicit network policy. The API performs bounded synchronous analysis for each request; it does not expose a public upload endpoint or stream raw audio.
+
 ## Development
 
 ```bash
