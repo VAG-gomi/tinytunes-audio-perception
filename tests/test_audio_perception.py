@@ -153,6 +153,17 @@ class AudioPerceptionTests(unittest.TestCase):
             [(0, 20, "steady")],
         )
 
+    def test_adjacent_same_label_sections_are_merged(self):
+        # Owner-verified 2026-12-09: Kun's opening came back as three
+        # quiet pieces because a near-silent start drags the running
+        # section mean, so the detector cuts twice inside one quiet
+        # stretch. Neighbours that land on the same label are one
+        # stretch, not three; the peak section after it is untouched.
+        self.assertEqual(
+            _build_sections([-140.0, -131.0] + [-22.0] * 40 + [-10.0] * 16),
+            [(0, 42, "quiet"), (42, 58, "peak")],
+        )
+
     def test_slice_detector_separates_beats_043s_apart(self):
         # Z-perfection 2026-12-09: the old per-window detector dropped
         # the quieter of two beats in adjacent windows (140 BPM: 15

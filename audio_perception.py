@@ -351,8 +351,12 @@ def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
     Each section is labelled by its own mean against the file peak:
     12 dB or more below peak is quiet, within 3 dB of peak is peak,
     otherwise steady. Silence is all quiet, and a file with almost
-    no dynamic range is one section. Returns (start, end, label)
-    window-index ranges; end is exclusive.
+    no dynamic range is one section. Adjacent sections that land on
+    the same label are merged into one: a cut marks a level shift,
+    but if both sides are quiet the listener hears one quiet stretch,
+    not three — a near-silent opening drags the running section mean
+    and used to cut Kun's opening into three quiet pieces. Returns
+    (start, end, label) window-index ranges; end is exclusive.
     """
     n = len(energies)
     if n == 0:
@@ -399,7 +403,13 @@ def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
         else:
             label = "steady"
         result.append((start, end, label))
-    return result
+    merged: list[tuple[int, int, str]] = []
+    for start, end, label in result:
+        if merged and merged[-1][2] == label:
+            merged[-1] = (merged[-1][0], end, label)
+        else:
+            merged.append((start, end, label))
+    return merged
 
 
 def _dynamic_range_db(energies: list[float]) -> float:
