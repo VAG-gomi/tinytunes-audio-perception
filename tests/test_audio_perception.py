@@ -132,6 +132,43 @@ class AudioPerceptionTests(unittest.TestCase):
         b0, _, _, _, _ = _biquad_coefficients("lowpass", 250, 0.541196100146)
         self.assertAlmostEqual(b0, ((1.0 - math.cos(w0)) / 2.0) / (1.0 + alpha), places=12)
 
+    def test_silent_windows_report_zero_bands_and_shares_never_exceed_one(self):
+        # Deep listening 2026-12-09: Kun's 470.0 s window (RMS
+        # -116.69 dB) reported bass 290.65, and a synthetic
+        # burst-then-faint fixture reported bass 29,017,250 — the
+        # filters' state from the previous loud window dwarfs a
+        # near-silent window's own energy. Below -60 dB the bands are
+        # 0; and the first window after a level drop read bass 2.47,
+        # so no share may exceed 1.0.
+        filters = _BandFilters()
+        loud = [
+            0.8 * math.sin(2 * math.pi * 100 * (w * 4000 + i) / SAMPLE_RATE)
+            for w in range(2) for i in range(4000)
+        ]
+        for start in (0, 4000):
+            filters.process_window(loud[start:start + 4000])
+        faint = [1e-5 * math.sin(2 * math.pi * 100 * i / SAMPLE_RATE) for i in range(4000)]
+        bands, _, _ = filters.process_window(faint)
+        self.assertEqual(bands, {"bass": 0.0, "mid": 0.0, "treble": 0.0})
+        # Carryover in a sounding window: loud 100 Hz, then the same
+        # tone 18 dB quieter — the first quieter window's bass share
+        # must be 1.0, not 2.47.
+        filters = _BandFilters()
+        for window in range(4):
+            samples = [
+                0.9 * math.sin(2 * math.pi * 100 * (window * 4000 + i) / SAMPLE_RATE)
+                for i in range(4000)
+            ]
+            filters.process_window(samples)
+        samples = [
+            0.05 * math.sin(2 * math.pi * 100 * i / SAMPLE_RATE)
+            for i in range(4000)
+        ]
+        bands, _, _ = filters.process_window(samples)
+        self.assertEqual(bands["bass"], 1.0)
+        self.assertLessEqual(bands["mid"], 1.0)
+        self.assertLessEqual(bands["treble"], 1.0)
+
     def test_sections_mark_sustained_level_changes(self):
         # Annual exam 2026-12-09: quartile sections called a
         # quiet-then-loud file one "steady" section. A sustained

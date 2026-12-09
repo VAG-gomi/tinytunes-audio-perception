@@ -203,11 +203,25 @@ class _BandFilters:
         )
         if sum_sq == 0.0:
             return {"bass": 0.0, "mid": 0.0, "treble": 0.0}, sum_sq, sub_rms
+        # Silence and carryover (deep listening 2026-12-09): the band
+        # filters hold state from the previous window, so in a
+        # near-silent window the flushed state can dwarf the window's
+        # own energy — Kun's 470.0 s window (RMS -116.69 dB) reported
+        # bass 290.65, and a synthetic burst-then-faint fixture reported
+        # bass 29,017,250. Below -60 dB — the same silence threshold
+        # the sections and the dynamic range use — there is nothing to
+        # share out, so the bands are 0. And a share can never exceed
+        # all of the energy: the first window after a level drop read
+        # bass 2.47 (filter state from the loud window), so every
+        # share is clamped at 1.0.
+        rms_db = 20.0 * math.log10(math.sqrt(sum_sq / len(samples)))
+        if rms_db <= -60.0:
+            return {"bass": 0.0, "mid": 0.0, "treble": 0.0}, sum_sq, sub_rms
         mid_energy = max(0.0, sum_sq - bass_energy - treble_energy)
         return {
-            "bass": round(bass_energy / sum_sq, 4),
-            "mid": round(mid_energy / sum_sq, 4),
-            "treble": round(treble_energy / sum_sq, 4),
+            "bass": min(1.0, round(bass_energy / sum_sq, 4)),
+            "mid": min(1.0, round(mid_energy / sum_sq, 4)),
+            "treble": min(1.0, round(treble_energy / sum_sq, 4)),
         }, sum_sq, sub_rms
 
 
