@@ -368,6 +368,34 @@ def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
     return result
 
 
+def _dynamic_range_db(energies: list[float]) -> float:
+    """Dynamic range as peak minus the 5th percentile of sounding windows.
+
+    The old number was peak minus the file average (Kun: 8.85 dB),
+    which understates a song that builds from quiet to loud. The
+    naive fix — peak minus the quietest window — is worse: digital
+    silence clamps at -140 dB, so Kun's naive span is 132.26 dB,
+    and the span moves with the threshold (31.6 dB above -40 dB,
+    40.9 above -50, 51.7 above -60). So near-silence does not set
+    the floor: only windows above -60 dB count as sounding (the
+    same -60 dB the sections use for silence), and the floor is
+    their 5th percentile (nearest-rank, index int(0.05 * (n - 1))
+    of the sorted sounding windows). That gives Kun 21.56 dB, a
+    quiet-then-loud step exactly its 12.04 dB level difference, and
+    0 for a steady tone, for silence plus one loud burst, for
+    silence alone, and for an empty file. Honest bound: the number
+    depends on the percentile — Kun is 35.51 dB at p1 and 17.13 dB
+    at p10 — so the p5 definition is part of the claim, stated in
+    the limitations.
+    """
+    sounding = sorted(value for value in energies if value > -60.0)
+    if not sounding:
+        return 0.0
+    peak = sounding[-1]
+    floor = sounding[int(0.05 * (len(sounding) - 1))]
+    return round(max(0.0, peak - floor), 2)
+
+
 def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str, Any]:
     """Analyse an audio file in time order, in full unless limited.
 
@@ -475,7 +503,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "summary": {
             "average_rms_db": round(average_db, 2),
             "peak_rms_db": round(peak_db, 2),
-            "dynamic_range_db": round(max(0.0, peak_db - average_db), 2),
+            "dynamic_range_db": _dynamic_range_db(energies),
             "estimated_tempo_bpm": tempo,
             "tempo_window_sec": [round(tempo_window[0], 2), round(tempo_window[1], 2)] if tempo_window else None,
             "onset_count": len(beat_times),
@@ -486,6 +514,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "limitations": [
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
+            "Dynamic range is peak loudness minus the 5th percentile of sounding windows (above -60 dB); near-silence does not set the floor, so digital silence cannot inflate it.",
             "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],

@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _estimate_tempo, _refine_onset_time
+from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _dynamic_range_db, _estimate_tempo, _refine_onset_time
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -161,6 +161,44 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertAlmostEqual(_refine_onset_time(2.0, sub), 2.0 + 3 * 0.03125, places=5)
         self.assertEqual(_refine_onset_time(2.0, (0.0,) * 8), 2.0)
         self.assertEqual(_refine_onset_time(2.0, (0.5,) * 8), 2.0)
+
+    def test_dynamic_range_is_peak_minus_5th_percentile_of_sounding_windows(self):
+        # Z-perfection 2026-12-09: the old number was peak minus the
+        # file average (Kun: 8.85 dB), which understates a song that
+        # builds from quiet to loud; peak minus the quietest window
+        # is worse (Kun: 132.26 dB, because digital silence clamps
+        # at -140 dB). Only windows above -60 dB count as sounding
+        # and the floor is their 5th percentile: Kun 21.56 dB.
+        self.assertEqual(_dynamic_range_db([-23.01] * 8 + [-10.97] * 8), 12.04)
+        self.assertEqual(_dynamic_range_db([-23.01] * 8 + [-10.97] * 8 + [-23.01] * 8), 12.04)
+        self.assertEqual(_dynamic_range_db([-12.13] * 8), 0.0)
+        self.assertEqual(_dynamic_range_db([-140.0] * 12 + [-11.0] * 4), 0.0)
+        self.assertEqual(_dynamic_range_db([-140.0] * 8), 0.0)
+        self.assertEqual(_dynamic_range_db([]), 0.0)
+
+    def test_cli_dynamic_range_matches_quiet_then_loud_levels(self):
+        # A 440 Hz sine at amplitude 0.1 (-23.01 dB) for 2 s, then
+        # 0.4 (-10.97 dB) for 2 s: the range must be the 12.04 dB
+        # level difference, not peak-minus-average and not inflated
+        # by any silence.
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "step.wav"
+            frames = bytearray()
+            for index in range(int(SAMPLE_RATE * 4.0)):
+                amplitude = 0.1 if index < SAMPLE_RATE * 2 else 0.4
+                value = int(amplitude * 32767 * math.sin(2 * math.pi * 440 * index / SAMPLE_RATE))
+                frames.extend(value.to_bytes(2, byteorder="little", signed=True))
+            with wave.open(str(path), "wb") as output:
+                output.setnchannels(1)
+                output.setsampwidth(2)
+                output.setframerate(SAMPLE_RATE)
+                output.writeframes(bytes(frames))
+            result = subprocess.run(
+                ["python3", str(SCRIPT), str(path)],
+                check=True, capture_output=True, text=True,
+            )
+            payload = json.loads(result.stdout)
+            self.assertAlmostEqual(payload["summary"]["dynamic_range_db"], 12.04, delta=0.1)
 
     def test_tempo_is_unknown_when_windows_disagree(self):
         # Z-perfection 2026-12-09: Kun Faya Kun's whole-file median
