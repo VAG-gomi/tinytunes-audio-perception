@@ -110,18 +110,21 @@ class _BandFilters:
     """Continuous band filters for one file, kept across windows.
 
     State is the per-section (x1, x2, y1, y2) history, 16 floats.
-    process_window returns (bands, sum_sq): the band shares for this
-    window and the sum of sample*sample over it, accumulated in the
-    same pass. Honest bound on sum_sq: this loop adds naively, while
-    CPython's sum() uses compensated summation — the measured
-    difference is ~5e-13 on a sum of ~245 (relative ~2e-15), far below
-    the 0.01 dB rms_db is rounded to. See the test for the bound.
+    process_window returns (bands, sum_sq, sub_rms): the band shares
+    for this window, the sum of sample*sample over it, and the RMS of
+    each of 8 sub-windows (31.25 ms each), all accumulated in the same
+    pass. The sub-window RMS values exist so an onset's time can be
+    refined inside its window (see _refine_onset_time). Honest bound
+    on sum_sq: this loop adds naively, while CPython's sum() uses
+    compensated summation — the measured difference is ~5e-13 on a
+    sum of ~245 (relative ~2e-15), far below the 0.01 dB rms_db is
+    rounded to. See the test for the bound.
     """
 
     def __init__(self) -> None:
         self._state = [0.0] * 16
 
-    def process_window(self, samples: list[float]) -> tuple[dict[str, float], float]:
+    def process_window(self, samples: list[float]) -> tuple[dict[str, float], float, tuple[float, ...]]:
         (lb0_1, lb1_1, lb2_1, la1_1, la2_1) = _BAND_COEFFICIENTS[0]
         (lb0_2, lb1_2, lb2_2, la1_2, la2_2) = _BAND_COEFFICIENTS[1]
         (hb0_1, hb1_1, hb2_1, ha1_1, ha2_1) = _BAND_COEFFICIENTS[2]
@@ -134,8 +137,23 @@ class _BandFilters:
         bass_energy = 0.0
         treble_energy = 0.0
         sum_sq = 0.0
+        # Sub-window energies for onset refinement, recorded cheaply:
+        # instead of adding to a per-slice accumulator on every sample,
+        # note the running sum_sq at each 31.25 ms boundary (7 notes
+        # per window) and difference them afterwards. Adding per
+        # sample cost ~3 s on Kun Faya Kun; this way costs ~nothing.
+        sub_size = max(1, len(samples) // 8)
+        sub_bounds: list[float] = []
+        sub_count = 0
         for x in samples:
             sum_sq += x * x
+            sub_count += 1
+            if sub_count >= sub_size:
+                # The len() check runs once per 500 samples, not once
+                # per sample: checking it every sample cost ~1 s on Kun.
+                if len(sub_bounds) < 7:
+                    sub_bounds.append(sum_sq)
+                sub_count = 0
             # Lowpass, section 1 then section 2 (4th-order Butterworth).
             y1 = lb0_1 * x + lb1_1 * lx1_1 + lb2_1 * lx2_1 - la1_1 * ly1_1 - la2_1 * ly2_1
             lx2_1, lx1_1, ly2_1, ly1_1 = lx1_1, x, ly1_1, y1
@@ -154,14 +172,49 @@ class _BandFilters:
             hx1_1, hx2_1, hy1_1, hy2_1,
             hx1_2, hx2_2, hy1_2, hy2_2,
         ]
+        sub_sq = []
+        previous = 0.0
+        for bound in sub_bounds:
+            sub_sq.append(bound - previous)
+            previous = bound
+        sub_sq.append(sum_sq - previous)
+        sub_counts = [sub_size] * len(sub_bounds) + [len(samples) - len(sub_bounds) * sub_size]
+        while len(sub_sq) < 8:
+            sub_sq.append(0.0)
+            sub_counts.append(0)
+        sub_rms = tuple(
+            math.sqrt(sq / count) if count > 0 else 0.0
+            for sq, count in zip(sub_sq, sub_counts)
+        )
         if sum_sq == 0.0:
-            return {"bass": 0.0, "mid": 0.0, "treble": 0.0}, sum_sq
+            return {"bass": 0.0, "mid": 0.0, "treble": 0.0}, sum_sq, sub_rms
         mid_energy = max(0.0, sum_sq - bass_energy - treble_energy)
         return {
             "bass": round(bass_energy / sum_sq, 4),
             "mid": round(mid_energy / sum_sq, 4),
             "treble": round(treble_energy / sum_sq, 4),
-        }, sum_sq
+        }, sum_sq, sub_rms
+
+
+def _refine_onset_time(window_start: float, sub_rms: tuple[float, ...]) -> float:
+    """Refine an onset's time inside its 0.25 s window.
+
+    Onsets are detected per window, so a beat's time was only known
+    to the nearest 0.25 s — at 90 BPM the true 0.667 s gaps measured
+    as 0.5 s or 0.75 s and the median gave 80 BPM (annual exam
+    2026-12-09). The refined time is the first 31.25 ms sub-window
+    whose RMS reaches at least half the window's peak sub-window
+    RMS. Honest bound: on real audio with gradual attacks this can
+    be off by a sub-window or two, but tempo is the median over many
+    gaps, so a few rough ones do not move it.
+    """
+    peak = max(sub_rms) if sub_rms else 0.0
+    if peak <= 0.0:
+        return window_start
+    for index, value in enumerate(sub_rms):
+        if value >= 0.5 * peak:
+            return window_start + index * (WINDOW_SECONDS / len(sub_rms))
+    return window_start
 
 
 def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
@@ -253,6 +306,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     window_bytes = window_size * 4
     frames: list[dict[str, Any]] = []
     energies: list[float] = []
+    sub_energies: list[tuple[float, ...]] = []
     decoded_seconds = 0.0
     band_filters = _BandFilters()
 
@@ -273,10 +327,11 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             if count < window_size // 2:
                 break  # Short tail at the end of the file: not a window.
             samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
-            bands, sum_sq = band_filters.process_window(samples)
+            bands, sum_sq, sub_rms = band_filters.process_window(samples)
             rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
             energies.append(rms_db)
+            sub_energies.append(sub_rms)
             frames.append({
                 "start_sec": round(start_sec, 3),
                 "end_sec": round(start_sec + len(samples) / SAMPLE_RATE, 3),
@@ -305,7 +360,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         is_peak = energy >= energies[index - 1] and energy >= energies[index + 1]
         if is_peak and energy - baseline >= 2.5 and frames[index]["start_sec"] - last_beat >= 0.28:
             frames[index]["onset"] = True
-            beat_times.append(frames[index]["start_sec"])
+            beat_times.append(_refine_onset_time(frames[index]["start_sec"], sub_energies[index]))
             last_beat = frames[index]["start_sec"]
 
     intervals = [right - left for left, right in zip(beat_times, beat_times[1:]) if 0.27 <= right - left <= 1.5]

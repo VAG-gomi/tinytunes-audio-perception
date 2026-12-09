@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections
+from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _refine_onset_time
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -107,20 +107,25 @@ class AudioPerceptionTests(unittest.TestCase):
                     0.35 * math.sin(2 * math.pi * frequency * (window * 4000 + i) / SAMPLE_RATE)
                     for i in range(4000)
                 ]
-                bands, sum_sq = filters.process_window(samples)
+                bands, sum_sq, sub_rms = filters.process_window(samples)
             self.assertGreater(bands[band], 0.8, f"{frequency} Hz should be {band}: {bands}")
             self.assertAlmostEqual(bands["bass"] + bands["mid"] + bands["treble"], 1.0, places=4)
         filters = _BandFilters()
         samples = [0.35 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE) for i in range(4000)]
-        _, sum_sq = filters.process_window(samples)
+        _, sum_sq, sub_rms = filters.process_window(samples)
         separate = sum(sample * sample for sample in samples)
         self.assertAlmostEqual(sum_sq, separate, delta=1e-9)
         self.assertLess(abs(sum_sq - separate) / separate, 1e-12)
+        # Sub-window RMS values: 8 slices, each about the tone's RMS.
+        self.assertEqual(len(sub_rms), 8)
+        for value in sub_rms:
+            self.assertAlmostEqual(value, 0.35 / math.sqrt(2), delta=0.01)
         # Silence: no energy, all bands zero, not a division error.
         filters = _BandFilters()
-        bands, sum_sq = filters.process_window([0.0] * 4000)
+        bands, sum_sq, sub_rms = filters.process_window([0.0] * 4000)
         self.assertEqual(bands, {"bass": 0.0, "mid": 0.0, "treble": 0.0})
         self.assertEqual(sum_sq, 0.0)
+        self.assertEqual(sub_rms, (0.0,) * 8)
         # Coefficients match the RBJ biquad formula they implement.
         w0 = 2.0 * math.pi * 250 / SAMPLE_RATE
         alpha = math.sin(w0) / (2.0 * 0.541196100146)
@@ -147,6 +152,15 @@ class AudioPerceptionTests(unittest.TestCase):
             _build_sections([-23.0] * 8 + [-11.0] * 4 + [-23.0] * 8),
             [(0, 20, "steady")],
         )
+
+    def test_onset_time_is_refined_inside_its_window(self):
+        # Annual exam 2026-12-09: a beat's time was only known to the
+        # nearest 0.25 s window, so 90 BPM read as 80. The refined
+        # time is the first 31.25 ms slice reaching half the peak.
+        sub = (0.0, 0.0, 0.1, 0.8, 0.8, 0.8, 0.8, 0.8)
+        self.assertAlmostEqual(_refine_onset_time(2.0, sub), 2.0 + 3 * 0.03125, places=5)
+        self.assertEqual(_refine_onset_time(2.0, (0.0,) * 8), 2.0)
+        self.assertEqual(_refine_onset_time(2.0, (0.5,) * 8), 2.0)
 
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
