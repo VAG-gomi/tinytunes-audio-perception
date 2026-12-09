@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _refine_onset_time
+from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _estimate_tempo, _refine_onset_time
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -161,6 +161,80 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertAlmostEqual(_refine_onset_time(2.0, sub), 2.0 + 3 * 0.03125, places=5)
         self.assertEqual(_refine_onset_time(2.0, (0.0,) * 8), 2.0)
         self.assertEqual(_refine_onset_time(2.0, (0.5,) * 8), 2.0)
+
+    def test_tempo_is_unknown_when_windows_disagree(self):
+        # Z-perfection 2026-12-09: Kun Faya Kun's whole-file median
+        # gave 60 BPM while the published tempo is ~88 and the
+        # loudest minute gives 91. Tempo is reported only when
+        # 60 s windows agree on one tight beat; when they disagree
+        # it is unknown, never a blend.
+        beats_120 = [i * 0.5 for i in range(20)]  # 10 s at 120 BPM
+        self.assertEqual(_estimate_tempo(beats_120, 10.0), (120, (0.0, 10.0)))
+        beats_60 = [i * 1.0 for i in range(10)]  # 10 s at 60 BPM
+        self.assertEqual(_estimate_tempo(beats_60, 10.0), (60, (0.0, 10.0)))
+        beats_90 = [i * (60.0 / 90.0) for i in range(18)]  # 12 s at 90 BPM
+        self.assertEqual(_estimate_tempo(beats_90, 12.0), (90, (0.0, 12.0)))
+        self.assertEqual(_estimate_tempo([], 10.0), (None, None))
+        # Too few gaps to support a tempo: sparse onsets, unknown.
+        self.assertEqual(_estimate_tempo([0.0, 3.0, 7.0, 12.0], 15.0), (None, None))
+        # Two tempos in one file, each tight in its own minute:
+        # 120 BPM for 0-60 s, 60 BPM for 70-130 s. The windows
+        # disagree, so the tempo is unknown.
+        mixed = [i * 0.5 for i in range(120)] + [70.0 + i * 1.0 for i in range(60)]
+        self.assertEqual(_estimate_tempo(mixed, 130.0), (None, None))
+        # One tempo held for the whole long file: the windows agree.
+        steady = [i * 0.5 for i in range(260)]  # 130 s at 120 BPM
+        self.assertEqual(_estimate_tempo(steady, 130.0), (120, (0.0, 60.0)))
+
+    def make_tempo_fixture(self, directory: str, segments) -> Path:
+        # Bursts of 1 kHz, 80 ms, at the given BPM for each
+        # (bpm, start_sec, end_sec) segment; silence elsewhere.
+        path = Path(directory) / "tempo_fixture.wav"
+        duration = max(end for _, _, end in segments)
+        samples = [0.0] * int(SAMPLE_RATE * duration)
+        for bpm, start, end in segments:
+            t = float(start)
+            while t < end - 0.01:
+                base = int(t * SAMPLE_RATE)
+                for i in range(int(0.08 * SAMPLE_RATE)):
+                    if base + i < len(samples):
+                        samples[base + i] = 0.8 * math.sin(2 * math.pi * 1000 * i / SAMPLE_RATE)
+                t += 60.0 / bpm
+        frames = bytearray()
+        for value in samples:
+            frames.extend(int(max(-1.0, min(1.0, value)) * 32767).to_bytes(2, byteorder="little", signed=True))
+        with wave.open(str(path), "wb") as output:
+            output.setnchannels(1)
+            output.setsampwidth(2)
+            output.setframerate(SAMPLE_RATE)
+            output.writeframes(bytes(frames))
+        return path
+
+    def test_cli_tempo_unknown_for_two_tempo_file_and_known_for_steady_long_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mixed = self.make_tempo_fixture(directory, [(120, 0, 65), (60, 65, 130)])
+            result = subprocess.run(
+                ["python3", str(SCRIPT), str(mixed)],
+                check=True, capture_output=True, text=True,
+            )
+            payload = json.loads(result.stdout)
+            self.assertIsNone(payload["summary"]["estimated_tempo_bpm"])
+            self.assertIsNone(payload["summary"]["tempo_window_sec"])
+            steady = self.make_tempo_fixture(directory, [(120, 0, 130)])
+            result = subprocess.run(
+                ["python3", str(SCRIPT), str(steady)],
+                check=True, capture_output=True, text=True,
+            )
+            payload = json.loads(result.stdout)
+            self.assertEqual(payload["summary"]["estimated_tempo_bpm"], 120)
+            # The best window is a 60 s window on the 10 s stride;
+            # which one wins depends on detection detail (the burst
+            # at t=0 is not detected, so [0, 60) has one fewer gap
+            # than [10, 70)), so assert the shape, not the exact start.
+            window = payload["summary"]["tempo_window_sec"]
+            self.assertIsNotNone(window)
+            self.assertEqual(window[1] - window[0], 60.0)
+            self.assertEqual(window[0] % 10.0, 0.0)
 
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:

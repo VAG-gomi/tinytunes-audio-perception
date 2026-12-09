@@ -21,6 +21,20 @@ from typing import Any
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
+# Tempo is judged per 60 s window, not as one whole-file median:
+# a whole-file median blends different feels into a number that is
+# no section's tempo (Kun Faya Kun: 60 BPM against a published ~88
+# and 91 in its loudest minute, 2026-12-09). Windows step every
+# 10 s so the best minute is not missed by a fixed grid. A window
+# supports its tempo only when at least half its kept gaps fall
+# within 10% of its median gap, and the file's tempo is reported
+# only when the supporting windows agree within 10 BPM — otherwise
+# it is unknown (None), never a blend.
+TEMPO_WINDOW_SEC = 60.0
+TEMPO_WINDOW_STRIDE_SEC = 10.0
+TEMPO_MIN_GAPS = 5
+TEMPO_SUPPORT_FRAC = 0.5
+TEMPO_AGREE_BPM = 10
 # No duration cap: analysis proceeds in time order, in a single streaming
 # decode, so a long file is analysed in full instead of being cut off
 # at 300 s, and is decoded only once instead of once per chunk.
@@ -217,6 +231,75 @@ def _refine_onset_time(window_start: float, sub_rms: tuple[float, ...]) -> float
     return window_start
 
 
+def _fold_tempo(tempo: int) -> int:
+    """Fold a tempo into the 40-220 BPM range by octave."""
+    while tempo < 40:
+        tempo *= 2
+    while tempo > 220:
+        tempo = round(tempo / 2)
+    return tempo
+
+
+def _window_tempo(beats: list[float], start: float, end: float) -> tuple[int, int, float] | None:
+    """Tempo of one window, or None when it has too few kept gaps.
+
+    Returns (tempo, kept-gap count, fraction of kept gaps within
+    10% of the median gap). The fraction is the tightness evidence:
+    a real beat repeats at one interval, so most gaps land near the
+    median; a sparse song's gaps scatter. Gaps outside 0.27-1.5 s
+    are not beats (same range as the old whole-file median).
+    """
+    gaps = [b - a for a, b in zip(beats, beats[1:])
+            if start <= a and b < end and 0.27 <= b - a <= 1.5]
+    if len(gaps) < TEMPO_MIN_GAPS:
+        return None
+    median = statistics.median(gaps)
+    within = sum(1 for g in gaps if abs(g - median) <= 0.10 * median)
+    return _fold_tempo(round(60.0 / median)), len(gaps), within / len(gaps)
+
+
+def _estimate_tempo(beat_times: list[float], duration: float) -> tuple[int | None, tuple[float, float] | None]:
+    """Estimate tempo from 60 s windows, or return None (unknown).
+
+    A single whole-file median is not a fact when the beat changes
+    across the file: Kun Faya Kun's whole-file median gave 60 BPM
+    while the published tempo is ~88 and the loudest minute gives
+    91 — and no rule (most onsets, tightest gaps, loudest window,
+    most rhythmic section) picks that minute (prototypes
+    2026-12-09). So the tempo is reported only when the windows
+    agree: a window supports its tempo when at least half its kept
+    gaps fall within 10% of its median gap, and the file's tempo is
+    the median of the supporting windows' tempos when they agree
+    within 10 BPM. When the supporting windows disagree — or none
+    supports a tempo — the tempo is unknown (None), not a blend.
+    Short files are one window, so the exam's synthetic beats are
+    unaffected. Returns (tempo, best supporting window) with the
+    window as (start, end) seconds, or (None, None).
+    """
+    if duration <= TEMPO_WINDOW_SEC:
+        windows = [(0.0, duration)]
+    else:
+        windows = []
+        start = 0.0
+        while start < duration:
+            end = min(start + TEMPO_WINDOW_SEC, duration)
+            if end - start >= 10.0:
+                windows.append((start, end))
+            start += TEMPO_WINDOW_STRIDE_SEC
+    supporting = []
+    for start, end in windows:
+        result = _window_tempo(beat_times, start, end)
+        if result is not None and result[2] >= TEMPO_SUPPORT_FRAC:
+            supporting.append((result[0], result[1], result[2], start, end))
+    if not supporting:
+        return None, None
+    tempos = [s[0] for s in supporting]
+    if max(tempos) - min(tempos) > TEMPO_AGREE_BPM:
+        return None, None
+    best = max(supporting, key=lambda s: (s[2], s[1]))
+    return round(statistics.median(tempos)), (best[3], best[4])
+
+
 def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
     """Split window loudness into sections of sustained level.
 
@@ -363,13 +446,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             beat_times.append(_refine_onset_time(frames[index]["start_sec"], sub_energies[index]))
             last_beat = frames[index]["start_sec"]
 
-    intervals = [right - left for left, right in zip(beat_times, beat_times[1:]) if 0.27 <= right - left <= 1.5]
-    tempo = round(60.0 / statistics.median(intervals)) if intervals else None
-    if tempo is not None:
-        while tempo < 40:
-            tempo *= 2
-        while tempo > 220:
-            tempo = round(tempo / 2)
+    tempo, tempo_window = _estimate_tempo(beat_times, decoded_seconds)
 
     sections: list[dict[str, Any]] = []
     for start, end, label in _build_sections(energies):
@@ -400,6 +477,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "peak_rms_db": round(peak_db, 2),
             "dynamic_range_db": round(max(0.0, peak_db - average_db), 2),
             "estimated_tempo_bpm": tempo,
+            "tempo_window_sec": [round(tempo_window[0], 2), round(tempo_window[1], 2)] if tempo_window else None,
             "onset_count": len(beat_times),
         },
         "timeline": frames,
@@ -408,7 +486,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "limitations": [
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
-            "Tempo and onset values are estimates and can be wrong for sparse or highly syncopated audio.",
+            "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
     }
