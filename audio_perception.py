@@ -21,11 +21,9 @@ from typing import Any
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
-# No duration cap: analysis proceeds in time order, one chunk at a time,
-# so a long file is analysed in full instead of being cut off at 300 s.
-# CHUNK_SECONDS is a multiple of WINDOW_SECONDS, so no 0.25 s window is
-# split across a chunk boundary.
-CHUNK_SECONDS = 60.0
+# No duration cap: analysis proceeds in time order, in a single streaming
+# decode, so a long file is analysed in full instead of being cut off
+# at 300 s, and is decoded only once instead of once per chunk.
 FREQUENCIES = (80, 120, 180, 250, 350, 500, 700, 1000, 1400, 2000, 3000, 4500)
 
 
@@ -45,26 +43,18 @@ def _ffprobe_duration(path: Path) -> float | None:
         return None
 
 
-def _decode_mono_chunk(path: Path, start_sec: float, chunk_sec: float) -> list[float]:
-    """Decode one time-ordered chunk (mono, 16 kHz) starting at start_sec.
+def _stream_command(path: Path, limit: float | None) -> list[str]:
+    """One ffmpeg command that decodes the file once, in time order.
 
-    Only this chunk's samples are held in memory, so a long file does not
-    need the whole decoded stream in memory at once.
+    A single streaming decode (no per-chunk seeking) is both faster and
+    exact: seeking once per chunk re-decodes the file from the start up
+    to that chunk, so a long file was decoded several times over.
     """
-    result = subprocess.run(
-        [
-            "ffmpeg", "-v", "error", "-i", str(path),
-            "-ss", f"{start_sec:.3f}", "-t", f"{chunk_sec:.3f}",
-            "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "pipe:1",
-        ],
-        capture_output=True,
-        check=False,
-    )
-    if result.returncode != 0:
-        message = result.stderr.decode("utf-8", errors="replace").strip()[-400:]
-        raise ValueError(f"ffmpeg could not decode the audio: {message}")
-    count = len(result.stdout) // 4
-    return list(struct.unpack(f"<{count}f", result.stdout[: count * 4]))
+    command = ["ffmpeg", "-v", "error", "-i", str(path)]
+    if limit is not None:
+        command += ["-t", f"{limit:.3f}"]
+    command += ["-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "pipe:1"]
+    return command
 
 
 def _goertzel_power(samples: list[float], frequency: float) -> float:
@@ -103,8 +93,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     max_seconds=None (the default) means the whole file: there is no
     duration cap. Passing max_seconds still limits the analysis to that
     many seconds from the start, as before. The 0.25 s windows are
-    unchanged; only the decoding is chunked, 60 s at a time, in time
-    order, so a long file is never cut off and never held whole in memory.
+    unchanged; the decoding is a single streaming ffmpeg process, read
+    one 0.25 s window at a time in time order, so a long file is decoded
+    once, never cut off, and never held whole in memory.
     """
     path = Path(audio_path).expanduser().resolve()
     if not path.is_file():
@@ -112,43 +103,51 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     if path.stat().st_size > 512 * 1024 * 1024:
         raise ValueError("Audio file exceeds the 512 MB safety limit")
     probed = _ffprobe_duration(path)
-    if max_seconds is not None:
-        limit = max(1.0, float(max_seconds))
-    elif probed is not None:
-        limit = probed
-    else:
-        limit = None  # Unknown length: decode chunk by chunk until EOF.
+    limit = max(1.0, float(max_seconds)) if max_seconds is not None else None
     window_size = int(SAMPLE_RATE * WINDOW_SECONDS)
+    window_bytes = window_size * 4
     frames: list[dict[str, Any]] = []
     energies: list[float] = []
     decoded_seconds = 0.0
 
-    # Time-based sequence: one 60 s chunk after another, in time order.
-    chunk_start = 0.0
-    while limit is None or chunk_start < limit:
-        chunk_len = CHUNK_SECONDS if limit is None else min(CHUNK_SECONDS, limit - chunk_start)
-        samples = _decode_mono_chunk(path, chunk_start, chunk_len)
-        if not samples:
-            break
-        decoded_seconds += len(samples) / SAMPLE_RATE
-        for offset in range(0, len(samples), window_size):
-            chunk = samples[offset : offset + window_size]
-            if len(chunk) < window_size // 2:
+    # Time-based sequence: one streaming decode, one window after another.
+    proc = subprocess.Popen(
+        _stream_command(path, limit),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        start_sec = 0.0
+        while True:
+            data = proc.stdout.read(window_bytes)
+            if not data:
                 break
-            rms = math.sqrt(sum(sample * sample for sample in chunk) / len(chunk))
+            count = len(data) // 4
+            decoded_seconds += count / SAMPLE_RATE
+            if count < window_size // 2:
+                break  # Short tail at the end of the file: not a window.
+            samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
+            rms = math.sqrt(sum(sample * sample for sample in samples) / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
             energies.append(rms_db)
-            start_sec = chunk_start + offset / SAMPLE_RATE
             frames.append({
                 "start_sec": round(start_sec, 3),
-                "end_sec": round(start_sec + len(chunk) / SAMPLE_RATE, 3),
+                "end_sec": round(start_sec + len(samples) / SAMPLE_RATE, 3),
                 "rms_db": round(rms_db, 2),
-                "bands": _band_balance(chunk),
+                "bands": _band_balance(samples),
                 "onset": False,
             })
-        chunk_start += len(samples) / SAMPLE_RATE
-        if len(samples) < int(chunk_len * SAMPLE_RATE) - window_size:
-            break  # Short chunk: reached the end of the file.
+            start_sec += len(samples) / SAMPLE_RATE
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+        stderr = proc.stderr.read().decode("utf-8", errors="replace")
+        proc.stdout.close()
+        proc.stderr.close()
+    if proc.returncode != 0:
+        message = stderr.strip()[-400:]
+        raise ValueError(f"ffmpeg could not decode the audio: {message}")
 
     if energies:
         low = statistics.quantiles(energies, n=4, method="inclusive")[0] if len(energies) > 1 else energies[0]
