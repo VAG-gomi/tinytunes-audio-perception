@@ -24,12 +24,55 @@ WINDOW_SECONDS = 0.25
 # No duration cap: analysis proceeds in time order, in a single streaming
 # decode, so a long file is analysed in full instead of being cut off
 # at 300 s, and is decoded only once instead of once per chunk.
-FREQUENCIES = (80, 120, 180, 250, 350, 500, 700, 1000, 1400, 2000, 3000, 4500)
-# Idea 2 (repo scan): precompute the 12 Goertzel coefficients once.
-# math.cos is deterministic, so reusing these values is bit-identical
-# to recomputing 2*cos(2*pi*f/16000) for every window.
-GOERTZEL_COEFFICIENTS = tuple(
-    2.0 * math.cos(2.0 * math.pi * frequency / SAMPLE_RATE) for frequency in FREQUENCIES
+# Band balance is measured with real filters, not Goertzel leakage.
+# The old method read power at 12 fixed frequencies with no window:
+# for a pure tone the reading at a nearby frequency can cancel to
+# exactly zero (an exact whole number of cycles of offset), so a
+# 100 Hz or 200 Hz tone was reported as mid, not bass (annual exam
+# 2026-12-09: Bands 9/15). A Hann window does not fix it — the
+# 200 Hz tone still reads as mid.
+#
+# Instead, each window is passed through continuous 4th-order
+# Butterworth filters (RBJ biquad cookbook, stdlib math only):
+# bass is the energy below 250 Hz, treble the energy above 2000 Hz,
+# mid is the energy left over. A 4th-order Butterworth is two biquad
+# sections with Q = 0.5412 and 1.3066 (cascading two identical
+# Q = 0.7071 sections is NOT a Butterworth and is too shallow:
+# a 200 Hz tone then reads bass 0.50 instead of 0.86).
+# The filters run continuously across windows — their state is kept
+# between windows — so there is no per-window edge transient after
+# the first few milliseconds. The RMS sum of squares is accumulated
+# in the same single pass over the samples (Idea 1, kept).
+BASS_CUTOFF_HZ = 250.0
+TREBLE_CUTOFF_HZ = 2000.0
+_BUTTERWORTH_Q = (0.541196100146, 1.306562964876)
+
+
+def _biquad_coefficients(kind: str, frequency: float, q: float) -> tuple[float, float, float, float, float]:
+    """RBJ biquad coefficients (b0, b1, b2, a1, a2), a0 normalised to 1."""
+    w0 = 2.0 * math.pi * frequency / SAMPLE_RATE
+    cos_w0 = math.cos(w0)
+    alpha = math.sin(w0) / (2.0 * q)
+    if kind == "lowpass":
+        b0 = (1.0 - cos_w0) / 2.0
+        b1 = 1.0 - cos_w0
+        b2 = (1.0 - cos_w0) / 2.0
+    else:  # highpass
+        b0 = (1.0 + cos_w0) / 2.0
+        b1 = -(1.0 + cos_w0)
+        b2 = (1.0 + cos_w0) / 2.0
+    a0 = 1.0 + alpha
+    a1 = -2.0 * cos_w0
+    a2 = 1.0 - alpha
+    return (b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0)
+
+
+# (lowpass section 1, lowpass section 2, highpass section 1, highpass section 2)
+_BAND_COEFFICIENTS = (
+    _biquad_coefficients("lowpass", BASS_CUTOFF_HZ, _BUTTERWORTH_Q[0]),
+    _biquad_coefficients("lowpass", BASS_CUTOFF_HZ, _BUTTERWORTH_Q[1]),
+    _biquad_coefficients("highpass", TREBLE_CUTOFF_HZ, _BUTTERWORTH_Q[0]),
+    _biquad_coefficients("highpass", TREBLE_CUTOFF_HZ, _BUTTERWORTH_Q[1]),
 )
 
 
@@ -63,57 +106,62 @@ def _stream_command(path: Path, limit: float | None) -> list[str]:
     return command
 
 
-def _goertzel_power(samples: list[float], coefficient: float) -> float:
-    previous = 0.0
-    previous2 = 0.0
-    for sample in samples:
-        current = sample + coefficient * previous - previous2
-        previous2, previous = previous, current
-    return max(0.0, previous2 * previous2 + previous * previous - coefficient * previous * previous2)
+class _BandFilters:
+    """Continuous band filters for one file, kept across windows.
 
-
-def _goertzel_power_and_sum_sq(samples: list[float], coefficient: float) -> tuple[float, float]:
-    """Goertzel power for one frequency, plus the sum of squares.
-
-    Idea 1 (repo scan): the RMS loudness used to be a separate
-    sum(sample*sample ...) pass over the window. Fusing that sum into
-    this first Goertzel pass removes the extra walk. Honest bound: this
-    is NOT bit-identical to the old pass — CPython's sum() uses
-    compensated (Neumaier) summation, while this loop adds naively.
-    The measured difference on a 4000-sample window is ~5e-13 on a sum
-    of ~245 (relative ~2e-15), which changes rms_db by far less than
-    the 0.01 dB it is rounded to. The fused result is therefore
-    identical in every reported value; see the test for the bound.
+    State is the per-section (x1, x2, y1, y2) history, 16 floats.
+    process_window returns (bands, sum_sq): the band shares for this
+    window and the sum of sample*sample over it, accumulated in the
+    same pass. Honest bound on sum_sq: this loop adds naively, while
+    CPython's sum() uses compensated summation — the measured
+    difference is ~5e-13 on a sum of ~245 (relative ~2e-15), far below
+    the 0.01 dB rms_db is rounded to. See the test for the bound.
     """
-    previous = 0.0
-    previous2 = 0.0
-    sum_sq = 0.0
-    for sample in samples:
-        sum_sq += sample * sample
-        current = sample + coefficient * previous - previous2
-        previous2, previous = previous, current
-    power = max(0.0, previous2 * previous2 + previous * previous - coefficient * previous * previous2)
-    return power, sum_sq
 
+    def __init__(self) -> None:
+        self._state = [0.0] * 16
 
-def _band_balance(samples: list[float]) -> tuple[dict[str, float], float]:
-    """Band balance for one window, plus the fused sum of squares.
-
-    Returns (bands, sum_sq): sum_sq is the exact sum of sample*sample
-    over the window, produced for free by the first Goertzel pass.
-    """
-    first_power, sum_sq = _goertzel_power_and_sum_sq(samples, GOERTZEL_COEFFICIENTS[0])
-    powers = [(FREQUENCIES[0], first_power)] + [
-        (frequency, _goertzel_power(samples, coefficient))
-        for frequency, coefficient in zip(FREQUENCIES[1:], GOERTZEL_COEFFICIENTS[1:])
-    ]
-    total = sum(power for _, power in powers) or 1.0
-    bands = {
-        "bass": sum(power for frequency, power in powers if frequency < 250),
-        "mid": sum(power for frequency, power in powers if 250 <= frequency < 2000),
-        "treble": sum(power for frequency, power in powers if frequency >= 2000),
-    }
-    return {name: round(value / total, 4) for name, value in bands.items()}, sum_sq
+    def process_window(self, samples: list[float]) -> tuple[dict[str, float], float]:
+        (lb0_1, lb1_1, lb2_1, la1_1, la2_1) = _BAND_COEFFICIENTS[0]
+        (lb0_2, lb1_2, lb2_2, la1_2, la2_2) = _BAND_COEFFICIENTS[1]
+        (hb0_1, hb1_1, hb2_1, ha1_1, ha2_1) = _BAND_COEFFICIENTS[2]
+        (hb0_2, hb1_2, hb2_2, ha1_2, ha2_2) = _BAND_COEFFICIENTS[3]
+        s = self._state
+        lx1_1, lx2_1, ly1_1, ly2_1 = s[0], s[1], s[2], s[3]
+        lx1_2, lx2_2, ly1_2, ly2_2 = s[4], s[5], s[6], s[7]
+        hx1_1, hx2_1, hy1_1, hy2_1 = s[8], s[9], s[10], s[11]
+        hx1_2, hx2_2, hy1_2, hy2_2 = s[12], s[13], s[14], s[15]
+        bass_energy = 0.0
+        treble_energy = 0.0
+        sum_sq = 0.0
+        for x in samples:
+            sum_sq += x * x
+            # Lowpass, section 1 then section 2 (4th-order Butterworth).
+            y1 = lb0_1 * x + lb1_1 * lx1_1 + lb2_1 * lx2_1 - la1_1 * ly1_1 - la2_1 * ly2_1
+            lx2_1, lx1_1, ly2_1, ly1_1 = lx1_1, x, ly1_1, y1
+            y2 = lb0_2 * y1 + lb1_2 * lx1_2 + lb2_2 * lx2_2 - la1_2 * ly1_2 - la2_2 * ly2_2
+            lx2_2, lx1_2, ly2_2, ly1_2 = lx1_2, y1, ly1_2, y2
+            bass_energy += y2 * y2
+            # Highpass, section 1 then section 2.
+            y1 = hb0_1 * x + hb1_1 * hx1_1 + hb2_1 * hx2_1 - ha1_1 * hy1_1 - ha2_1 * hy2_1
+            hx2_1, hx1_1, hy2_1, hy1_1 = hx1_1, x, hy1_1, y1
+            y2 = hb0_2 * y1 + hb1_2 * hx1_2 + hb2_2 * hx2_2 - ha1_2 * hy1_2 - ha2_2 * hy2_2
+            hx2_2, hx1_2, hy2_2, hy1_2 = hx1_2, y1, hy1_2, y2
+            treble_energy += y2 * y2
+        self._state = [
+            lx1_1, lx2_1, ly1_1, ly2_1,
+            lx1_2, lx2_2, ly1_2, ly2_2,
+            hx1_1, hx2_1, hy1_1, hy2_1,
+            hx1_2, hx2_2, hy1_2, hy2_2,
+        ]
+        if sum_sq == 0.0:
+            return {"bass": 0.0, "mid": 0.0, "treble": 0.0}, sum_sq
+        mid_energy = max(0.0, sum_sq - bass_energy - treble_energy)
+        return {
+            "bass": round(bass_energy / sum_sq, 4),
+            "mid": round(mid_energy / sum_sq, 4),
+            "treble": round(treble_energy / sum_sq, 4),
+        }, sum_sq
 
 
 def _label_energy(rms_db: float, low: float, high: float) -> str:
@@ -146,6 +194,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     frames: list[dict[str, Any]] = []
     energies: list[float] = []
     decoded_seconds = 0.0
+    band_filters = _BandFilters()
 
     # Time-based sequence: one streaming decode, one window after another.
     proc = subprocess.Popen(
@@ -164,7 +213,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             if count < window_size // 2:
                 break  # Short tail at the end of the file: not a window.
             samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
-            bands, sum_sq = _band_balance(samples)
+            bands, sum_sq = band_filters.process_window(samples)
             rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
             energies.append(rms_db)

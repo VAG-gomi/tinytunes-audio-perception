@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import FREQUENCIES, GOERTZEL_COEFFICIENTS, SAMPLE_RATE, _band_balance
+from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -90,22 +90,42 @@ class AudioPerceptionTests(unittest.TestCase):
             self.assertLessEqual(limited_payload["source"]["duration_sec"], 1.01)
             self.assertEqual(len(limited_payload["timeline"]), 4)
 
-    def test_band_balance_fuses_rms_sum_exactly(self):
-        # Ideas 1+2: the fused sum of squares must match a separate
-        # sum() pass to ~1e-12 relative — NOT bit-identical, because
-        # CPython's sum() uses compensated summation while the fused
-        # loop adds naively (measured diff ~5e-13 on a sum of ~245).
-        # That is far below the 0.01 dB rounding of rms_db.
-        # The precomputed coefficients must match the formula exactly.
+    def test_band_filters_measure_real_band_energy(self):
+        # Annual exam 2026-12-09: the old Goertzel bands reported a
+        # 100 Hz tone as mid. The filter bands must put each pure tone
+        # in its own band (> 0.8), after the filters have settled.
+        # The fused sum of squares must match a separate sum() pass
+        # to ~1e-12 relative — NOT bit-identical, because CPython's
+        # sum() uses compensated summation while the filter loop adds
+        # naively (measured diff ~5e-13 on a sum of ~245), far below
+        # the 0.01 dB rounding of rms_db.
+        for frequency, band in [(100, "bass"), (200, "bass"), (440, "mid"), (880, "mid"), (3000, "treble")]:
+            filters = _BandFilters()
+            bands = None
+            for window in range(8):
+                samples = [
+                    0.35 * math.sin(2 * math.pi * frequency * (window * 4000 + i) / SAMPLE_RATE)
+                    for i in range(4000)
+                ]
+                bands, sum_sq = filters.process_window(samples)
+            self.assertGreater(bands[band], 0.8, f"{frequency} Hz should be {band}: {bands}")
+            self.assertAlmostEqual(bands["bass"] + bands["mid"] + bands["treble"], 1.0, places=4)
+        filters = _BandFilters()
         samples = [0.35 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE) for i in range(4000)]
-        bands, sum_sq = _band_balance(samples)
+        _, sum_sq = filters.process_window(samples)
         separate = sum(sample * sample for sample in samples)
         self.assertAlmostEqual(sum_sq, separate, delta=1e-9)
         self.assertLess(abs(sum_sq - separate) / separate, 1e-12)
-        self.assertAlmostEqual(bands["bass"] + bands["mid"] + bands["treble"], 1.0, places=4)
-        self.assertEqual(len(GOERTZEL_COEFFICIENTS), len(FREQUENCIES))
-        for frequency, coefficient in zip(FREQUENCIES, GOERTZEL_COEFFICIENTS):
-            self.assertEqual(coefficient, 2.0 * math.cos(2.0 * math.pi * frequency / SAMPLE_RATE))
+        # Silence: no energy, all bands zero, not a division error.
+        filters = _BandFilters()
+        bands, sum_sq = filters.process_window([0.0] * 4000)
+        self.assertEqual(bands, {"bass": 0.0, "mid": 0.0, "treble": 0.0})
+        self.assertEqual(sum_sq, 0.0)
+        # Coefficients match the RBJ biquad formula they implement.
+        w0 = 2.0 * math.pi * 250 / SAMPLE_RATE
+        alpha = math.sin(w0) / (2.0 * 0.541196100146)
+        b0, _, _, _, _ = _biquad_coefficients("lowpass", 250, 0.541196100146)
+        self.assertAlmostEqual(b0, ((1.0 - math.cos(w0)) / 2.0) / (1.0 + alpha), places=12)
 
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
