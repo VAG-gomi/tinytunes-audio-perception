@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, analyze_audio
+from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _self_check, analyze_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -258,6 +258,50 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertEqual(len(arc), 2)
         self.assertEqual([p["label"] for p in arc], ["quiet", "peak"])
         self.assertAlmostEqual(arc[1]["change_db"], 12.04, delta=0.5)
+
+    def test_self_check_passes_and_catches_the_old_defect(self):
+        # Self-check feature 2026-12-09: seven invariants over the
+        # tool's own output. A clean output passes all seven; the old
+        # band defect (bass 290.65) must fail bands_in_range.
+        frames = []
+        for i in range(8):
+            frames.append({
+                "start_sec": round(i * 0.25, 3),
+                "end_sec": round((i + 1) * 0.25, 3),
+                "rms_db": -20.0,
+                "bands": {"bass": 0.4, "mid": 0.5, "treble": 0.1},
+                "onset": i == 0,
+            })
+        beats = [0.0]
+        sections = [{"start_sec": 0.0, "end_sec": 2.0, "label": "steady"}]
+        arc = [{"start_sec": 0.0, "end_sec": 2.0, "label": "steady"}]
+        freqs = [50.0 * (160.0 ** (i / 63.0)) for i in range(64)]
+        rows = [[-20.0] * 64 for _ in range(8)]
+        result = _self_check(frames, 2.0, beats, sections, arc, freqs, rows)
+        self.assertTrue(result["passed"])
+        self.assertEqual(len(result["checks"]), 7)
+        self.assertTrue(all(c["passed"] for c in result["checks"]))
+        frames[0]["bands"]["bass"] = 290.65
+        result = _self_check(frames, 2.0, beats, sections, arc, freqs, rows)
+        self.assertFalse(result["passed"])
+        failed = [c["name"] for c in result["checks"] if not c["passed"]]
+        self.assertIn("bands_in_range", failed)
+        # Rounding: a duration a hair below the last frame end (float
+        # accumulation, as in Weight of Reason's 178.678) still passes
+        # the timeline check — the stored times are 3-decimal.
+        frames[0]["bands"]["bass"] = 0.4
+        result = _self_check(frames, 2.0 - 1e-9, beats, sections, arc, freqs, rows)
+        self.assertTrue(result["passed"])
+
+    def test_cli_self_check_passes(self):
+        # End to end: a clean analysis self-checks pass, all seven.
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_fixture(directory)
+            result = analyze_audio(str(path))
+        self_check = result["self_check"]
+        self.assertTrue(self_check["passed"])
+        self.assertEqual(len(self_check["checks"]), 7)
+        self.assertTrue(all(c["passed"] for c in self_check["checks"]))
 
     def test_sections_mark_sustained_level_changes(self):
         # Annual exam 2026-12-09: quartile sections called a

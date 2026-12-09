@@ -518,6 +518,73 @@ def _build_arc(frames: list[dict[str, Any]], spans: list[tuple[int, int, str]]) 
     return parts
 
 
+def _self_check(
+    frames: list[dict[str, Any]],
+    duration: float,
+    beats: list[float],
+    sections: list[dict[str, Any]],
+    arc: list[dict[str, Any]],
+    picture_freqs: list[float],
+    picture_rows: list[list[float]],
+) -> dict[str, Any]:
+    """Verify the tool's own output before it is handed over.
+
+    Seven invariants the correct output must satisfy, each reported with
+    pass/fail and the measured number behind it. A failure reports — it
+    does not stop the run or change the numbers. The bands check is the
+    one that would have caught the deep-listening defect (Kun's 470.0 s
+    window reporting bass 290.65) the day it was produced.
+    """
+    checks: list[dict[str, Any]] = []
+
+    def add(name: str, passed: bool, detail: str) -> None:
+        checks.append({"name": name, "passed": passed, "detail": detail})
+
+    mx = max((max(f["bands"].values()) for f in frames), default=0.0)
+    mx_sum = max((sum(f["bands"].values()) for f in frames), default=0.0)
+    add("bands_in_range",
+        all(0.0 <= v <= 1.0 for f in frames for v in f["bands"].values()),
+        f"max share {mx}, max sum {round(mx_sum, 4)}")
+
+    silent = [f for f in frames if f["rms_db"] <= -60.0]
+    add("silent_windows_zero",
+        all(f["bands"] == {"bass": 0.0, "mid": 0.0, "treble": 0.0} for f in silent),
+        f"{len(silent)} silent windows")
+
+    add("timeline_complete",
+        (not frames) or (frames[0]["start_sec"] == 0.0
+                         and all(abs(frames[i]["start_sec"] - frames[i - 1]["end_sec"]) <= 0.001
+                                 for i in range(1, len(frames)))
+                         and 0.0 <= round(duration - frames[-1]["end_sec"], 3) < 0.25),
+        f"{len(frames)} windows, last ends {frames[-1]['end_sec'] if frames else None}, duration {round(duration, 3)}")
+
+    flags = sum(1 for f in frames if f["onset"])
+    add("onsets_in_range",
+        all(0.0 <= b <= duration for b in beats) and flags == len(beats),
+        f"{len(beats)} beats, {flags} onset flags")
+
+    add("sections_cover_timeline",
+        (not sections) or (sections[0]["start_sec"] == 0.0
+                           and all(abs(sections[i]["start_sec"] - sections[i - 1]["end_sec"]) <= 0.001
+                                   for i in range(1, len(sections)))
+                           and (not frames or abs(sections[-1]["end_sec"] - frames[-1]["end_sec"]) <= 0.001)),
+        f"{len(sections)} sections")
+
+    add("arc_matches_sections",
+        len(arc) == len(sections) and all(
+            a["start_sec"] == s["start_sec"] and a["end_sec"] == s["end_sec"]
+            and a["label"] == s["label"] for a, s in zip(arc, sections)),
+        f"{len(arc)} arc parts, {len(sections)} sections")
+
+    add("picture_shape",
+        len(picture_freqs) == PICTURE_BINS and len(picture_rows) == len(frames)
+        and all(len(r) == PICTURE_BINS for r in picture_rows)
+        and all(PICTURE_DB_FLOOR <= v <= 0.0 for r in picture_rows for v in r),
+        f"{len(picture_freqs)} freqs, {len(picture_rows)} rows")
+
+    return {"passed": all(c["passed"] for c in checks), "checks": checks}
+
+
 def _dynamic_range_db(energies: list[float]) -> float:
     """Dynamic range as peak minus the 5th percentile of sounding windows.
 
@@ -638,6 +705,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
     peak_db = max(energies) if energies else -120.0
+    self_check = _self_check(frames, duration, beat_times, sections, arc, picture_freqs, picture_rows)
     return {
         "schema_version": "tinytunes.audio-perception/v1",
         "source": {
@@ -665,6 +733,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "beats_sec": [round(value, 3) for value in beat_times],
         "sections": sections,
         "arc": arc,
+        "self_check": self_check,
         "limitations": [
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
@@ -672,6 +741,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; onsets closer than 0.40 s are treated as one event, so beats faster than 150 BPM read at half rate. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
+            "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
     }
