@@ -89,10 +89,18 @@ result = client.dispatch_tool_call(
 
 The complete runnable integration is in `examples/agent_integration.py`. It performs a health check, reads capabilities, queries an audio file, prints concise agent context, and shows tool dispatch.
 
+## How the numbers are measured
+
+- **Bands:** each 250 ms window is passed through continuous 4th-order Butterworth filters (stdlib only, no FFT): bass is the energy below 250 Hz, treble above 2000 Hz, mid is the energy left over. The filters run across windows, so there is no per-window edge transient after the first few milliseconds. A tone exactly on a crossover (250 Hz or 2000 Hz) splits about half and half; that is crossover behaviour, not a bug.
+- **Onsets:** a window is an onset when its energy peaks against its neighbours and rises at least 2.5 dB above the recent baseline. The reported time is refined inside the window to 31.25 ms slices (the first slice reaching half the window's peak slice energy), so tempo is not quantised to 250 ms.
+- **Sections:** a new section starts only when the smoothed level (1 s moving average) stays at least 3 dB away from the current section's mean for 2 s. Each section is labelled by its own mean against the file peak: 12 dB or more below peak is quiet, within 3 dB is peak, otherwise steady. Sections mark sustained loudness changes, not musical structure.
+- **Tempo:** judged per 60-second window (10 s stride), not as one whole-file median. A window counts only when at least half its onset gaps fall within 10% of its median gap, and the tempo is reported only when the counting windows agree within 10 BPM. When they disagree — or none counts — `estimated_tempo_bpm` is null (unknown), never a blend of different feels. `tempo_window_sec` says which window the tempo came from.
+- **Dynamic range:** peak loudness minus the 5th percentile of sounding windows (above −60 dB). Near-silence does not set the floor, so digital silence cannot inflate it.
+
 ## Development
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-There is no duration cap: by default the whole file is analysed in time order, in a single streaming decode, so a long file is never cut off. Pass `--max-seconds` (or `max_seconds`) only to limit an analysis to that many seconds from the start. The safety bound is 512 MB per file. The timeline uses 250 ms windows. Values such as tempo and onset are estimates and can be wrong for sparse or syncopated audio.
+There is no duration cap: by default the whole file is analysed in time order, in a single streaming decode, so a long file is never cut off. Pass `--max-seconds` (or `max_seconds`) only to limit an analysis to that many seconds from the start. The safety bound is 512 MB per file. The timeline uses 250 ms windows. Tempo is null when the file has no single steady beat; onset values are estimates and can be wrong for sparse or highly syncopated audio.
