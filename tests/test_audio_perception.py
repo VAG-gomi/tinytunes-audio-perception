@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, analyze_audio
+from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, analyze_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -205,6 +205,59 @@ class AudioPerceptionTests(unittest.TestCase):
             picture["windows_db"][0].index(max(picture["windows_db"][0]))
         ]
         self.assertAlmostEqual(peak, 440, delta=40)
+
+    def test_build_arc_reports_measured_change(self):
+        # Arc feature 2026-12-09: one part per section, each with its
+        # measured loudness, bands and onset rate, and the change from
+        # the part before. No musical names anywhere.
+        frames = []
+        for i in range(16):
+            loud = i >= 8
+            frames.append({
+                "start_sec": i * 0.25,
+                "end_sec": (i + 1) * 0.25,
+                "rms_db": -10.97 if loud else -23.01,
+                "bands": {"bass": 0.5 if loud else 0.2, "mid": 0.5 if loud else 0.8, "treble": 0.0},
+                "onset": i in (0, 8, 9),
+            })
+        arc = _build_arc(frames, [(0, 8, "quiet"), (8, 16, "peak")])
+        self.assertEqual(len(arc), 2)
+        self.assertEqual(arc[0]["change_db"], None)
+        self.assertEqual(arc[0]["bass_change"], None)
+        self.assertEqual(arc[0]["mean_rms_db"], -23.01)
+        self.assertEqual(arc[0]["bands"]["bass"], 0.2)
+        self.assertEqual(arc[0]["onset_count"], 1)
+        self.assertEqual(arc[0]["onsets_per_minute"], 30.0)
+        self.assertAlmostEqual(arc[1]["change_db"], 12.04, places=2)
+        self.assertAlmostEqual(arc[1]["bass_change"], 0.3, places=3)
+        self.assertEqual(arc[1]["onset_count"], 2)
+        self.assertEqual(arc[1]["onsets_per_minute"], 60.0)
+        self.assertEqual(arc[1]["label"], "peak")
+        self.assertEqual(_build_arc([], []), [])
+        self.assertEqual(_build_arc(frames, []), [])
+
+    def test_cli_arc_matches_sections(self):
+        # End to end: a quiet-then-loud step file's arc has two parts,
+        # the second about 12 dB louder than the first.
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "step.wav"
+            sample_rate = 16_000
+            frames = bytearray()
+            for index in range(int(sample_rate * 4.0)):
+                amp = 0.10 if index < sample_rate * 2 else 0.40
+                value = int(amp * 32767 * math.sin(2 * math.pi * 440 * index / sample_rate))
+                frames.extend(value.to_bytes(2, byteorder="little", signed=True))
+            with wave.open(str(path), "wb") as output:
+                output.setnchannels(1)
+                output.setsampwidth(2)
+                output.setframerate(sample_rate)
+                output.writeframes(bytes(frames))
+            result = analyze_audio(str(path))
+        arc = result["arc"]
+        self.assertEqual(len(arc), len(result["sections"]))
+        self.assertEqual(len(arc), 2)
+        self.assertEqual([p["label"] for p in arc], ["quiet", "peak"])
+        self.assertAlmostEqual(arc[1]["change_db"], 12.04, delta=0.5)
 
     def test_sections_mark_sustained_level_changes(self):
         # Annual exam 2026-12-09: quartile sections called a

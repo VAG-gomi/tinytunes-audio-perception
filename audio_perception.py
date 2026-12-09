@@ -475,6 +475,49 @@ def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
     return merged
 
 
+def _build_arc(frames: list[dict[str, Any]], spans: list[tuple[int, int, str]]) -> list[dict[str, Any]]:
+    """The arc: one part per section, told as a story of measured change.
+
+    A post-processing of the timeline and sections — no new measurement,
+    so it costs no extra time. Each part carries what the tool measured
+    about it (label, times, mean and peak loudness, mean band balance,
+    onset count and rate) and how it changed from the part before
+    (loudness change in dB, bass-share change). The labels and numbers
+    are the tool's own; no part is given a musical name.
+    """
+    parts: list[dict[str, Any]] = []
+    for start, end, label in spans:
+        seg = frames[start:end]
+        if not seg:
+            continue
+        mean_db = sum(f["rms_db"] for f in seg) / len(seg)
+        peak_db = max(f["rms_db"] for f in seg)
+        bands = {k: round(sum(f["bands"][k] for f in seg) / len(seg), 3)
+                 for k in ("bass", "mid", "treble")}
+        onsets = sum(1 for f in seg if f["onset"])
+        duration = seg[-1]["end_sec"] - seg[0]["start_sec"]
+        part: dict[str, Any] = {
+            "index": len(parts),
+            "start_sec": seg[0]["start_sec"],
+            "end_sec": seg[-1]["end_sec"],
+            "duration_sec": round(duration, 2),
+            "label": label,
+            "mean_rms_db": round(mean_db, 2),
+            "peak_rms_db": round(peak_db, 2),
+            "bands": bands,
+            "onset_count": onsets,
+            "onsets_per_minute": round(onsets / (duration / 60.0), 1) if duration > 0 else 0.0,
+            "change_db": None,
+            "bass_change": None,
+        }
+        if parts:
+            prev = parts[-1]
+            part["change_db"] = round(mean_db - prev["mean_rms_db"], 2)
+            part["bass_change"] = round(bands["bass"] - prev["bands"]["bass"], 3)
+        parts.append(part)
+    return parts
+
+
 def _dynamic_range_db(energies: list[float]) -> float:
     """Dynamic range as peak minus the 5th percentile of sounding windows.
 
@@ -580,8 +623,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
 
     tempo, tempo_window = _estimate_tempo(beat_times, decoded_seconds)
 
+    section_spans = _build_sections(energies)
     sections: list[dict[str, Any]] = []
-    for start, end, label in _build_sections(energies):
+    for start, end, label in section_spans:
         for frame in frames[start:end]:
             frame["energy"] = label
         sections.append({
@@ -589,6 +633,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "end_sec": frames[end - 1]["end_sec"],
             "label": label,
         })
+    arc = _build_arc(frames, section_spans)
 
     duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
@@ -619,12 +664,14 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         },
         "beats_sec": [round(value, 3) for value in beat_times],
         "sections": sections,
+        "arc": arc,
         "limitations": [
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
             "Dynamic range is peak loudness minus the 5th percentile of sounding windows (above -60 dB); near-silence does not set the floor, so digital silence cannot inflate it.",
             "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; onsets closer than 0.40 s are treated as one event, so beats faster than 150 BPM read at half rate. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
+            "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
     }
