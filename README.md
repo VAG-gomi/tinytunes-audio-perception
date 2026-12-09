@@ -64,6 +64,31 @@ Endpoints:
 
 The API binds to `127.0.0.1` by default. Keep it localhost-only unless you add an authenticated reverse proxy and an explicit network policy. The API performs bounded synchronous analysis for each request; it does not expose a public upload endpoint or stream raw audio.
 
+## Python client SDK
+
+The package includes `AudioPerceptionClient`, typed `AudioAnalysis` results, structured HTTP and connection errors, exponential retry handling for temporary failures, an agent-context formatter, and an OpenAI-style `analyze_audio` tool schema.
+
+```python
+from client import AudioPerceptionClient
+
+client = AudioPerceptionClient("http://127.0.0.1:8787", timeout=30, retries=2)
+analysis = client.analyze_file("/authorized/path/song.mp3", max_seconds=120)
+
+print(analysis.summary)
+print(analysis.agent_context())
+```
+
+For a generic function-tool dispatcher:
+
+```python
+result = client.dispatch_tool_call(
+    "analyze_audio",
+    {"audio_path": "/authorized/path/song.mp3", "max_seconds": 120},
+)
+```
+
+The complete runnable integration is in `examples/agent_integration.py`. It performs a health check, reads capabilities, queries an audio file, prints concise agent context, and shows tool dispatch.
+
 ## Development
 
 ```bash
