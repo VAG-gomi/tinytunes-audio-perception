@@ -83,7 +83,7 @@ ANALYZE_AUDIO_TOOL_SCHEMA: dict[str, Any] = {
             "additionalProperties": False,
             "properties": {
                 "audio_path": {"type": "string", "description": "Absolute or local path readable by the API process."},
-                "max_seconds": {"type": "number", "minimum": 1, "maximum": 300, "default": 300},
+                "max_seconds": {"type": "number", "minimum": 1, "description": "Optional limit in seconds from the start; omit to analyse the full file."},
             },
             "required": ["audio_path"],
         },
@@ -160,8 +160,8 @@ class AudioPerceptionClient:
             raise ValueError("audio_path must be a non-empty path")
         payload: dict[str, Any] = {"audio_path": path}
         if max_seconds is not None:
-            if not 1 <= max_seconds <= 300:
-                raise ValueError("max_seconds must be between 1 and 300")
+            if max_seconds < 1:
+                raise ValueError("max_seconds must be at least 1")
             payload["max_seconds"] = max_seconds
         return AudioAnalysis(self._unwrap(self._request("POST", "/v1/analyze", payload)))
 

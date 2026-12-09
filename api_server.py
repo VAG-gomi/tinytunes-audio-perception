@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from audio_perception import MAX_SECONDS, analyze_audio
+from audio_perception import analyze_audio
 
 MAX_REQUEST_BYTES = 1_048_576
 SERVICE_VERSION = "0.1.0"
@@ -70,7 +70,7 @@ class AudioPerceptionHandler(BaseHTTPRequestHandler):
             self._send_json(200, {
                 "ok": True,
                 "schema_version": "tinytunes.audio-perception/v1",
-                "max_seconds": MAX_SECONDS,
+                "max_seconds": None,
                 "max_file_size_bytes": 512 * 1024 * 1024,
                 "endpoints": ["GET /health", "GET /v1/capabilities", "POST /v1/analyze"],
             })
@@ -81,7 +81,7 @@ class AudioPerceptionHandler(BaseHTTPRequestHandler):
             if not audio_path:
                 self._send_json(400, {"ok": False, "error": "audio_path query parameter is required"})
                 return
-            self._analyze({"audio_path": audio_path, "max_seconds": query.get("max_seconds", [MAX_SECONDS])[0]})
+            self._analyze({"audio_path": audio_path, "max_seconds": query.get("max_seconds", [None])[0]})
             return
         self._send_json(404, {"ok": False, "error": "Not found"})
 
@@ -105,7 +105,8 @@ class AudioPerceptionHandler(BaseHTTPRequestHandler):
             self._send_json(400, {"ok": False, "error": "audio_path must be a non-empty string"})
             return
         try:
-            max_seconds = float(payload.get("max_seconds", MAX_SECONDS))
+            raw_max = payload.get("max_seconds")
+            max_seconds = None if raw_max is None else float(raw_max)
             result = analyze_audio(audio_path, max_seconds)
         except (FileNotFoundError, ValueError) as error:
             self._send_json(422, {"ok": False, "error": str(error)})

@@ -40,6 +40,51 @@ class AudioPerceptionTests(unittest.TestCase):
             self.assertGreater(payload["source"]["duration_sec"], 0)
             self.assertGreater(len(payload["timeline"]), 0)
 
+    def make_long_fixture(self, directory: str, duration: float = 301.0) -> Path:
+        # 400 Hz at 16 kHz repeats exactly every 40 samples, so a long
+        # fixture can be built by repeating one cycle instead of computing
+        # a sine per sample.
+        path = Path(directory) / "long_fixture.wav"
+        sample_rate = 16_000
+        cycle = bytearray()
+        for index in range(40):
+            value = int(0.35 * 32767 * math.sin(2 * math.pi * 400 * index / sample_rate))
+            cycle.extend(value.to_bytes(2, byteorder="little", signed=True))
+        total_samples = int(sample_rate * duration)
+        frames = bytes(cycle) * (total_samples // 40)
+        with wave.open(str(path), "wb") as output:
+            output.setnchannels(1)
+            output.setsampwidth(2)
+            output.setframerate(sample_rate)
+            output.writeframes(frames)
+        return path
+
+    def test_full_file_beyond_old_300s_cap_and_max_seconds_still_limits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = self.make_long_fixture(directory)
+            # No --max-seconds: the whole 301 s file must be analysed.
+            result = subprocess.run(
+                ["python3", str(SCRIPT), str(fixture)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(result.stdout)
+            self.assertGreater(payload["source"]["duration_sec"], 300)
+            self.assertGreater(payload["source"]["probed_duration_sec"], 300)
+            self.assertGreater(len(payload["timeline"]), 1200)
+            self.assertGreater(payload["timeline"][-1]["end_sec"], 300)
+            # --max-seconds still limits an analysis when asked.
+            limited = subprocess.run(
+                ["python3", str(SCRIPT), str(fixture), "--max-seconds", "1"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            limited_payload = json.loads(limited.stdout)
+            self.assertLessEqual(limited_payload["source"]["duration_sec"], 1.01)
+            self.assertEqual(len(limited_payload["timeline"]), 4)
+
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
             fixture = self.make_fixture(directory)

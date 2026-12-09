@@ -73,7 +73,14 @@ class ClientTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.client.analyze("", max_seconds=1)
         with self.assertRaises(ValueError):
-            self.client.analyze("/tmp/example.wav", max_seconds=301)
+            self.client.analyze("/tmp/example.wav", max_seconds=0)
+
+    def test_max_seconds_above_old_300_cap_reaches_server(self):
+        # The 300-second cap is removed: 301 must pass local validation and
+        # reach the server, which then reports the missing file (422).
+        with self.assertRaises(AudioPerceptionHTTPError) as raised:
+            self.client.analyze("/does/not/exist.wav", max_seconds=301)
+        self.assertEqual(raised.exception.status, 422)
 
 
 if __name__ == "__main__":

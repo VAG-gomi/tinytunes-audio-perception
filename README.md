@@ -95,4 +95,4 @@ The complete runnable integration is in `examples/agent_integration.py`. It perf
 python3 -m unittest discover -s tests -v
 ```
 
-The default safety bounds are 512 MB per file and 300 seconds per analysis. The timeline uses 250 ms windows. Values such as tempo and onset are estimates and can be wrong for sparse or syncopated audio.
+There is no duration cap: by default the whole file is analysed in time order, in 60-second chunks, so a long file is never cut off. Pass `--max-seconds` (or `max_seconds`) only to limit an analysis to that many seconds from the start. The safety bound is 512 MB per file. The timeline uses 250 ms windows. Values such as tempo and onset are estimates and can be wrong for sparse or syncopated audio.

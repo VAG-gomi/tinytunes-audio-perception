@@ -21,7 +21,11 @@ from typing import Any
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
-MAX_SECONDS = 300.0
+# No duration cap: analysis proceeds in time order, one chunk at a time,
+# so a long file is analysed in full instead of being cut off at 300 s.
+# CHUNK_SECONDS is a multiple of WINDOW_SECONDS, so no 0.25 s window is
+# split across a chunk boundary.
+CHUNK_SECONDS = 60.0
 FREQUENCIES = (80, 120, 180, 250, 350, 500, 700, 1000, 1400, 2000, 3000, 4500)
 
 
@@ -41,10 +45,16 @@ def _ffprobe_duration(path: Path) -> float | None:
         return None
 
 
-def _decode_mono(path: Path, max_seconds: float) -> list[float]:
+def _decode_mono_chunk(path: Path, start_sec: float, chunk_sec: float) -> list[float]:
+    """Decode one time-ordered chunk (mono, 16 kHz) starting at start_sec.
+
+    Only this chunk's samples are held in memory, so a long file does not
+    need the whole decoded stream in memory at once.
+    """
     result = subprocess.run(
         [
-            "ffmpeg", "-v", "error", "-i", str(path), "-t", f"{max_seconds:.3f}",
+            "ffmpeg", "-v", "error", "-i", str(path),
+            "-ss", f"{start_sec:.3f}", "-t", f"{chunk_sec:.3f}",
             "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "pipe:1",
         ],
         capture_output=True,
@@ -87,32 +97,58 @@ def _label_energy(rms_db: float, low: float, high: float) -> str:
     return "steady"
 
 
-def analyze_audio(audio_path: str, max_seconds: float = MAX_SECONDS) -> dict[str, Any]:
+def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str, Any]:
+    """Analyse an audio file in time order, in full unless limited.
+
+    max_seconds=None (the default) means the whole file: there is no
+    duration cap. Passing max_seconds still limits the analysis to that
+    many seconds from the start, as before. The 0.25 s windows are
+    unchanged; only the decoding is chunked, 60 s at a time, in time
+    order, so a long file is never cut off and never held whole in memory.
+    """
     path = Path(audio_path).expanduser().resolve()
     if not path.is_file():
         raise FileNotFoundError(f"Audio file does not exist: {path}")
     if path.stat().st_size > 512 * 1024 * 1024:
         raise ValueError("Audio file exceeds the 512 MB safety limit")
-    bounded_seconds = max(1.0, min(float(max_seconds), MAX_SECONDS))
-    samples = _decode_mono(path, bounded_seconds)
+    probed = _ffprobe_duration(path)
+    if max_seconds is not None:
+        limit = max(1.0, float(max_seconds))
+    elif probed is not None:
+        limit = probed
+    else:
+        limit = None  # Unknown length: decode chunk by chunk until EOF.
     window_size = int(SAMPLE_RATE * WINDOW_SECONDS)
     frames: list[dict[str, Any]] = []
     energies: list[float] = []
+    decoded_seconds = 0.0
 
-    for start in range(0, len(samples), window_size):
-        chunk = samples[start : start + window_size]
-        if len(chunk) < window_size // 2:
+    # Time-based sequence: one 60 s chunk after another, in time order.
+    chunk_start = 0.0
+    while limit is None or chunk_start < limit:
+        chunk_len = CHUNK_SECONDS if limit is None else min(CHUNK_SECONDS, limit - chunk_start)
+        samples = _decode_mono_chunk(path, chunk_start, chunk_len)
+        if not samples:
             break
-        rms = math.sqrt(sum(sample * sample for sample in chunk) / len(chunk))
-        rms_db = 20.0 * math.log10(max(rms, 1e-7))
-        energies.append(rms_db)
-        frames.append({
-            "start_sec": round(start / SAMPLE_RATE, 3),
-            "end_sec": round(min(len(samples), start + window_size) / SAMPLE_RATE, 3),
-            "rms_db": round(rms_db, 2),
-            "bands": _band_balance(chunk),
-            "onset": False,
-        })
+        decoded_seconds += len(samples) / SAMPLE_RATE
+        for offset in range(0, len(samples), window_size):
+            chunk = samples[offset : offset + window_size]
+            if len(chunk) < window_size // 2:
+                break
+            rms = math.sqrt(sum(sample * sample for sample in chunk) / len(chunk))
+            rms_db = 20.0 * math.log10(max(rms, 1e-7))
+            energies.append(rms_db)
+            start_sec = chunk_start + offset / SAMPLE_RATE
+            frames.append({
+                "start_sec": round(start_sec, 3),
+                "end_sec": round(start_sec + len(chunk) / SAMPLE_RATE, 3),
+                "rms_db": round(rms_db, 2),
+                "bands": _band_balance(chunk),
+                "onset": False,
+            })
+        chunk_start += len(samples) / SAMPLE_RATE
+        if len(samples) < int(chunk_len * SAMPLE_RATE) - window_size:
+            break  # Short chunk: reached the end of the file.
 
     if energies:
         low = statistics.quantiles(energies, n=4, method="inclusive")[0] if len(energies) > 1 else energies[0]
@@ -148,7 +184,7 @@ def analyze_audio(audio_path: str, max_seconds: float = MAX_SECONDS) -> dict[str
         else:
             sections[-1]["end_sec"] = frame["end_sec"]
 
-    duration = min(bounded_seconds, len(samples) / SAMPLE_RATE)
+    duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
     peak_db = max(energies) if energies else -120.0
     return {
@@ -158,7 +194,7 @@ def analyze_audio(audio_path: str, max_seconds: float = MAX_SECONDS) -> dict[str
             "file_name": path.name,
             "file_size_bytes": path.stat().st_size,
             "duration_sec": round(duration, 3),
-            "probed_duration_sec": _ffprobe_duration(path),
+            "probed_duration_sec": probed,
             "sample_rate_hz": SAMPLE_RATE,
             "channels": 1,
         },
@@ -188,7 +224,7 @@ def _run_stdio() -> int:
             request = json.loads(line)
             if request.get("tool") not in (None, "analyze_audio"):
                 raise ValueError("Unknown tool; use analyze_audio")
-            result = analyze_audio(request["audio_path"], request.get("max_seconds", MAX_SECONDS))
+            result = analyze_audio(request["audio_path"], request.get("max_seconds"))
             print(json.dumps({"ok": True, "result": result}), flush=True)
         except Exception as error:  # Keep connector failures machine-readable.
             print(json.dumps({"ok": False, "error": str(error)}), flush=True)
@@ -198,7 +234,8 @@ def _run_stdio() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Analyze authorized audio into structured perception data")
     parser.add_argument("audio_path", nargs="?", help="Path to an audio file")
-    parser.add_argument("--max-seconds", type=float, default=MAX_SECONDS)
+    parser.add_argument("--max-seconds", type=float, default=None,
+                        help="Limit analysis to this many seconds from the start; omit for the full file")
     parser.add_argument("--stdio", action="store_true", help="Read JSON-line tool requests from stdin")
     args = parser.parse_args()
     if args.stdio:
