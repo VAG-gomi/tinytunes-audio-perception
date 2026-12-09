@@ -127,8 +127,9 @@ class _BandFilters:
     process_window returns (bands, sum_sq, sub_rms): the band shares
     for this window, the sum of sample*sample over it, and the RMS of
     each of 8 sub-windows (31.25 ms each), all accumulated in the same
-    pass. The sub-window RMS values exist so an onset's time can be
-    refined inside its window (see _refine_onset_time). Honest bound
+    pass. The sub-window RMS values ARE the onset detection stream:
+    onsets are found as peaks in the 31.25 ms slice energies (see
+    _detect_onsets), not per 0.25 s window. Honest bound
     on sum_sq: this loop adds naively, while CPython's sum() uses
     compensated summation — the measured difference is ~5e-13 on a
     sum of ~245 (relative ~2e-15), far below the 0.01 dB rms_db is
@@ -210,25 +211,58 @@ class _BandFilters:
         }, sum_sq, sub_rms
 
 
-def _refine_onset_time(window_start: float, sub_rms: tuple[float, ...]) -> float:
-    """Refine an onset's time inside its 0.25 s window.
+ONSET_SLICE_BASELINE = 32  # slices of 31.25 ms = 1 s of baseline
+ONSET_MIN_RISE_DB = 2.5  # same rise the old window detector used
+ONSET_MIN_GAP_SEC = 0.40  # onsets closer than this are one event
 
-    Onsets are detected per window, so a beat's time was only known
-    to the nearest 0.25 s — at 90 BPM the true 0.667 s gaps measured
-    as 0.5 s or 0.75 s and the median gave 80 BPM (annual exam
-    2026-12-09). The refined time is the first 31.25 ms sub-window
-    whose RMS reaches at least half the window's peak sub-window
-    RMS. Honest bound: on real audio with gradual attacks this can
-    be off by a sub-window or two, but tempo is the median over many
+
+def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -> tuple[list[float], set[int]]:
+    """Detect onsets in the 31.25 ms slice-energy stream.
+
+    The old detector worked per 0.25 s window: a window was an onset
+    only when it was louder than both neighbours. At 140 BPM beats
+    are 0.43 s apart, so they land in adjacent windows and the
+    neighbour test drops the quieter one (15 of 24 detected, annual
+    exam 2026-12-09) — and the 0.28 s refractory on window starts
+    kills more, since two windows 0.25 s apart are really 0.43 s
+    apart. No window-level rule fixes both (nine prototypes
+    2026-12-09); the slice stream does. A burst is 2-3 slices with
+    one peak slice, two bursts 0.43 s apart are 14 slices apart, and
+    a swell has one peak slice at its top, so the peak test keeps one
+    onset per rise AND separates adjacent beats. The onset time is
+    the first slice reaching half the peak (the old refinement, now
+    applied to the whole stream, so it can cross a window boundary).
+    Returns (beat times, window indices holding an onset); at most
+    one onset lands in a window, since 0.40 s > 0.25 s.
+    Honest bounds: onsets closer than 0.40 s are one event, so beats
+    faster than 150 BPM read at half rate (stated in the
+    limitations); on real audio with gradual attacks the onset time
+    can be off by a slice or two, but tempo is the median over many
     gaps, so a few rough ones do not move it.
     """
-    peak = max(sub_rms) if sub_rms else 0.0
-    if peak <= 0.0:
-        return window_start
-    for index, value in enumerate(sub_rms):
-        if value >= 0.5 * peak:
-            return window_start + index * (WINDOW_SECONDS / len(sub_rms))
-    return window_start
+    times: list[float] = []
+    decibels: list[float] = []
+    for window_index, sub_rms in enumerate(sub_energies):
+        slice_sec = WINDOW_SECONDS / len(sub_rms)
+        for slice_index, rms in enumerate(sub_rms):
+            times.append(starts[window_index] + slice_index * slice_sec)
+            decibels.append(20.0 * math.log10(max(rms, 1e-7)))
+    beats: list[float] = []
+    last_beat = -10.0
+    for index in range(1, len(decibels) - 1):
+        previous = decibels[max(0, index - ONSET_SLICE_BASELINE) : index]
+        baseline = statistics.mean(previous) if previous else decibels[index]
+        is_peak = decibels[index] >= decibels[index - 1] and decibels[index] >= decibels[index + 1]
+        if is_peak and decibels[index] - baseline >= ONSET_MIN_RISE_DB:
+            peak_db = decibels[index]
+            first = index
+            while first > 0 and decibels[first - 1] >= peak_db - 6.02:
+                first -= 1
+            if times[first] - last_beat >= ONSET_MIN_GAP_SEC:
+                beats.append(times[first])
+                last_beat = times[first]
+    windows = {int(time / WINDOW_SECONDS) for time in beats}
+    return beats, windows
 
 
 def _fold_tempo(tempo: int) -> int:
@@ -462,17 +496,10 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         message = stderr.strip()[-400:]
         raise ValueError(f"ffmpeg could not decode the audio: {message}")
 
-    beat_times: list[float] = []
-    last_beat = -10.0
-    for index in range(1, len(frames) - 1):
-        energy = energies[index]
-        previous = energies[max(0, index - 4) : index]
-        baseline = statistics.mean(previous) if previous else energy
-        is_peak = energy >= energies[index - 1] and energy >= energies[index + 1]
-        if is_peak and energy - baseline >= 2.5 and frames[index]["start_sec"] - last_beat >= 0.28:
+    beat_times, onset_windows = _detect_onsets(sub_energies, [frame["start_sec"] for frame in frames])
+    for index in onset_windows:
+        if 0 <= index < len(frames):
             frames[index]["onset"] = True
-            beat_times.append(_refine_onset_time(frames[index]["start_sec"], sub_energies[index]))
-            last_beat = frames[index]["start_sec"]
 
     tempo, tempo_window = _estimate_tempo(beat_times, decoded_seconds)
 
@@ -515,7 +542,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
             "Dynamic range is peak loudness minus the 5th percentile of sounding windows (above -60 dB); near-silence does not set the floor, so digital silence cannot inflate it.",
-            "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
+            "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; onsets closer than 0.40 s are treated as one event, so beats faster than 150 BPM read at half rate. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
     }

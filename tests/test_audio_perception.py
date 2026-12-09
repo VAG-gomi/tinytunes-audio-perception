@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _dynamic_range_db, _estimate_tempo, _refine_onset_time
+from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -153,14 +153,75 @@ class AudioPerceptionTests(unittest.TestCase):
             [(0, 20, "steady")],
         )
 
-    def test_onset_time_is_refined_inside_its_window(self):
-        # Annual exam 2026-12-09: a beat's time was only known to the
-        # nearest 0.25 s window, so 90 BPM read as 80. The refined
-        # time is the first 31.25 ms slice reaching half the peak.
-        sub = (0.0, 0.0, 0.1, 0.8, 0.8, 0.8, 0.8, 0.8)
-        self.assertAlmostEqual(_refine_onset_time(2.0, sub), 2.0 + 3 * 0.03125, places=5)
-        self.assertEqual(_refine_onset_time(2.0, (0.0,) * 8), 2.0)
-        self.assertEqual(_refine_onset_time(2.0, (0.5,) * 8), 2.0)
+    def test_slice_detector_separates_beats_043s_apart(self):
+        # Z-perfection 2026-12-09: the old per-window detector dropped
+        # the quieter of two beats in adjacent windows (140 BPM: 15
+        # of 24). Detection now runs on the 31.25 ms slice stream:
+        # two bursts 0.44 s apart are 14 slices apart, so both are
+        # peaks; a burst split across a window boundary is one peak
+        # walked back to its first loud slice. Silence is no onset,
+        # and two bursts 0.30 s apart are one event (the documented
+        # 0.40 s refractory: beats faster than 150 BPM read at half
+        # rate). Slice RMS 0.566 is a 0.8-amplitude sine's RMS.
+        def stream(bursts, windows=40):
+            subs = [[0.0] * 8 for _ in range(windows)]
+            for start_sec in bursts:
+                first = int(start_sec / 0.03125)
+                for slice_index in range(first, first + 3):
+                    subs[slice_index // 8][slice_index % 8] = 0.566
+            return [tuple(window) for window in subs], [index * 0.25 for index in range(windows)]
+
+        subs, starts = stream([1.00, 1.44])
+        beats, windows = _detect_onsets(subs, starts)
+        self.assertEqual(len(beats), 2)
+        self.assertAlmostEqual(beats[0], 1.00, places=3)
+        self.assertAlmostEqual(beats[1], 1.4375, places=3)
+        self.assertEqual(windows, {4, 5})
+        subs, starts = stream([1.21])
+        beats, windows = _detect_onsets(subs, starts)
+        self.assertEqual(len(beats), 1)
+        self.assertEqual(windows, {4})
+        subs, starts = stream([])
+        beats, windows = _detect_onsets(subs, starts)
+        self.assertEqual(beats, [])
+        self.assertEqual(windows, set())
+        subs, starts = stream([1.00, 1.30])
+        beats, _windows = _detect_onsets(subs, starts)
+        self.assertEqual(len(beats), 1)
+
+    def test_cli_140_bpm_onsets_pass_the_strict_exam_case(self):
+        # Harder exam 2026-12-09: 140 BPM, 10 s, 24 bursts of an
+        # 80 ms 1 kHz sine at 0.8 amplitude; the strict case expects
+        # 24 +- 2 onsets and 140 +- 5 BPM. The old detector gave 15.
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "beats140.wav"
+            samples = [0.0] * int(SAMPLE_RATE * 10.0)
+            beat_time, count = 0.0, 0
+            while beat_time < 10.0 - 0.01:
+                start = int(beat_time * SAMPLE_RATE)
+                for index in range(int(0.08 * SAMPLE_RATE)):
+                    if start + index < len(samples):
+                        samples[start + index] = 0.8 * math.sin(2 * math.pi * 1000 * index / SAMPLE_RATE)
+                count += 1
+                beat_time += 60.0 / 140
+            self.assertEqual(count, 24)
+            frames = bytearray()
+            for value in samples:
+                frames.extend(int(max(-1.0, min(1.0, value)) * 32767).to_bytes(2, byteorder="little", signed=True))
+            with wave.open(str(path), "wb") as output:
+                output.setnchannels(1)
+                output.setsampwidth(2)
+                output.setframerate(SAMPLE_RATE)
+                output.writeframes(bytes(frames))
+            result = subprocess.run(
+                ["python3", str(SCRIPT), str(path)],
+                check=True, capture_output=True, text=True,
+            )
+            payload = json.loads(result.stdout)
+            self.assertGreaterEqual(payload["summary"]["onset_count"], 22)
+            self.assertLessEqual(payload["summary"]["onset_count"], 26)
+            self.assertIsNotNone(payload["summary"]["estimated_tempo_bpm"])
+            self.assertLessEqual(abs(payload["summary"]["estimated_tempo_bpm"] - 140), 5)
 
     def test_dynamic_range_is_peak_minus_5th_percentile_of_sounding_windows(self):
         # Z-perfection 2026-12-09: the old number was peak minus the
