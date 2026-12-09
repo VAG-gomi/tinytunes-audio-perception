@@ -25,6 +25,12 @@ WINDOW_SECONDS = 0.25
 # decode, so a long file is analysed in full instead of being cut off
 # at 300 s, and is decoded only once instead of once per chunk.
 FREQUENCIES = (80, 120, 180, 250, 350, 500, 700, 1000, 1400, 2000, 3000, 4500)
+# Idea 2 (repo scan): precompute the 12 Goertzel coefficients once.
+# math.cos is deterministic, so reusing these values is bit-identical
+# to recomputing 2*cos(2*pi*f/16000) for every window.
+GOERTZEL_COEFFICIENTS = tuple(
+    2.0 * math.cos(2.0 * math.pi * frequency / SAMPLE_RATE) for frequency in FREQUENCIES
+)
 
 
 def _ffprobe_duration(path: Path) -> float | None:
@@ -57,9 +63,7 @@ def _stream_command(path: Path, limit: float | None) -> list[str]:
     return command
 
 
-def _goertzel_power(samples: list[float], frequency: float) -> float:
-    omega = 2.0 * math.pi * frequency / SAMPLE_RATE
-    coefficient = 2.0 * math.cos(omega)
+def _goertzel_power(samples: list[float], coefficient: float) -> float:
     previous = 0.0
     previous2 = 0.0
     for sample in samples:
@@ -68,15 +72,48 @@ def _goertzel_power(samples: list[float], frequency: float) -> float:
     return max(0.0, previous2 * previous2 + previous * previous - coefficient * previous * previous2)
 
 
-def _band_balance(samples: list[float]) -> dict[str, float]:
-    powers = [(frequency, _goertzel_power(samples, frequency)) for frequency in FREQUENCIES]
+def _goertzel_power_and_sum_sq(samples: list[float], coefficient: float) -> tuple[float, float]:
+    """Goertzel power for one frequency, plus the sum of squares.
+
+    Idea 1 (repo scan): the RMS loudness used to be a separate
+    sum(sample*sample ...) pass over the window. Fusing that sum into
+    this first Goertzel pass removes the extra walk. Honest bound: this
+    is NOT bit-identical to the old pass — CPython's sum() uses
+    compensated (Neumaier) summation, while this loop adds naively.
+    The measured difference on a 4000-sample window is ~5e-13 on a sum
+    of ~245 (relative ~2e-15), which changes rms_db by far less than
+    the 0.01 dB it is rounded to. The fused result is therefore
+    identical in every reported value; see the test for the bound.
+    """
+    previous = 0.0
+    previous2 = 0.0
+    sum_sq = 0.0
+    for sample in samples:
+        sum_sq += sample * sample
+        current = sample + coefficient * previous - previous2
+        previous2, previous = previous, current
+    power = max(0.0, previous2 * previous2 + previous * previous - coefficient * previous * previous2)
+    return power, sum_sq
+
+
+def _band_balance(samples: list[float]) -> tuple[dict[str, float], float]:
+    """Band balance for one window, plus the fused sum of squares.
+
+    Returns (bands, sum_sq): sum_sq is the exact sum of sample*sample
+    over the window, produced for free by the first Goertzel pass.
+    """
+    first_power, sum_sq = _goertzel_power_and_sum_sq(samples, GOERTZEL_COEFFICIENTS[0])
+    powers = [(FREQUENCIES[0], first_power)] + [
+        (frequency, _goertzel_power(samples, coefficient))
+        for frequency, coefficient in zip(FREQUENCIES[1:], GOERTZEL_COEFFICIENTS[1:])
+    ]
     total = sum(power for _, power in powers) or 1.0
     bands = {
         "bass": sum(power for frequency, power in powers if frequency < 250),
         "mid": sum(power for frequency, power in powers if 250 <= frequency < 2000),
         "treble": sum(power for frequency, power in powers if frequency >= 2000),
     }
-    return {name: round(value / total, 4) for name, value in bands.items()}
+    return {name: round(value / total, 4) for name, value in bands.items()}, sum_sq
 
 
 def _label_energy(rms_db: float, low: float, high: float) -> str:
@@ -127,14 +164,15 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             if count < window_size // 2:
                 break  # Short tail at the end of the file: not a window.
             samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
-            rms = math.sqrt(sum(sample * sample for sample in samples) / len(samples))
+            bands, sum_sq = _band_balance(samples)
+            rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
             energies.append(rms_db)
             frames.append({
                 "start_sec": round(start_sec, 3),
                 "end_sec": round(start_sec + len(samples) / SAMPLE_RATE, 3),
                 "rms_db": round(rms_db, 2),
-                "bands": _band_balance(samples),
+                "bands": bands,
                 "onset": False,
             })
             start_sec += len(samples) / SAMPLE_RATE

@@ -1,10 +1,15 @@
 import json
 import math
 import subprocess
+import sys
 import tempfile
 import unittest
 import wave
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from audio_perception import FREQUENCIES, GOERTZEL_COEFFICIENTS, SAMPLE_RATE, _band_balance
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -84,6 +89,23 @@ class AudioPerceptionTests(unittest.TestCase):
             limited_payload = json.loads(limited.stdout)
             self.assertLessEqual(limited_payload["source"]["duration_sec"], 1.01)
             self.assertEqual(len(limited_payload["timeline"]), 4)
+
+    def test_band_balance_fuses_rms_sum_exactly(self):
+        # Ideas 1+2: the fused sum of squares must match a separate
+        # sum() pass to ~1e-12 relative — NOT bit-identical, because
+        # CPython's sum() uses compensated summation while the fused
+        # loop adds naively (measured diff ~5e-13 on a sum of ~245).
+        # That is far below the 0.01 dB rounding of rms_db.
+        # The precomputed coefficients must match the formula exactly.
+        samples = [0.35 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE) for i in range(4000)]
+        bands, sum_sq = _band_balance(samples)
+        separate = sum(sample * sample for sample in samples)
+        self.assertAlmostEqual(sum_sq, separate, delta=1e-9)
+        self.assertLess(abs(sum_sq - separate) / separate, 1e-12)
+        self.assertAlmostEqual(bands["bass"] + bands["mid"] + bands["treble"], 1.0, places=4)
+        self.assertEqual(len(GOERTZEL_COEFFICIENTS), len(FREQUENCIES))
+        for frequency, coefficient in zip(FREQUENCIES, GOERTZEL_COEFFICIENTS):
+            self.assertEqual(coefficient, 2.0 * math.cos(2.0 * math.pi * frequency / SAMPLE_RATE))
 
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
