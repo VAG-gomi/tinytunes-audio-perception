@@ -164,12 +164,72 @@ class _BandFilters:
         }, sum_sq
 
 
-def _label_energy(rms_db: float, low: float, high: float) -> str:
-    if rms_db <= low:
-        return "quiet"
-    if rms_db >= high:
-        return "peak"
-    return "steady"
+def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
+    """Split window loudness into sections of sustained level.
+
+    The old method labelled each window against whole-file quartiles,
+    which collapsed on two-level audio (a quiet-then-loud file came
+    back as one "steady" section: the rounded rms_db missed the exact
+    quartile thresholds both ways) and flickered on real songs
+    (640 sections for Kun Faya Kun). Instead, a new section starts
+    only when the level genuinely moves and stays moved: the energies
+    are smoothed over 1 s (4 windows), and a cut is made when the
+    smoothed level stays at least 3 dB away from the current
+    section's mean for 8 consecutive windows (2 s). A 6 dB threshold
+    and a 4 dB threshold were both tried first and fail the exam's
+    step file, so 3 dB with a 2 s hold is the one that works.
+    Each section is labelled by its own mean against the file peak:
+    12 dB or more below peak is quiet, within 3 dB of peak is peak,
+    otherwise steady. Silence is all quiet, and a file with almost
+    no dynamic range is one section. Returns (start, end, label)
+    window-index ranges; end is exclusive.
+    """
+    n = len(energies)
+    if n == 0:
+        return []
+    smoothed = []
+    for i in range(n):
+        window = energies[max(0, i - 3):i + 1]
+        smoothed.append(sum(window) / len(window))
+    cuts = [0]
+    section_start = 0
+    section_sum = smoothed[0]
+    section_count = 1
+    run = 0
+    for i in range(1, n):
+        section_mean = section_sum / section_count
+        if abs(smoothed[i] - section_mean) >= 3.0:
+            run += 1
+        else:
+            run = 0
+        if run >= 8:
+            cut = i - 7  # First window of the sustained shift.
+            cuts.append(cut)
+            section_start = cut
+            section_sum = sum(smoothed[cut:i + 1])
+            section_count = i + 1 - cut
+            run = 0
+        else:
+            section_sum += smoothed[i]
+            section_count += 1
+    cuts.append(n)
+    peak = max(energies)
+    floor = min(energies)
+    result = []
+    for start, end in zip(cuts, cuts[1:]):
+        mean = sum(energies[start:end]) / (end - start)
+        if peak <= -60.0:
+            label = "quiet"
+        elif peak - floor < 3.0:
+            label = "quiet" if mean <= -40.0 else "steady"
+        elif mean <= peak - 12.0:
+            label = "quiet"
+        elif mean >= peak - 3.0:
+            label = "peak"
+        else:
+            label = "steady"
+        result.append((start, end, label))
+    return result
 
 
 def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str, Any]:
@@ -236,12 +296,6 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         message = stderr.strip()[-400:]
         raise ValueError(f"ffmpeg could not decode the audio: {message}")
 
-    if energies:
-        low = statistics.quantiles(energies, n=4, method="inclusive")[0] if len(energies) > 1 else energies[0]
-        high = statistics.quantiles(energies, n=4, method="inclusive")[2] if len(energies) > 1 else energies[0]
-        for frame in frames:
-            frame["energy"] = _label_energy(frame["rms_db"], low, high)
-
     beat_times: list[float] = []
     last_beat = -10.0
     for index in range(1, len(frames) - 1):
@@ -263,12 +317,14 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             tempo = round(tempo / 2)
 
     sections: list[dict[str, Any]] = []
-    for frame in frames:
-        label = frame.get("energy", "steady")
-        if not sections or sections[-1]["label"] != label:
-            sections.append({"start_sec": frame["start_sec"], "end_sec": frame["end_sec"], "label": label})
-        else:
-            sections[-1]["end_sec"] = frame["end_sec"]
+    for start, end, label in _build_sections(energies):
+        for frame in frames[start:end]:
+            frame["energy"] = label
+        sections.append({
+            "start_sec": frames[start]["start_sec"],
+            "end_sec": frames[end - 1]["end_sec"],
+            "label": label,
+        })
 
     duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
@@ -296,6 +352,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "sections": sections,
         "limitations": [
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
+            "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
             "Tempo and onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],

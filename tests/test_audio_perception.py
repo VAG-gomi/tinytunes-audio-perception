@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients
+from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -126,6 +126,27 @@ class AudioPerceptionTests(unittest.TestCase):
         alpha = math.sin(w0) / (2.0 * 0.541196100146)
         b0, _, _, _, _ = _biquad_coefficients("lowpass", 250, 0.541196100146)
         self.assertAlmostEqual(b0, ((1.0 - math.cos(w0)) / 2.0) / (1.0 + alpha), places=12)
+
+    def test_sections_mark_sustained_level_changes(self):
+        # Annual exam 2026-12-09: quartile sections called a
+        # quiet-then-loud file one "steady" section. A sustained
+        # level change must cut a new section; silence and a steady
+        # tone must stay one section each.
+        self.assertEqual(
+            _build_sections([-23.01] * 8 + [-10.97] * 8),
+            [(0, 8, "quiet"), (8, 16, "peak")],
+        )
+        self.assertEqual(_build_sections([-140.0] * 8), [(0, 8, "quiet")])
+        self.assertEqual(_build_sections([-12.13] * 8), [(0, 8, "steady")])
+        self.assertEqual(_build_sections([]), [])
+        # A brief 1 s loud burst inside quiet audio is not a section:
+        # one section only. Its label is "steady", not "quiet", because
+        # the burst lifts the section mean to -20.6 dB, within 12 dB
+        # of the -11 dB peak — the label follows the section mean.
+        self.assertEqual(
+            _build_sections([-23.0] * 8 + [-11.0] * 4 + [-23.0] * 8),
+            [(0, 20, "steady")],
+        )
 
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
