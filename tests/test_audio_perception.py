@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo
+from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, analyze_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -168,6 +168,43 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertEqual(bands["bass"], 1.0)
         self.assertLessEqual(bands["mid"], 1.0)
         self.assertLessEqual(bands["treble"], 1.0)
+
+    def test_picture_row_peaks_at_the_tone_frequency(self):
+        # Picture feature 2026-12-09 (64 bins, the pure count from the
+        # 1-199 sweep): a pure tone's loudest bin must be the bin nearest
+        # its frequency, and silence must read the -120 dB floor.
+        freqs = _picture_frequencies()
+        coeffs = _picture_coefficients(freqs)
+        self.assertEqual(len(freqs), PICTURE_BINS)
+        for tone, tol in [(100, 10), (440, 40)]:
+            samples = [
+                0.35 * math.sin(2 * math.pi * tone * i / SAMPLE_RATE)
+                for i in range(4000)
+            ]
+            row = _picture_row(samples, coeffs)
+            self.assertEqual(len(row), PICTURE_BINS)
+            peak = freqs[row.index(max(row))]
+            self.assertAlmostEqual(peak, tone, delta=tol)
+            self.assertLessEqual(max(row), 0.0)
+        row = _picture_row([0.0] * 4000, coeffs)
+        self.assertEqual(row, [-120.0] * PICTURE_BINS)
+
+    def test_cli_picture_present_and_consistent(self):
+        # End to end: the picture rides with the analysis — 64
+        # frequencies, one row per timeline window, peak bin near the
+        # fixture's 440 Hz tone.
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_fixture(directory)
+            result = analyze_audio(str(path))
+        picture = result["picture"]
+        self.assertEqual(len(picture["frequencies_hz"]), PICTURE_BINS)
+        self.assertEqual(len(picture["windows_db"]), len(result["timeline"]))
+        for row in picture["windows_db"]:
+            self.assertEqual(len(row), PICTURE_BINS)
+        peak = picture["frequencies_hz"][
+            picture["windows_db"][0].index(max(picture["windows_db"][0]))
+        ]
+        self.assertAlmostEqual(peak, 440, delta=40)
 
     def test_sections_mark_sustained_level_changes(self):
         # Annual exam 2026-12-09: quartile sections called a

@@ -90,6 +90,55 @@ _BAND_COEFFICIENTS = (
 )
 
 
+# The picture: the tool's accurate picture of the situation, the way a
+# Stockfish engine holds a position (owner direction 2026-12-09). One row
+# per 0.25 s window: Goertzel power at PICTURE_BINS log-spaced frequencies
+# from 50 to 8000 Hz, in dB relative to full scale. The count is the pure
+# number the 1-199 sweep found (2026-12-09): the lowest bins' duplication
+# peaks at 63 and the 0.25 s window's ~4 Hz resolution binds at 66.9, so
+# 64 is the finest count whose lowest rows still add distinct information.
+# More bins past that add size, not sharpness — and cost ~0.34 s per bin
+# on a full Kun run.
+PICTURE_BINS = 64
+PICTURE_LOW_HZ = 50.0
+PICTURE_HIGH_HZ = 8000.0
+PICTURE_DB_FLOOR = -120.0
+
+
+def _picture_frequencies() -> list[float]:
+    """Log-spaced picture frequencies, 50-8000 Hz (one bin per ~semitone)."""
+    ratio = (PICTURE_HIGH_HZ / PICTURE_LOW_HZ) ** (1.0 / (PICTURE_BINS - 1))
+    return [PICTURE_LOW_HZ * ratio ** i for i in range(PICTURE_BINS)]
+
+
+def _picture_coefficients(frequencies: list[float]) -> list[float]:
+    """Goertzel recurrence coefficients, precomputed once per analysis."""
+    return [2.0 * math.cos(2.0 * math.pi * f / SAMPLE_RATE) for f in frequencies]
+
+
+def _picture_row(samples: list[float], coeffs: list[float]) -> list[float]:
+    """One picture row: dB per frequency bin for a 0.25 s window.
+
+    Goertzel power at each bin frequency, converted to dB relative to
+    full scale: a sine of amplitude 1.0 exactly at a bin frequency reads
+    0 dB. Silence reads the -120 dB floor, never -inf.
+    """
+    half = len(samples) / 2.0
+    row: list[float] = []
+    for coeff in coeffs:
+        s1 = 0.0
+        s2 = 0.0
+        for x in samples:
+            s = x + coeff * s1 - s2
+            s2 = s1
+            s1 = s
+        power = s1 * s1 + s2 * s2 - coeff * s1 * s2
+        mag = math.sqrt(power) if power > 0.0 else 0.0
+        db = 20.0 * math.log10(mag / half) if mag > 0.0 else PICTURE_DB_FLOOR
+        row.append(round(max(db, PICTURE_DB_FLOOR), 1))
+    return row
+
+
 def _ffprobe_duration(path: Path) -> float | None:
     result = subprocess.run(
         [
@@ -478,6 +527,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     sub_energies: list[tuple[float, ...]] = []
     decoded_seconds = 0.0
     band_filters = _BandFilters()
+    picture_freqs = _picture_frequencies()
+    picture_coeffs = _picture_coefficients(picture_freqs)
+    picture_rows: list[list[float]] = []
 
     # Time-based sequence: one streaming decode, one window after another.
     proc = subprocess.Popen(
@@ -497,6 +549,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
                 break  # Short tail at the end of the file: not a window.
             samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
             bands, sum_sq, sub_rms = band_filters.process_window(samples)
+            picture_rows.append(_picture_row(samples, picture_coeffs))
             rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
             energies.append(rms_db)
@@ -560,6 +613,10 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "onset_count": len(beat_times),
         },
         "timeline": frames,
+        "picture": {
+            "frequencies_hz": [round(f, 1) for f in picture_freqs],
+            "windows_db": picture_rows,
+        },
         "beats_sec": [round(value, 3) for value in beat_times],
         "sections": sections,
         "limitations": [
@@ -567,6 +624,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
             "Dynamic range is peak loudness minus the 5th percentile of sounding windows (above -60 dB); near-silence does not set the floor, so digital silence cannot inflate it.",
             "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; onsets closer than 0.40 s are treated as one event, so beats faster than 150 BPM read at half rate. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
+            "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
     }
