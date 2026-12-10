@@ -817,6 +817,15 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
                 "rms_db": round(rms_db, 2),
                 "bands": bands,
                 "onset": False,
+                # D2 (2026-12-10, owner ruling): store the per-slice RMS
+                # — the 8 sub-window RMS values the onset detector
+                # already builds — so a decoder can shape attacks.
+                # Same -140 dB floor and 2-decimal rounding as rms_db.
+                # 8 values, one per 31.25 ms slice, in dB.
+                "slice_rms_db": [
+                    round(20.0 * math.log10(max(r, 1e-7)), 2)
+                    for r in sub_rms
+                ],
             })
             start_sec += len(samples) / SAMPLE_RATE
     finally:

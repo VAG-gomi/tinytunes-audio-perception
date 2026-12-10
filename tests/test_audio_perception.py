@@ -420,6 +420,49 @@ class AudioPerceptionTests(unittest.TestCase):
         beats, _windows = _detect_onsets(subs, starts)
         self.assertEqual(len(beats), 1)
 
+    def test_timeline_stores_slice_rms_db(self):
+        # D2 2026-12-10 (owner ruling): the timeline stores the
+        # per-slice RMS — the 8 sub-window RMS values the onset
+        # detector already builds — so a decoder can shape attacks.
+        # A step inside one window must be visible in that window's
+        # slices, and the RMS of the 8 slice values must equal the
+        # window's rms_db (within the 0.01 dB rounding).
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "step.wav"
+            sample_rate = 16_000
+            frames = bytearray()
+            for index in range(sample_rate):
+                second = index / sample_rate
+                value = 0
+                if second >= 0.375:
+                    value = int(0.35 * 32767 * math.sin(2 * math.pi * 440 * index / sample_rate))
+                frames.extend(value.to_bytes(2, byteorder="little", signed=True))
+            with wave.open(str(path), "wb") as output:
+                output.setnchannels(1)
+                output.setsampwidth(2)
+                output.setframerate(sample_rate)
+                output.writeframes(frames)
+            result = analyze_audio(str(path))
+        timeline = result["timeline"]
+        self.assertEqual(len(timeline), 4)
+        for frame in timeline:
+            slices = frame["slice_rms_db"]
+            self.assertEqual(len(slices), 8)
+            self.assertTrue(all(-140.0 <= v <= 0.0 for v in slices))
+            # The RMS of the 8 slice linear values is the window RMS.
+            linear = [10.0 ** (v / 20.0) for v in slices]
+            rms = math.sqrt(sum(v * v for v in linear) / 8)
+            self.assertAlmostEqual(20.0 * math.log10(max(rms, 1e-7)), frame["rms_db"], delta=0.05)
+        # Window 1 (0.25-0.50 s) straddles the step at 0.375 s: its
+        # first four slices are silent (-140 dB floor) and its last
+        # four are the loud sine (~-12 dB). The steady windows have
+        # all eight slices near their window RMS.
+        window1 = timeline[1]["slice_rms_db"]
+        self.assertEqual(window1[:4], [-140.0] * 4)
+        self.assertTrue(all(abs(v - (-12.1)) < 1.0 for v in window1[4:]))
+        for frame in (timeline[0], timeline[2], timeline[3]):
+            self.assertTrue(all(abs(v - frame["rms_db"]) < 0.6 for v in frame["slice_rms_db"]))
+
     def test_cli_140_bpm_onsets_pass_the_strict_exam_case(self):
         # Harder exam 2026-12-09: 140 BPM, 10 s, 24 bursts of an
         # 80 ms 1 kHz sine at 0.8 amplitude; the strict case expects
