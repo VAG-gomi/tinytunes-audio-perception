@@ -585,6 +585,153 @@ def _self_check(
     return {"passed": all(c["passed"] for c in checks), "checks": checks}
 
 
+def _build_unknowns(
+    frames: list[dict[str, Any]],
+    duration: float,
+    beats: list[float],
+    tempo_bpm: int | None,
+    tempo_window: list[float] | None,
+    sections: list[dict[str, Any]],
+    picture_freqs: list[float],
+    picture_rows: list[list[float]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Stage 1 Unknowns: what this run could not determine, per file and per window.
+
+    Post-processing only — no new measurement, like the Arc. The per-file
+    list names seven kinds of unknown, each with the measured evidence
+    from this file's own numbers. The per-window timeline lists only the
+    windows that carry an unknown (silent, floor_gap, picture_edge); the
+    tempo support stays per-file because it fires on nearly every window
+    and would drown the timeline. Naming the content of an unknown needs
+    a hearer and is Stage 2, not this tool.
+    """
+    unknowns: list[dict[str, Any]] = []
+
+    # 1. Tempo: reported or null, it is never verified from the file alone.
+    if tempo_bpm is None:
+        unknowns.append({
+            "topic": "tempo",
+            "what": "tempo unknown",
+            "evidence": "no 60-second window supported a single steady tempo, so none is reported",
+        })
+    else:
+        coverage = round(100.0 * (tempo_window[1] - tempo_window[0]) / duration, 1) if tempo_window else 0.0
+        unknowns.append({
+            "topic": "tempo",
+            "what": f"tempo {tempo_bpm} BPM is unverified",
+            "evidence": (
+                f"read from the best supporting window {tempo_window} s, "
+                f"which covers {coverage}% of the file; no ground truth "
+                f"for this file was checked, and windows outside it did "
+                f"not set the number"
+            ),
+        })
+
+    # 2. Content: words, voices, instruments, sound events — never measured.
+    unknowns.append({
+        "topic": "content",
+        "what": "words, voices, instruments, and sound events not determined",
+        "evidence": (
+            f"the tool measured shape only for this file: {len(frames)} windows, "
+            f"{len(beats)} onsets, {len(sections)} sections"
+        ),
+    })
+
+    # 3. Fast beats: gaps at the detector floor suggest a faster pulse
+    #    may be reading at half rate; the bound is measured per file.
+    gaps = [round(b - a, 3) for a, b in zip(beats, beats[1:])]
+    near_floor = [g for g in gaps if g <= ONSET_MIN_GAP_SEC + 0.05]
+    fastest = min(gaps) if gaps else None
+    if gaps:
+        unknowns.append({
+            "topic": "fast_beats",
+            "what": "a pulse faster than 150 BPM cannot be ruled out",
+            "evidence": (
+                f"fastest beat gap {fastest} s; {len(near_floor)} of {len(gaps)} gaps "
+                f"sit at the 0.40 s detector floor, where faster beats read at half rate"
+                if near_floor else
+                f"fastest beat gap {fastest} s; no gaps sit at the 0.40 s detector "
+                f"floor, but a faster pulse would still read at half rate"
+            ),
+        })
+    else:
+        unknowns.append({
+            "topic": "fast_beats",
+            "what": "no beat grid at all, so no tempo or pulse can be ruled in or out",
+            "evidence": "0 onsets detected in this file",
+        })
+
+    # 4. Silent windows: 0/0/0 bands say nothing about what is (not) there.
+    #    -60 dB is the same silence threshold the sections and dynamic
+    #    range already use.
+    silent = [f for f in frames if f["rms_db"] <= -60.0]
+    if silent:
+        unknowns.append({
+            "topic": "silent_windows",
+            "what": "content of near-silent windows not determined",
+            "evidence": (
+                f"{len(silent)} of {len(frames)} windows at or below "
+                f"-60.0 dB report 0/0/0 bands; very quiet sound and "
+                f"true silence read the same"
+            ),
+        })
+
+    # 5. Picture range: what the picture cannot show for this file.
+    unknowns.append({
+        "topic": "picture_range",
+        "what": "sound outside the picture's range not separated",
+        "evidence": (
+            f"picture covers {PICTURE_LOW_HZ:.0f}-{PICTURE_HIGH_HZ:.0f} Hz in "
+            f"{len(picture_freqs)} bins over {len(picture_rows)} windows; content below "
+            f"{PICTURE_LOW_HZ:.0f} Hz, above {PICTURE_HIGH_HZ:.0f} Hz, and tones "
+            f"closer than about 4 Hz apart are not pictured"
+        ),
+    })
+
+    # 6. Sections: loudness changes, not musical structure.
+    unknowns.append({
+        "topic": "sections",
+        "what": "musical structure not determined",
+        "evidence": (
+            f"{len(sections)} section{'s' if len(sections) != 1 else ''} mark sustained loudness changes only; "
+            f"where verse, chorus, or any named part falls is not known"
+        ),
+    })
+
+    # 7. Stereo space: the decode is mono 16 kHz.
+    unknowns.append({
+        "topic": "stereo_space",
+        "what": "left/right placement and content above 8000 Hz not measured",
+        "evidence": (
+            f"decoded to mono {SAMPLE_RATE} Hz; "
+            f"channel placement and anything above "
+            f"{SAMPLE_RATE // 2} Hz is lost before measuring"
+        ),
+    })
+
+    # Per-window timeline: only windows carrying an unknown, with the
+    # kinds that vary by window. The floor threshold matches the
+    # per-file one (0.40 s + 0.05 s) so the two agree.
+    floor_windows: set[int] = set()
+    for i, gap in enumerate(gaps, start=1):
+        if gap <= ONSET_MIN_GAP_SEC + 0.05:
+            floor_windows.add(min(int(beats[i] // WINDOW_SECONDS), len(frames) - 1))
+    timeline: list[dict[str, Any]] = []
+    for i, f in enumerate(frames):
+        kinds: list[str] = []
+        if f["rms_db"] <= -60.0:
+            kinds.append("silent")
+        if i in floor_windows:
+            kinds.append("floor_gap")
+        row = picture_rows[i]
+        peak_bin = row.index(max(row))
+        if peak_bin == 0 or peak_bin == len(row) - 1:
+            kinds.append("picture_edge")
+        if kinds:
+            timeline.append({"start_sec": f["start_sec"], "unknowns": kinds})
+    return unknowns, timeline
+
+
 def _dynamic_range_db(energies: list[float]) -> float:
     """Dynamic range as peak minus the 5th percentile of sounding windows.
 
@@ -706,6 +853,8 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     average_db = statistics.mean(energies) if energies else -120.0
     peak_db = max(energies) if energies else -120.0
     self_check = _self_check(frames, duration, beat_times, sections, arc, picture_freqs, picture_rows)
+    tempo_window_sec = [round(tempo_window[0], 2), round(tempo_window[1], 2)] if tempo_window else None
+    unknowns, unknowns_timeline = _build_unknowns(frames, duration, beat_times, tempo, tempo_window_sec, sections, picture_freqs, picture_rows)
     return {
         "schema_version": "tinytunes.audio-perception/v1",
         "source": {
@@ -722,7 +871,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "peak_rms_db": round(peak_db, 2),
             "dynamic_range_db": _dynamic_range_db(energies),
             "estimated_tempo_bpm": tempo,
-            "tempo_window_sec": [round(tempo_window[0], 2), round(tempo_window[1], 2)] if tempo_window else None,
+            "tempo_window_sec": tempo_window_sec,
             "onset_count": len(beat_times),
         },
         "timeline": frames,
@@ -734,6 +883,8 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "sections": sections,
         "arc": arc,
         "self_check": self_check,
+        "unknowns": unknowns,
+        "unknowns_timeline": unknowns_timeline,
         "limitations": [
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
@@ -742,6 +893,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
             "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers.",
+            "Unknowns are reported per file and per window (Stage 1): each names what the tool could not determine, with the measured evidence from that file's own numbers. Naming the content of an unknown needs a hearer and is Stage 2, not this tool.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
     }

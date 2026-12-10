@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _self_check, analyze_audio
+from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _build_unknowns, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _self_check, analyze_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -302,6 +302,55 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertTrue(self_check["passed"])
         self.assertEqual(len(self_check["checks"]), 7)
         self.assertTrue(all(c["passed"] for c in self_check["checks"]))
+
+    def test_build_unknowns_names_the_gaps(self):
+        # Stage 1 Unknowns 2026-12-10: seven per-file kinds, each with
+        # measured evidence, plus a per-window timeline of the windows
+        # that carry an unknown. The tempo support stays per-file: it
+        # fires on nearly every window and would drown the timeline.
+        frames = []
+        for i in range(16):
+            frames.append({
+                "start_sec": round(i * 0.25, 3),
+                "end_sec": round((i + 1) * 0.25, 3),
+                "rms_db": -70.0 if i == 0 else -20.0,
+                "bands": {"bass": 0.4, "mid": 0.5, "treble": 0.1},
+                "onset": i in (4, 6),
+            })
+        beats = [1.0, 1.44]
+        sections = [{"start_sec": 0.0, "end_sec": 4.0, "label": "steady"}]
+        freqs = [50.0 * (160.0 ** (i / 63.0)) for i in range(64)]
+        rows = []
+        for i in range(16):
+            row = [-20.0] * 64
+            row[0 if i == 1 else 32] = -10.0
+            rows.append(row)
+        unknowns, timeline = _build_unknowns(frames, 4.0, beats, 91, [0.0, 4.0], sections, freqs, rows)
+        topics = [u["topic"] for u in unknowns]
+        self.assertEqual(topics, ["tempo", "content", "fast_beats", "silent_windows", "picture_range", "sections", "stereo_space"])
+        tempo = unknowns[0]
+        self.assertIn("91 BPM is unverified", tempo["what"])
+        self.assertIn("[0.0, 4.0]", tempo["evidence"])
+        fast = unknowns[2]
+        self.assertIn("1 of 1 gaps", fast["evidence"])
+        silent = unknowns[3]
+        self.assertIn("1 of 16 windows", silent["evidence"])
+        self.assertEqual([t["start_sec"] for t in timeline], [0.0, 0.25, 1.25])
+        self.assertEqual(timeline[0]["unknowns"], ["silent"])
+        self.assertEqual(timeline[1]["unknowns"], ["picture_edge"])
+        self.assertEqual(timeline[2]["unknowns"], ["floor_gap"])
+
+    def test_cli_unknowns_present(self):
+        # End to end: a clean analysis reports its Stage 1 unknowns —
+        # tempo unknown on a steady tone, content always, and an empty
+        # per-window timeline when no window carries an unknown.
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_fixture(directory)
+            result = analyze_audio(str(path))
+        topics = [u["topic"] for u in result["unknowns"]]
+        self.assertEqual(topics, ["tempo", "content", "fast_beats", "picture_range", "sections", "stereo_space"])
+        self.assertEqual(result["unknowns"][0]["what"], "tempo unknown")
+        self.assertEqual(result["unknowns_timeline"], [])
 
     def test_sections_mark_sustained_level_changes(self):
         # Annual exam 2026-12-09: quartile sections called a
