@@ -775,6 +775,18 @@ class AudioPerceptionTests(unittest.TestCase):
         # One tempo held for the whole long file: the windows agree.
         steady = [i * 0.5 for i in range(260)]  # 130 s at 120 BPM
         self.assertEqual(_estimate_tempo(steady, 130.0), (120, (0.0, 60.0)))
+        # Blind-spot hunt 2026-12-11: a solo voice (adhan) with 8
+        # onsets clustered in the first 7.25 s of a 60 s file
+        # invented 110 BPM under the old 5-gap minimum. Clustered
+        # beats do not describe the window they sit in: a window
+        # now needs at least 8 kept gaps and beats spanning at
+        # least half the window, else the tempo is unknown.
+        clustered = [0.094, 0.688, 1.156, 1.719, 2.188, 3.25, 3.781, 7.25]
+        self.assertEqual(_estimate_tempo(clustered, 60.0), (None, None))
+        # The same beat count spread across the window at a steady
+        # interval does support its tempo.
+        spread = [i * 1.0 for i in range(40)]  # 40 s of 60 BPM in a 60 s file
+        self.assertEqual(_estimate_tempo(spread, 60.0), (60, (0.0, 60.0)))
 
     def make_tempo_fixture(self, directory: str, segments) -> Path:
         # Bursts of 1 kHz, 80 ms, at the given BPM for each

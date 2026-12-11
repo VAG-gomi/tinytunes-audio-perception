@@ -29,10 +29,18 @@ WINDOW_SECONDS = 0.25
 # supports its tempo only when at least half its kept gaps fall
 # within 10% of its median gap, and the file's tempo is reported
 # only when the supporting windows agree within 10 BPM — otherwise
-# it is unknown (None), never a blend.
+# it is unknown (None), never a blend. Blind-spot hunt 2026-12-11:
+# a solo voice with 8 onsets clustered in 7 s of a 60 s window
+# invented 110 BPM under a 5-gap minimum. A window now also needs
+# at least 8 kept gaps and beats spanning at least half the window
+# — clustered beats do not describe the window they sit in.
+# (Raising the support fraction instead breaks Kun, whose
+# supporting windows sit between 0.5 and 0.6; a 10-gap minimum
+# breaks the exam's correct 60 BPM reading, which has 9 gaps.)
 TEMPO_WINDOW_SEC = 60.0
 TEMPO_WINDOW_STRIDE_SEC = 10.0
-TEMPO_MIN_GAPS = 5
+TEMPO_MIN_GAPS = 8
+TEMPO_MIN_COVERAGE = 0.5
 TEMPO_SUPPORT_FRAC = 0.5
 TEMPO_AGREE_BPM = 10
 # No duration cap: analysis proceeds in time order, in a single streaming
@@ -781,6 +789,9 @@ def _window_tempo(beats: list[float], start: float, end: float) -> tuple[int, in
     gaps = [b - a for a, b in zip(beats, beats[1:])
             if start <= a and b < end and 0.27 <= b - a <= 1.5]
     if len(gaps) < TEMPO_MIN_GAPS:
+        return None
+    in_window = [b for b in beats if start <= b < end]
+    if not in_window or in_window[-1] - in_window[0] < TEMPO_MIN_COVERAGE * (end - start):
         return None
     median = statistics.median(gaps)
     within = sum(1 for g in gaps if abs(g - median) <= 0.10 * median)
