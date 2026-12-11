@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _build_unknowns, _detect_onsets, _distance_transform_min, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _pitch_window, _self_check, _track_melody, analyze_audio
+from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _build_unknowns, _detect_onsets, _distance_transform_min, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _pitch_window, _self_check, _separation, _track_melody, analyze_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -515,6 +515,91 @@ class AudioPerceptionTests(unittest.TestCase):
         for pitch in melody["pitch_hz"]:
             self.assertAlmostEqual(12.0 * math.log2(pitch / 440.0), 0.0, delta=1.0)
         self.assertEqual(len(result["self_check"]["checks"]), 7)
+
+    def test_separation_measurement_in_tool(self):
+        # Separation build 2026-12-11 (owner ruling: settle the past,
+        # step 1; Option A, the separation as a measurement). The tool
+        # reports, per window, the fraction of the picture energy that
+        # is holding (harmonic) vs hitting (percussive), from median
+        # filters along time and frequency with soft Wiener masks.
+        # A held tone must read mostly harmonic; irregular clicks
+        # (bursts with silence between) must read mostly percussive.
+        # The self-check stays at seven invariants (D2 precedent).
+        import random
+
+        def write_wav(path, samples):
+            frames = bytearray()
+            for value in samples:
+                frames.extend(
+                    int(max(-1.0, min(1.0, value)) * 32767).to_bytes(
+                        2, byteorder="little", signed=True
+                    )
+                )
+            with wave.open(str(path), "wb") as output:
+                output.setnchannels(1)
+                output.setsampwidth(2)
+                output.setframerate(SAMPLE_RATE)
+                output.writeframes(bytes(frames))
+
+        # Held tone: 440 Hz with harmonics, 4 s. Steady across
+        # windows, narrowband: holding.
+        held = [
+            0.6 * (
+                0.5 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE)
+                + 0.25 * math.sin(2 * math.pi * 880 * i / SAMPLE_RATE)
+                + 0.125 * math.sin(2 * math.pi * 1320 * i / SAMPLE_RATE)
+            )
+            for i in range(SAMPLE_RATE * 4)
+        ]
+        # Irregular clicks: 5 ms broadband bursts with silence
+        # between, ~2 per second, 8 s. Bursting across frequencies,
+        # not steady: hitting.
+        random.seed(1)
+        clicks = [0.0] * (SAMPLE_RATE * 8)
+        t = 0.1
+        while t < 7.9:
+            start = int(t * SAMPLE_RATE)
+            burst = int(SAMPLE_RATE * 0.005)
+            for j in range(burst):
+                if start + j < len(clicks):
+                    clicks[start + j] += random.uniform(-0.8, 0.8) * (1 - j / burst)
+            t += random.uniform(0.3, 0.7)
+
+        with tempfile.TemporaryDirectory() as directory:
+            held_path = Path(directory) / "held.wav"
+            clicks_path = Path(directory) / "clicks.wav"
+            write_wav(held_path, held)
+            write_wav(clicks_path, clicks)
+            held_result = analyze_audio(str(held_path))
+            clicks_result = analyze_audio(str(clicks_path))
+
+        for result in (held_result, clicks_result):
+            separation = result["separation"]
+            self.assertEqual(separation["window_sec"], 0.25)
+            self.assertEqual(
+                len(separation["harmonic_fraction"]), len(result["timeline"])
+            )
+            self.assertTrue(
+                all(0.0 <= f <= 1.0 for f in separation["harmonic_fraction"])
+            )
+            self.assertIsNotNone(separation["overall_harmonic_fraction"])
+            self.assertTrue(0.0 <= separation["overall_harmonic_fraction"] <= 1.0)
+            self.assertEqual(len(result["self_check"]["checks"]), 7)
+
+        # The held tone is almost entirely holding; the clicks are
+        # mostly hitting. (Prototype 2026-12-11: held 0.999, clicks
+        # 0.32 mean-of-fractions / 0.17 energy-weighted.)
+        self.assertGreater(
+            held_result["separation"]["overall_harmonic_fraction"], 0.9
+        )
+        self.assertLess(
+            clicks_result["separation"]["overall_harmonic_fraction"], 0.5
+        )
+        # Silence has nothing to split: fractions 0.5, overall None.
+        fractions, overall = _separation([[-120.0] * PICTURE_BINS] * 4)
+        self.assertEqual(fractions, [0.5] * 4)
+        self.assertIsNone(overall)
+        self.assertEqual(_separation([]), ([], None))
 
     def test_cli_140_bpm_onsets_pass_the_strict_exam_case(self):
         # Harder exam 2026-12-09: 140 BPM, 10 s, 24 bursts of an

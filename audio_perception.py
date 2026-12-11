@@ -547,6 +547,104 @@ def _track_melody(
     return pitch_hz, source
 
 
+# The separation: harmonic-percussive balance, built into the tool
+# (owner ruling 2026-12-11, step 1 of settling the past). "Harmonic"
+# is the holding part of the sound — a voice or instrument sustaining
+# a note, steady across windows. "Percussive" is the hitting part —
+# a tabla stroke, a clap, a hard consonant, bursting across many
+# frequencies at once. The split is by behaviour, not by instrument:
+# a harmonica holding a note is harmonic, and so is a voice or a
+# violin; the word names the shape of the sound, not the instrument.
+#
+# The full audio separation (two files) was prototyped with numpy and
+# scipy (Fitzgerald 2010) and heard by the owner as almost identical.
+# In the tool's stdlib-only Python that full split would take minutes
+# per song, so the tool reports the separation as a measurement: from
+# the Picture it already makes (64 bins per 0.25 s window), the
+# fraction of each window's energy that is holding and the fraction
+# that is hitting. A bin whose power stays steady across windows is
+# holding (median filter along time); a burst spread across bins is
+# hitting (median filter along frequency); soft Wiener masks split
+# each window's energy between the two. The median lengths were
+# chosen by prototype on the Kun picture and synthetic sounds
+# (2026-12-11): 5 windows (1.25 s) rejects transients while passing
+# held notes, 9 bins (~1 octave) captures the broadband hitting
+# level. A held tone reads 0.999 harmonic; irregular clicks read
+# 0.32; Kun reads 0.69 of its energy harmonic, consistent with the
+# full separation prototype. Honest limits: the Picture's 0.25 s
+# windows are coarse, so transients repeating at the window rate look
+# steady and read partly harmonic; and the fraction is by energy, so
+# percussion under a loud sustained sound registers by its energy
+# share, not its perceptual salience. It names no instruments.
+SEPARATION_TIME_MEDIAN = 5   # windows (1.25 s)
+SEPARATION_FREQ_MEDIAN = 9   # picture bins (~1 octave)
+
+
+def _separation(picture_rows: list[list[float]]) -> tuple[list[float], float | None]:
+    """Per-window harmonic energy fraction from the picture.
+
+    Returns (harmonic_fraction per window, overall harmonic energy
+    share). A silent window (no picture energy) reports 0.5 — there
+    is nothing to split. The overall share is energy-weighted: the
+    fraction of the file's picture energy that is holding. It is
+    None when the file has no picture energy at all.
+    """
+    n_win = len(picture_rows)
+    if n_win == 0:
+        return [], None
+    n_bin = len(picture_rows[0])
+    # dB to linear power; floor bins carry no energy.
+    power = [
+        [0.0 if db <= PICTURE_DB_FLOOR + 1.0 else 10.0 ** (db / 10.0) for db in row]
+        for row in picture_rows
+    ]
+    th = SEPARATION_TIME_MEDIAN // 2
+    fh = SEPARATION_FREQ_MEDIAN // 2
+    # Harmonic enhancement: median along time, per bin. A steady bin
+    # keeps its level; a brief burst is rejected by the median.
+    harmonic = [[0.0] * n_bin for _ in range(n_win)]
+    for b in range(n_bin):
+        column = [power[w][b] for w in range(n_win)]
+        for w in range(n_win):
+            harmonic[w][b] = statistics.median(
+                column[max(0, w - th):min(n_win, w + th + 1)]
+            )
+    # Percussive enhancement: median along frequency, per window. A
+    # broadband burst raises the median across bins; a narrowband
+    # held note does not.
+    percussive = [[0.0] * n_bin for _ in range(n_win)]
+    for w in range(n_win):
+        row = power[w]
+        for b in range(n_bin):
+            percussive[w][b] = statistics.median(
+                row[max(0, b - fh):min(n_bin, b + fh + 1)]
+            )
+    # Soft Wiener masks (power 2) split each bin's energy; the
+    # window's harmonic fraction is its harmonic energy over its
+    # total picture energy.
+    fractions: list[float] = []
+    total_harmonic = 0.0
+    total_energy = 0.0
+    for w in range(n_win):
+        window_harmonic = 0.0
+        window_total = 0.0
+        for b in range(n_bin):
+            p = power[w][b]
+            if p <= 0.0:
+                continue
+            h2 = harmonic[w][b] ** 2
+            p2 = percussive[w][b] ** 2
+            denom = h2 + p2
+            mask_h = h2 / denom if denom > 0.0 else 0.5
+            window_harmonic += mask_h * p
+            window_total += p
+        fractions.append(window_harmonic / window_total if window_total > 0.0 else 0.5)
+        total_harmonic += window_harmonic
+        total_energy += window_total
+    overall = total_harmonic / total_energy if total_energy > 0.0 else None
+    return fractions, overall
+
+
 def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -> tuple[list[float], set[int]]:
     """Detect onsets in the 31.25 ms slice-energy stream.
 
@@ -1181,6 +1279,18 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "interp_frames": sum(1 for y, a in zip(melody_yin, melody_ac) if y is None and a is None),
     }
 
+    # Separation: the harmonic-percussive balance, measured from the
+    # picture. One harmonic energy fraction per window (the percussive
+    # fraction is 1 minus it), plus the file's overall harmonic
+    # energy share. Holding vs hitting, by behaviour, not instrument.
+    harmonic_fractions, overall_harmonic = _separation(picture_rows)
+    separation = {
+        "window_sec": WINDOW_SECONDS,
+        "method": "harmonic-percussive balance from the picture: median along time (5 windows) for holding, median along frequency (9 bins) for hitting, soft Wiener masks; fraction of each window's picture energy that is holding",
+        "harmonic_fraction": [round(f, 3) for f in harmonic_fractions],
+        "overall_harmonic_fraction": round(overall_harmonic, 3) if overall_harmonic is not None else None,
+    }
+
     duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
     peak_db = max(energies) if energies else -120.0
@@ -1215,6 +1325,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "sections": sections,
         "arc": arc,
         "melody": melody,
+        "separation": separation,
         "self_check": self_check,
         "unknowns": unknowns,
         "unknowns_timeline": unknowns_timeline,
@@ -1226,6 +1337,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
             "The melody is one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors and autocorrelation coverage (stdlib-only, decimated to 4 kHz). It follows the dominant pitch and can switch sources in polyphonic music; the per-frame source says whether a pitch is anchored (yin), filled (ac), or interpolated (interp). It is a melody, not a transcription: it names no notes, instruments, or words.",
+            "The separation reports, per window, the fraction of the picture energy that is holding (harmonic: a sustained note, steady across windows) and, by subtraction, the fraction that is hitting (percussive: a burst across frequencies). The split is by behaviour, not by instrument, and it is measured from the coarse 0.25 s picture, so transients repeating at the window rate read partly holding, and percussion under a loud sustained sound registers by its energy share. It names no instruments.",
             "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers.",
             "Unknowns are reported per file and per window (Stage 1): each names what the tool could not determine, with the measured evidence from that file's own numbers. Naming the content of an unknown needs a hearer and is Stage 2, not this tool.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
