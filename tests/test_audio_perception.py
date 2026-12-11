@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _build_unknowns, _detect_onsets, _distance_transform_min, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _pitch_window, _self_check, _separation, _track_melody, analyze_audio
+from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _build_unknowns, _detect_onsets, _distance_transform_min, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _pitch_window, _self_check, _separation, _timbre, _track_melody, analyze_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -600,6 +600,85 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertEqual(fractions, [0.5] * 4)
         self.assertIsNone(overall)
         self.assertEqual(_separation([]), ([], None))
+
+    def test_timbre_measurement_in_tool(self):
+        # Timbre build 2026-12-11 (owner ruling: settle the past,
+        # step 2). The tool reports, per window, a spectral
+        # fingerprint from the picture: centroid, flatness, rolloff,
+        # plus the file's medians. A held tone must read tonal (low
+        # flatness); a noise burst must read noisy (high flatness).
+        # Silent windows are null. The self-check stays at seven
+        # invariants (D2 precedent).
+        import random
+
+        def write_wav(path, samples):
+            frames = bytearray()
+            for value in samples:
+                frames.extend(
+                    int(max(-1.0, min(1.0, value)) * 32767).to_bytes(
+                        2, byteorder="little", signed=True
+                    )
+                )
+            with wave.open(str(path), "wb") as output:
+                output.setnchannels(1)
+                output.setsampwidth(2)
+                output.setframerate(SAMPLE_RATE)
+                output.writeframes(bytes(frames))
+
+        # Held tone: 440 Hz with harmonics, 4 s. Tonal.
+        held = [
+            0.6 * (
+                0.5 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE)
+                + 0.25 * math.sin(2 * math.pi * 880 * i / SAMPLE_RATE)
+                + 0.125 * math.sin(2 * math.pi * 1320 * i / SAMPLE_RATE)
+            )
+            for i in range(SAMPLE_RATE * 4)
+        ]
+        # White noise, 4 s. Noise-like across the whole picture.
+        random.seed(2)
+        noise = [random.uniform(-0.5, 0.5) for _ in range(SAMPLE_RATE * 4)]
+
+        with tempfile.TemporaryDirectory() as directory:
+            held_path = Path(directory) / "held.wav"
+            noise_path = Path(directory) / "noise.wav"
+            write_wav(held_path, held)
+            write_wav(noise_path, noise)
+            held_result = analyze_audio(str(held_path))
+            noise_result = analyze_audio(str(noise_path))
+
+        for result in (held_result, noise_result):
+            timbre = result["timbre"]
+            self.assertEqual(timbre["window_sec"], 0.25)
+            for key in ("centroid_hz", "flatness", "rolloff_hz"):
+                self.assertEqual(len(timbre[key]), len(result["timeline"]))
+            self.assertTrue(all(50.0 <= v <= 8000.0 for v in timbre["centroid_hz"]))
+            self.assertTrue(all(0.0 <= v <= 1.0 for v in timbre["flatness"]))
+            self.assertTrue(all(50.0 <= v <= 8000.0 for v in timbre["rolloff_hz"]))
+            self.assertIsNotNone(timbre["median_centroid_hz"])
+            self.assertIsNotNone(timbre["median_flatness"])
+            self.assertIsNotNone(timbre["median_rolloff_hz"])
+            self.assertEqual(len(result["self_check"]["checks"]), 7)
+
+        # The held tone is tonal; the noise is noise-like.
+        self.assertLess(held_result["timbre"]["median_flatness"], 0.05)
+        self.assertGreater(noise_result["timbre"]["median_flatness"], 0.3)
+        # The noise is brighter than the held tone.
+        self.assertGreater(
+            noise_result["timbre"]["median_centroid_hz"],
+            held_result["timbre"]["median_centroid_hz"],
+        )
+        # Silence has no texture: nulls, medians None.
+        freqs = _picture_frequencies()
+        silent = _timbre([[-120.0] * PICTURE_BINS] * 4, freqs)
+        self.assertEqual(silent["centroid_hz"], [None] * 4)
+        self.assertEqual(silent["flatness"], [None] * 4)
+        self.assertEqual(silent["rolloff_hz"], [None] * 4)
+        self.assertIsNone(silent["median_centroid_hz"])
+        self.assertIsNone(silent["median_flatness"])
+        self.assertIsNone(silent["median_rolloff_hz"])
+        empty = _timbre([], freqs)
+        self.assertEqual(empty["centroid_hz"], [])
+        self.assertIsNone(empty["median_flatness"])
 
     def test_cli_140_bpm_onsets_pass_the_strict_exam_case(self):
         # Harder exam 2026-12-09: 140 BPM, 10 s, 24 bursts of an

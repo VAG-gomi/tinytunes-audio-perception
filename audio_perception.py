@@ -645,6 +645,72 @@ def _separation(picture_rows: list[list[float]]) -> tuple[list[float], float | N
     return fractions, overall
 
 
+# Timbre: the spectral fingerprint of each window, measured from the
+# picture. Three texture numbers per window: the centroid (the
+# frequency centre of mass — brightness), the flatness (geometric over
+# arithmetic mean power — near 0 tonal, near 1 noise-like), and the
+# rolloff (the frequency below which 85% of the picture energy sits).
+# Prototyped 2026-12-11 on the mixture and on the separated parts:
+# the fingerprint distinguishes holding from hitting (harmonic
+# flatness 0.018 vs percussive 0.079 on Kun) and its centroid is
+# largely independent of the melody pitch, but it does not align
+# with sections and does not identify instruments — inside the
+# holding part, voice, harmonium and strings are still blended.
+# Texture, not naming.
+TIMBRE_ROLLOFF_FRACTION = 0.85
+
+
+def _timbre(picture_rows: list[list[float]], picture_freqs: list[float]) -> dict:
+    """Per-window spectral fingerprint from the picture.
+
+    Returns centroid/flatness/rolloff per window plus the file's
+    median of each. A silent window (no picture energy) reports
+    None for all three — there is no texture to measure in silence.
+    The medians are over sounding windows, None when none sound.
+    """
+    centroid: list[float | None] = []
+    flatness: list[float | None] = []
+    rolloff: list[float | None] = []
+    for row in picture_rows:
+        power = [0.0 if db <= PICTURE_DB_FLOOR + 1.0 else 10.0 ** (db / 10.0) for db in row]
+        total = sum(power)
+        if total <= 0.0:
+            centroid.append(None)
+            flatness.append(None)
+            rolloff.append(None)
+            continue
+        centroid.append(
+            sum(p * f for p, f in zip(power, picture_freqs)) / total
+        )
+        positive = [p for p in power if p > 0.0]
+        geometric = math.exp(sum(math.log(p) for p in positive) / len(positive))
+        arithmetic = total / len(positive)
+        flatness.append(geometric / arithmetic)
+        cumulative = 0.0
+        edge = picture_freqs[-1]
+        for p, f in zip(power, picture_freqs):
+            cumulative += p
+            if cumulative >= TIMBRE_ROLLOFF_FRACTION * total:
+                edge = f
+                break
+        rolloff.append(edge)
+
+    def _median(values: list[float | None]) -> float | None:
+        sounding = [v for v in values if v is not None]
+        return statistics.median(sounding) if sounding else None
+
+    return {
+        "window_sec": WINDOW_SECONDS,
+        "method": "spectral fingerprint from the picture: centroid (brightness), flatness (tonal vs noise-like), rolloff (85% energy edge); texture, not instrument naming; silent windows are null",
+        "centroid_hz": [round(v, 1) if v is not None else None for v in centroid],
+        "flatness": [round(v, 4) if v is not None else None for v in flatness],
+        "rolloff_hz": [round(v, 1) if v is not None else None for v in rolloff],
+        "median_centroid_hz": (lambda m: round(m, 1) if m is not None else None)(_median(centroid)),
+        "median_flatness": (lambda m: round(m, 4) if m is not None else None)(_median(flatness)),
+        "median_rolloff_hz": (lambda m: round(m, 1) if m is not None else None)(_median(rolloff)),
+    }
+
+
 def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -> tuple[list[float], set[int]]:
     """Detect onsets in the 31.25 ms slice-energy stream.
 
@@ -1291,6 +1357,11 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "overall_harmonic_fraction": round(overall_harmonic, 3) if overall_harmonic is not None else None,
     }
 
+    # Timbre: the spectral fingerprint of each window, measured from
+    # the picture. Brightness, tonality and the energy edge, per
+    # window, with the file's medians. Texture, not naming.
+    timbre = _timbre(picture_rows, picture_freqs)
+
     duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
     peak_db = max(energies) if energies else -120.0
@@ -1326,6 +1397,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "arc": arc,
         "melody": melody,
         "separation": separation,
+        "timbre": timbre,
         "self_check": self_check,
         "unknowns": unknowns,
         "unknowns_timeline": unknowns_timeline,
@@ -1338,6 +1410,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
             "The melody is one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors and autocorrelation coverage (stdlib-only, decimated to 4 kHz). It follows the dominant pitch and can switch sources in polyphonic music; the per-frame source says whether a pitch is anchored (yin), filled (ac), or interpolated (interp). It is a melody, not a transcription: it names no notes, instruments, or words.",
             "The separation reports, per window, the fraction of the picture energy that is holding (harmonic: a sustained note, steady across windows) and, by subtraction, the fraction that is hitting (percussive: a burst across frequencies). The split is by behaviour, not by instrument, and it is measured from the coarse 0.25 s picture, so transients repeating at the window rate read partly holding, and percussion under a loud sustained sound registers by its energy share. It names no instruments.",
+            "The timbre reports, per window, a spectral fingerprint from the picture: the centroid (brightness), the flatness (near 0 tonal, near 1 noise-like), and the rolloff (the frequency below which 85% of the picture energy sits), with the file's medians; silent windows are null. It is texture, not naming: it distinguishes holding from hitting but does not identify instruments, because inside the holding part the instruments are still blended.",
             "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers.",
             "Unknowns are reported per file and per window (Stage 1): each names what the tool could not determine, with the measured evidence from that file's own numbers. Naming the content of an unknown needs a hearer and is Stage 2, not this tool.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
