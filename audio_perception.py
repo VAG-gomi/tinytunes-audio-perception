@@ -279,6 +279,274 @@ ONSET_MIN_RISE_DB = 2.5  # same rise the old window detector used
 ONSET_MIN_GAP_SEC = 0.40  # onsets closer than this are one event
 
 
+# The melody: pitch tracking, built into the tool (owner ruling D4,
+# re-run through Modder v4 2026-12-11; build confirmed 2026-12-11).
+# One pitch value per 50 ms frame (5 per 0.25 s window), matching the
+# prototype's frame scheme — not per window. Deviation from the task
+# card (which said per window), reported in the handover: a per-window
+# pitch estimate uses 0.25 s of audio, which smears pitch changes, so
+# YIN found only 91 of 1882 windows (vs 374 windows with a YIN frame
+# in the prototype) and the melody matched the prototype in only 41.6%
+# of windows within 1 semitone. Per 50 ms frames, the same method,
+# matches the prototype. The method is the prototype's (YIN anchors +
+# autocorrelation coverage + Viterbi continuity), reimplemented in
+# stdlib-only Python, because the tool is stdlib-only and the
+# prototype uses numpy. Two changes make pure Python fast enough:
+# (1) the audio is decimated 4x to 4 kHz before pitch estimation —
+# the pitch range is 50-800 Hz, so 4 kHz keeps it with room, and
+# the lag count drops from 301 to 76; (2) the Viterbi transition
+# is an L1 cost, so its min-plus convolution is a distance
+# transform in O(states) per frame instead of O(states^2).
+# The decimation is a boxcar (moving average) of length 4, which
+# has its first null at the new Nyquist (4 kHz). It is a crude
+# anti-aliasing filter; the pitch accuracy against the prototype
+# is the check that it is good enough (see the test).
+MELODY_FRAME_SEC = 0.05  # 50 ms pitch frames, 5 per 0.25 s window
+MELODY_DECIMATE = 4
+MELODY_RATE = SAMPLE_RATE // MELODY_DECIMATE  # 4000 Hz
+MELODY_FMIN_HZ = 50.0
+MELODY_FMAX_HZ = 800.0
+MELODY_YIN_THRESHOLD = 0.1  # same as the prototype
+MELODY_SILENCE_DB = -60.0  # same silence threshold as the tool
+MELODY_W_YIN = 1.0  # YIN is the anchor
+MELODY_W_AC = 0.3  # autocorrelation is the fallback
+MELODY_TRANSITION_LAMBDA = 0.5  # per semitone of jump
+MELODY_OBS_CAP = 25.0  # (5 semitones)^2, robust loss
+MELODY_STATE_MIN = -40.0  # semitones from A4
+MELODY_STATE_MAX = 12.0
+MELODY_STATE_STEP = 0.5
+
+
+def _parabolic_peak(y0: float, y1: float, y2: float) -> float:
+    """Sub-sample shift of a peak from three values, clamped to +/-0.5.
+
+    The same clamp as the pitch prototype: when the three values are
+    nearly equal the denominator goes near zero and the shift blows
+    up, so it is clamped. Returns the shift to add to the peak index.
+    """
+    denom = y0 - 2.0 * y1 + y2
+    if denom == 0.0:
+        return 0.0
+    shift = 0.5 * (y0 - y2) / denom
+    return max(-0.5, min(0.5, shift))
+
+
+def _pitch_window(samples: list[float], rms_db: float) -> tuple[float | None, float | None]:
+    """Pitch of one 50 ms frame: (YIN Hz or None, autocorrelation Hz or None).
+
+    Decimates 4x to 4 kHz (boxcar low-pass), then computes the
+    autocorrelation at integer lags covering 50-800 Hz, with parabolic
+    interpolation for sub-sample lag. YIN's difference function is
+    recovered from the autocorrelation by the identity
+    d(tau) = E(tau) + E'(tau) - 2R(tau), where E and E' are prefix sums
+    of x^2, so YIN costs no extra autocorrelation. The YIN pitch is
+    the first dip of the cumulative-mean-normalised difference below
+    threshold 0.1 (de Cheveigne & Kawahara 2002); the autocorrelation
+    pitch is the highest peak. Silent frames (at or below -60 dB)
+    report (None, None), the tool's own silence threshold.
+    """
+    if rms_db <= MELODY_SILENCE_DB:
+        return None, None
+    # Decimate 4x: boxcar of length 4, then take every 4th sample.
+    n = len(samples)
+    m = n // MELODY_DECIMATE
+    if m < 100:
+        return None, None
+    dec: list[float] = []
+    acc = 0.0
+    for i in range(m * MELODY_DECIMATE):
+        acc += samples[i]
+        if (i + 1) % MELODY_DECIMATE == 0:
+            dec.append(acc / MELODY_DECIMATE)
+            acc = 0.0
+    # Hann window on the decimated signal, as in the prototype.
+    # Without it, the autocorrelation agreed with the prototype in
+    # only 73.7% of frames (median 0.13 st); with it, 85.8%
+    # (median 0.06 st) on Kun (2026-12-11). The rectangular window's
+    # edge discontinuity corrupts the autocorrelation.
+    L = len(dec)
+    dec = [dec[i] * (0.5 - 0.5 * math.cos(2.0 * math.pi * i / (L - 1))) for i in range(L)]
+    # Prefix sums of x^2 for YIN's energies (E and E').
+    sq = [v * v for v in dec]
+    prefix = [0.0] * (len(dec) + 1)
+    for i, v in enumerate(sq):
+        prefix[i + 1] = prefix[i] + v
+    total_e = prefix[len(dec)]
+    if total_e <= 0.0:
+        return None, None
+    # Lags covering 50-800 Hz at 4 kHz: lag = rate / f.
+    lag_lo = max(1, int(MELODY_RATE / MELODY_FMAX_HZ))
+    lag_hi = int(MELODY_RATE / MELODY_FMIN_HZ)
+    # Autocorrelation R(tau) for each integer lag (the SUM, used by
+    # YIN's identity below). For the AC peak, the un-normalised sum
+    # is used: dividing by the overlap count makes the peaks at the
+    # period and all its multiples equal, which reads 220 and 440 Hz
+    # an octave low, and a shortest-lag rule on top of that read a
+    # 440 Hz sine as 55 Hz (2026-12-11). The un-normalised sum falls
+    # with tau (fewer overlapping pairs), which favours the shortest
+    # lag — the true period over its multiples — and is what the
+    # prototype's FFT autocorrelation effectively does. The Hann
+    # window (above) is what makes the autocorrelation agree with
+    # the prototype on real music (85.8% within 1 semitone on Kun,
+    # vs 73.7% without it). Known limit: a pure low sine (55 Hz,
+    # no harmonics, short frame) can read as the shortest lag
+    # (800 Hz); real music at low pitch carries harmonics that
+    # anchor it, and YIN is the anchor where it is available.
+    lags = list(range(lag_lo, lag_hi + 1))
+    r: list[float] = []
+    for tau in lags:
+        s = 0.0
+        # Sum over t=0..m-tau-1 of dec[t]*dec[t+tau].
+        for t in range(len(dec) - tau):
+            s += dec[t] * dec[t + tau]
+        r.append(s)
+    if not r or max(r) <= 0.0:
+        return None, None
+    r0 = total_e  # R(0) = sum of x^2.
+    # Autocorrelation pitch: the highest peak, parabolic interpolation.
+    best_i = max(range(len(r)), key=lambda i: r[i])
+    ac_hz: float | None = None
+    if 0 < best_i < len(r) - 1:
+        shift = _parabolic_peak(r[best_i - 1], r[best_i], r[best_i + 1])
+        lag = lags[best_i] + shift
+        if lag > 0:
+            ac_hz = MELODY_RATE / lag
+    elif best_i == 0 or best_i == len(r) - 1:
+        lag = float(lags[best_i])
+        if lag > 0:
+            ac_hz = MELODY_RATE / lag
+    if ac_hz is not None and not (MELODY_FMIN_HZ <= ac_hz <= MELODY_FMAX_HZ * 1.25):
+        ac_hz = None
+    # YIN pitch: first dip of the cumulative-mean-normalised difference
+    # below threshold. d(tau) = E(tau) + E'(tau) - 2R(tau). The threshold
+    # crossing only names the dip; the pitch comes from the dip's local
+    # MINIMUM (parabolic interpolation around it). Interpolating around
+    # the crossing itself is wrong: the crossing sits on the dip's
+    # shoulder, a few samples before the minimum, and reads sharp —
+    # a pure 110 Hz sine read 115.9 Hz that way (2026-12-11).
+    # Compute dn for every lag, then find the first crossing and the
+    # minimum that follows it.
+    dn_vals: list[float] = []
+    run_sum = 0.0
+    for i, tau in enumerate(lags):
+        e = prefix[len(dec) - tau]
+        ep = total_e - prefix[tau]
+        d = e + ep - 2.0 * r[i]
+        if d < 0.0:
+            d = 0.0
+        run_sum += d
+        mean = run_sum / (i + 1)
+        dn_vals.append(d / mean if mean > 0.0 else 1.0)
+    yin_hz: float | None = None
+    for i, dn in enumerate(dn_vals):
+        if dn < MELODY_YIN_THRESHOLD:
+            # Local minimum of this dip: scan forward while dn falls.
+            j = i
+            while j + 1 < len(dn_vals) and dn_vals[j + 1] < dn_vals[j]:
+                j += 1
+            if 0 < j < len(dn_vals) - 1:
+                shift = _parabolic_peak(dn_vals[j - 1], dn_vals[j], dn_vals[j + 1])
+                lag = lags[j] + shift
+            else:
+                lag = float(lags[j])
+            if lag > 0:
+                f = MELODY_RATE / lag
+                if MELODY_FMIN_HZ <= f <= MELODY_FMAX_HZ * 1.25:
+                    yin_hz = f
+            break
+    return yin_hz, ac_hz
+
+
+def _melody_states() -> list[float]:
+    """Viterbi state grid: semitones from A4, -40 to +12 in 0.5 steps."""
+    states: list[float] = []
+    v = MELODY_STATE_MIN
+    while v <= MELODY_STATE_MAX + 1e-9:
+        states.append(round(v, 2))
+        v += MELODY_STATE_STEP
+    return states
+
+
+def _distance_transform_min(d: list[float], lam: float) -> tuple[list[float], list[int]]:
+    """Min-plus convolution with an L1 kernel, in O(n), with argmin.
+
+    out[j] = min_i (d[i] + lam * |j - i|), and arg[j] is the i that
+    achieves it. Two passes (Felzenszwalb & Huttenlocher): forward
+    propagates the best value from the left, backward from the right.
+    This is exact for an L1 cost, not an approximation. It replaces
+    the O(n^2) Viterbi transition, which is too slow in pure Python
+    (105 states x 105 states x 1882 windows).
+    """
+    n = len(d)
+    out = list(d)
+    arg = list(range(n))
+    for j in range(1, n):
+        if out[j - 1] + lam < out[j]:
+            out[j] = out[j - 1] + lam
+            arg[j] = arg[j - 1]
+    for j in range(n - 2, -1, -1):
+        if out[j + 1] + lam < out[j]:
+            out[j] = out[j + 1] + lam
+            arg[j] = arg[j + 1]
+    return out, arg
+
+
+def _track_melody(
+    yin_hz: list[float | None], ac_hz: list[float | None]
+) -> tuple[list[float], list[str]]:
+    """Viterbi melody tracker over the per-window pitch observations.
+
+    States are semitones from A4 (-40 to +12, 0.5 steps). Observation
+    cost is a capped quadratic: YIN weight 1.0 where available, else
+    autocorrelation weight 0.3, else 0 (the tracker interpolates by
+    continuity). Transition cost is 0.5 per semitone of jump. Returns
+    (pitch_hz per window, source per window: 'yin' / 'ac' / 'interp').
+    The melody covers every window (100%): a pitch is always returned,
+    and the source says how much to trust it.
+    """
+    states = _melody_states()
+    n_states = len(states)
+    n = len(yin_hz)
+    if n == 0:
+        return [], []
+    # Observation cost per window per state, built lazily per window
+    # to avoid a full (n x states) matrix.
+    def obs_cost(t: int) -> list[float]:
+        y = yin_hz[t]
+        a = ac_hz[t]
+        if y is not None:
+            target = 12.0 * math.log2(y / 440.0)
+            w = MELODY_W_YIN
+        elif a is not None:
+            target = 12.0 * math.log2(a / 440.0)
+            w = MELODY_W_AC
+        else:
+            return [0.0] * n_states
+        return [w * min((s - target) ** 2, MELODY_OBS_CAP) for s in states]
+    delta = obs_cost(0)
+    back: list[list[int]] = []
+    for t in range(1, n):
+        best, arg = _distance_transform_min(delta, MELODY_TRANSITION_LAMBDA)
+        obs = obs_cost(t)
+        delta = [obs[j] + best[j] for j in range(n_states)]
+        back.append(arg)
+    # Backtrack.
+    path = [0] * n
+    path[n - 1] = min(range(n_states), key=lambda j: delta[j])
+    for t in range(n - 1, 0, -1):
+        path[t - 1] = back[t - 1][path[t]]
+    pitch_hz = [440.0 * (2.0 ** (states[p] / 12.0)) for p in path]
+    source: list[str] = []
+    for t in range(n):
+        if yin_hz[t] is not None:
+            source.append("yin")
+        elif ac_hz[t] is not None:
+            source.append("ac")
+        else:
+            source.append("interp")
+    return pitch_hz, source
+
+
 def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -> tuple[list[float], set[int]]:
     """Detect onsets in the 31.25 ms slice-energy stream.
 
@@ -787,6 +1055,19 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     picture_freqs = _picture_frequencies()
     picture_coeffs = _picture_coefficients(picture_freqs)
     picture_rows: list[list[float]] = []
+    # Melody observations: one YIN pitch and one autocorrelation pitch
+    # per 50 ms frame, computed during the streaming pass from that
+    # frame's own 0.1 s of audio (0.05 s hop, matching the prototype).
+    # The Viterbi tracker runs after the pass, on the stored
+    # observations — the raw audio is never held whole. The frames
+    # overlap across window boundaries: the frame starting at 0.20 s
+    # of a window needs the next window's first 0.05 s, so it is
+    # deferred one window via _pitch_pending (the last 800 samples).
+    # The final pending tail is discarded, so the frame count matches
+    # the prototype's (9409 for Kun).
+    melody_yin: list[float | None] = []
+    melody_ac: list[float | None] = []
+    pitch_pending: list[float] | None = None
 
     # Time-based sequence: one streaming decode, one window after another.
     proc = subprocess.Popen(
@@ -809,6 +1090,32 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             picture_rows.append(_picture_row(samples, picture_coeffs))
             rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
+            # Melody: pitch of each 50 ms frame, on a 0.1 s analysis
+            # window with 0.05 s hop (the prototype's frame scheme).
+            # A 0.05 s frame is too short for pitch — it made the
+            # autocorrelation agree with the prototype in only 64% of
+            # frames. The 0.1 s frame is the prototype's, and it is
+            # what the melody is verified against. Four frames sit
+            # fully inside this window; the fifth (starting at 0.20 s)
+            # spans into the next window and is deferred via
+            # pitch_pending. The frame RMS is from that frame's own
+            # samples, for the silence check.
+            frame_len = int(SAMPLE_RATE * 0.1)
+            hop = int(SAMPLE_RATE * MELODY_FRAME_SEC)
+
+            def _pitch_frame(seg: list[float]) -> None:
+                seg_sq = sum(x * x for x in seg)
+                seg_rms = math.sqrt(seg_sq / len(seg)) if seg else 0.0
+                seg_db = 20.0 * math.log10(max(seg_rms, 1e-7))
+                yin_hz, ac_hz = _pitch_window(seg, seg_db)
+                melody_yin.append(yin_hz)
+                melody_ac.append(ac_hz)
+
+            if pitch_pending is not None:
+                _pitch_frame(pitch_pending + samples[:hop])
+            for start in range(0, len(samples) - frame_len + 1, hop):
+                _pitch_frame(samples[start:start + frame_len])
+            pitch_pending = samples[len(samples) - hop:]
             energies.append(rms_db)
             sub_energies.append(sub_rms)
             frames.append({
@@ -858,6 +1165,22 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         })
     arc = _build_arc(frames, section_spans)
 
+    # Melody: the Viterbi tracker over the per-frame pitch observations.
+    # One pitch per 50 ms frame, with a per-frame source saying how much
+    # to trust it (yin = anchored, ac = filled from the autocorrelation,
+    # interp = interpolated by continuity alone). The melody covers
+    # every frame; a pitch is always returned.
+    melody_pitch, melody_source = _track_melody(melody_yin, melody_ac)
+    melody = {
+        "frame_sec": MELODY_FRAME_SEC,
+        "method": "viterbi: YIN anchors (weight 1.0) + autocorrelation coverage (weight 0.3), transition 0.5/semitone",
+        "pitch_hz": [round(p, 2) for p in melody_pitch],
+        "source": melody_source,
+        "yin_frames": sum(1 for v in melody_yin if v is not None),
+        "ac_only_frames": sum(1 for y, a in zip(melody_yin, melody_ac) if y is None and a is not None),
+        "interp_frames": sum(1 for y, a in zip(melody_yin, melody_ac) if y is None and a is None),
+    }
+
     duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
     peak_db = max(energies) if energies else -120.0
@@ -891,6 +1214,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "beats_sec": [round(value, 3) for value in beat_times],
         "sections": sections,
         "arc": arc,
+        "melody": melody,
         "self_check": self_check,
         "unknowns": unknowns,
         "unknowns_timeline": unknowns_timeline,
@@ -901,6 +1225,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; onsets closer than 0.40 s are treated as one event, so beats faster than 150 BPM read at half rate. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
+            "The melody is one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors and autocorrelation coverage (stdlib-only, decimated to 4 kHz). It follows the dominant pitch and can switch sources in polyphonic music; the per-frame source says whether a pitch is anchored (yin), filled (ac), or interpolated (interp). It is a melody, not a transcription: it names no notes, instruments, or words.",
             "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers.",
             "Unknowns are reported per file and per window (Stage 1): each names what the tool could not determine, with the measured evidence from that file's own numbers. Naming the content of an unknown needs a hearer and is Stage 2, not this tool.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",

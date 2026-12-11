@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _build_unknowns, _detect_onsets, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _self_check, analyze_audio
+from audio_perception import PICTURE_BINS, SAMPLE_RATE, _BandFilters, _biquad_coefficients, _build_arc, _build_sections, _build_unknowns, _detect_onsets, _distance_transform_min, _dynamic_range_db, _estimate_tempo, _picture_coefficients, _picture_frequencies, _picture_row, _pitch_window, _self_check, _track_melody, analyze_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "audio_perception.py"
@@ -462,6 +462,59 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertTrue(all(abs(v - (-12.1)) < 1.0 for v in window1[4:]))
         for frame in (timeline[0], timeline[2], timeline[3]):
             self.assertTrue(all(abs(v - frame["rms_db"]) < 0.6 for v in frame["slice_rms_db"]))
+
+    def test_melody_tracker_in_tool(self):
+        # Melody build 2026-12-11 (owner ruling D4, re-run through
+        # Modder v4): the tool reports one tracked pitch per 50 ms
+        # frame, from a Viterbi tracker over YIN anchors and
+        # autocorrelation coverage, stdlib-only. A 1 s 440 Hz sine
+        # must read ~440 Hz in every sounding frame, and the
+        # distance transform must match a brute-force O(n^2) min-plus
+        # convolution (its exactness is what makes the pure-Python
+        # Viterbi fast enough). The self-check stays at seven
+        # invariants (D2 precedent): the melody is covered by this
+        # dedicated test, not an eighth check.
+        import random
+        random.seed(0)
+        for _ in range(10):
+            n = random.randint(2, 20)
+            d = [random.uniform(-5, 5) for _ in range(n)]
+            lam = random.uniform(0.1, 2.0)
+            out, arg = _distance_transform_min(d, lam)
+            for j in range(n):
+                best = min(d[i] + lam * abs(j - i) for i in range(n))
+                self.assertAlmostEqual(out[j], best, places=9)
+                self.assertAlmostEqual(d[arg[j]] + lam * abs(j - arg[j]), best, places=9)
+        # A 440 Hz sine reads ~440 Hz through _pitch_window (0.1 s
+        # frame, the tool's pitch frame). The 0.1 s frame is the
+        # prototype's; a 0.05 s frame is too short for pitch and a
+        # 0.25 s window smears it.
+        samples = [0.5 * math.sin(2 * math.pi * 440 * t / SAMPLE_RATE) for t in range(1600)]
+        rms_db = 20.0 * math.log10(0.5 / math.sqrt(2))
+        yin, ac = _pitch_window(samples, rms_db)
+        self.assertIsNotNone(yin)
+        self.assertIsNotNone(ac)
+        self.assertAlmostEqual(12.0 * math.log2(yin / 440.0), 0.0, delta=0.5)
+        self.assertAlmostEqual(12.0 * math.log2(ac / 440.0), 0.0, delta=0.5)
+        # Silence reports (None, None).
+        self.assertEqual(_pitch_window([0.0] * 4000, -140.0), (None, None))
+        # The full tool output carries a melody: one pitch per 50 ms
+        # frame, in range, with a valid source, and the 440 Hz fixture
+        # reads ~440 Hz in its sounding frames.
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = self.make_fixture(directory)
+            result = analyze_audio(str(fixture))
+        melody = result["melody"]
+        self.assertEqual(melody["frame_sec"], 0.05)
+        # 5 frames per window minus the final deferred frame, which
+        # has no next window to complete it (4 + 5*(N-1) = 5N-1).
+        self.assertEqual(len(melody["pitch_hz"]), 5 * len(result["timeline"]) - 1)
+        self.assertEqual(len(melody["source"]), 5 * len(result["timeline"]) - 1)
+        self.assertTrue(all(s in ("yin", "ac", "interp") for s in melody["source"]))
+        self.assertTrue(all(50.0 <= p <= 1000.0 for p in melody["pitch_hz"]))
+        for pitch in melody["pitch_hz"]:
+            self.assertAlmostEqual(12.0 * math.log2(pitch / 440.0), 0.0, delta=1.0)
+        self.assertEqual(len(result["self_check"]["checks"]), 7)
 
     def test_cli_140_bpm_onsets_pass_the_strict_exam_case(self):
         # Harder exam 2026-12-09: 140 BPM, 10 s, 24 bursts of an
