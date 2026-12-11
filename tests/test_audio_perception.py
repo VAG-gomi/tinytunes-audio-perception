@@ -419,6 +419,21 @@ class AudioPerceptionTests(unittest.TestCase):
         subs, starts = stream([1.00, 1.30])
         beats, _windows = _detect_onsets(subs, starts)
         self.assertEqual(len(beats), 1)
+        # Swell guard (blind-spot hunt 2026-12-11): a slow steady
+        # climb — slice RMS doubling every 2 s for 10 s — is not a
+        # series of onsets. Every point on the climb sits above
+        # the previous second's mean, so the old detector fired
+        # repeatedly; the guard rejects peaks that neither decay
+        # after nor rose sharply.
+        climb = []
+        for window_index in range(40):
+            climb.append(tuple(0.001 * (2.0 ** ((window_index * 8 + i) / 64.0)) for i in range(8)))
+        beats, _windows = _detect_onsets(climb, [index * 0.25 for index in range(40)])
+        self.assertEqual(beats, [])
+        # A sharp attack on top of the same climb still counts.
+        climb[20] = tuple(list(climb[20])[:4] + [0.566] * 3 + [climb[20][7]])
+        beats, _windows = _detect_onsets(climb, [index * 0.25 for index in range(40)])
+        self.assertEqual(len(beats), 1)
 
     def test_timeline_stores_slice_rms_db(self):
         # D2 2026-12-10 (owner ruling): the timeline stores the

@@ -285,6 +285,20 @@ class _BandFilters:
 ONSET_SLICE_BASELINE = 32  # slices of 31.25 ms = 1 s of baseline
 ONSET_MIN_RISE_DB = 2.5  # same rise the old window detector used
 ONSET_MIN_GAP_SEC = 0.40  # onsets closer than this are one event
+# Swell guard (blind-spot hunt 2026-12-11): a beatless pad's slow
+# climb fired the detector 12 times, because every point on a
+# steady climb sits above the previous second's mean. An attack
+# decays or levels after its peak, or rises sharply; a swell does
+# neither — it is still climbing 0.25-0.5 s after its supposed
+# peak. A peak is an onset only when it stands above the mean
+# level 8-16 slices later, or rose at least 2.5 dB in the 4 slices
+# (125 ms) before it. Measured: pad keeps 0/12 invented onsets,
+# Weight of Reason 174/174, solo voice 8/8, Kun 467/477 (the 10
+# dropped are soft rises followed by louder material).
+ONSET_SHARP_RISE_DB = 2.5
+ONSET_SHARP_SLICES = 4
+ONSET_DECAY_START_SLICES = 8
+ONSET_DECAY_END_SLICES = 16
 
 
 # The melody: pitch tracking, built into the tool (owner ruling D4,
@@ -757,6 +771,18 @@ def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -
         baseline = statistics.mean(previous) if previous else decibels[index]
         is_peak = decibels[index] >= decibels[index - 1] and decibels[index] >= decibels[index + 1]
         if is_peak and decibels[index] - baseline >= ONSET_MIN_RISE_DB:
+            # Swell guard: reject points on a slow climb (see the
+            # ONSET_SHARP_RISE_DB comment). Near the file edges the
+            # missing side counts as satisfied — no evidence of a
+            # climb either way.
+            after = decibels[index + ONSET_DECAY_START_SLICES : index + ONSET_DECAY_END_SLICES]
+            decays = not after or decibels[index] > statistics.mean(after)
+            sharp = (
+                index < ONSET_SHARP_SLICES
+                or decibels[index] - decibels[index - ONSET_SHARP_SLICES] >= ONSET_SHARP_RISE_DB
+            )
+            if not (decays or sharp):
+                continue
             peak_db = decibels[index]
             first = index
             while first > 0 and decibels[first - 1] >= peak_db - 6.02:
