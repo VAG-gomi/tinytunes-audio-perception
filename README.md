@@ -124,3 +124,5 @@ python3 -m unittest discover -s tests -v
 There is no duration cap: by default the whole file is analysed in time order, in a single streaming decode, so a long file is never cut off. Pass `--max-seconds` (or `max_seconds`) only to limit an analysis to that many seconds from the start. The safety bound is 512 MB per file. The timeline uses 250 ms windows. Tempo is null when the file has no single steady beat; onset values are estimates and can be wrong for sparse or highly syncopated audio.
 
 History: see `CHANGELOG.md` (chronological). Can another AI rebuild audio from only TinyTunes JSON? See `docs/reconstruction-from-tinytunes-info.md` — yes, an approximation; measured bound included.
+
+Research prototypes (decoders, attempt engine, lattice, partials, gate): see `research/README.md`. Open shipping decisions: see `docs/shipping-decisions.md`.

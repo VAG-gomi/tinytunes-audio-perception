@@ -43,3 +43,4 @@
   ear in favour of our own split.
 - Owner listening defaults recorded (equalizer preset, volume 101%);
   they affect delivered listening audio, not file analysis.
+- Research tools added to repo (`research/tools/`, 83 scripts) and open shipping decisions recorded, owner direction.
