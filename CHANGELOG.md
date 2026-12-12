@@ -44,3 +44,4 @@
 - Owner listening defaults recorded (equalizer preset, volume 101%);
   they affect delivered listening audio, not file analysis.
 - Research tools added to repo (`research/tools/`, 83 scripts) and open shipping decisions recorded, owner direction.
+- Evidence reports added to repo (`research/reports/`), owner direction: codes and features from hearing Kun clearly are essential.

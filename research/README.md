@@ -3,6 +3,10 @@
 Owner direction 2026-12-12: add the other tools created for
 TinyTunes, even the inside/workspace ones, to the repository.
 
+`reports/` holds the chronological evidence reports (48+):
+Kun listening, reconstruction round trips, gate rulings,
+phase/attempt-engine/peakiness/lattice/split records.
+
 `tools/` holds 83 prototype and research scripts, chronological
 in spirit: decoders (spread, coherent, harmonic, envelope),
 round-trip and verification gate, attempt engine v1–v4 and
