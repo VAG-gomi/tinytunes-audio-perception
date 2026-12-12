@@ -1,6 +1,8 @@
 # TinyTunes Audio Perception
 
-A small, local audio-perception tool for AI agents. Give it an authorized audio file and it returns structured signal observations: duration, loudness, bass/mid/treble balance, onset cues, estimated tempo, and coarse energy sections.
+A small, local audio-perception tool for AI agents: an ear and eye built from measurement. Give it an authorized audio file and it returns structured signal observations: duration, loudness, bass/mid/treble balance, onset cues, estimated tempo, energy sections and arc, a 64-bin spectral picture, melody pitch, harmonic/percussive separation, timbre texture, peakiness and peak position, a self-check, and honest unknowns.
+
+Architecture (2026-12-12): government-style ministries. A small coordinator (`audio_perception.py`) plus one-job modules in `ministries/` (core contracts, bands, picture, peakiness, melody, rhythm, texture, structure). Only schema data crosses ministry borders, so each measurement can be tested, fixed, or extended without disturbing the others.
 
 This is deterministic DSP, not a transformer or a human-equivalent listener. It does not identify lyrics, people, genre, emotion, or meaning. It does not upload audio.
 
@@ -43,7 +45,7 @@ Send one request per line:
 {"tool":"analyze_audio","audio_path":"/authorized/path/song.mp3","max_seconds":120}
 ```
 
-Each response contains `ok: true` and `result`, or `ok: false` and `error`. The result uses schema `tinytunes.audio-perception/v1` and contains `source`, `summary`, `timeline`, `beats_sec`, `sections`, and `limitations`.
+Each response contains `ok: true` and `result`, or `ok: false` and `error`. The result uses schema `tinytunes.audio-perception/v1` and contains `source`, `summary`, `timeline`, `picture`, `beats_sec`, `sections`, `arc`, `melody`, `separation`, `timbre`, `peakiness`, `self_check`, `unknowns`, `unknowns_timeline`, and `limitations`.
 
 Connector hosts can launch the command as a local stdio tool. The caller remains responsible for authorization to read and analyze the audio path.
 
@@ -99,10 +101,17 @@ The complete runnable integration is in `examples/agent_integration.py`. It perf
 - **Melody:** one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors (weight 1.0) and autocorrelation coverage (weight 0.3), with a transition cost of 0.5 per semitone of jump — in the `melody` field, with `pitch_hz` and a per-frame `source` (`yin` = anchored, `ac` = filled from the autocorrelation, `interp` = interpolated by continuity alone). Pitch is estimated stdlib-only: the audio is decimated 4× to 4 kHz, Hann-windowed, and the autocorrelation and YIN's difference function are computed directly (YIN's difference from the autocorrelation by d(τ) = E(τ) + E′(τ) − 2R(τ)). The analysis frame is 0.1 s with a 0.05 s hop, the prototype's frame scheme. The melody follows the dominant pitch and can switch sources in polyphonic music; it names no notes, instruments, or words. It is a melody, not a transcription.
 - **Separation:** the harmonic-percussive balance, measured from the Picture — in the `separation` field, one `harmonic_fraction` per window plus the file's `overall_harmonic_fraction` (energy-weighted). "Harmonic" is the holding part (a sustained note, steady across windows); "percussive" is the hitting part (a burst across frequencies); the percussive fraction is 1 minus the harmonic fraction. A median filter along time (5 windows) gives the holding part, a median filter along frequency (9 bins) gives the hitting part, and soft Wiener masks split each window's picture energy between them. The split is by behaviour, not by instrument — a harmonica holding a note and a voice holding a note are both harmonic — and it names no instruments. Because the Picture's windows are 0.25 s, transients repeating at the window rate read partly holding, and percussion under a loud sustained sound registers by its energy share. A held tone reads ~1.0 harmonic; irregular clicks read mostly percussive.
 - **Timbre:** the spectral fingerprint of each window, measured from the Picture — in the `timbre` field, `centroid_hz`, `flatness` and `rolloff_hz` per window, plus the file's medians. The centroid is the frequency centre of mass (brightness); the flatness is the geometric over arithmetic mean power (near 0 tonal, near 1 noise-like); the rolloff is the frequency below which 85% of the picture energy sits. Silent windows are null. It is texture, not naming: it distinguishes holding from hitting (on a real song the holding part reads far more tonal than the hitting part) and its centroid is largely independent of the melody pitch, but it does not identify instruments — inside the holding part, voice, harmonium and strings are still blended.
+- **Peakiness and peak position:** per window and picture bin, how concentrated the energy inside the bin is (peak power over median power across 5 sub-frequencies; near 1 flat noise, large harmonic peak) and where inside the bin the peak sits (-1..1). Added 2026-12-12 after paired Monte Carlo evidence that concentration structure carries reconstruction information the smoothed picture discards. It stores no phase and no fine magnitudes.
 - **Self-check:** seven invariants the tool verifies over its own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — each reported with pass or fail and the measured number behind it. A failure reports; it does not stop the run or change the numbers.
 - **Unknowns (Stage 1):** seven kinds of unknown per file — tempo, content, fast beats, silent windows, picture range, sections, stereo space — each with the measured evidence from that file's own numbers; plus a per-window timeline listing only the windows that carry an unknown (silent, floor gap, picture edge). Naming the content of an unknown needs a hearer and is Stage 2, not this tool.
 - **Tempo:** judged per 60-second window (10 s stride), not as one whole-file median. A window counts only when at least half its onset gaps fall within 10% of its median gap, and the tempo is reported only when the counting windows agree within 10 BPM. When they disagree — or none counts — `estimated_tempo_bpm` is null (unknown), never a blend of different feels. `tempo_window_sec` says which window the tempo came from.
 - **Dynamic range:** peak loudness minus the 5th percentile of sounding windows (above −60 dB). Near-silence does not set the floor, so digital silence cannot inflate it.
+
+## Quick check
+
+```bash
+tinytunes-audio-perception song.mp3 | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['summary']); print('peakiness median', d['peakiness']['median'])"
+```
 
 ## Development
 

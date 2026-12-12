@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tinytunes-audio-perception"
-version = "0.1.0"
+version = "0.2.0"
 description = "Bounded local audio-perception tool for AI agents"
 requires-python = ">=3.10"
 dependencies = []
@@ -15,3 +15,4 @@ tinytunes-audio-perception-api = "api_server:main"
 
 [tool.setuptools]
 py-modules = ["audio_perception", "api_server", "client"]
+packages = ["ministries"]
