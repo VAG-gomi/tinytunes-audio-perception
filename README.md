@@ -45,7 +45,7 @@ Send one request per line:
 {"tool":"analyze_audio","audio_path":"/authorized/path/song.mp3","max_seconds":120}
 ```
 
-Each response contains `ok: true` and `result`, or `ok: false` and `error`. The result uses schema `tinytunes.audio-perception/v1` and contains `source`, `summary`, `timeline`, `picture`, `beats_sec`, `sections`, `arc`, `melody`, `separation`, `timbre`, `peakiness`, `self_check`, `unknowns`, `unknowns_timeline`, and `limitations`.
+Each response contains `ok: true` and `result`, or `ok: false` and `error`. The result uses schema `tinytunes.audio-perception/v1` and contains `source`, `summary`, `timeline`, `picture`, `beats_sec`, `sections`, `arc`, `melody`, `separation`, `timbre`, `peakiness`, `self_check`, and `split` when `--split-prefix` is used, `unknowns`, `unknowns_timeline`, and `limitations`.
 
 Connector hosts can launch the command as a local stdio tool. The caller remains responsible for authorization to read and analyze the audio path.
 
