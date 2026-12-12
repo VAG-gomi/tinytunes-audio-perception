@@ -39,6 +39,7 @@ from ministries.peakiness import (
     _peakiness_and_position_row,
     _peakiness_row,
 )
+from ministries.split import split_audio_file
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -340,12 +341,19 @@ def main() -> int:
     parser.add_argument("--max-seconds", type=float, default=None,
                         help="Limit analysis to this many seconds from the start; omit for the full file")
     parser.add_argument("--stdio", action="store_true", help="Read JSON-line tool requests from stdin")
+    parser.add_argument("--split-prefix", default=None,
+                        help="Also split holding/hitting layers (split ministry) "
+                             "to PREFIX-holding.wav and PREFIX-hitting.wav")
     args = parser.parse_args()
     if args.stdio:
         return _run_stdio()
     if not args.audio_path:
         parser.error("audio_path is required unless --stdio is used")
-    print(json.dumps(analyze_audio(args.audio_path, args.max_seconds), indent=2))
+    result = analyze_audio(args.audio_path, args.max_seconds)
+    if args.split_prefix:
+        result["split"] = split_audio_file(
+            args.audio_path, args.split_prefix, args.max_seconds)
+    print(json.dumps(result, indent=2))
     return 0
 
 

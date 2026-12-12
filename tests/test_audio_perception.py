@@ -907,6 +907,30 @@ class AudioPerceptionTests(unittest.TestCase):
             self.assertEqual(window[1] - window[0], 60.0)
             self.assertEqual(window[0] % 10.0, 0.0)
 
+    def test_split_ministry_holding_hitting(self):
+        # Split ministry 2026-12-12 (owner direction): past HPSS
+        # method as a part of the tool, pure Python. Held tone
+        # energy lands mostly in holding; layers sum to original.
+        from ministries.split import split_samples
+
+        n = SAMPLE_RATE * 4
+        samples = [
+            0.5 * math.sin(2 * math.pi * 220 * i / SAMPLE_RATE)
+            for i in range(n)
+        ]
+        for start in range(0, n, SAMPLE_RATE // 2):
+            for k in range(80):
+                samples[start + k] += 0.8 * (1 - k / 80)
+        holding, hitting = split_samples(samples)
+        e_hold = sum(v * v for v in holding)
+        e_hit = sum(v * v for v in hitting)
+        self.assertGreater(e_hold / (e_hold + e_hit), 0.8)
+        err = max(
+            abs(holding[i] + hitting[i] - samples[i])
+            for i in range(2000, n - 2000)
+        )
+        self.assertLess(err, 1e-6)
+
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
             fixture = self.make_fixture(directory)
