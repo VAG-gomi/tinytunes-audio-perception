@@ -3,6 +3,8 @@
 import math
 import statistics
 
+from ministries.core import WINDOW_SECONDS
+
 # Tempo is judged per 60 s window, not as one whole-file median:
 # a whole-file median blends different feels into a number that is
 # no section's tempo (Kun Faya Kun: 60 BPM against a published ~88

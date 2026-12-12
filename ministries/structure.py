@@ -4,7 +4,8 @@ import math
 import statistics
 from typing import Any
 
-from ministries.core import WINDOW_SECONDS
+from ministries.core import SAMPLE_RATE, WINDOW_SECONDS
+from ministries.rhythm import ONSET_MIN_GAP_SEC
 from ministries.picture import PICTURE_BINS, PICTURE_DB_FLOOR, PICTURE_HIGH_HZ, PICTURE_LOW_HZ
 
 def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
