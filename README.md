@@ -2,7 +2,7 @@
 
 A small, local audio-perception tool for AI agents: an ear and eye built from measurement. Give it an authorized audio file and it returns structured signal observations: duration, loudness, bass/mid/treble balance, onset cues, estimated tempo, energy sections and arc, a 64-bin spectral picture, melody pitch, harmonic/percussive separation, timbre texture, peakiness and peak position, an optional holding/hitting split, a self-check, and honest unknowns.
 
-Architecture (2026-12-12): government-style ministries. A small coordinator (`audio_perception.py`) plus one-job modules in `ministries/` (core contracts, bands, picture, peakiness, melody, rhythm, texture, structure, split). Only schema data crosses ministry borders, so each measurement can be tested, fixed, or extended without disturbing the others.
+Architecture (2026-12-12): government-style ministries. A small coordinator (`audio_perception.py`) plus one-job modules in `ministries/` (core contracts, bands, picture, peakiness, melody, rhythm, texture, structure, split, partials, lattice, listening). Only schema data crosses ministry borders, so each measurement can be tested, fixed, or extended without disturbing the others.
 
 This is deterministic DSP, not a transformer or a human-equivalent listener. It does not identify lyrics, people, genre, emotion, or meaning. It does not upload audio.
 
@@ -126,3 +126,18 @@ There is no duration cap: by default the whole file is analysed in time order, i
 History: see `CHANGELOG.md` (chronological). Can another AI rebuild audio from only TinyTunes JSON? See `docs/reconstruction-from-tinytunes-info.md` — yes, an approximation; measured bound included.
 
 Research prototypes (decoders, attempt engine, lattice, partials, gate): see `research/README.md`. Open shipping decisions: see `docs/shipping-decisions.md`.
+
+## Full setup (all session features in the tool)
+
+```bash
+tinytunes-audio-perception song.mp3 \
+  --split-prefix song --listen \
+  --partials-prefix song --lattice-prefix song
+```
+
+Writes holding/hitting split layers, the holding layer rendered
+with the owner listening setup (EQ preset, hiss clean, volume
+101%), tracked-partials reconstruction, and geometric lattice
+layers (lattice-1, lattice-2, residual). All pure Python.
+Research prototypes and chronological evidence reports are in
+`research/`.

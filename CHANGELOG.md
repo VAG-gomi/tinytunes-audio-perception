@@ -45,3 +45,4 @@
   they affect delivered listening audio, not file analysis.
 - Research tools added to repo (`research/tools/`, 83 scripts) and open shipping decisions recorded, owner direction.
 - Evidence reports added to repo (`research/reports/`), owner direction: codes and features from hearing Kun clearly are essential.
+- Full setup completed in tool: partials, lattice, and listening ministries added with CLI flags, owner direction.

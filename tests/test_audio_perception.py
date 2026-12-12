@@ -931,6 +931,29 @@ class AudioPerceptionTests(unittest.TestCase):
         )
         self.assertLess(err, 1e-6)
 
+    def test_full_setup_ministries(self):
+        # Full setup 2026-12-12: partials, lattice, listening
+        # ministries in the tool, pure Python.
+        from ministries.partials import partials_reconstruct
+        from ministries.lattice import lattice_layers
+        from ministries.listening import EQ_BANDS, VOLUME_DEFAULT
+
+        n = SAMPLE_RATE * 2
+        samples = [
+            0.5 * math.sin(2 * math.pi * 220 * i / SAMPLE_RATE)
+            + 0.25 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE)
+            for i in range(n)
+        ]
+        rec, stats = partials_reconstruct(samples)
+        self.assertEqual(len(rec), n)
+        self.assertGreater(stats["mean_partials"], 0)
+        layers, lstats = lattice_layers(samples)
+        self.assertEqual(len(layers), 3)
+        self.assertTrue(all(len(layer) == n for layer in layers))
+        self.assertAlmostEqual(sum(lstats["assigned_fraction"]), 1.0, places=2)
+        self.assertEqual(VOLUME_DEFAULT, 1.01)
+        self.assertEqual(len(EQ_BANDS), 10)
+
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
             fixture = self.make_fixture(directory)

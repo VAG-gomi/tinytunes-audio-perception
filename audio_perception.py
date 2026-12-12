@@ -40,6 +40,9 @@ from ministries.peakiness import (
     _peakiness_row,
 )
 from ministries.split import split_audio_file
+from ministries.partials import partials_audio_file
+from ministries.lattice import lattice_audio_file
+from ministries.listening import listening_render
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -344,6 +347,15 @@ def main() -> int:
     parser.add_argument("--split-prefix", default=None,
                         help="Also split holding/hitting layers (split ministry) "
                              "to PREFIX-holding.wav and PREFIX-hitting.wav")
+    parser.add_argument("--partials-prefix", default=None,
+                        help="Also rebuild tracked partials (partials ministry) "
+                             "to PREFIX-partials.wav")
+    parser.add_argument("--lattice-prefix", default=None,
+                        help="Also write geometric lattice layers (lattice ministry) "
+                             "to PREFIX-lattice-1/2/residual.wav")
+    parser.add_argument("--listen", action="store_true",
+                        help="With --split-prefix, also render the holding layer "
+                             "with the owner listening setup (EQ, hiss clean, vol 101%%)")
     args = parser.parse_args()
     if args.stdio:
         return _run_stdio()
@@ -353,6 +365,16 @@ def main() -> int:
     if args.split_prefix:
         result["split"] = split_audio_file(
             args.audio_path, args.split_prefix, args.max_seconds)
+        if args.listen:
+            result["listening"] = listening_render(
+                result["split"]["holding_wav"],
+                f"{args.split_prefix}-holding-listening.mp3")
+    if args.partials_prefix:
+        result["partials"] = partials_audio_file(
+            args.audio_path, args.partials_prefix, args.max_seconds)
+    if args.lattice_prefix:
+        result["lattice"] = lattice_audio_file(
+            args.audio_path, args.lattice_prefix, args.max_seconds)
     print(json.dumps(result, indent=2))
     return 0
 
