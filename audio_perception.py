@@ -36,6 +36,7 @@ from ministries.structure import _build_arc, _build_sections, _build_unknowns, _
 from ministries.peakiness import (
     PEAKINESS_SUBPOINTS,
     _peakiness_coefficients,
+    _peakiness_and_position_row,
     _peakiness_row,
 )
 
@@ -103,6 +104,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     picture_rows: list[list[float]] = []
     peakiness_coeffs = _peakiness_coefficients(picture_freqs)
     peakiness_rows: list[list[float]] = []
+    peak_position_rows: list[list[float]] = []
     # Melody observations: one YIN pitch and one autocorrelation pitch
     # per 50 ms frame, computed during the streaming pass from that
     # frame's own 0.1 s of audio (0.05 s hop, matching the prototype).
@@ -136,7 +138,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
             bands, sum_sq, sub_rms = band_filters.process_window(samples)
             picture_rows.append(_picture_row(samples, picture_coeffs))
-            peakiness_rows.append(_peakiness_row(samples, peakiness_coeffs))
+            _pk_row, _pos_row = _peakiness_and_position_row(samples, peakiness_coeffs)
+            peakiness_rows.append(_pk_row)
+            peak_position_rows.append(_pos_row)
             rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
             # Melody: pitch of each 50 ms frame, on a 0.1 s analysis
@@ -253,6 +257,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "window_sec": WINDOW_SECONDS,
         "method": "peak power / median power across 5 sub-frequencies inside each picture bin interval; near 1 flat noise, large harmonic peak; concentration, not phase",
         "windows": peakiness_rows,
+        "peak_position_windows": peak_position_rows,
         "median": round(statistics.median(flat_peakiness), 2) if flat_peakiness else None,
     }
 
