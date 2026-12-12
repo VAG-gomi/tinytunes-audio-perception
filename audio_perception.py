@@ -147,6 +147,58 @@ def _picture_row(samples: list[float], coeffs: list[float]) -> list[float]:
     return row
 
 
+# Peakiness: how concentrated the energy inside each picture bin is
+# (owner-approved channel, 2026-12-12). The picture stores a smoothed
+# density per bin; reconstruction evidence (paired Monte Carlo,
+# shield-accounted) showed the concentration structure inside the bin
+# is load-bearing information the picture throws away: sharpening a
+# decoder's spread by measured peakiness raised picture and melody
+# harvest together. Peakiness is peak power / mean power across
+# PEAKINESS_SUBPOINTS log-spaced sub-frequencies inside the bin
+# interval, as peak power over median power (peak/mean over few
+# subpoints caps at the subpoint count; peak/median does not):
+# near 1 for flat noise, large for a harmonic peak.
+# It stores concentration, not phase and not fine magnitudes.
+PEAKINESS_SUBPOINTS = 5
+
+
+def _peakiness_coefficients(frequencies: list[float]) -> list[list[float]]:
+    """Goertzel coefficients for sub-frequencies inside each bin."""
+    edges = [frequencies[0]]
+    for a, b in zip(frequencies, frequencies[1:]):
+        edges.append(math.sqrt(a * b))
+    edges.append(frequencies[-1])
+    groups: list[list[float]] = []
+    for i in range(len(frequencies)):
+        lo, hi = edges[i], edges[i + 1]
+        group = []
+        for j in range(PEAKINESS_SUBPOINTS):
+            frac = (j + 0.5) / PEAKINESS_SUBPOINTS
+            f = lo * (hi / lo) ** frac if hi > lo else lo
+            group.append(2.0 * math.cos(2.0 * math.pi * f / SAMPLE_RATE))
+        groups.append(group)
+    return groups
+
+
+def _peakiness_row(samples: list[float], groups: list[list[float]]) -> list[float]:
+    """One peakiness row: peak/median power inside each picture bin."""
+    row: list[float] = []
+    for group in groups:
+        powers: list[float] = []
+        for coeff in group:
+            s1 = 0.0
+            s2 = 0.0
+            for x in samples:
+                s = x + coeff * s1 - s2
+                s2 = s1
+                s1 = s
+            powers.append(max(s1 * s1 + s2 * s2 - coeff * s1 * s2, 0.0))
+        median = statistics.median(powers)
+        peak = max(powers)
+        row.append(round(peak / median, 2) if median > 0.0 else 1.0)
+    return row
+
+
 def _ffprobe_duration(path: Path) -> float | None:
     result = subprocess.run(
         [
@@ -1256,6 +1308,8 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     picture_freqs = _picture_frequencies()
     picture_coeffs = _picture_coefficients(picture_freqs)
     picture_rows: list[list[float]] = []
+    peakiness_coeffs = _peakiness_coefficients(picture_freqs)
+    peakiness_rows: list[list[float]] = []
     # Melody observations: one YIN pitch and one autocorrelation pitch
     # per 50 ms frame, computed during the streaming pass from that
     # frame's own 0.1 s of audio (0.05 s hop, matching the prototype).
@@ -1289,6 +1343,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
             bands, sum_sq, sub_rms = band_filters.process_window(samples)
             picture_rows.append(_picture_row(samples, picture_coeffs))
+            peakiness_rows.append(_peakiness_row(samples, peakiness_coeffs))
             rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
             # Melody: pitch of each 50 ms frame, on a 0.1 s analysis
@@ -1399,6 +1454,15 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     # window, with the file's medians. Texture, not naming.
     timbre = _timbre(picture_rows, picture_freqs)
 
+    # Peakiness: concentration inside each picture bin, per window.
+    flat_peakiness = [v for row in peakiness_rows for v in row]
+    peakiness = {
+        "window_sec": WINDOW_SECONDS,
+        "method": "peak power / median power across 5 sub-frequencies inside each picture bin interval; near 1 flat noise, large harmonic peak; concentration, not phase",
+        "windows": peakiness_rows,
+        "median": round(statistics.median(flat_peakiness), 2) if flat_peakiness else None,
+    }
+
     duration = decoded_seconds
     average_db = statistics.mean(energies) if energies else -120.0
     peak_db = max(energies) if energies else -120.0
@@ -1435,6 +1499,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         "melody": melody,
         "separation": separation,
         "timbre": timbre,
+        "peakiness": peakiness,
         "self_check": self_check,
         "unknowns": unknowns,
         "unknowns_timeline": unknowns_timeline,
@@ -1448,6 +1513,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "The melody is one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors and autocorrelation coverage (stdlib-only, decimated to 4 kHz). It follows the dominant pitch and can switch sources in polyphonic music; the per-frame source says whether a pitch is anchored (yin), filled (ac), or interpolated (interp). It is a melody, not a transcription: it names no notes, instruments, or words.",
             "The separation reports, per window, the fraction of the picture energy that is holding (harmonic: a sustained note, steady across windows) and, by subtraction, the fraction that is hitting (percussive: a burst across frequencies). The split is by behaviour, not by instrument, and it is measured from the coarse 0.25 s picture, so transients repeating at the window rate read partly holding, and percussion under a loud sustained sound registers by its energy share. It names no instruments.",
             "The timbre reports, per window, a spectral fingerprint from the picture: the centroid (brightness), the flatness (near 0 tonal, near 1 noise-like), and the rolloff (the frequency below which 85% of the picture energy sits), with the file's medians; silent windows are null. It is texture, not naming: it distinguishes holding from hitting but does not identify instruments, because inside the holding part the instruments are still blended.",
+            "The peakiness reports, per window and picture bin, how concentrated the energy inside the bin is (peak power over median power across 5 sub-frequencies): near 1 for flat noise, large for a harmonic peak. It is concentration structure the smoothed picture discards; it stores no phase and no fine magnitudes, and names nothing.",
             "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers.",
             "Unknowns are reported per file and per window (Stage 1): each names what the tool could not determine, with the measured evidence from that file's own numbers. Naming the content of an unknown needs a hearer and is Stage 2, not this tool.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",

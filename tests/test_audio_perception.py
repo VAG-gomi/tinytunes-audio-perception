@@ -695,6 +695,60 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertEqual(empty["centroid_hz"], [])
         self.assertIsNone(empty["median_flatness"])
 
+    def test_peakiness_measurement_in_tool(self):
+        # Peakiness build 2026-12-12 (owner ruling). Per window and
+        # picture bin, peak/mean power inside the bin interval.
+        # A held tone concentrates energy (high peakiness in its
+        # bins); white noise is flat (peakiness near 1). Paired
+        # Monte Carlo evidence: the channel carries picture and
+        # melody harvest together.
+        import random
+
+        def write_wav(path, samples):
+            frames = bytearray()
+            for value in samples:
+                frames.extend(
+                    int(max(-1.0, min(1.0, value)) * 32767).to_bytes(
+                        2, byteorder="little", signed=True
+                    )
+                )
+            with wave.open(str(path), "wb") as output:
+                output.setnchannels(1)
+                output.setsampwidth(2)
+                output.setframerate(SAMPLE_RATE)
+                output.writeframes(bytes(frames))
+
+        held = [
+            0.6 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE)
+            for i in range(SAMPLE_RATE * 4)
+        ]
+        random.seed(3)
+        noise = [random.uniform(-0.5, 0.5) for _ in range(SAMPLE_RATE * 4)]
+
+        with tempfile.TemporaryDirectory() as directory:
+            held_path = Path(directory) / "held.wav"
+            noise_path = Path(directory) / "noise.wav"
+            write_wav(held_path, held)
+            write_wav(noise_path, noise)
+            held_result = analyze_audio(str(held_path))
+            noise_result = analyze_audio(str(noise_path))
+
+        for result in (held_result, noise_result):
+            peakiness = result["peakiness"]
+            self.assertEqual(peakiness["window_sec"], 0.25)
+            self.assertEqual(len(peakiness["windows"]), len(result["timeline"]))
+            self.assertTrue(
+                all(len(row) == PICTURE_BINS for row in peakiness["windows"]))
+            self.assertTrue(
+                all(v >= 1.0 for row in peakiness["windows"] for v in row))
+            self.assertIsNotNone(peakiness["median"])
+            self.assertEqual(len(result["self_check"]["checks"]), 7)
+
+        # The held tone's peak bin concentrates far more than noise.
+        held_peak = max(v for row in held_result["peakiness"]["windows"] for v in row)
+        noise_peak = max(v for row in noise_result["peakiness"]["windows"] for v in row)
+        self.assertGreater(held_peak, 3.0 * noise_peak)
+
     def test_cli_140_bpm_onsets_pass_the_strict_exam_case(self):
         # Harder exam 2026-12-09: 140 BPM, 10 s, 24 bursts of an
         # 80 ms 1 kHz sine at 0.8 amplitude; the strict case expects
