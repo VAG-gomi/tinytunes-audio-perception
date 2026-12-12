@@ -1,0 +1,45 @@
+# TinyTunes changelog (chronological)
+
+## 2026-12-09 — measurement foundation
+- Single streaming decode; continuous Butterworth band balance.
+- Sections from sustained level changes; adjacent same-label merge.
+- Slice-stream onset detection; honest-unknown tempo.
+- Dynamic range redefined (peak minus 5th percentile of sounding windows).
+- Picture: 64 log-spaced bins (50–8000 Hz) per 0.25 s window.
+- Arc: one measured part per section with change from previous.
+- Self-check: seven invariants reported per run.
+
+## 2026-12-10 — unknowns and attacks
+- Stage 1 Unknowns: seven kinds per file plus per-window timeline.
+- D2: per-slice RMS stored (`slice_rms_db`) so decoders can shape attacks.
+- Reconstruction evidence (workspace): spread decoder accepted as
+  stated limit; picture/bands trade-off mechanised.
+
+## 2026-12-11 — settle the past
+- Melody tracker (YIN + autocorrelation, Viterbi) built in.
+- Separation measurement (holding/hitting balance from picture) built in.
+- Timbre measurement (centroid/flatness/rolloff) built in.
+- Blind-spot hunt fixes: tempo honesty guard, swell guard.
+- D8 verification-gate bars ruled bar by bar; owner's ear is final bar.
+- Phase prototypes: coherent phase picture 52.5% → 76.4%;
+  harmonic locking trades picture for tonality. Neither close by ear.
+- Attempt engine v1–v4: Monte Carlo paired channel evidence with
+  active-shield accounting (workspace).
+
+## 2026-12-12 — peakiness, government, split
+- Peakiness channel built in (owner ruling); peak position added
+  (owner ear: closer, 40%).
+- Government architecture: coordinator + one-job ministries
+  (core, bands, picture, peakiness, melody, rhythm, texture,
+  structure), identical-output verified per migration.
+- GitHub usability: README current, ministries packaged, v0.2.0.
+- Geometric (harmonic lattice) grouping separates voice by owner
+  ear; harmonica noise remains. Identity linking halves pitch jumps.
+- Present → past → future (owner framing): past HPSS split used as
+  development teacher; missing measurement named.
+- Split ministry built into the tool: past HPSS holding/hitting
+  method as a part of TinyTunes itself, pure Python, layers sum
+  to the original. External denoiser experiment rejected by owner
+  ear in favour of our own split.
+- Owner listening defaults recorded (equalizer preset, volume 101%);
+  they affect delivered listening audio, not file analysis.
