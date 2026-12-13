@@ -44,6 +44,7 @@ from ministries.partials import partials_audio_file
 from ministries.lattice import lattice_audio_file
 from ministries.listening import listening_render
 from ministries.naming import naming_audio_file
+from ministries.partials_data import decode_partials_file, partials_data_audio_file
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -354,6 +355,14 @@ def main() -> int:
     parser.add_argument("--lattice-prefix", default=None,
                         help="Also write geometric lattice layers (lattice ministry) "
                              "to PREFIX-lattice-1/2/residual.wav")
+    parser.add_argument("--partials-data-prefix", default=None,
+                        help="Also save partials information to "
+                             "PREFIX-partials.ttp (partials data ministry)")
+    parser.add_argument("--decode-partials", default=None,
+                        help="Rebuild audio from a saved .ttp file only; "
+                             "writes --decode-out WAV and prints JSON")
+    parser.add_argument("--decode-out", default="decoded-partials.wav",
+                        help="Output WAV for --decode-partials")
     parser.add_argument("--naming", action="store_true",
                         help="Also name what is sounding (naming ministry), "
                              "evidence-labelled, texture only")
@@ -363,6 +372,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.stdio:
         return _run_stdio()
+    if args.decode_partials:
+        print(json.dumps(decode_partials_file(
+            args.decode_partials, args.decode_out), indent=2))
+        return 0
     if not args.audio_path:
         parser.error("audio_path is required unless --stdio is used")
     result = analyze_audio(args.audio_path, args.max_seconds)
@@ -376,6 +389,9 @@ def main() -> int:
     if args.partials_prefix:
         result["partials"] = partials_audio_file(
             args.audio_path, args.partials_prefix, args.max_seconds)
+    if args.partials_data_prefix:
+        result["partials_data"] = partials_data_audio_file(
+            args.audio_path, args.partials_data_prefix, args.max_seconds)
     if args.naming:
         result["naming"] = naming_audio_file(
             args.audio_path, args.max_seconds)

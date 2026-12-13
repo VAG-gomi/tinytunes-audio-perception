@@ -997,6 +997,22 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertEqual(timeline["segments"][0]["start_sec"], 0.0)
         self.assertEqual(timeline["windows"][0]["name_label"],
                          "INFERRED")
+        # Saved partials data: roundtrip through .ttp file only.
+        from ministries.partials_data import (
+            decode_partials, encode_partials, load_partials,
+            save_partials)
+        left = [0.4 * math.sin(2 * math.pi * 220 * i / 44100)
+                for i in range(44100 * 2)]
+        right = [0.3 * math.sin(2 * math.pi * 330 * i / 44100)
+                 for i in range(44100 * 2)]
+        data = encode_partials(left, right)
+        ttp = Path(tempfile.mkdtemp()) / "tone-partials.ttp"
+        size = save_partials(data, ttp)
+        self.assertGreater(size, 0)
+        rec_l, rec_r = decode_partials(load_partials(ttp))
+        err = sum((a - b) ** 2 for a, b in zip(left, rec_l))
+        sig = sum(a * a for a in left)
+        self.assertGreater(10 * math.log10(sig / err), 10)
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)

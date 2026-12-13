@@ -80,3 +80,10 @@
   neighbours into segments, each evidence-labelled, so the
   song's story is provided, not one whole-file name.
   Version 0.8.0.
+- Saved partials data ministry (information-gap 2, owner
+  2026-12-13): `--partials-data-prefix` saves the partials
+  information itself to `.ttp` (JSON header + compressed
+  binary); `--decode-partials FILE.ttp` rebuilds audio from
+  the saved information only. Exact float values, large file
+  (~400-500 KB/s); quantization is a later step.
+  Version 0.9.0.
