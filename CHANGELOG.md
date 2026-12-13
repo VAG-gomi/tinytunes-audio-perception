@@ -91,3 +91,7 @@
   2026-12-13): `--stereo` provides balance, correlation,
   width, treble shares above 8/12 kHz, and full-band
   centroid per 5 s window. Version 0.10.0.
+- Harmonic fingerprint ministry (information-gap 4, owner
+  2026-12-13): `--fingerprint` provides pitch, harmonics
+  H1-H10, odd/even ratio, brightness, formant peak as
+  naming evidence. Version 0.11.0.

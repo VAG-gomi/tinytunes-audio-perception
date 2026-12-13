@@ -1023,6 +1023,12 @@ class AudioPerceptionTests(unittest.TestCase):
         wide = stereo_fields(left, right)
         self.assertLess(wide["windows"][0]["correlation"], 0.5)
         self.assertIn("above_8k_share", wide["windows"][0])
+        # Fingerprint ministry: pure-ish tone, H2/H1 near 0.5.
+        from ministries.fingerprint import fingerprint
+        fp = fingerprint(tone)
+        self.assertEqual(fp["pitch_hz"], 220)
+        self.assertAlmostEqual(fp["h2_h1"], 0.5, delta=0.15)
+        self.assertEqual(fp["evidence_label"], "OBSERVED")
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)
