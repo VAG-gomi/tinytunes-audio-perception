@@ -185,3 +185,4 @@
   named in JSON. Discards REPORT: bitrate, encoder bandwidth,
   AAC tool counts. Speed honest: ~1.7x realtime stereo decode.
   Version 0.20.0.
+- Rust+TypeScript hybrid step 1: std-only Rust core (contracts/bands/picture), TS wrapper, record/replay gate vs Python oracle, 12.3x measured on 60 s bands+picture (owner direction).

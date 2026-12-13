@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.20.0-green)
+![Version](https://img.shields.io/badge/version-0.21.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -333,3 +333,16 @@ original audio by design, receives only TinyTunes information,
 itself creates the full rebuilt audio, and writes a proof
 report naming what information was used and what was missing.
 Owner ear remains the final bar.
+
+## Rust+TypeScript hybrid (step 1)
+
+Python remains the reference oracle. `rust/tinytunes-core`
+(std-only Rust, no crates) ports core contracts, bands, and
+picture ministries; `ts/` is a TypeScript CLI wrapper calling
+the Rust binary, JSON contract unchanged, Node type stripping,
+no build step. Behaviour recorded from Python
+(`rust/record_cases.py`, `rust/cases/cases.jsonl`) and replayed
+against Rust (`rust/gate.py`, tolerance bands 1e-4, picture
+0.1 dB) following the rust-anything record/replay/gate method.
+Measured step 1: 60 s bands+picture Python 12.6 s, Rust 1.0 s.
+Later ministries port one unit at a time under the same gate.
