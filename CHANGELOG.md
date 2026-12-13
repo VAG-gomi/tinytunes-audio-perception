@@ -186,3 +186,4 @@
   AAC tool counts. Speed honest: ~1.7x realtime stereo decode.
   Version 0.20.0.
 - Rust+TypeScript hybrid step 1: std-only Rust core (contracts/bands/picture), TS wrapper, record/replay gate vs Python oracle, 12.3x measured on 60 s bands+picture (owner direction).
+- Rust+TypeScript hybrid step 2 (v0.22.0): melody + rhythm ported to Rust, gate 7/7 exact pitch/beats, 10.5x full speed; rust-anything doctor/analyze recorded in rust/README.md.

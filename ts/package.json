@@ -1,1 +1,1 @@
-{"bin":{"tinytunes-ts":"src/cli.ts"},"description":"TinyTunes TypeScript wrapper: calls Rust core binary, JSON contract unchanged","name":"tinytunes-ts","private":true,"scripts":{"start":"node src/cli.ts"},"type":"module","version":"0.21.0"}
+{"bin":{"tinytunes-ts":"src/cli.ts"},"description":"TinyTunes TypeScript wrapper: calls Rust core binary, JSON contract unchanged","name":"tinytunes-ts","private":true,"scripts":{"start":"node src/cli.ts"},"type":"module","version":"0.22.0"}

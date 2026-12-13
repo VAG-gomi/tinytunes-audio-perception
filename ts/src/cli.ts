@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// TinyTunes TypeScript wrapper (step 1 hybrid).
-// Calls the Rust core binary; JSON contract unchanged.
+// TinyTunes TypeScript wrapper (steps 1-2 hybrid).
+// Calls the Rust core binary; JSON contract expands only (step 2 adds melody+rhythm).
 // Runs with Node >=22 type stripping, no build step, no deps.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -11,9 +11,15 @@ interface Bands { bass: number; mid: number; treble: number }
 interface WindowResult {
   bands: Bands; rms_db: number; sub_rms: number[]; picture: number[];
 }
+interface Melody { frame_sec: number; pitch_hz: number[]; source: string[] }
+interface Rhythm {
+  beats_sec: number[]; tempo_bpm: number | null;
+  tempo_window: [number, number] | null;
+}
 interface CoreResult {
   schema_version: string; sample_rate: number; window_seconds: number;
   engine: string; frequencies_hz: number[]; windows: WindowResult[];
+  melody: Melody; rhythm: Rhythm;
 }
 
 const here: string = dirname(fileURLToPath(import.meta.url));
