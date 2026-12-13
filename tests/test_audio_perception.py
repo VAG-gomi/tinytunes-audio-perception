@@ -1013,6 +1013,16 @@ class AudioPerceptionTests(unittest.TestCase):
         err = sum((a - b) ** 2 for a, b in zip(left, rec_l))
         sig = sum(a * a for a in left)
         self.assertGreater(10 * math.log10(sig / err), 10)
+        # Stereo ministry: mono reads corr 1/width 0, wide reads low.
+        from ministries.stereo import stereo_fields
+        mono = stereo_fields(left, left)
+        self.assertAlmostEqual(
+            mono["windows"][0]["correlation"], 1.0, places=2)
+        self.assertAlmostEqual(
+            mono["windows"][0]["width_side_share"], 0.0, places=2)
+        wide = stereo_fields(left, right)
+        self.assertLess(wide["windows"][0]["correlation"], 0.5)
+        self.assertIn("above_8k_share", wide["windows"][0])
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)

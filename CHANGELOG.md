@@ -87,3 +87,7 @@
   the saved information only. Exact float values, large file
   (~400-500 KB/s); quantization is a later step.
   Version 0.9.0.
+- Stereo + full-band ministry (information-gap 3, owner
+  2026-12-13): `--stereo` provides balance, correlation,
+  width, treble shares above 8/12 kHz, and full-band
+  centroid per 5 s window. Version 0.10.0.

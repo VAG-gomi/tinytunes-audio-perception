@@ -45,6 +45,7 @@ from ministries.lattice import lattice_audio_file
 from ministries.listening import listening_render
 from ministries.naming import naming_audio_file
 from ministries.partials_data import decode_partials_file, partials_data_audio_file
+from ministries.stereo import stereo_audio_file
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -363,6 +364,10 @@ def main() -> int:
                              "writes --decode-out WAV and prints JSON")
     parser.add_argument("--decode-out", default="decoded-partials.wav",
                         help="Output WAV for --decode-partials")
+    parser.add_argument("--stereo", action="store_true",
+                        help="Also provide stereo + full-band fields "
+                             "(stereo ministry): balance, correlation, "
+                             "width, treble above 8/12 kHz per 5 s")
     parser.add_argument("--naming", action="store_true",
                         help="Also name what is sounding (naming ministry), "
                              "evidence-labelled, texture only")
@@ -392,6 +397,9 @@ def main() -> int:
     if args.partials_data_prefix:
         result["partials_data"] = partials_data_audio_file(
             args.audio_path, args.partials_data_prefix, args.max_seconds)
+    if args.stereo:
+        result["stereo"] = stereo_audio_file(
+            args.audio_path, args.max_seconds)
     if args.naming:
         result["naming"] = naming_audio_file(
             args.audio_path, args.max_seconds)
