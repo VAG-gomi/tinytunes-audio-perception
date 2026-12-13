@@ -75,3 +75,8 @@
   partials/residual/pitch/onset/band features, name INFERRED,
   evidence OBSERVED, identity UNKNOWN where evidence does not
   separate it. Texture names only. Version 0.7.0.
+- Naming timeline (information-gap 1, owner 2026-12-13):
+  `--naming` now also names every 5 s window and merges
+  neighbours into segments, each evidence-labelled, so the
+  song's story is provided, not one whole-file name.
+  Version 0.8.0.

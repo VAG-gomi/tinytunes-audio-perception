@@ -989,6 +989,14 @@ class AudioPerceptionTests(unittest.TestCase):
                 for i in range(44100 * 3)]
         named_tone = name_from_features(naming_features(tone))
         self.assertIn("pitched source", named_tone["name"])
+        # Naming timeline: windows + merged segments.
+        from ministries.naming import naming_timeline
+        timeline = naming_timeline(noise + tone, window_sec=3.0)
+        self.assertEqual(len(timeline["windows"]), 2)
+        self.assertIn("noise-like", timeline["windows"][0]["name"])
+        self.assertEqual(timeline["segments"][0]["start_sec"], 0.0)
+        self.assertEqual(timeline["windows"][0]["name_label"],
+                         "INFERRED")
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)

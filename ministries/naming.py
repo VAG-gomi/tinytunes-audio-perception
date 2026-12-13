@@ -185,6 +185,48 @@ def name_from_features(f: dict) -> dict:
     }
 
 
+def naming_timeline(samples: list[float],
+                    window_sec: float = 5.0) -> dict:
+    """Name each window; merge neighbours with the same name.
+
+    Information-gap 1 (owner, 2026-12-13): one whole-file name
+    hides the song's story. The timeline shows when what is
+    sounding changes, each window evidence-labelled.
+    """
+    width = int(window_sec * NAMING_SR)
+    windows = []
+    for start in range(0, len(samples), width):
+        segment = samples[start:start + width]
+        if len(segment) < NAMING_SR:
+            break
+        named = name_from_features(naming_features(segment))
+        windows.append({
+            "start_sec": round(start / NAMING_SR, 3),
+            "end_sec": round((start + len(segment)) / NAMING_SR, 3),
+            "name": named["name"],
+            "name_label": "INFERRED",
+            "evidence": named["evidence"],
+            "evidence_label": "OBSERVED",
+            "unknown": named["unknown"],
+            "unknown_label": "UNKNOWN",
+        })
+    segments = []
+    for win in windows:
+        if segments and segments[-1]["name"] == win["name"]:
+            segments[-1]["end_sec"] = win["end_sec"]
+            segments[-1]["windows"] += 1
+        else:
+            segments.append({
+                "start_sec": win["start_sec"],
+                "end_sec": win["end_sec"],
+                "name": win["name"],
+                "name_label": "INFERRED",
+                "windows": 1,
+            })
+    return {"window_sec": window_sec, "windows": windows,
+            "segments": segments}
+
+
 def naming_audio_file(audio_path: str,
                       max_seconds: float | None = None) -> dict:
     path = Path(audio_path).expanduser().resolve()
@@ -192,6 +234,7 @@ def naming_audio_file(audio_path: str,
         raise FileNotFoundError(f"Audio file does not exist: {path}")
     samples = _decode_mono(path, max_seconds)
     result = name_from_features(naming_features(samples))
+    result["timeline"] = naming_timeline(samples)
     result["method"] = ("naming ministry: transparent rules on partials/"
                         "residual/pitch/onset/band features; texture "
                         "names only, identity UNKNOWN where evidence "
