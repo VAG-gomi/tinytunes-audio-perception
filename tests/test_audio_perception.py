@@ -934,7 +934,7 @@ class AudioPerceptionTests(unittest.TestCase):
     def test_full_setup_ministries(self):
         # Full setup 2026-12-12: partials, lattice, listening
         # ministries in the tool, pure Python.
-        from ministries.partials import partials_reconstruct_stereo
+        from ministries.partials import partials_reconstruct_adaptive
         from ministries.lattice import lattice_layers
         from ministries.listening import VOLUME_DEFAULT, listening_filters
 
@@ -952,7 +952,10 @@ class AudioPerceptionTests(unittest.TestCase):
                 for i in range(sr)]
         right = [0.4 * math.sin(2 * math.pi * 330 * i / sr)
                  for i in range(sr)]
-        rec_l, rec_r, stats = partials_reconstruct_stereo(left, right)
+        rec_l, rec_r, stats = partials_reconstruct_adaptive(left, right)
+        # Adaptive frame: one choice bit per 1 s block.
+        self.assertEqual(stats["adaptive_blocks"], 1)
+        self.assertEqual(stats["short_blocks"] + stats["long_blocks"], 1)
         self.assertEqual(len(rec_l), sr)
         self.assertEqual(len(rec_r), sr)
         self.assertGreater(stats["mean_partials"], 0)

@@ -15,7 +15,14 @@ dense segment: passes):
     96 log-band RMS levels per frame and regenerated as
     shaped noise (seeded); the original fine residual
     spectrum and its phase are not used in the rebuild;
-  - clean render, no EQ (owner ruling, same day).
+  - clean render, no EQ (owner ruling, same day);
+  - adaptive frame (owner ear pass 2026-12-12 on fast rhythm,
+    white noise, and Kun): the encoder tries the long frame
+    (4096/hop 1024, sharp frequency) and the short frame
+    (1024/hop 256, sharp time) per 1 s block, stores one
+    choice bit per block, and keeps the lower-error rebuild.
+    Long frame alone smears transients (no delay measured;
+    smearing, not delay).
 
 Pure Python, stdlib only. Honest cost: stored information is
 large (~161.5 KB/s raw float32 estimate) and pure-Python
@@ -52,6 +59,11 @@ STEREO_FMIN = 40.0
 STEREO_FMAX = 18000.0
 RESIDUAL_BANDS = 96
 SEED = 7
+SHORT_FRAME = 1024
+SHORT_HOP = 256
+ADAPTIVE_BLOCK = STEREO_SR        # 1 s choice blocks
+ADAPTIVE_CONTEXT = STEREO_SR // 4
+ADAPTIVE_XFADE = 2205             # 50 ms raised-cosine crossfade
 
 
 def _peaks(samples, starts, window):
@@ -93,23 +105,23 @@ def _decode(path: Path, max_seconds: float | None) -> list[float]:
     return list(struct.unpack(f"<{count}f", proc.stdout[:count * 4]))
 
 
-def _band_ids() -> list[int]:
-    bins = STEREO_FRAME // 2 + 1
+def _band_ids(frame: int = STEREO_FRAME) -> list[int]:
+    bins = frame // 2 + 1
     edges = [30.0 * (20000.0 / 30.0) ** (i / RESIDUAL_BANDS)
              for i in range(RESIDUAL_BANDS + 1)]
     ids = []
     band = 0
     for b in range(bins):
-        freq = b * STEREO_SR / STEREO_FRAME
+        freq = b * STEREO_SR / frame
         while band < RESIDUAL_BANDS - 1 and freq >= edges[band + 1]:
             band += 1
         ids.append(band)
     return ids
 
 
-def _reconstruct_channel(samples, window, band_ids, rng):
+def _reconstruct_channel(samples, window, band_ids, rng,
+                         frame: int = STEREO_FRAME, hop: int = STEREO_HOP):
     """One channel: top-K partials + shaped-noise residual."""
-    frame, hop = STEREO_FRAME, STEREO_HOP
     bins = frame // 2 + 1
     lo_bin = int(STEREO_FMIN * frame / STEREO_SR)
     hi_bin = int(STEREO_FMAX * frame / STEREO_SR)
@@ -189,18 +201,22 @@ def _reconstruct_channel(samples, window, band_ids, rng):
     return result, stats
 
 
-def partials_reconstruct_stereo(left, right, seed: int = SEED):
+def partials_reconstruct_stereo(left, right, seed: int = SEED,
+                                frame: int = STEREO_FRAME,
+                                hop: int = STEREO_HOP):
     """Rebuild stereo samples from partials + residual.
 
     Returns (left, right, stats). Output RMS is matched to the
     input (decoder gain, stated in stats).
     """
-    window = [0.5 - 0.5 * math.cos(2 * math.pi * i / (STEREO_FRAME - 1))
-              for i in range(STEREO_FRAME)]
-    band_ids = _band_ids()
+    window = [0.5 - 0.5 * math.cos(2 * math.pi * i / (frame - 1))
+              for i in range(frame)]
+    band_ids = _band_ids(frame)
     rng = random.Random(seed)
-    out_left, stats_l = _reconstruct_channel(left, window, band_ids, rng)
-    out_right, stats_r = _reconstruct_channel(right, window, band_ids, rng)
+    out_left, stats_l = _reconstruct_channel(
+        left, window, band_ids, rng, frame, hop)
+    out_right, stats_r = _reconstruct_channel(
+        right, window, band_ids, rng, frame, hop)
     in_power = sum(v * v for v in left) + sum(v * v for v in right)
     out_power = sum(v * v for v in out_left) + sum(v * v for v in out_right)
     gain = math.sqrt(in_power / out_power) if out_power > 0 else 1.0
@@ -217,6 +233,77 @@ def partials_reconstruct_stereo(left, right, seed: int = SEED):
         "decoder_gain_db": round(20 * math.log10(gain), 2) if gain > 0 else None,
         "sample_rate": STEREO_SR,
         "channels": 2,
+        "frame": frame,
+    }
+    return out_left, out_right, stats
+
+
+def partials_reconstruct_adaptive(left, right, seed: int = SEED):
+    """Adaptive-frame rebuild: long vs short frame per 1 s block.
+
+    The encoder tries both frames and stores one choice bit per
+    block (the lower-error rebuild wins); block edges crossfade
+    over 50 ms. Returns (left, right, stats) with the choice
+    counts in stats.
+    """
+    n = len(left)
+    out_left = [0.0] * n
+    out_right = [0.0] * n
+    weight = [0.0] * n
+    choices = []
+    stats_list = []
+    for index, start in enumerate(range(0, n, ADAPTIVE_BLOCK)):
+        lo = max(0, start - ADAPTIVE_CONTEXT)
+        hi = min(n, start + ADAPTIVE_BLOCK + ADAPTIVE_CONTEXT)
+        keep = min(ADAPTIVE_BLOCK, n - start)
+        body_lo = start - lo
+        candidates = {}
+        for name, frame, hop in (("long", STEREO_FRAME, STEREO_HOP),
+                                 ("short", SHORT_FRAME, SHORT_HOP)):
+            rec_l, rec_r, st = partials_reconstruct_stereo(
+                left[lo:hi], right[lo:hi], seed=seed + index,
+                frame=frame, hop=hop)
+            err = sum((left[start + i] - rec_l[body_lo + i]) ** 2
+                      + (right[start + i] - rec_r[body_lo + i]) ** 2
+                      for i in range(keep))
+            candidates[name] = (err, rec_l, rec_r, st)
+        choice = min(candidates, key=lambda name: candidates[name][0])
+        choices.append(choice)
+        _, rec_l, rec_r, st = candidates[choice]
+        stats_list.append(st)
+        for i in range(keep):
+            w = 1.0
+            if start > 0 and i < ADAPTIVE_XFADE:
+                w *= 0.5 - 0.5 * math.cos(math.pi * i / ADAPTIVE_XFADE)
+            if start + ADAPTIVE_BLOCK < n and i >= keep - ADAPTIVE_XFADE:
+                j = i - (keep - ADAPTIVE_XFADE)
+                w *= 0.5 + 0.5 * math.cos(math.pi * j / ADAPTIVE_XFADE)
+            out_left[start + i] += rec_l[body_lo + i] * w
+            out_right[start + i] += rec_r[body_lo + i] * w
+            weight[start + i] += w
+    out_left = [out_left[i] / weight[i] if weight[i] > 1e-8 else 0.0
+                for i in range(n)]
+    out_right = [out_right[i] / weight[i] if weight[i] > 1e-8 else 0.0
+                 for i in range(n)]
+    in_power = sum(v * v for v in left) + sum(v * v for v in right)
+    out_power = sum(v * v for v in out_left) + sum(v * v for v in out_right)
+    gain = math.sqrt(in_power / out_power) if out_power > 0 else 1.0
+    if gain != 1.0:
+        out_left = [v * gain for v in out_left]
+        out_right = [v * gain for v in out_right]
+    stats = {
+        "mean_partials": round(
+            sum(s["mean_partials"] for s in stats_list) / len(stats_list), 1)
+        if stats_list else None,
+        "partial_energy_frac": round(
+            sum(s["partial_energy_frac"] for s in stats_list)
+            / len(stats_list), 4) if stats_list else None,
+        "decoder_gain_db": round(20 * math.log10(gain), 2) if gain > 0 else None,
+        "sample_rate": STEREO_SR,
+        "channels": 2,
+        "adaptive_blocks": len(choices),
+        "short_blocks": choices.count("short"),
+        "long_blocks": choices.count("long"),
     }
     return out_left, out_right, stats
 
@@ -272,7 +359,7 @@ def partials_audio_file(audio_path: str, out_prefix: str,
     for index, start in enumerate(range(0, len(left), block)):
         lo = max(0, start - context)
         hi = min(len(left), start + block + context)
-        rec_l, rec_r, st = partials_reconstruct_stereo(
+        rec_l, rec_r, st = partials_reconstruct_adaptive(
             left[lo:hi], right[lo:hi], seed=SEED + index)
         stats.append(st)
         keep_lo = start - lo
@@ -282,10 +369,12 @@ def partials_audio_file(audio_path: str, out_prefix: str,
     wav = Path(f"{out_prefix}-partials.wav")
     _write_stereo_float_wav(wav, out_left, out_right)
     return {
-        "method": "stereo partials + residual ministry: 44.1 kHz, "
-                  "top-128 peaks/channel/frame, 40-18000 Hz, residual "
-                  "stored as 96 log-band RMS levels and regenerated "
-                  "as shaped noise, pure Python, no EQ",
+        "method": "adaptive stereo partials + residual ministry: "
+                  "44.1 kHz, top-128 peaks/channel/frame, 40-18000 Hz, "
+                  "long/short frame chosen per 1 s block (1 stored "
+                  "choice bit/block), residual stored as 96 log-band "
+                  "RMS levels and regenerated as shaped noise, "
+                  "pure Python, no EQ",
         "partials_wav": str(wav),
         "duration_sec": round(len(left) / STEREO_SR, 3),
         "sample_rate": STEREO_SR,
@@ -294,4 +383,6 @@ def partials_audio_file(audio_path: str, out_prefix: str,
             sum(s["mean_partials"] for s in stats) / len(stats), 1) if stats else None,
         "partial_energy_frac": round(
             sum(s["partial_energy_frac"] for s in stats) / len(stats), 4) if stats else None,
+        "short_blocks": sum(s["short_blocks"] for s in stats),
+        "long_blocks": sum(s["long_blocks"] for s in stats),
     }

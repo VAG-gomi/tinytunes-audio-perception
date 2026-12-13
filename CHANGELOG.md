@@ -58,3 +58,10 @@
   noise, pure Python. Owner ear: Weight of Reason segment
   "100% resembles original", Kun dense segment passes.
   Version 0.5.0.
+- Adaptive frame in the partials ministry (owner ear pass
+  2026-12-12): long frame (4096) vs short frame (1024) chosen
+  per 1 s block by lower rebuild error, one stored choice bit
+  per block, 50 ms crossfades. Fixes transient smearing and
+  white-noise change (no delay was measured; smearing, not
+  delay). Fast rhythm, white noise, and Kun pass by owner ear.
+  Version 0.6.0.
