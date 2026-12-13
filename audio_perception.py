@@ -43,6 +43,7 @@ from ministries.split import split_audio_file
 from ministries.partials import partials_audio_file
 from ministries.lattice import lattice_audio_file
 from ministries.listening import listening_render
+from ministries.naming import naming_audio_file
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -353,6 +354,9 @@ def main() -> int:
     parser.add_argument("--lattice-prefix", default=None,
                         help="Also write geometric lattice layers (lattice ministry) "
                              "to PREFIX-lattice-1/2/residual.wav")
+    parser.add_argument("--naming", action="store_true",
+                        help="Also name what is sounding (naming ministry), "
+                             "evidence-labelled, texture only")
     parser.add_argument("--listen", action="store_true",
                         help="With --split-prefix, also render the holding layer "
                              "clean listening render (vol 101%%, no EQ)")
@@ -372,6 +376,9 @@ def main() -> int:
     if args.partials_prefix:
         result["partials"] = partials_audio_file(
             args.audio_path, args.partials_prefix, args.max_seconds)
+    if args.naming:
+        result["naming"] = naming_audio_file(
+            args.audio_path, args.max_seconds)
     if args.lattice_prefix:
         result["lattice"] = lattice_audio_file(
             args.audio_path, args.lattice_prefix, args.max_seconds)

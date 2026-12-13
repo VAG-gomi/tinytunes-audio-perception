@@ -70,3 +70,8 @@
   residual bands 96 -> 48 and short-frame top-128 -> top-64
   (both measured SNR-neutral on fast/white/Kun/Weight).
   Stored-size estimate now reported per run. Version 0.6.1.
+- Naming ministry built into the tool (owner order
+  2026-12-13): `--naming` names what is sounding from
+  partials/residual/pitch/onset/band features, name INFERRED,
+  evidence OBSERVED, identity UNKNOWN where evidence does not
+  separate it. Texture names only. Version 0.7.0.

@@ -2,7 +2,7 @@
 
 A small, local audio-perception tool for AI agents: an ear and eye built from measurement. Give it an authorized audio file and it returns structured signal observations: duration, loudness, bass/mid/treble balance, onset cues, estimated tempo, energy sections and arc, a 64-bin spectral picture, melody pitch, harmonic/percussive separation, timbre texture, peakiness and peak position, an optional holding/hitting split, a self-check, and honest unknowns.
 
-Architecture (2026-12-12): government-style ministries. A small coordinator (`audio_perception.py`) plus one-job modules in `ministries/` (core contracts, bands, picture, peakiness, melody, rhythm, texture, structure, split, partials, lattice, listening). Only schema data crosses ministry borders, so each measurement can be tested, fixed, or extended without disturbing the others.
+Architecture (2026-12-12): government-style ministries. A small coordinator (`audio_perception.py`) plus one-job modules in `ministries/` (core contracts, bands, picture, peakiness, melody, rhythm, texture, structure, split, partials, lattice, listening, naming). Only schema data crosses ministry borders, so each measurement can be tested, fixed, or extended without disturbing the others.
 
 This is deterministic DSP, not a transformer or a human-equivalent listener. It does not identify lyrics, people, genre, emotion, or meaning. It does not upload audio.
 

@@ -975,6 +975,20 @@ class AudioPerceptionTests(unittest.TestCase):
         # Owner ruling 2026-12-12 evening: default EQ removed;
         # the listening render must stay clean (volume + limiter
         # only, no equalizer/bass/hiss/lowpass colouring).
+        # Naming ministry: texture names, evidence-labelled.
+        from ministries.naming import name_from_features, naming_features
+        import random as _random
+        rng = _random.Random(3)
+        noise = [rng.gauss(0, 0.3) for _ in range(44100 * 3)]
+        named_noise = name_from_features(naming_features(noise))
+        self.assertIn("noise-like", named_noise["name"])
+        self.assertEqual(named_noise["name_label"], "INFERRED")
+        self.assertEqual(named_noise["unknown_label"], "UNKNOWN")
+        tone = [0.5 * math.sin(2 * math.pi * 220 * i / 44100)
+                + 0.25 * math.sin(2 * math.pi * 440 * i / 44100)
+                for i in range(44100 * 3)]
+        named_tone = name_from_features(naming_features(tone))
+        self.assertIn("pitched source", named_tone["name"])
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)
