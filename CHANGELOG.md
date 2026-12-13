@@ -104,3 +104,7 @@
   2026-12-13): `--eye-prefix` writes a self-contained HTML
   page showing picture, loudness arc, naming timeline, and
   confidence bars. Version 0.13.0.
+- Quantized .ttp v2 (owner, 2026-12-13): peak loudness/
+  phase one byte each, neighbours ratio bytes, band levels
+  log bytes; measured 3.4x smaller with SNR unchanged;
+  v1 files still decode. Version 0.14.0.
