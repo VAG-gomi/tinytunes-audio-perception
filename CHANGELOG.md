@@ -121,3 +121,19 @@
   shared decode contract; FFmpeg remains fallback for other
   formats, with an honest error when it is absent. Design:
   `docs/own-decoder-design.md`. Version 0.15.0.
+- Decoder step 2: FLAC (owner-confirmed task card,
+  2026-12-13): native FLAC as the second DECODE program in
+  the same instruction machine (`ministries/flac.py`) —
+  STREAMINFO probe, frame headers, constant/verbatim/fixed/
+  LPC subframes, Rice residual incl. escape partitions,
+  left/side + right/side + mid/side decorrelation, wasted
+  bits, CRC-8/16 verification (corruption reported, never
+  silent wrong samples). Sample-identical to FFmpeg at
+  native rate/channels (max diff 0.0; levels 0/5/8, mono/
+  stereo/4-channel, 16/24-bit, real-song segment 30 s stereo
+  decoded in 6.7 s, 4.5x realtime). Discards honestly empty;
+  prediction structure (max LPC order, decorrelation modes,
+  subframe kinds) reported in JSON. WAV and FLAC now need
+  FFmpeg zero times; other formats keep the FFmpeg fallback
+  with honest refusal when absent. Ogg-FLAC not owned.
+  Version 0.16.0.

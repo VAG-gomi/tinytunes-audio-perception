@@ -51,7 +51,8 @@ from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
 from ministries.eye import write_eye_page
 from ministries.decoder import (
-    DECODER_FFMPEG, is_owned_wav, iter_mono_windows, probe_report)
+    DECODER_FFMPEG, is_owned_flac, is_owned_wav,
+    iter_mono_windows, probe_report)
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -104,7 +105,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     if path.stat().st_size > 512 * 1024 * 1024:
         raise ValueError("Audio file exceeds the 512 MB safety limit")
     limit = max(1.0, float(max_seconds)) if max_seconds is not None else None
-    wav_info = is_owned_wav(path)
+    wav_info = is_owned_wav(path) or is_owned_flac(path)
     if wav_info is not None:
         decoder_report = probe_report(path)
         probed = decoder_report["duration_sec"]
@@ -112,7 +113,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         if shutil.which("ffmpeg") is None:
             raise ValueError(
                 "this format is not owned by TinyTunes yet and "
-                "FFmpeg is not installed: WAV works without "
+                "FFmpeg is not installed: WAV and FLAC work without "
                 "FFmpeg; other formats need FFmpeg on PATH")
         decoder_report = {"decoder": DECODER_FFMPEG, "discards": None,
                           "exactness": "ffmpeg decode; discards not "
@@ -147,7 +148,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     pitch_pending: list[float] | None = None
 
     # Time-based sequence: one streaming decode, one window after
-    # another. Owned WAV streams through the decoder ministry;
+    # another. Owned WAV/FLAC streams through the decoder ministry;
     # other formats stream through one ffmpeg process.
     def _windows():
         if wav_info is not None:

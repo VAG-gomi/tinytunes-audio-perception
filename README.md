@@ -89,8 +89,8 @@ ministries/
   lattice.py listening.py                layers + clean render
   naming.py stereo.py fingerprint.py     naming evidence
   confidence.py eye.py                   honesty + owner view
-  decoder.py                             owned WAV decode/probe/
-                                         resample/render/report
+  decoder.py + flac.py                   owned WAV/FLAC decode/
+                                         probe/resample/render/report
 tests/                     unittest suite (full run ~4 min)
 research/                  83 prototypes + 50 evidence reports
 docs/                      reconstruction bound, shipping decisions
@@ -98,12 +98,14 @@ examples/                  agent integration example
 ```
 
 Pure Python standard library — zero Python dependencies.
-WAV is decoded by TinyTunes itself (decoder ministry, step 1
-of `docs/own-decoder-design.md`): sample-identical to FFmpeg,
-with probe, resampling, clean render, and a discards report.
-FFmpeg/FFprobe remains the fallback helper for other formats
-(MP3/AAC/video) and MP3 render; without it, WAV still works
-and unowned formats refuse honestly.
+WAV and FLAC are decoded by TinyTunes itself (decoder
+ministry, steps 1-2 of `docs/own-decoder-design.md`):
+sample-identical to FFmpeg, CRC-verified for FLAC, with
+probe, resampling, clean render, a discards report (empty
+for lossless formats), and FLAC prediction structure in the
+JSON. FFmpeg/FFprobe remains the fallback helper for other
+formats (MP3/AAC/video, Ogg-FLAC) and MP3 render; without
+it, WAV/FLAC still work and unowned formats refuse honestly.
 
 ## Verification status (honest)
 
@@ -121,7 +123,7 @@ and unowned formats refuse honestly.
 ## Requirements
 
 - Python 3.10 or newer
-- FFmpeg and FFprobe on `PATH` (only for non-WAV formats)
+- FFmpeg and FFprobe on `PATH` (only for non-WAV/FLAC formats)
 
 ## Install
 

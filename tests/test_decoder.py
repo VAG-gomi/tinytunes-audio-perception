@@ -1,4 +1,4 @@
-"""Decoder ministry tests: owned WAV vs FFmpeg identity."""
+"""Decoder ministry tests: owned WAV/FLAC vs FFmpeg identity."""
 import math
 import os
 import shutil
@@ -138,6 +138,256 @@ class DecoderWavTest(unittest.TestCase):
         finally:
             os.environ["PATH"] = old_path
         self.assertIn("not owned", str(ctx.exception))
+
+# --------------------------------------------------------------- FLAC step 2
+
+from ministries.flac import _CRC8, _CRC16, _crc
+
+
+class _BitWriter:
+    def __init__(self):
+        self.bits = []
+
+    def write(self, value, count):
+        for i in range(count - 1, -1, -1):
+            self.bits.append((value >> i) & 1)
+
+    def write_signed(self, value, count):
+        self.write(value & ((1 << count) - 1), count)
+
+    def bytes(self):
+        bits = list(self.bits)
+        while len(bits) % 8:
+            bits.append(0)
+        out = bytearray()
+        for i in range(0, len(bits), 8):
+            byte = 0
+            for b in bits[i:i + 8]:
+                byte = (byte << 1) | b
+            out.append(byte)
+        return bytes(out)
+
+
+def _craft_flac(path, rate, channels, bps, total, frame_bytes_list):
+    """Minimal native FLAC: STREAMINFO + hand-built frames."""
+    packed = ((rate << 44) | ((channels - 1) << 41)
+              | ((bps - 1) << 36) | total)
+    streaminfo = (struct.pack(">HH", 16, 16) + b"\x00" * 6
+                  + packed.to_bytes(8, "big") + b"\x00" * 16)
+    assert len(streaminfo) == 34
+    data = (b"fLaC" + bytes([0x80, 0, 0, 34]) + streaminfo
+            + b"".join(frame_bytes_list))
+    Path(path).write_bytes(data)
+    return path
+
+
+def _craft_frame(blocksize, chan_code, bps_code, subframe_writer):
+    """One frame; subframe_writer(bitwriter) appends subframes."""
+    w = _BitWriter()
+    w.write(0b11111111111110, 14)
+    w.write(0, 1)          # reserved
+    w.write(0, 1)          # fixed blocksize stream
+    w.write(6, 4)          # blocksize: 8-bit follows
+    w.write(0, 4)          # sample rate from STREAMINFO
+    w.write(chan_code, 4)
+    w.write(bps_code, 3)
+    w.write(0, 1)          # reserved
+    w.write(0, 8)          # frame number (UTF-8 coded)
+    w.write(blocksize - 1, 8)
+    header = w.bytes()
+    assert len(header) == 6
+    frame = bytearray(header)
+    frame.append(_crc(header, _CRC8, 8))
+    body = _BitWriter()
+    subframe_writer(body)
+    frame += body.bytes()
+    frame += _crc(bytes(frame), _CRC16, 16).to_bytes(2, "big")
+    return bytes(frame)
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg needed as reference")
+class DecoderFlacTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _make_flac(self, name, source, channels=2, level=5,
+                   sample_fmt="s16", extra=()):
+        p = self.tmp / name
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+             source, "-ac", str(channels), "-c:a", "flac",
+             "-sample_fmt", sample_fmt,
+             "-compression_level", str(level), *extra, str(p)],
+            check=True)
+        return p
+
+    def _assert_identity(self, p):
+        ours = decoder.decode_flac_native(p)
+        ref = _ffmpeg_ref(p)
+        self.assertEqual(len(ours), len(ref), p.name)
+        worst = max(abs(a - b) for a, b in zip(ours, ref))
+        self.assertEqual(worst, 0.0, p.name)
+
+    def test_native_sample_identity_levels_channels_depths(self):
+        tone = "aevalsrc=0.5*sin(2*PI*440*t)+0.3*sin(2*PI*1234*t)" \
+               ":s=44100:d=2"
+        noise = "anoisesrc=d=1:c=pink:r=44100:a=0.3"
+        cases = [
+            ("lvl0.flac", tone, 2, 0, "s16", ()),
+            ("lvl8.flac", tone, 2, 8, "s16", ()),
+            ("noise.flac", noise, 2, 5, "s16", ()),
+            ("mono24.flac", "sine=frequency=220:sample_rate=48000"
+             ":duration=1.5", 1, 5, "s32",
+             ("-bits_per_raw_sample", "24")),
+            ("quad.flac", "sine=frequency=330:sample_rate=32000"
+             ":duration=1", 4, 5, "s16", ()),
+            ("rightloud.flac",
+             "aevalsrc=0.1*sin(2*PI*440*t)|0.9*sin(2*PI*440*t)"
+             ":s=44100:d=1:c=stereo", 2, 8, "s16", ()),
+        ]
+        for name, source, channels, level, fmt, extra in cases:
+            p = self._make_flac(name, source, channels, level,
+                                fmt, extra)
+            self._assert_identity(p)
+
+    def test_probe_and_report(self):
+        p = self._make_flac(
+            "probe.flac",
+            "sine=frequency=440:sample_rate=22050:duration=2",
+            channels=2)
+        report = decoder.probe_report(p)
+        self.assertEqual(report["decoder"], "tinytunes-flac")
+        self.assertEqual(report["sample_rate_hz"], 22050)
+        self.assertEqual(report["channels"], 2)
+        self.assertEqual(report["bits_per_sample"], 16)
+        self.assertAlmostEqual(report["duration_sec"], 2.0, places=3)
+        self.assertEqual(report["discards"], [])
+        _samples, full = decoder.decode_audio(p, 16000, 1)
+        self.assertEqual(full["decoder"], "tinytunes-flac")
+        self.assertIn("prediction", full)
+        self.assertGreater(full["prediction"]["frames_decoded"], 0)
+
+    def test_crc_corruption_reported_never_silent(self):
+        p = self._make_flac(
+            "ok.flac", "sine=frequency=440:sample_rate=44100"
+            ":duration=1", channels=1)
+        data = bytearray(p.read_bytes())
+        # Corrupt inside the last frame's data (CRC-16 catches).
+        bad = bytearray(data)
+        bad[-10] ^= 0xFF
+        bad_path = self.tmp / "corrupt.flac"
+        bad_path.write_bytes(bad)
+        with self.assertRaises(ValueError) as ctx:
+            decoder.decode_flac_native(bad_path)
+        self.assertIn("CRC", str(ctx.exception))
+        # Corrupt a frame header byte after STREAMINFO (CRC-8).
+        info = decoder.probe_flac(p)
+        bad2 = bytearray(data)
+        bad2[info.frames_offset + 4] ^= 0x01
+        bad2_path = self.tmp / "corrupt-header.flac"
+        bad2_path.write_bytes(bad2)
+        with self.assertRaises(ValueError):
+            decoder.decode_flac_native(bad2_path)
+
+    def test_crafted_mid_side_verbatim_and_wasted_bits(self):
+        left = [1000, -2000, 3000, -4000] * 4
+        right = [500, 1500, -2500, 3500] * 4
+        mid = [(l + r) >> 1 for l, r in zip(left, right)]
+        side = [l - r for l, r in zip(left, right)]
+
+        def subframes(w):
+            w.write(0, 1); w.write(0b000001, 6); w.write(0, 1)
+            for v in mid:
+                w.write_signed(v, 16)
+            w.write(0, 1); w.write(0b000001, 6); w.write(0, 1)
+            for v in side:
+                w.write_signed(v, 17)  # side channel: bps+1
+
+        frame = _craft_frame(16, 10, 4, subframes)  # mid/side, 16-bit
+        p = _craft_flac(self.tmp / "midside.flac", 44100, 2, 16,
+                        16, [frame])
+        ours = decoder.decode_flac_native(p)
+        expected = []
+        for l, r in zip(left, right):
+            expected += [l / 32768.0, r / 32768.0]
+        self.assertEqual(ours, expected)
+        _s, report = decoder.decode_audio(p, 44100, 2)
+        self.assertEqual(report["prediction"]["decorrelation_modes"],
+                         ["mid/side"])
+        self.assertIn("verbatim",
+                      report["prediction"]["subframe_kinds"])
+
+        # Wasted bits: verbatim 12 effective bits, shifted back.
+        values = [0x120, -0x340, 0x560, -0x780] * 4
+
+        def wasted_sub(w):
+            w.write(0, 1); w.write(0b000001, 6)
+            w.write(1, 1)            # wasted-bits flag
+            w.write(0b0001, 4)       # unary: 3 zeros + one = 4 wasted
+            for v in values:
+                w.write_signed(v >> 4, 12)
+
+        frame = _craft_frame(16, 0, 4, wasted_sub)
+        p = _craft_flac(self.tmp / "wasted.flac", 44100, 1, 16,
+                        16, [frame])
+        self.assertEqual(decoder.decode_flac_native(p),
+                         [v / 32768.0 for v in values])
+
+    def test_crafted_escape_partition_and_8bit(self):
+        values = [3, -5, 7, -9, 11, -13, 15, -15] * 2
+
+        def escape_sub(w):
+            w.write(0, 1); w.write(0b001000, 6); w.write(0, 1)
+            w.write(0, 2)            # residual method: Rice 4-bit
+            w.write(0, 4)            # partition order 0
+            w.write(0xF, 4)          # escape parameter
+            w.write(5, 5)            # raw bits per sample
+            for v in values:
+                w.write_signed(v, 5)
+
+        frame = _craft_frame(16, 0, 4, escape_sub)
+        p = _craft_flac(self.tmp / "escape.flac", 44100, 1, 16,
+                        16, [frame])
+        self.assertEqual(decoder.decode_flac_native(p),
+                         [v / 32768.0 for v in values])
+        _s, report = decoder.decode_audio(p, 44100, 1)
+        self.assertEqual(report["prediction"]["escape_partitions"], 1)
+
+        # 8-bit verbatim.
+        values8 = [10, -20, 30, -40] * 4
+
+        def verb8(w):
+            w.write(0, 1); w.write(0b000001, 6); w.write(0, 1)
+            for v in values8:
+                w.write_signed(v, 8)
+
+        frame = _craft_frame(16, 0, 1, verb8)  # bps code 1 = 8-bit
+        p = _craft_flac(self.tmp / "eight.flac", 22050, 1, 8,
+                        16, [frame])
+        self.assertEqual(decoder.decode_flac_native(p),
+                         [v / 128.0 for v in values8])
+
+    def test_flac_analysis_without_ffmpeg_identical(self):
+        from audio_perception import analyze_audio
+        from ministries.naming import naming_audio_file
+        p = self._make_flac(
+            "song.flac",
+            "aevalsrc=0.4*sin(2*PI*220*t)+0.2*sin(2*PI*660*t)"
+            ":s=44100:d=3", channels=2, level=8)
+        with_ffmpeg = analyze_audio(str(p))
+        old_path = os.environ.get("PATH", "")
+        os.environ["PATH"] = str(self.tmp)  # no ffmpeg here
+        try:
+            without = analyze_audio(str(p))
+            named = naming_audio_file(str(p))
+        finally:
+            os.environ["PATH"] = old_path
+        self.assertEqual(without["source"]["decoder"],
+                         "tinytunes-flac")
+        self.assertEqual(without["source"]["discards"], [])
+        for key in ("summary", "timeline", "sections", "melody"):
+            self.assertEqual(with_ffmpeg[key], without[key], key)
+        self.assertIn("name", named)
 
 
 if __name__ == "__main__":

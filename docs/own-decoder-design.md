@@ -1,6 +1,9 @@
 # TinyTunes' own 1% — decoder design
 
-Status: DESIGN ONLY (2026-12-13). Nothing here is built.
+Status: steps 1-2 BUILT (WAV v0.15.0, FLAC v0.16.0,
+2026-12-13, owner-confirmed task cards). MP3 judgement
+(step 4) and REPORT integration into unknowns/confidence
+(step 5) remain unbuilt.
 Produced by owner direction: think first, in podcast
 two-voice form (builder + doubter), with the Modder v4
 three-ways check (meta-cognition, paradoxical-cognitive,
@@ -146,5 +149,6 @@ handover. Modder v4 governs every build step.
 - Sample-identity is achievable for lossless formats;
   lossy decoding can only be bounded-error, because
   decoders legitimately differ in rounding.
-- Nothing here is built. This document is the thinking,
-  preserved so the building, when ordered, starts from it.
+- Steps 1-2 are built and verified sample-identical;
+  the rest remains thinking, preserved so building, when
+  ordered, starts from it.

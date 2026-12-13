@@ -1,16 +1,19 @@
-"""Decoder ministry: TinyTunes' own 1% of FFmpeg, step 1 (WAV).
+"""Decoder ministry: TinyTunes' own 1% of FFmpeg (WAV + FLAC).
 
 Design: docs/own-decoder-design.md. An instruction machine in
 QGRIM's logic (moved, not copied): OPEN / PROBE / DECODE /
 RESAMPLE / REPORT, exact state, phase never discarded
 silently, each instruction verifiable against FFmpeg.
 
-Owned today: WAV (PCM 8/16/24/32-bit, float32/64, mono /
-stereo / multi-channel) decoded sample-identical to FFmpeg
-at native rate/channels, header probe, anti-aliased
-windowed-sinc resampling, clean WAV listening render
-(volume 101% + limiter), and a discards report (honestly
-empty for WAV: nothing was thrown away). Other formats fall
+Owned today: WAV (PCM 8/16/24/32-bit, float32/64) and FLAC
+(step 2, ministries/flac.py: prediction/Rice/decorrelation,
+CRC-verified), mono / stereo / multi-channel, decoded
+sample-identical to FFmpeg at native rate/channels, header
+probe, anti-aliased windowed-sinc resampling, clean WAV
+listening render (volume 101% + limiter), and a discards
+report (honestly empty for WAV/FLAC: nothing was thrown
+away; FLAC also reports its prediction structure). Other
+formats fall
 back to FFmpeg behind the same contract; if FFmpeg is absent
 and the format is unowned, the error says so honestly. The
 JSON records which decoder produced the samples.
@@ -24,8 +27,21 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from ministries.flac import (
+    FlacError, FlacInfo, decode_flac_channels, ints_to_floats,
+    is_owned_flac, iter_flac_frames, parse_flac_header, probe_flac)
+from ministries.flac import FlacStats as _FlacStats
+
 DECODER_WAV = "tinytunes-wav"
+DECODER_FLAC = "tinytunes-flac"
 DECODER_FFMPEG = "ffmpeg"
+
+__all__ = ["DECODER_WAV", "DECODER_FLAC", "DECODER_FFMPEG",
+           "FlacError", "FlacInfo", "probe_flac", "is_owned_flac",
+           "decode_flac_native", "decode_audio", "probe_report",
+           "is_owned_wav", "probe_wav", "decode_wav_native",
+           "iter_mono_windows", "render_listening_wav",
+           "resample_channel", "StreamingResampler", "write_wav"]
 
 
 class UnsupportedWavError(ValueError):
@@ -126,8 +142,44 @@ def is_owned_wav(path: Path) -> WavInfo | None:
         return None
 
 
+def flac_probe_report(path: Path, stats=None) -> dict:
+    """PROBE + REPORT for owned FLAC; discards honestly empty,
+    prediction structure reported when decode stats exist."""
+    info = probe_flac(path)
+    report = {
+        "decoder": DECODER_FLAC,
+        "format": info.format_name,
+        "sample_rate_hz": info.sample_rate,
+        "channels": info.channels,
+        "bits_per_sample": info.bits_per_sample,
+        # STREAMINFO total may be 0 = unknown; say so, not 0.0.
+        "duration_sec": (round(info.duration_sec, 6)
+                         if info.total_samples else None),
+        "discards": [],
+        "exactness": "exact: FLAC is lossless; decoded samples "
+                     "are the stored samples, CRC-verified",
+    }
+    if stats is not None:
+        report["prediction"] = stats.report()
+    return report
+
+
+def decode_flac_native(path: Path, info: FlacInfo | None = None,
+                       max_seconds: float | None = None
+                       ) -> list[float]:
+    """DECODE FLAC at native rate/channels, interleaved floats."""
+    chan, info, _stats = decode_flac_channels(path, info, max_seconds)
+    floats = ints_to_floats(chan, info.bits_per_sample)
+    samples = [0.0] * (len(floats[0]) * info.channels)
+    for c in range(info.channels):
+        samples[c::info.channels] = floats[c]
+    return samples
+
+
 def probe_report(path: Path) -> dict:
-    """PROBE + REPORT for an owned WAV; discards honestly empty."""
+    """PROBE + REPORT for an owned WAV or FLAC file."""
+    if is_owned_flac(path) is not None:
+        return flac_probe_report(path)
     info = probe_wav(path)
     return {
         "decoder": DECODER_WAV,
@@ -355,7 +407,7 @@ def _ffmpeg_decode(path: Path, rate: int, channels: int,
     if shutil.which("ffmpeg") is None:
         raise ValueError(
             "this format is not owned by TinyTunes yet and FFmpeg "
-            "is not installed: WAV works without FFmpeg; other "
+            "is not installed: WAV and FLAC work without FFmpeg; other "
             "formats need FFmpeg on PATH")
     command = ["ffmpeg", "-v", "error", "-i", str(path)]
     if max_seconds is not None:
@@ -378,14 +430,22 @@ def decode_audio(path: Path, rate: int, channels: int,
     plus the REPORT record naming the decoder. Owned WAV first,
     FFmpeg fallback behind the same contract."""
     info = is_owned_wav(path)
-    if info is None:
+    flac_info = None if info is not None else is_owned_flac(path)
+    if info is None and flac_info is None:
         samples = _ffmpeg_decode(path, rate, channels, max_seconds)
         return samples, {"decoder": DECODER_FFMPEG, "discards": None,
                          "exactness": "ffmpeg decode; discards not "
                                       "reported by ffmpeg"}
-    native = decode_wav_native(path, info, max_seconds)
-    chan = _convert_channels(_deinterleave(native, info.channels),
-                              channels)
+    if flac_info is not None:
+        int_chan, flac_info, stats = decode_flac_channels(
+            path, flac_info, max_seconds)
+        info = flac_info
+        chan = _convert_channels(
+            ints_to_floats(int_chan, info.bits_per_sample), channels)
+    else:
+        native = decode_wav_native(path, info, max_seconds)
+        chan = _convert_channels(_deinterleave(native, info.channels),
+                                  channels)
     if info.sample_rate != rate:
         chan = [resample_channel(c, info.sample_rate, rate)
                 for c in chan]
@@ -395,7 +455,8 @@ def decode_audio(path: Path, rate: int, channels: int,
         samples = [0.0] * (len(chan[0]) * channels)
         for c in range(channels):
             samples[c::channels] = chan[c]
-    report = probe_report(path)
+    report = (flac_probe_report(path, stats)
+              if flac_info is not None else probe_report(path))
     if info.channels > 2 and channels <= 2:
         report["discards"] = [{
             "kind": "channel-conversion",
@@ -410,7 +471,12 @@ def iter_mono_windows(path: Path, rate: int, window: int,
                       max_seconds: float | None = None):
     """Yield (samples, report) windows for the coordinator:
     streaming owned-WAV decode, never holding the file whole.
-    Caller must have checked is_owned_wav(path)."""
+    Caller must have checked the file is owned (WAV or FLAC)."""
+    flac_info = is_owned_flac(path)
+    if flac_info is not None:
+        yield from _iter_flac_mono_windows(
+            path, flac_info, rate, window, max_seconds)
+        return
     info = probe_wav(path)
     report = probe_report(path)
     frame_bytes = info.channels * (info.bits_per_sample // 8)
@@ -437,6 +503,41 @@ def iter_mono_windows(path: Path, rate: int, window: int,
             while len(pending) >= window:
                 yield pending[:window], report
                 pending = pending[window:]
+    pending.extend(resampler.finish())
+    while len(pending) >= window:
+        yield pending[:window], report
+        pending = pending[window:]
+    if pending:
+        yield pending, report
+
+
+def _iter_flac_mono_windows(path: Path, info: FlacInfo, rate: int,
+                            window: int,
+                            max_seconds: float | None = None):
+    """Streaming owned-FLAC windows: decode frame by frame,
+    never holding the file's samples whole (the compressed
+    bytes are read once; frames are yielded as decoded)."""
+    report = flac_probe_report(path)
+    data = Path(path).read_bytes()
+    limit = (int(max_seconds * info.sample_rate)
+             if max_seconds is not None else None)
+    resampler = StreamingResampler(info.sample_rate, rate)
+    pending: list[float] = []
+    produced = 0
+    scale = 1.0 / (1 << (info.bits_per_sample - 1))
+    for frame_chan, _header in iter_flac_frames(
+            data, info, _FlacStats(), limit):
+        floats = [[v * scale for v in c] for c in frame_chan]
+        mono = _convert_channels(floats, 1)[0]
+        if limit is not None:
+            mono = mono[:max(0, limit - produced)]
+        produced += len(mono)
+        pending.extend(resampler.push(mono))
+        while len(pending) >= window:
+            yield pending[:window], report
+            pending = pending[window:]
+        if limit is not None and produced >= limit:
+            break
     pending.extend(resampler.finish())
     while len(pending) >= window:
         yield pending[:window], report
@@ -473,11 +574,16 @@ def render_listening_wav(input_path: str, output_wav: str,
     (aresample=44100, volume, alimiter limit=0.95; no EQ)."""
     path = Path(input_path).expanduser().resolve()
     info = is_owned_wav(path)
-    if info is None:
-        raise ValueError("owned render needs a WAV input; "
+    flac_info = None if info is not None else is_owned_flac(path)
+    if info is None and flac_info is None:
+        raise ValueError("owned render needs a WAV or FLAC input; "
                          "other formats use the FFmpeg render")
-    native = decode_wav_native(path, info)
-    chan = _deinterleave(native, info.channels)
+    if flac_info is not None:
+        int_chan, info, _stats = decode_flac_channels(path, flac_info)
+        chan = ints_to_floats(int_chan, info.bits_per_sample)
+    else:
+        native = decode_wav_native(path, info)
+        chan = _deinterleave(native, info.channels)
     if info.sample_rate != 44100:
         chan = [resample_channel(c, info.sample_rate, 44100)
                 for c in chan]
@@ -517,5 +623,5 @@ def render_listening_wav(input_path: str, output_wav: str,
                   "no lowpass",
         "listening_wav": str(Path(output_wav)),
         "volume": volume,
-        "decoder": DECODER_WAV,
+        "decoder": DECODER_FLAC if flac_info is not None else DECODER_WAV,
     }
