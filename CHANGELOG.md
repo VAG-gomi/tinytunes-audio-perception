@@ -155,3 +155,17 @@
   block types, encoder delay. Speed honest: ~3.6x realtime
   stereo decode, ~2.1x end-to-end. WAV/FLAC/owned-MP3 now
   need FFmpeg zero times. Version 0.17.0.
+- REPORT integration, design step 5 (owner-confirmed task
+  card, 2026-12-13): decoder discards now bound the honesty
+  fields (`ministries/discards.py`). Unknowns gain encoder-
+  bandwidth / joint-stereo / low-bitrate entries with measured
+  evidence; WAV/FLAC state lossless honestly; FFmpeg-fallback
+  files state discards unknown. Confidence: bands/picture
+  reduced when encoder bandwidth p95 cuts into the measured
+  50-8000 Hz range or bitrate is low, new stereo_space field
+  reduced by mid/side + intensity shares — every reduction
+  states its discard evidence in the basis; weights documented,
+  still uncalibrated evidence-strength. Naming evidence carries
+  an encoder-shaped bound (name unchanged); eye page shows a
+  discards summary line. No measurement changes; additive JSON.
+  Version 0.18.0.

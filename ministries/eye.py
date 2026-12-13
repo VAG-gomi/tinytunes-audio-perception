@@ -9,8 +9,11 @@ no external assets.
 """
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
+
+from ministries.discards import discards_summary_line
 
 _TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,6 +33,7 @@ text-align:center;padding:2px;color:#000}
 small{color:#aaa}</style></head><body>
 <h1>TinyTunes eye — __TITLE__</h1>
 <small>What TinyTunes provides Muse, made visible for the owner.</small>
+<div id="discards"><small>__DISCARDS__</small></div>
 <h2>Picture (64 frequency bins over time, low at bottom)</h2>
 <canvas id="pic" width="900" height="320"></canvas>
 <h2>Loudness arc</h2><canvas id="arc" width="900" height="140"></canvas>
@@ -91,6 +95,8 @@ def render_eye_html(result: dict) -> str:
     }
     title = result["source"].get("file_name", "audio")
     return (_TEMPLATE.replace("__TITLE__", title)
+            .replace("__DISCARDS__", html.escape(
+                discards_summary_line(result["source"])))
             .replace("__DATA__", json.dumps(data)))
 
 

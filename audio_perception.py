@@ -330,7 +330,12 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     peak_db = max(energies) if energies else -120.0
     self_check = _self_check(frames, duration, beat_times, sections, arc, picture_freqs, picture_rows)
     tempo_window_sec = [round(tempo_window[0], 2), round(tempo_window[1], 2)] if tempo_window else None
-    unknowns, unknowns_timeline = _build_unknowns(frames, duration, beat_times, tempo, tempo_window_sec, sections, picture_freqs, picture_rows)
+    unknowns, unknowns_timeline = _build_unknowns(
+        frames, duration, beat_times, tempo, tempo_window_sec,
+        sections, picture_freqs, picture_rows,
+        source={"decoder": decoder_report["decoder"],
+                "discards": decoder_report["discards"],
+                "decoder_report": decoder_report})
     result = {
         "schema_version": "tinytunes.audio-perception/v1",
         "source": {

@@ -7,6 +7,7 @@ from typing import Any
 from ministries.core import SAMPLE_RATE, WINDOW_SECONDS
 from ministries.rhythm import ONSET_MIN_GAP_SEC
 from ministries.picture import PICTURE_BINS, PICTURE_DB_FLOOR, PICTURE_HIGH_HZ, PICTURE_LOW_HZ
+from ministries.discards import discard_unknowns
 
 def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
     """Split window loudness into sections of sustained level.
@@ -205,6 +206,7 @@ def _build_unknowns(
     sections: list[dict[str, Any]],
     picture_freqs: list[float],
     picture_rows: list[list[float]],
+    source: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Stage 1 Unknowns: what this run could not determine, per file and per window.
 
@@ -319,6 +321,12 @@ def _build_unknowns(
             f"{SAMPLE_RATE // 2} Hz is lost before measuring"
         ),
     })
+
+    # 8. Encoder discards (REPORT integration, design step 5):
+    #    what the format threw away bounds this hearing; lossless
+    #    says so, FFmpeg fallback says discards are unknown.
+    if source is not None:
+        unknowns.extend(discard_unknowns(source))
 
     # Per-window timeline: only windows carrying an unknown, with the
     # kinds that vary by window. The floor threshold matches the

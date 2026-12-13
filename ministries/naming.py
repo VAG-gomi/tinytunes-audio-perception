@@ -18,6 +18,7 @@ import statistics
 from pathlib import Path
 
 from ministries.decoder import decode_audio
+from ministries.discards import encoder_shaped_note
 from ministries.split import _fft
 
 NAMING_SR = 44100
@@ -31,6 +32,12 @@ def _decode_mono(path: Path, max_seconds: float | None) -> list[float]:
     first, FFmpeg fallback)."""
     samples, _report = decode_audio(path, NAMING_SR, 1, max_seconds)
     return samples
+
+
+def _decode_mono_report(path: Path,
+                        max_seconds: float | None):
+    samples, report = decode_audio(path, NAMING_SR, 1, max_seconds)
+    return samples, report
 
 
 def naming_features(samples: list[float]) -> dict:
@@ -225,8 +232,17 @@ def naming_audio_file(audio_path: str,
     path = Path(audio_path).expanduser().resolve()
     if not path.is_file():
         raise FileNotFoundError(f"Audio file does not exist: {path}")
-    samples = _decode_mono(path, max_seconds)
+    samples, report = _decode_mono_report(path, max_seconds)
     result = name_from_features(naming_features(samples))
+    # REPORT integration: name unchanged; evidence carries the
+    # encoder-shaped bound when discards say it applies.
+    note = encoder_shaped_note(
+        {"decoder": report.get("decoder"),
+         "discards": report.get("discards"),
+         "decoder_report": report})
+    if note:
+        result["evidence"] = result["evidence"] + "; " + note
+        result["encoder_bound"] = note
     result["timeline"] = naming_timeline(samples)
     result["method"] = ("naming ministry: transparent rules on partials/"
                         "residual/pitch/onset/band features; texture "

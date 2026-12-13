@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.17.0-green)
+![Version](https://img.shields.io/badge/version-0.18.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -88,7 +88,7 @@ ministries/
   partials.py partials_data.py           rebuild + saved .ttp
   lattice.py listening.py                layers + clean render
   naming.py stereo.py fingerprint.py     naming evidence
-  confidence.py eye.py                   honesty + owner view
+  confidence.py eye.py discards.py       honesty + owner view
   decoder.py + flac.py + mp3.py          owned WAV/FLAC/MP3 decode/
                                          probe/resample/render/report
 tests/                     unittest suite (full run ~4 min)
@@ -117,6 +117,14 @@ Speed, honestly: owned MP3 decode is ~3.6x realtime for
 stereo 44.1 kHz in pure Python, so end-to-end MP3 analysis
 is ~2.1x realtime — slower than FFmpeg decode, in exchange
 for the discards information FFmpeg does not report.
+REPORT integration (design step 5): discards now bound the
+honesty fields — unknowns name encoder bandwidth / joint-
+stereo / low-bitrate bounds (lossless stated, FFmpeg-fallback
+discards unknown), confidence in bands/picture/stereo_space
+is reduced with the discard evidence in its basis (documented
+weights, still uncalibrated evidence-strength), naming
+evidence carries an encoder-shaped bound, and the eye page
+shows a discards summary line.
 FFmpeg/FFprobe remains the fallback helper for other
 formats (AAC/video, Ogg-FLAC) and MP3 encoding/render;
 without it, WAV/FLAC/owned-MP3 still work and unowned

@@ -348,7 +348,9 @@ class AudioPerceptionTests(unittest.TestCase):
             path = self.make_fixture(directory)
             result = analyze_audio(str(path))
         topics = [u["topic"] for u in result["unknowns"]]
-        self.assertEqual(topics, ["tempo", "content", "fast_beats", "picture_range", "sections", "stereo_space"])
+        # REPORT integration adds the lossless encoder_discards
+        # statement for the WAV fixture (additive, step 5).
+        self.assertEqual(topics, ["tempo", "content", "fast_beats", "picture_range", "sections", "stereo_space", "encoder_discards"])
         self.assertEqual(result["unknowns"][0]["what"], "tempo unknown")
         self.assertEqual(result["unknowns_timeline"], [])
 
