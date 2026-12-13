@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.25.0-green)
+![Version](https://img.shields.io/badge/version-0.26.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -334,7 +334,7 @@ itself creates the full rebuilt audio, and writes a proof
 report naming what information was used and what was missing.
 Owner ear remains the final bar.
 
-## Rust+TypeScript hybrid (steps 1-4)
+## Rust+TypeScript hybrid (steps 1-6, complete)
 
 Python remains the reference oracle. `rust/tinytunes-core`
 (std-only Rust, no crates) ports core contracts, bands, and
@@ -354,3 +354,13 @@ cross-decoded both ways. Partials 44.6 s stereo: Rust 5.5 s
 (Python 5 s alone 24.2 s, 34.9x on 5 s). Bound named: Rust
 `.ttp` body uses stored-block zlib (valid, Python-loadable,
 larger); reading implements full inflate.
+Step 5 (v0.25.0): decoders WAV/FLAC/MP3/MP4-AAC + resample +
+discards in Rust. Step 6 (v0.26.0, final pieces): NPC verifier
+(refuses audio, .ttp/JSON rebuild, proof report), naming,
+stereo, fingerprint, eye HTML, confidence, listening WAV
+render ported to Rust (`rust/gate_step6.py` PASS: labels/
+evidence exact, confidence exact, NPC/listening rebuild SNR
+999 dB vs oracle on gate cases, naming+stereo+fingerprint
+~40x). Bound named: listening MP3 render stays FFmpeg-named
+(exit 3), WAV render owned. Full CLI parity list and what
+remains Python-only: `rust/README.md`.

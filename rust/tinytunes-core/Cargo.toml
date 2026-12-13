@@ -1,6 +1,6 @@
 [package]
 name = "tinytunes-core"
-version = "0.25.0"
+version = "0.26.0"
 edition = "2021"
 description = "TinyTunes Rust core: core/bands/picture/melody/rhythm/texture/structure/peakiness/split/partials/lattice ministries (std only)"
 license = "MIT"

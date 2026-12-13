@@ -182,8 +182,151 @@ fn decode_mode(args: &[String]) -> bool {
     true
 }
 
+
+/// Step 6 modes: naming|fingerprint <mono44.f32>;
+/// stereo <stereo44.f32>; confidence <result.json>;
+/// eye <result.json> <prefix>; npc <info.ttp|json> <prefix>;
+/// listening <input> <output.wav|mp3> [volume].
+fn step6_mode(args: &[String]) -> bool {
+    use tinytunes_core::step6::*;
+    let mode = match args.get(1).map(|s| s.as_str()) {
+        Some(m @ ("naming" | "stereo" | "fingerprint" | "confidence"
+                  | "eye" | "npc" | "listening")) => m,
+        _ => return false,
+    };
+    let fail = |e: String| -> ! {
+        eprintln!("{{\"error\": {}}}", json_quote(&e));
+        std::process::exit(2);
+    };
+    match mode {
+        "naming" | "fingerprint" => {
+            let samples = read_f32(&args[2]);
+            let j = if mode == "naming" { naming_json(&samples) }
+                    else { fingerprint_json(&samples) };
+            println!("{}", j.to_string_compact());
+        }
+        "stereo" => {
+            let inter = read_f32(&args[2]);
+            let left: Vec<f64> = inter.iter().step_by(2).copied().collect();
+            let right: Vec<f64> = inter.iter().skip(1).step_by(2).copied().collect();
+            let n = left.len().min(right.len());
+            println!("{}", stereo_json(&left[..n], &right[..n]).to_string_compact());
+        }
+        "confidence" => {
+            let text = std::fs::read_to_string(&args[2])
+                .unwrap_or_else(|e| fail(e.to_string()));
+            let result = parse_json(&text).unwrap_or_else(|e| fail(e));
+            match confidence_json(&result) {
+                Ok(j) => println!("{}", j.to_string_compact()),
+                Err(e) => fail(e),
+            }
+        }
+        "eye" => {
+            let text = std::fs::read_to_string(&args[2])
+                .unwrap_or_else(|e| fail(e.to_string()));
+            let result = parse_json(&text).unwrap_or_else(|e| fail(e));
+            let html = render_eye_html(&result).unwrap_or_else(|e| fail(e));
+            let path = format!("{}-eye.html", args[3]);
+            std::fs::write(&path, &html).expect("write eye");
+            println!("{{\"engine\":\"rust\",\"method\":{},\"eye_html\":{},\"file_bytes\":{}}}",
+                json_quote("owner-eye ministry: visual page of the information TinyTunes provides (picture, arc, naming timeline, confidence)"),
+                json_quote(&path), html.len());
+        }
+        "npc" => {
+            let info = &args[2];
+            let prefix = &args[3];
+            if let Err(e) = npc_refuse_audio(info) { fail(e); }
+            if !std::path::Path::new(info).is_file() {
+                fail(format!("Information file does not exist: {}", info));
+            }
+            let out_wav = format!("{}-npc-rebuilt.wav", prefix);
+            let lower = info.to_lowercase();
+            let detail = if lower.ends_with(".ttp") {
+                use tinytunes_core::step4::*;
+                let bytes = std::fs::read(info).expect("read ttp");
+                let data = load_partials(&bytes).unwrap_or_else(|e| fail(e));
+                let (out_l, out_r) = decode_partials(&data);
+                let mut interleaved = Vec::with_capacity(data.n * 2);
+                for i in 0..data.n { interleaved.push(out_l[i]); interleaved.push(out_r[i]); }
+                write_float_wav(&out_wav, &interleaved, 44100, 2);
+                parse_json("{\"information_used\":[\"saved partials + residual band levels (.ttp)\"],\"information_missing\":[\"exact original phase beyond stored partials\",\"anything TinyTunes did not measure or store\"],\"decoder\":\"decoded from saved partials data (.ttp) only; residual regenerated from stored band levels\"}").unwrap()
+            } else if lower.ends_with(".json") {
+                let text = std::fs::read_to_string(info)
+                    .unwrap_or_else(|e| fail(e.to_string()));
+                npc_rebuild_json(&text, &out_wav).unwrap_or_else(|e| fail(e))
+            } else {
+                fail("NPC accepts only TinyTunes information: .ttp or .json".into());
+            };
+            let abs_info = std::fs::canonicalize(info)
+                .map(|p| p.to_string_lossy().to_string())
+                .unwrap_or_else(|_| info.clone());
+            let report = npc_proof_report(&abs_info, prefix, detail);
+            std::fs::write(format!("{}-npc-proof.json", prefix),
+                report.to_string_compact()).expect("write proof json");
+            let info_name = std::path::Path::new(info).file_name()
+                .map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| info.clone());
+            let wav_name = std::path::Path::new(&out_wav).file_name()
+                .map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| out_wav.clone());
+            std::fs::write(format!("{}-npc-proof.md", prefix),
+                npc_proof_markdown(&info_name, &wav_name, &report))
+                .expect("write proof md");
+            println!("{}", report.to_string_compact());
+        }
+        "listening" => {
+            let input = &args[2];
+            let output = &args[3];
+            let volume: f64 = args.get(4).and_then(|v| v.parse().ok())
+                .unwrap_or(VOLUME_DEFAULT);
+            if !output.to_lowercase().ends_with(".wav") {
+                // Bound: MP3 render stays FFmpeg-named, never guessed.
+                println!("{{\"engine\":\"rust\",\"decoder\":\"ffmpeg\",\"fallback_reason\":{},\"filters\":[{}]}}",
+                    json_quote("listening render to MP3 needs FFmpeg; render to .wav from owned WAV/FLAC/MP3/AAC works without FFmpeg"),
+                    listening_filters(volume).iter()
+                        .map(|f| json_quote(f)).collect::<Vec<_>>().join(","));
+                std::process::exit(3);
+            }
+            use tinytunes_core::dec_wav_flac::*;
+            let bytes = std::fs::read(input)
+                .unwrap_or_else(|e| fail(e.to_string()));
+            let decoded: Result<Decoded, String> = (|| {
+                if let Some(d) = decode_wav_flac(&bytes)? { return Ok(d); }
+                if tinytunes_core::dec_mp3::is_owned_mp3(&bytes) {
+                    let d = tinytunes_core::dec_mp3::decode_mp3(&bytes)?;
+                    return Ok(Decoded { channels: d.channels, sample_rate: d.sample_rate,
+                        decoder: "tinytunes-mp3", discards_json: d.discards_json,
+                        report_json: d.report_json });
+                }
+                if tinytunes_core::dec_aac::is_mp4(&bytes) {
+                    let d = tinytunes_core::dec_aac::decode_mp4_aac(&bytes)?;
+                    return Ok(Decoded { channels: d.channels, sample_rate: d.sample_rate,
+                        decoder: "tinytunes-aac", discards_json: d.discards_json,
+                        report_json: d.report_json });
+                }
+                Err("owned render needs a WAV, FLAC, owned MP3 or owned MP4/AAC input; other formats use the FFmpeg render".into())
+            })();
+            let d = decoded.unwrap_or_else(|e| fail(e));
+            let chan: Vec<Vec<f64>> = d.channels.iter()
+                .map(|c| resample(c, d.sample_rate, 44100)).collect();
+            let out_chan = apply_listening_limiter(&chan, volume);
+            let n = out_chan.iter().map(|c| c.len()).min().unwrap_or(0);
+            let mut interleaved = Vec::with_capacity(n * out_chan.len());
+            for i in 0..n { for c in &out_chan { interleaved.push(c[i]); } }
+            tinytunes_core::step4::write_float_wav(
+                output, &interleaved, 44100, out_chan.len() as u16);
+            println!("{{\"engine\":\"rust\",\"method\":{},\"listening_wav\":{},\"volume\":{},\"decoder\":{}}}",
+                json_quote("clean listening render (owned decoder): resample 44100, volume 101% default, limiter 0.95; no EQ, no bass boost, no hiss clean, no lowpass"),
+                json_quote(output), py_num(volume), json_quote(d.decoder));
+        }
+        _ => unreachable!(),
+    }
+    true
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if step6_mode(&args) {
+        return;
+    }
     if decode_mode(&args) {
         return;
     }
