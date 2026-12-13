@@ -137,3 +137,21 @@
   FFmpeg zero times; other formats keep the FFmpeg fallback
   with honest refusal when absent. Ogg-FLAC not owned.
   Version 0.16.0.
+- Decoder step 3: MP3 with bounds (owner-confirmed task
+  card, 2026-12-13): native MPEG-1/2/2.5 Layer III as the
+  third DECODE program (`ministries/mp3.py`, algorithm and
+  tables ported from minimp3 CC0, credited) after a measured
+  judgement prototype. Mono/stereo/joint-MS, all rates incl.
+  LSF, CBR/VBR, bit reservoir, CRC counted not verified.
+  Measured SNR 116-123 dB vs FFmpeg (Kun 30 s real segment
+  123.0 dB, Weight 30 s 123.4 dB; generated matrix in
+  tests), delay/padding trimmed via Xing/LAME tag to align
+  length exactly with FFmpeg, offset stated when no tag.
+  Bounds never guessed: intensity-stereo frames, free
+  format, and Layer I/II fall back to FFmpeg named in JSON
+  (`source.decoder`), explicit error when FFmpeg absent.
+  Discards REPORT real: bitrate mode/histogram, encoder
+  bandwidth estimate, joint/MS shares, reservoir usage,
+  block types, encoder delay. Speed honest: ~3.6x realtime
+  stereo decode, ~2.1x end-to-end. WAV/FLAC/owned-MP3 now
+  need FFmpeg zero times. Version 0.17.0.

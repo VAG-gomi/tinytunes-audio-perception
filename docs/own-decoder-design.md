@@ -1,9 +1,10 @@
 # TinyTunes' own 1% — decoder design
 
-Status: steps 1-2 BUILT (WAV v0.15.0, FLAC v0.16.0,
-2026-12-13, owner-confirmed task cards). MP3 judgement
-(step 4) and REPORT integration into unknowns/confidence
-(step 5) remain unbuilt.
+Status: steps 1-3 BUILT (WAV v0.15.0, FLAC v0.16.0,
+MP3 with bounds v0.17.0, 2026-12-13, owner-confirmed
+task cards; MP3 judged by measured prototype first).
+REPORT integration into unknowns/confidence (step 5)
+remains unbuilt.
 Produced by owner direction: think first, in podcast
 two-voice form (builder + doubter), with the Modder v4
 three-ways check (meta-cognition, paradoxical-cognitive,

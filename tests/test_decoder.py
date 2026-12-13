@@ -392,3 +392,200 @@ class DecoderFlacTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --------------------------------------------------------------- MP3 step 3
+
+def _snr_db(ours, ref):
+    n = min(len(ours), len(ref))
+    ours, ref = ours[:n], ref[:n]
+    sig = sum(v * v for v in ref)
+    err = sum((a - b) ** 2 for a, b in zip(ours, ref))
+    return 10 * math.log10(sig / err) if err else float("inf")
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg needed as reference")
+class DecoderMp3Test(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _make_mp3(self, name, rate=44100, channels=2, bitrate="128k",
+                  dur=2.0, extra=()):
+        p = self.tmp / name
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+             "aevalsrc=0.4*sin(2*PI*440*t)+0.2*sin(2*PI*1234*t)"
+             f"+0.1*sin(2*PI*3317*t):s={rate}:d={dur}",
+             "-ac", str(channels), "-c:a", "libmp3lame",
+             "-b:a", bitrate, *extra, str(p)], check=True)
+        return p
+
+    def _assert_snr(self, p):
+        ours, info, _stats = decoder.decode_mp3_native(p)
+        ref = _ffmpeg_ref(p)
+        # Delay/padding trim aligns length with FFmpeg exactly.
+        self.assertEqual(len(ours), len(ref), p.name)
+        self.assertGreaterEqual(_snr_db(ours, ref), 110.0, p.name)
+        return info
+
+    def test_snr_matrix_vs_ffmpeg(self):
+        cases = [
+            ("32k.mp3", 44100, 2, "32k", ()),
+            ("64k.mp3", 44100, 2, "64k", ()),
+            ("128k.mp3", 44100, 2, "128k", ()),
+            ("320k.mp3", 44100, 2, "320k", ()),
+            ("mono.mp3", 44100, 1, "64k", ()),
+            ("stereo.mp3", 44100, 2, "192k",
+             ("-joint_stereo", "0")),
+            ("48k.mp3", 48000, 2, "128k", ()),
+            ("32khz.mp3", 32000, 2, "96k", ()),
+            ("mpeg2.mp3", 22050, 2, "64k", ()),
+            ("mpeg25.mp3", 11025, 2, "24k", ()),
+            ("vbr.mp3", 44100, 2, "128k", ("-q:a", "4")),
+        ]
+        for name, rate, channels, bitrate, extra in cases:
+            p = self._make_mp3(name, rate, channels, bitrate,
+                               extra=extra)
+            self._assert_snr(p)
+
+    def test_probe_report_and_discards(self):
+        p = self._make_mp3("probe.mp3", bitrate="128k", dur=3.0)
+        report = decoder.probe_report(p)
+        self.assertEqual(report["decoder"], "tinytunes-mp3")
+        self.assertEqual(report["sample_rate_hz"], 44100)
+        self.assertEqual(report["channels"], 2)
+        self.assertAlmostEqual(report["duration_sec"], 3.0,
+                               places=2)
+        kinds = [d["kind"] for d in report["discards"]]
+        self.assertIn("bitrate", kinds)
+        self.assertIn("encoder-delay", kinds)
+        _samples, full = decoder.decode_audio(p, 16000, 1)
+        self.assertEqual(full["decoder"], "tinytunes-mp3")
+        kinds = [d["kind"] for d in full["discards"]]
+        for kind in ("bitrate", "encoder-bandwidth",
+                     "reservoir-and-blocks"):
+            self.assertIn(kind, kinds)
+        self.assertIn("mp3", full)
+        self.assertEqual(full["mp3"]["bitrate_mode"], "CBR")
+        self.assertGreater(
+            full["mp3"]["bandwidth_estimate_hz"]["p95"], 0)
+        self.assertFalse(full["mp3"]["crc_verified"])
+
+    def test_delay_trim_aligns_with_ffmpeg(self):
+        p = self._make_mp3("delay.mp3", dur=2.0)
+        info = decoder.scan_mp3(p)
+        self.assertTrue(info.xing_present)
+        self.assertIsNotNone(info.encoder_delay)
+        # Xing frame + encoder delay + 529 decoder delay.
+        self.assertEqual(
+            info.delay_trim_samples,
+            info.samples_per_frame + info.encoder_delay + 529)
+        ours, _info, _stats = decoder.decode_mp3_native(p, info)
+        ref = _ffmpeg_ref(p)
+        self.assertEqual(len(ours), len(ref))
+        self.assertGreaterEqual(_snr_db(ours, ref), 110.0)
+
+    def test_intensity_stereo_falls_back_named_never_guessed(self):
+        p = self._make_mp3("joint.mp3", bitrate="64k")
+        info = decoder.scan_mp3(p)
+        self.assertIsNone(info.fallback_reason)
+        data = bytearray(p.read_bytes())
+        # Set the intensity-stereo mode-extension bit on every
+        # joint-stereo frame header (crafted IS file).
+        for offset in info.frame_offsets:
+            if (data[offset + 3] & 0xC0) == 0x40:
+                data[offset + 3] |= 0x10
+        is_path = self.tmp / "intensity.mp3"
+        is_path.write_bytes(data)
+        scan = decoder.scan_mp3(is_path)
+        self.assertGreater(scan.intensity_frames, 0)
+        self.assertIn("intensity stereo", scan.fallback_reason)
+        self.assertIsNone(decoder.is_owned_mp3(is_path))
+        samples, report = decoder.decode_audio(is_path, 16000, 1)
+        self.assertTrue(samples)
+        self.assertEqual(report["decoder"], "ffmpeg")
+        self.assertIn("intensity stereo",
+                      report["fallback_reason"])
+        self.assertEqual(report["discards"][0]["kind"],
+                         "owned-decoder-fallback")
+        # FFmpeg absent: explicit error, never a guessed decode.
+        old_path = os.environ.get("PATH", "")
+        os.environ["PATH"] = str(self.tmp)
+        try:
+            with self.assertRaises(ValueError) as ctx:
+                decoder.decode_audio(is_path, 16000, 1)
+        finally:
+            os.environ["PATH"] = old_path
+        self.assertIn("intensity stereo", str(ctx.exception))
+        self.assertIn("not installed", str(ctx.exception))
+
+    def test_free_format_and_layer2_fall_back(self):
+        p = self._make_mp3("free.mp3")
+        data = bytearray(p.read_bytes())
+        info = decoder.scan_mp3(p)
+        first = info.frame_offsets[0]
+        data[first + 2] &= 0x0F  # bitrate index 0 = free format
+        free_path = self.tmp / "free-format.mp3"
+        free_path.write_bytes(data)
+        scan = decoder.scan_mp3(free_path)
+        self.assertIn("free-format", scan.fallback_reason)
+        self.assertIsNone(decoder.is_owned_mp3(free_path))
+
+        mp2 = self.tmp / "layer2.mp2"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+             "sine=frequency=440:sample_rate=44100:duration=1",
+             "-ac", "2", "-c:a", "mp2", "-b:a", "128k",
+             str(mp2)], check=True)
+        scan = decoder.scan_mp3(mp2)
+        self.assertIn("Layer II", scan.fallback_reason)
+        samples, report = decoder.decode_audio(mp2, 16000, 1)
+        self.assertTrue(samples)
+        self.assertEqual(report["decoder"], "ffmpeg")
+        self.assertIn("Layer II", report["fallback_reason"])
+
+    def test_mp3_analysis_without_ffmpeg_identical(self):
+        from audio_perception import analyze_audio
+        from ministries.naming import naming_audio_file
+        p = self._make_mp3("song.mp3", bitrate="128k", dur=3.0)
+        with_ffmpeg = analyze_audio(str(p))
+        old_path = os.environ.get("PATH", "")
+        os.environ["PATH"] = str(self.tmp)  # no ffmpeg here
+        try:
+            without = analyze_audio(str(p))
+            named = naming_audio_file(str(p))
+        finally:
+            os.environ["PATH"] = old_path
+        self.assertEqual(without["source"]["decoder"],
+                         "tinytunes-mp3")
+        kinds = [d["kind"]
+                 for d in without["source"]["discards"]]
+        self.assertIn("encoder-bandwidth", kinds)
+        for key in ("summary", "timeline", "sections", "melody"):
+            self.assertEqual(with_ffmpeg[key], without[key], key)
+        self.assertIn("name", named)
+
+    def test_render_wav_from_mp3_without_ffmpeg(self):
+        p = self._make_mp3("render.mp3", dur=1.0)
+        out = self.tmp / "render-out.wav"
+        result = decoder.render_listening_wav(str(p), str(out))
+        self.assertEqual(result["decoder"], "tinytunes-mp3")
+        info = decoder.probe_wav(out)
+        self.assertEqual(info.sample_rate, 44100)
+        self.assertAlmostEqual(info.duration_sec, 1.0, places=2)
+
+    @unittest.skipUnless(
+        Path.home().joinpath(
+            "workspace/your_files/kun-full-original.mp3").exists(),
+        "owner Kun file not present (local verification only)")
+    def test_kun_real_segment_snr(self):
+        p = Path.home() / "workspace/your_files/kun-full-original.mp3"
+        ours, info, _stats = decoder.decode_mp3_native(
+            p, max_seconds=30.0)
+        out = subprocess.run(
+            ["ffmpeg", "-v", "error", "-t", "30", "-i", str(p),
+             "-f", "f32le", "pipe:1"],
+            capture_output=True, check=True).stdout
+        ref = list(struct.unpack(f"<{len(out) // 4}f", out))
+        self.assertLessEqual(abs(len(ours) - len(ref)), 2)
+        self.assertGreaterEqual(_snr_db(ours, ref), 110.0)

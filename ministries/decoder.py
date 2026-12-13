@@ -1,19 +1,24 @@
-"""Decoder ministry: TinyTunes' own 1% of FFmpeg (WAV + FLAC).
+"""Decoder ministry: TinyTunes' own 1% of FFmpeg (WAV + FLAC + MP3).
 
 Design: docs/own-decoder-design.md. An instruction machine in
 QGRIM's logic (moved, not copied): OPEN / PROBE / DECODE /
 RESAMPLE / REPORT, exact state, phase never discarded
 silently, each instruction verifiable against FFmpeg.
 
-Owned today: WAV (PCM 8/16/24/32-bit, float32/64) and FLAC
+Owned today: WAV (PCM 8/16/24/32-bit, float32/64), FLAC
 (step 2, ministries/flac.py: prediction/Rice/decorrelation,
-CRC-verified), mono / stereo / multi-channel, decoded
-sample-identical to FFmpeg at native rate/channels, header
-probe, anti-aliased windowed-sinc resampling, clean WAV
-listening render (volume 101% + limiter), and a discards
-report (honestly empty for WAV/FLAC: nothing was thrown
-away; FLAC also reports its prediction structure). Other
-formats fall
+CRC-verified) and MP3 (step 3, ministries/mp3.py: MPEG
+Layer III with bounds — intensity stereo / free format /
+Layer I/II fall back honestly, never guessed), mono /
+stereo / multi-channel. WAV/FLAC decode sample-identical
+to FFmpeg at native rate/channels; MP3 is lossy and
+labelled reconstructed (measured SNR 116-123 dB vs FFmpeg
+in the judgement prototype). Header probe, anti-aliased
+windowed-sinc resampling, clean WAV listening render
+(volume 101% + limiter), and a discards report (honestly
+empty for WAV/FLAC; real for MP3: bitrate, bandwidth,
+joint/MS shares, reservoir, block types, encoder delay).
+Other formats fall
 back to FFmpeg behind the same contract; if FFmpeg is absent
 and the format is unowned, the error says so honestly. The
 JSON records which decoder produced the samples.
@@ -31,13 +36,20 @@ from ministries.flac import (
     FlacError, FlacInfo, decode_flac_channels, ints_to_floats,
     is_owned_flac, iter_flac_frames, parse_flac_header, probe_flac)
 from ministries.flac import FlacStats as _FlacStats
+from ministries.mp3 import (
+    Mp3Error, Mp3FallbackError, Mp3Info, decode_mp3_native,
+    is_owned_mp3, iter_mp3_native, scan_mp3)
 
 DECODER_WAV = "tinytunes-wav"
 DECODER_FLAC = "tinytunes-flac"
+DECODER_MP3 = "tinytunes-mp3"
 DECODER_FFMPEG = "ffmpeg"
 
-__all__ = ["DECODER_WAV", "DECODER_FLAC", "DECODER_FFMPEG",
+__all__ = ["DECODER_WAV", "DECODER_FLAC", "DECODER_MP3",
+           "DECODER_FFMPEG",
            "FlacError", "FlacInfo", "probe_flac", "is_owned_flac",
+           "Mp3Error", "Mp3FallbackError", "Mp3Info", "scan_mp3",
+           "is_owned_mp3", "decode_mp3_native", "mp3_probe_report",
            "decode_flac_native", "decode_audio", "probe_report",
            "is_owned_wav", "probe_wav", "decode_wav_native",
            "iter_mono_windows", "render_listening_wav",
@@ -176,8 +188,141 @@ def decode_flac_native(path: Path, info: FlacInfo | None = None,
     return samples
 
 
+def mp3_discards(info: Mp3Info, stats=None) -> list:
+    """REPORT: what the MP3 format/encoder threw away or
+    decided — information FFmpeg decode does not report."""
+    frames = max(1, info.frames)
+    if info.bitrate_mode == "CBR":
+        br = next(iter(info.bitrates_kbps), 0)
+        bitrate_detail = f"CBR {br} kbps"
+    else:
+        lo, hi = min(info.bitrates_kbps), max(info.bitrates_kbps)
+        bitrate_detail = f"VBR {lo}-{hi} kbps"
+    discards = [{
+        "kind": "bitrate",
+        "detail": bitrate_detail,
+        "histogram_kbps": {str(k): info.bitrates_kbps[k]
+                           for k in sorted(info.bitrates_kbps)},
+    }]
+    if info.joint_frames:
+        discards.append({
+            "kind": "joint-stereo",
+            "detail": "encoder shared stereo information: "
+                      f"{info.joint_frames / frames:.1%} joint "
+                      f"frames, {info.ms_frames / frames:.1%} "
+                      "mid/side frames, "
+                      f"{info.intensity_frames / frames:.1%} "
+                      "intensity frames",
+            "joint_frame_share": round(info.joint_frames / frames, 4),
+            "ms_frame_share": round(info.ms_frames / frames, 4),
+            "intensity_frame_share":
+                round(info.intensity_frames / frames, 4),
+        })
+    if info.encoder_delay is not None:
+        discards.append({
+            "kind": "encoder-delay",
+            "detail": "Xing/LAME tag: encoder delay "
+                      f"{info.encoder_delay} + padding "
+                      f"{info.encoder_padding} samples/channel; "
+                      f"trimmed {info.delay_trim_samples} at "
+                      "start (Xing frame + delay + 529 decoder "
+                      "delay) to align with FFmpeg",
+            "encoder_delay_samples": info.encoder_delay,
+            "encoder_padding_samples": info.encoder_padding,
+            "trimmed_start_samples": info.delay_trim_samples,
+        })
+    else:
+        discards.append({
+            "kind": "encoder-delay",
+            "detail": "no Xing/LAME delay tag: encoder/decoder "
+                      "delay not trimmed; output may be offset "
+                      "by the encoder delay (unknown, stated "
+                      "not guessed)"
+                      + ("; Xing frame skipped"
+                         if info.xing_present else ""),
+            "encoder_delay_samples": None,
+            "trimmed_start_samples": info.delay_trim_samples,
+        })
+    if stats is not None:
+        rep = stats.report(info)
+        bw = rep["bandwidth_estimate_hz"]
+        discards.append({
+            "kind": "encoder-bandwidth",
+            "detail": "highest spectral content p95 "
+                      f"{bw['p95']} Hz of {bw['nyquist']} Hz "
+                      "Nyquist; content above the encoder "
+                      "lowpass was discarded",
+            "bandwidth_p50_hz": bw["p50"],
+            "bandwidth_p95_hz": bw["p95"],
+            "nyquist_hz": bw["nyquist"],
+        })
+        discards.append({
+            "kind": "reservoir-and-blocks",
+            "detail": "encoder borrowed "
+                      f"{rep['reservoir']['mean_bytes_borrowed']} "
+                      "bytes/frame mean from previous frames "
+                      "(bit reservoir); block types "
+                      + ", ".join(
+                          f"{k} {v['share']:.1%}"
+                          for k, v in rep["block_types"].items()),
+            "reservoir": rep["reservoir"],
+            "block_types": rep["block_types"],
+        })
+    return discards
+
+
+def mp3_probe_report(path: Path, info: Mp3Info | None = None,
+                     stats=None) -> dict:
+    """PROBE + REPORT for owned MP3; discards real (lossy)."""
+    info = info or scan_mp3(path)
+    if info is None:
+        raise Mp3Error("not an MP3 stream")
+    report = {
+        "decoder": DECODER_MP3,
+        "format": info.format_name,
+        "sample_rate_hz": info.sample_rate,
+        "channels": info.channels,
+        "bits_per_sample": None,
+        "duration_sec": round(info.duration_sec, 6),
+        "frames": info.frames,
+        "discards": mp3_discards(info, stats),
+        "exactness": "lossy: samples reconstructed from MP3 "
+                     "frames, not the stored original; "
+                     "judgement prototype measured SNR "
+                     "116-123 dB vs FFmpeg (float-rounding "
+                     "level); CRC counted, not verified",
+    }
+    if stats is not None:
+        report["mp3"] = stats.report(info)
+    return report
+
+
+def mp3_fallback_report(info: Mp3Info) -> dict:
+    """Honest fallback record: FFmpeg decodes, reason named."""
+    return {
+        "decoder": DECODER_FFMPEG,
+        "format": info.format_name,
+        "sample_rate_hz": info.sample_rate,
+        "channels": info.channels,
+        "duration_sec": round(info.duration_sec, 6),
+        "discards": [{
+            "kind": "owned-decoder-fallback",
+            "detail": info.fallback_reason
+                      + "; decoded by FFmpeg fallback, "
+                        "named here, never guessed",
+        }],
+        "exactness": "ffmpeg decode (owned MP3 bound); "
+                     "discards beyond the fallback reason "
+                     "not reported by ffmpeg",
+        "fallback_reason": info.fallback_reason,
+    }
+
+
 def probe_report(path: Path) -> dict:
-    """PROBE + REPORT for an owned WAV or FLAC file."""
+    """PROBE + REPORT for an owned WAV, FLAC or MP3 file."""
+    mp3_info = is_owned_mp3(path)
+    if mp3_info is not None:
+        return mp3_probe_report(path, mp3_info)
     if is_owned_flac(path) is not None:
         return flac_probe_report(path)
     info = probe_wav(path)
@@ -403,12 +548,19 @@ class StreamingResampler:
 # ---------------------------------------------------------------- contract
 
 def _ffmpeg_decode(path: Path, rate: int, channels: int,
-                   max_seconds: float | None) -> list[float]:
+                   max_seconds: float | None,
+                   fallback_reason: str | None = None) -> list[float]:
     if shutil.which("ffmpeg") is None:
+        if fallback_reason is not None:
+            raise ValueError(
+                f"{fallback_reason}; FFmpeg fallback is not "
+                "installed, so this file cannot be decoded "
+                "honestly (WAV, FLAC and owned MP3 work "
+                "without FFmpeg)")
         raise ValueError(
             "this format is not owned by TinyTunes yet and FFmpeg "
-            "is not installed: WAV and FLAC work without FFmpeg; other "
-            "formats need FFmpeg on PATH")
+            "is not installed: WAV, FLAC and owned MP3 work "
+            "without FFmpeg; other formats need FFmpeg on PATH")
     command = ["ffmpeg", "-v", "error", "-i", str(path)]
     if max_seconds is not None:
         command += ["-t", f"{max_seconds:.3f}"]
@@ -427,16 +579,32 @@ def decode_audio(path: Path, rate: int, channels: int,
                  max_seconds: float | None = None
                  ) -> tuple[list[float], dict]:
     """Shared decode contract: interleaved floats at rate/channels
-    plus the REPORT record naming the decoder. Owned WAV first,
-    FFmpeg fallback behind the same contract."""
+    plus the REPORT record naming the decoder. Owned WAV/FLAC/
+    MP3 first, FFmpeg fallback behind the same contract; MP3
+    bounds (intensity stereo, free format, Layer I/II) fall
+    back with the reason named, never guessed."""
     info = is_owned_wav(path)
     flac_info = None if info is not None else is_owned_flac(path)
+    mp3_info = None
     if info is None and flac_info is None:
+        mp3_info = scan_mp3(path)
+    if info is None and flac_info is None and mp3_info is None:
         samples = _ffmpeg_decode(path, rate, channels, max_seconds)
         return samples, {"decoder": DECODER_FFMPEG, "discards": None,
                          "exactness": "ffmpeg decode; discards not "
                                       "reported by ffmpeg"}
-    if flac_info is not None:
+    if mp3_info is not None \
+            and mp3_info.fallback_reason is not None:
+        samples = _ffmpeg_decode(path, rate, channels, max_seconds,
+                                 mp3_info.fallback_reason)
+        return samples, mp3_fallback_report(mp3_info)
+    stats = None
+    if mp3_info is not None:
+        native, info, stats = decode_mp3_native(
+            path, mp3_info, max_seconds)
+        chan = _convert_channels(
+            _deinterleave(native, info.channels), channels)
+    elif flac_info is not None:
         int_chan, flac_info, stats = decode_flac_channels(
             path, flac_info, max_seconds)
         info = flac_info
@@ -455,8 +623,12 @@ def decode_audio(path: Path, rate: int, channels: int,
         samples = [0.0] * (len(chan[0]) * channels)
         for c in range(channels):
             samples[c::channels] = chan[c]
-    report = (flac_probe_report(path, stats)
-              if flac_info is not None else probe_report(path))
+    if mp3_info is not None:
+        report = mp3_probe_report(path, mp3_info, stats)
+    elif flac_info is not None:
+        report = flac_probe_report(path, stats)
+    else:
+        report = probe_report(path)
     if info.channels > 2 and channels <= 2:
         report["discards"] = [{
             "kind": "channel-conversion",
@@ -470,8 +642,15 @@ def decode_audio(path: Path, rate: int, channels: int,
 def iter_mono_windows(path: Path, rate: int, window: int,
                       max_seconds: float | None = None):
     """Yield (samples, report) windows for the coordinator:
-    streaming owned-WAV decode, never holding the file whole.
-    Caller must have checked the file is owned (WAV or FLAC)."""
+    streaming owned decode, never holding the samples whole.
+    Caller must have checked the file is owned (WAV/FLAC/MP3).
+    The report dict is finalized in place when the stream
+    ends (MP3 discards need decode statistics)."""
+    mp3_info = is_owned_mp3(path)
+    if mp3_info is not None:
+        yield from _iter_mp3_mono_windows(
+            path, mp3_info, rate, window, max_seconds)
+        return
     flac_info = is_owned_flac(path)
     if flac_info is not None:
         yield from _iter_flac_mono_windows(
@@ -546,6 +725,38 @@ def _iter_flac_mono_windows(path: Path, info: FlacInfo, rate: int,
         yield pending, report
 
 
+def _iter_mp3_mono_windows(path: Path, info: Mp3Info, rate: int,
+                           window: int,
+                           max_seconds: float | None = None):
+    """Streaming owned-MP3 windows: decode frame by frame,
+    never holding the samples whole (compressed bytes read
+    once, as with FLAC). Report finalized in place at end."""
+    report = mp3_probe_report(path, info)
+    data = Path(path).read_bytes()
+    limit = (int(max_seconds * info.sample_rate)
+             if max_seconds is not None else None)
+    resampler = StreamingResampler(info.sample_rate, rate)
+    pending: list[float] = []
+    stats_out: list = []
+    for chunk in iter_mp3_native(data, info, limit, stats_out):
+        mono = _convert_channels(
+            _deinterleave(chunk, info.channels), 1)[0]
+        pending.extend(resampler.push(mono))
+        while len(pending) >= window:
+            yield pending[:window], report
+            pending = pending[window:]
+    pending.extend(resampler.finish())
+    if stats_out:
+        final = mp3_probe_report(path, info, stats_out[0])
+        report.clear()
+        report.update(final)
+    while len(pending) >= window:
+        yield pending[:window], report
+        pending = pending[window:]
+    if pending:
+        yield pending, report
+
+
 # ---------------------------------------------------------------- RENDER
 
 def write_wav(path: Path, chan: list[list[float]], rate: int) -> None:
@@ -575,10 +786,17 @@ def render_listening_wav(input_path: str, output_wav: str,
     path = Path(input_path).expanduser().resolve()
     info = is_owned_wav(path)
     flac_info = None if info is not None else is_owned_flac(path)
+    mp3_info = None
     if info is None and flac_info is None:
-        raise ValueError("owned render needs a WAV or FLAC input; "
-                         "other formats use the FFmpeg render")
-    if flac_info is not None:
+        mp3_info = is_owned_mp3(path)
+    if info is None and flac_info is None and mp3_info is None:
+        raise ValueError("owned render needs a WAV, FLAC or "
+                         "owned MP3 input; other formats use "
+                         "the FFmpeg render")
+    if mp3_info is not None:
+        native, info, _stats = decode_mp3_native(path, mp3_info)
+        chan = _deinterleave(native, info.channels)
+    elif flac_info is not None:
         int_chan, info, _stats = decode_flac_channels(path, flac_info)
         chan = ints_to_floats(int_chan, info.bits_per_sample)
     else:
@@ -623,5 +841,7 @@ def render_listening_wav(input_path: str, output_wav: str,
                   "no lowpass",
         "listening_wav": str(Path(output_wav)),
         "volume": volume,
-        "decoder": DECODER_FLAC if flac_info is not None else DECODER_WAV,
+        "decoder": (DECODER_MP3 if mp3_info is not None else
+                    DECODER_FLAC if flac_info is not None
+                    else DECODER_WAV),
     }

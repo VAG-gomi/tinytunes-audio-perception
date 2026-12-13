@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.14.0-green)
+![Version](https://img.shields.io/badge/version-0.17.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -89,7 +89,7 @@ ministries/
   lattice.py listening.py                layers + clean render
   naming.py stereo.py fingerprint.py     naming evidence
   confidence.py eye.py                   honesty + owner view
-  decoder.py + flac.py                   owned WAV/FLAC decode/
+  decoder.py + flac.py + mp3.py          owned WAV/FLAC/MP3 decode/
                                          probe/resample/render/report
 tests/                     unittest suite (full run ~4 min)
 research/                  83 prototypes + 50 evidence reports
@@ -98,14 +98,29 @@ examples/                  agent integration example
 ```
 
 Pure Python standard library — zero Python dependencies.
-WAV and FLAC are decoded by TinyTunes itself (decoder
-ministry, steps 1-2 of `docs/own-decoder-design.md`):
-sample-identical to FFmpeg, CRC-verified for FLAC, with
-probe, resampling, clean render, a discards report (empty
-for lossless formats), and FLAC prediction structure in the
-JSON. FFmpeg/FFprobe remains the fallback helper for other
-formats (MP3/AAC/video, Ogg-FLAC) and MP3 render; without
-it, WAV/FLAC still work and unowned formats refuse honestly.
+WAV, FLAC and MP3 are decoded by TinyTunes itself (decoder
+ministry, steps 1-3 of `docs/own-decoder-design.md`):
+WAV/FLAC sample-identical to FFmpeg, CRC-verified for FLAC;
+MP3 (MPEG Layer III, algorithm lineage minimp3 CC0, credited
+in `ministries/mp3.py`) is lossy and labelled reconstructed,
+measured SNR 116-123 dB vs FFmpeg on real and generated
+files. Probe, resampling, clean render, and a discards
+report are included: empty for lossless formats, real for
+MP3 (bitrate mode/histogram, encoder bandwidth estimate,
+joint/MS stereo shares, bit-reservoir usage, block types,
+encoder delay trimmed via Xing/LAME tag or stated when
+absent). MP3 bounds, never guessed: intensity-stereo
+frames, free format, and Layer I/II fall back to FFmpeg
+named in the JSON (`source.decoder`), with an explicit
+error when FFmpeg is absent; CRC is counted, not verified.
+Speed, honestly: owned MP3 decode is ~3.6x realtime for
+stereo 44.1 kHz in pure Python, so end-to-end MP3 analysis
+is ~2.1x realtime — slower than FFmpeg decode, in exchange
+for the discards information FFmpeg does not report.
+FFmpeg/FFprobe remains the fallback helper for other
+formats (AAC/video, Ogg-FLAC) and MP3 encoding/render;
+without it, WAV/FLAC/owned-MP3 still work and unowned
+formats refuse honestly.
 
 ## Verification status (honest)
 
@@ -123,7 +138,8 @@ it, WAV/FLAC still work and unowned formats refuse honestly.
 ## Requirements
 
 - Python 3.10 or newer
-- FFmpeg and FFprobe on `PATH` (only for non-WAV/FLAC formats)
+- FFmpeg and FFprobe on `PATH` (only for formats TinyTunes
+  does not own: AAC/video, Ogg-FLAC, MP3 bounds above)
 
 ## Install
 

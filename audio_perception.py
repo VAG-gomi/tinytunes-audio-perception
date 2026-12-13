@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """TinyTunes audio-perception tool.
 
-Reads an authorized audio file through ffmpeg and writes structured JSON. The
+Reads an authorized audio file (owned WAV/FLAC/MP3 decode, FFmpeg
+fallback for other formats) and writes structured JSON. The
 analysis is intentionally bounded and deterministic: it describes signal
 features and timing, not lyrics, identity, emotion, or human experience.
 """
@@ -51,8 +52,9 @@ from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
 from ministries.eye import write_eye_page
 from ministries.decoder import (
-    DECODER_FFMPEG, is_owned_flac, is_owned_wav,
-    iter_mono_windows, probe_report)
+    DECODER_FFMPEG, is_owned_flac, is_owned_mp3, is_owned_wav,
+    iter_mono_windows, mp3_fallback_report, probe_report,
+    scan_mp3)
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -95,9 +97,10 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     max_seconds=None (the default) means the whole file: there is no
     duration cap. Passing max_seconds still limits the analysis to that
     many seconds from the start, as before. The 0.25 s windows are
-    unchanged; the decoding is a single streaming ffmpeg process, read
-    one 0.25 s window at a time in time order, so a long file is decoded
-    once, never cut off, and never held whole in memory.
+    unchanged; decoding is a single streaming pass (owned
+    WAV/FLAC/MP3 decoder ministry, FFmpeg otherwise), read one
+    0.25 s window at a time in time order, so a long file is
+    decoded once, never cut off, and never held whole in memory.
     """
     path = Path(audio_path).expanduser().resolve()
     if not path.is_file():
@@ -105,19 +108,35 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     if path.stat().st_size > 512 * 1024 * 1024:
         raise ValueError("Audio file exceeds the 512 MB safety limit")
     limit = max(1.0, float(max_seconds)) if max_seconds is not None else None
-    wav_info = is_owned_wav(path) or is_owned_flac(path)
+    wav_info = (is_owned_wav(path) or is_owned_flac(path)
+                or is_owned_mp3(path))
     if wav_info is not None:
         decoder_report = probe_report(path)
         probed = decoder_report["duration_sec"]
     else:
+        mp3_scan = scan_mp3(path)
         if shutil.which("ffmpeg") is None:
+            if mp3_scan is not None \
+                    and mp3_scan.fallback_reason is not None:
+                raise ValueError(
+                    f"{mp3_scan.fallback_reason}; FFmpeg "
+                    "fallback is not installed, so this file "
+                    "cannot be decoded honestly (WAV, FLAC "
+                    "and owned MP3 work without FFmpeg)")
             raise ValueError(
                 "this format is not owned by TinyTunes yet and "
-                "FFmpeg is not installed: WAV and FLAC work without "
-                "FFmpeg; other formats need FFmpeg on PATH")
-        decoder_report = {"decoder": DECODER_FFMPEG, "discards": None,
-                          "exactness": "ffmpeg decode; discards not "
-                                       "reported by ffmpeg"}
+                "FFmpeg is not installed: WAV, FLAC and owned "
+                "MP3 work without FFmpeg; other formats need "
+                "FFmpeg on PATH")
+        if mp3_scan is not None \
+                and mp3_scan.fallback_reason is not None:
+            decoder_report = mp3_fallback_report(mp3_scan)
+        else:
+            decoder_report = {"decoder": DECODER_FFMPEG,
+                              "discards": None,
+                              "exactness": "ffmpeg decode; "
+                                           "discards not "
+                                           "reported by ffmpeg"}
         probed = (_ffprobe_duration(path)
                   if shutil.which("ffprobe") else None)
     window_size = int(SAMPLE_RATE * WINDOW_SECONDS)
@@ -148,12 +167,16 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     pitch_pending: list[float] | None = None
 
     # Time-based sequence: one streaming decode, one window after
-    # another. Owned WAV/FLAC streams through the decoder ministry;
-    # other formats stream through one ffmpeg process.
+    # another. Owned WAV/FLAC/MP3 streams through the decoder
+    # ministry; other formats stream through one ffmpeg process.
     def _windows():
         if wav_info is not None:
-            for samples, _report in iter_mono_windows(
+            for samples, report in iter_mono_windows(
                     path, SAMPLE_RATE, window_size, limit):
+                # Report finalized in place at stream end
+                # (MP3 discards need decode statistics).
+                decoder_report.clear()
+                decoder_report.update(report)
                 yield samples
             return
         proc = subprocess.Popen(
