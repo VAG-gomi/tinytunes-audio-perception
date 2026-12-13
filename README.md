@@ -1,10 +1,116 @@
 # TinyTunes Audio Perception
 
-A small, local audio-perception tool for AI agents: an ear and eye built from measurement. Give it an authorized audio file and it returns structured signal observations: duration, loudness, bass/mid/treble balance, onset cues, estimated tempo, energy sections and arc, a 64-bin spectral picture, melody pitch, harmonic/percussive separation, timbre texture, peakiness and peak position, an optional holding/hitting split, a self-check, and honest unknowns.
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Version](https://img.shields.io/badge/version-0.14.0-green)
+![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
+![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
+![Status](https://img.shields.io/badge/status-private%20research-yellow)
 
-Architecture (2026-12-12): government-style ministries. A small coordinator (`audio_perception.py`) plus one-job modules in `ministries/` (core contracts, bands, picture, peakiness, melody, rhythm, texture, structure, split, partials, lattice, listening, naming). Only schema data crosses ministry borders, so each measurement can be tested, fixed, or extended without disturbing the others.
+**An ear — and an eye — for AI agents, built from measurement.**
 
-This is deterministic DSP, not a transformer or a human-equivalent listener. It does not identify lyrics, people, genre, emotion, or meaning. It does not upload audio.
+TinyTunes listens to an audio file the way a measuring instrument
+does, and hands an AI agent structured information instead of raw
+sound: loudness, band balance, a 64-bin spectral picture, beats,
+tempo, sections and arc, melody pitch, holding/hitting separation,
+timbre texture, peakiness, stereo space, harmonic fingerprint,
+evidence-labelled naming with a timeline, per-field confidence,
+honest unknowns, and a visual eye page for the human owner. It can
+also rebuild audio from its own information (adaptive stereo
+partials + residual) and save that information to a `.ttp` file
+that rebuilds later without the original.
+
+> TinyTunes works only as far as it can **show** that it works.
+> Information it does not provide, an agent must not invent —
+> so unknowns and confidence are first-class output, not errors.
+
+This is deterministic DSP, not a transformer and not a
+human-equivalent listener. It does not identify lyrics, people,
+genre, emotion, or meaning. It never uploads audio.
+
+## What it provides
+
+| Information | Where | What it tells the agent |
+|---|---|---|
+| Summary + timeline | always | duration, loudness, dynamic range, tempo (or honest null), onsets |
+| Picture | always | 64 log-spaced frequency bins (50–8000 Hz) per 0.25 s window |
+| Sections + arc | always | sustained loudness parts and how each changes from the last |
+| Melody | always | one tracked pitch per 50 ms, with per-frame source (yin/ac/interp) |
+| Separation + timbre + peakiness | always | holding vs hitting balance, brightness/flatness/rolloff, energy concentration |
+| Confidence | always | per-field confidence value, level, and stated basis |
+| Unknowns | always | what the tool could not determine, with measured evidence |
+| Naming + timeline | `--naming` | what is sounding, per 5 s window and merged segments, evidence-labelled |
+| Stereo + full band | `--stereo` | balance, correlation, width, treble above 8/12 kHz, full-band centroid |
+| Harmonic fingerprint | `--fingerprint` | median pitch, harmonics H1–H10, odd/even ratio, formant peak |
+| Eye page | `--eye-prefix` | self-contained HTML: picture, arc, naming segments, confidence bars |
+| Partials rebuild | `--partials-prefix` | stereo 44.1 kHz reconstruction WAV (adaptive long/short frames) |
+| Saved information | `--partials-data-prefix` | quantized `.ttp` file; `--decode-partials` rebuilds from it alone |
+| Split layers | `--split-prefix` | holding/hitting WAV layers that sum to the original |
+| Lattice layers | `--lattice-prefix` | geometric partial groupings (lattice-1, lattice-2, residual) |
+
+Naming is texture-level (voice-like, percussive, dense bass-heavy
+ensemble, tonal bed, noise-like, sparse events) with every name
+labelled by its evidence; exact instruments and words stay
+`UNKNOWN` until the evidence earns them.
+
+## Quick start
+
+```bash
+git clone https://github.com/VAG-gomi/tinytunes-audio-perception.git
+cd tinytunes-audio-perception
+python3 -m pip install .
+tinytunes-audio-perception your-song.mp3 --naming --eye-prefix out
+```
+
+Then open `out-eye.html` in a browser to see what TinyTunes
+provided, and read the JSON for the full information.
+
+No install needed for a quick run from the clone:
+
+```bash
+python3 audio_perception.py your-song.mp3 --max-seconds 30 --naming
+```
+
+## Architecture: ministries
+
+Government-style: a small coordinator plus one-job modules.
+Only schema data crosses ministry borders, so each measurement
+can be tested, fixed, or extended without disturbing the others.
+
+```
+audio_perception.py        coordinator + CLI + JSON schema
+api_server.py              localhost HTTP API
+client.py                  Python client SDK
+ministries/
+  core.py                  contracts
+  bands.py  picture.py  peakiness.py     measurement
+  rhythm.py structure.py melody.py       time and pitch
+  texture.py split.py                    holding vs hitting
+  partials.py partials_data.py           rebuild + saved .ttp
+  lattice.py listening.py                layers + clean render
+  naming.py stereo.py fingerprint.py     naming evidence
+  confidence.py eye.py                   honesty + owner view
+tests/                     unittest suite (full run ~4 min)
+research/                  83 prototypes + 50 evidence reports
+docs/                      reconstruction bound, shipping decisions
+examples/                  agent integration example
+```
+
+Pure Python standard library — zero Python dependencies.
+FFmpeg/FFprobe is the only external helper (decode + render).
+
+## Verification status (honest)
+
+- Owner ear passes recorded for the partials reconstruction on
+  real songs and test kinds (voice, adhan, fast rhythm, white
+  noise, pad, stereo); the owner's ear is the final bar.
+- Naming matches defensible texture names on the tested kinds;
+  a blind test on new audio is still open.
+- Reconstruction is close, not identical: residual noise is
+  regenerated from stored band levels.
+- The D8 verification gate's picture bar is not passed whole;
+  the gate, its bars, and every ruling are in `research/reports/`.
+- Private project, no license yet (owner ruling 2026-12-13):
+  please do not redistribute.
 
 ## Requirements
 
@@ -145,3 +251,13 @@ Weight of Reason, Kun, adhan, fast rhythm, and white noise), and geometric latti
 layers (lattice-1, lattice-2, residual). All pure Python.
 Research prototypes and chronological evidence reports are in
 `research/`.
+
+
+## Documentation
+
+- `CHANGELOG.md` — chronological history, version by version
+- `docs/reconstruction-from-tinytunes-info.md` — can another AI
+  rebuild audio from only TinyTunes JSON? Measured bound included
+- `docs/shipping-decisions.md` — private/no-license rulings
+- `research/README.md` — prototypes and evidence reports index
+- `CONTRIBUTING.md` — how changes earn their place here
