@@ -47,6 +47,7 @@ from ministries.naming import naming_audio_file
 from ministries.partials_data import decode_partials_file, partials_data_audio_file
 from ministries.stereo import stereo_audio_file
 from ministries.fingerprint import fingerprint_audio_file
+from ministries.confidence import build_confidence
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -275,7 +276,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     self_check = _self_check(frames, duration, beat_times, sections, arc, picture_freqs, picture_rows)
     tempo_window_sec = [round(tempo_window[0], 2), round(tempo_window[1], 2)] if tempo_window else None
     unknowns, unknowns_timeline = _build_unknowns(frames, duration, beat_times, tempo, tempo_window_sec, sections, picture_freqs, picture_rows)
-    return {
+    result = {
         "schema_version": "tinytunes.audio-perception/v1",
         "source": {
             "path": str(path),
@@ -325,6 +326,8 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
     }
+    result["confidence"] = build_confidence(result)
+    return result
 
 
 def _run_stdio() -> int:

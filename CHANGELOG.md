@@ -95,3 +95,8 @@
   2026-12-13): `--fingerprint` provides pitch, harmonics
   H1-H10, odd/even ratio, brightness, formant peak as
   naming evidence. Version 0.11.0.
+- Confidence ministry (information-gap 5, owner
+  2026-12-13): every analysis JSON now carries per-field
+  confidence with stated basis (tempo coverage, YIN anchor
+  share, section boundary sharpness, self-check).
+  Version 0.12.0.

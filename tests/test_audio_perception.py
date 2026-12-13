@@ -1029,6 +1029,23 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertEqual(fp["pitch_hz"], 220)
         self.assertAlmostEqual(fp["h2_h1"], 0.5, delta=0.15)
         self.assertEqual(fp["evidence_label"], "OBSERVED")
+        # Confidence ministry: weak tempo exposed, loudness high.
+        from ministries.confidence import build_confidence
+        fake = {
+            "source": {"duration_sec": 100.0},
+            "summary": {"estimated_tempo_bpm": 60,
+                        "tempo_window_sec": [80.0, 100.0]},
+            "melody": {"yin_frames": 10, "ac_only_frames": 90,
+                       "interp_frames": 0},
+            "timeline": [{"end_sec": 50.0, "rms_db": -20.0},
+                         {"end_sec": 100.0, "rms_db": -10.0}],
+            "sections": [{"start_sec": 0.0}, {"start_sec": 50.0}],
+            "self_check": {"checks": [{"passed": True}]},
+        }
+        conf = build_confidence(fake)
+        self.assertEqual(conf["tempo"]["level"], "low")
+        self.assertEqual(conf["loudness_bands"]["level"], "high")
+        self.assertIn("basis", conf["melody_pitch"])
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)
