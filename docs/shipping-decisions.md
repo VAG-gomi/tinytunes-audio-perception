@@ -2,8 +2,8 @@
 
 Recorded 2026-12-12 so nothing is silently assumed:
 
-- License: not chosen yet. No LICENSE file until the owner
-  rules which license, if any.
+- License: RULED 2026-12-13 by the owner: no license yet;
+  decide when/if going public. No LICENSE file until then.
 - Visibility: RULED 2026-12-13 by the owner: keep private
   for now. Public is a one-way door; revisit after license,
   blind naming test, and owner running the tool.
