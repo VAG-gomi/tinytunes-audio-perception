@@ -1046,6 +1046,20 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertEqual(conf["tempo"]["level"], "low")
         self.assertEqual(conf["loudness_bands"]["level"], "high")
         self.assertIn("basis", conf["melody_pitch"])
+        # Eye ministry: page renders picture/confidence/segments.
+        from ministries.eye import render_eye_html
+        page = render_eye_html({
+            "source": {"duration_sec": 10.0, "file_name": "x.wav"},
+            "summary": {"estimated_tempo_bpm": 60},
+            "confidence": conf,
+            "naming": {"timeline": {"segments": [
+                {"start_sec": 0.0, "end_sec": 10.0,
+                 "name": "dense bass-heavy ensemble"}]}},
+            "picture": {"windows_db": [[-40.0] * 64]},
+            "timeline": [{"end_sec": 10.0, "rms_db": -12.0}],
+        })
+        self.assertIn("TinyTunes eye", page)
+        self.assertIn("dense bass-heavy ensemble", page)
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)

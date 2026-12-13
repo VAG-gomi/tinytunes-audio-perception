@@ -48,6 +48,7 @@ from ministries.partials_data import decode_partials_file, partials_data_audio_f
 from ministries.stereo import stereo_audio_file
 from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
+from ministries.eye import write_eye_page
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -376,6 +377,9 @@ def main() -> int:
                         help="Also provide harmonic fingerprint "
                              "(fingerprint ministry): harmonics, "
                              "odd/even, formant peak as naming evidence")
+    parser.add_argument("--eye-prefix", default=None,
+                        help="Also write owner-eye visual page to "
+                             "PREFIX-eye.html (eye ministry)")
     parser.add_argument("--naming", action="store_true",
                         help="Also name what is sounding (naming ministry), "
                              "evidence-labelled, texture only")
@@ -417,6 +421,8 @@ def main() -> int:
     if args.lattice_prefix:
         result["lattice"] = lattice_audio_file(
             args.audio_path, args.lattice_prefix, args.max_seconds)
+    if args.eye_prefix:
+        result["eye"] = write_eye_page(result, args.eye_prefix)
     print(json.dumps(result, indent=2))
     return 0
 

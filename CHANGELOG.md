@@ -100,3 +100,7 @@
   confidence with stated basis (tempo coverage, YIN anchor
   share, section boundary sharpness, self-check).
   Version 0.12.0.
+- Owner-eye ministry (information-gap 6, owner
+  2026-12-13): `--eye-prefix` writes a self-contained HTML
+  page showing picture, loudness arc, naming timeline, and
+  confidence bars. Version 0.13.0.
