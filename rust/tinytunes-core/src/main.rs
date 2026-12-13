@@ -7,8 +7,103 @@
 use std::io::Read;
 use tinytunes_core::*;
 
+fn read_f32(path: &str) -> Vec<f64> {
+    let bytes = std::fs::read(path).unwrap_or_else(|e| {
+        eprintln!("{{\"error\": \"cannot read {}: {}\"}}", path, e);
+        std::process::exit(2);
+    });
+    bytes.chunks_exact(4)
+        .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]) as f64)
+        .collect()
+}
+
+fn opt(v: Option<f64>) -> String {
+    v.map(|x| format!("{}", x)).unwrap_or_else(|| "null".into())
+}
+
+/// Step 4 modes: split|lattice <mono16.f32> <prefix>;
+/// partials|ttp-encode <stereo44.f32> <prefix>;
+/// ttp-decode <file.ttp> <out.wav>. JSON summary on stdout,
+/// same fields as the Python ministries where they exist.
+fn step4_mode(args: &[String]) -> bool {
+    use tinytunes_core::step4::*;
+    match args.get(1).map(|s| s.as_str()) {
+        Some("split") => {
+            let samples = read_f32(&args[2]);
+            let (holding, hitting, frac) = split_blocked(&samples);
+            write_float_wav(&format!("{}-holding.wav", args[3]), &holding, 16000, 1);
+            write_float_wav(&format!("{}-hitting.wav", args[3]), &hitting, 16000, 1);
+            println!("{{\"engine\":\"rust\",\"holding_wav\":\"{}-holding.wav\",\"hitting_wav\":\"{}-hitting.wav\",\"duration_sec\":{},\"holding_energy_fraction\":{}}}",
+                args[3], args[3],
+                tinytunes_core::round_dp(samples.len() as f64 / 16000.0, 3), opt(frac));
+            true
+        }
+        Some("lattice") => {
+            let samples = read_f32(&args[2]);
+            let (layers, frac) = lattice_blocked(&samples);
+            for (li, name) in ["lattice-1", "lattice-2", "lattice-residual"].iter().enumerate() {
+                write_float_wav(&format!("{}-{}.wav", args[3], name), &layers[li], 16000, 1);
+            }
+            let frac_json = frac.map(|f| format!("[{},{},{}]", f[0], f[1], f[2]))
+                .unwrap_or_else(|| "null".into());
+            println!("{{\"engine\":\"rust\",\"duration_sec\":{},\"assigned_fraction\":{}}}",
+                tinytunes_core::round_dp(samples.len() as f64 / 16000.0, 3), frac_json);
+            true
+        }
+        Some("partials") => {
+            let inter = read_f32(&args[2]);
+            let left: Vec<f64> = inter.iter().step_by(2).copied().collect();
+            let right: Vec<f64> = inter.iter().skip(1).step_by(2).copied().collect();
+            let n = left.len().min(right.len());
+            let (out_l, out_r, st) = partials_blocked(&left[..n], &right[..n]);
+            let mut interleaved = Vec::with_capacity(n * 2);
+            for i in 0..n { interleaved.push(out_l[i]); interleaved.push(out_r[i]); }
+            write_float_wav(&format!("{}-partials.wav", args[3]), &interleaved, 44100, 2);
+            println!("{{\"engine\":\"rust\",\"partials_wav\":\"{}-partials.wav\",\"duration_sec\":{},\"sample_rate\":44100,\"channels\":2,\"mean_partials\":{},\"partial_energy_frac\":{},\"short_blocks\":{},\"long_blocks\":{}}}",
+                args[3], tinytunes_core::round_dp(n as f64 / 44100.0, 3),
+                opt(st.mean_partials), opt(st.partial_energy_frac),
+                st.short_blocks, st.long_blocks);
+            true
+        }
+        Some("ttp-encode") => {
+            let inter = read_f32(&args[2]);
+            let left: Vec<f64> = inter.iter().step_by(2).copied().collect();
+            let right: Vec<f64> = inter.iter().skip(1).step_by(2).copied().collect();
+            let n = left.len().min(right.len());
+            let data = encode_partials(&left[..n], &right[..n], SEED);
+            let bytes = save_partials(&data);
+            let path = format!("{}-partials.ttp", args[3]);
+            std::fs::write(&path, &bytes).expect("write ttp");
+            println!("{{\"engine\":\"rust\",\"partials_data_file\":\"{}\",\"file_bytes\":{},\"duration_sec\":{},\"blocks\":{},\"short_blocks\":{},\"long_blocks\":{}}}",
+                path, bytes.len(), tinytunes_core::round_dp(n as f64 / 44100.0, 3),
+                data.blocks.len(),
+                data.blocks.iter().filter(|b| b.name == "short").count(),
+                data.blocks.iter().filter(|b| b.name == "long").count());
+            true
+        }
+        Some("ttp-decode") => {
+            let bytes = std::fs::read(&args[2]).expect("read ttp");
+            let data = load_partials(&bytes).unwrap_or_else(|e| {
+                eprintln!("{{\"error\": \"{}\"}}", e);
+                std::process::exit(2);
+            });
+            let (out_l, out_r) = decode_partials(&data);
+            let mut interleaved = Vec::with_capacity(data.n * 2);
+            for i in 0..data.n { interleaved.push(out_l[i]); interleaved.push(out_r[i]); }
+            write_float_wav(&args[3], &interleaved, 44100, 2);
+            println!("{{\"engine\":\"rust\",\"wav\":\"{}\",\"duration_sec\":{},\"blocks\":{}}}",
+                args[3], tinytunes_core::round_dp(data.n as f64 / 44100.0, 3), data.blocks.len());
+            true
+        }
+        _ => false,
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if step4_mode(&args) {
+        return;
+    }
     let mut bytes: Vec<u8> = Vec::new();
     if args.len() > 1 && args[1] != "-" {
         bytes = std::fs::read(&args[1]).unwrap_or_else(|e| {

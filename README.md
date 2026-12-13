@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.23.0-green)
+![Version](https://img.shields.io/badge/version-0.24.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -334,7 +334,7 @@ itself creates the full rebuilt audio, and writes a proof
 report naming what information was used and what was missing.
 Owner ear remains the final bar.
 
-## Rust+TypeScript hybrid (step 1)
+## Rust+TypeScript hybrid (steps 1-4)
 
 Python remains the reference oracle. `rust/tinytunes-core`
 (std-only Rust, no crates) ports core contracts, bands, and
@@ -346,3 +346,11 @@ against Rust (`rust/gate.py`, tolerance bands 1e-4, picture
 0.1 dB) following the rust-anything record/replay/gate method.
 Measured step 1: 60 s bands+picture Python 12.6 s, Rust 1.0 s.
 Later ministries port one unit at a time under the same gate.
+Step 4 (v0.24.0): split (HPSS), stereo adaptive partials +
+`.ttp` saved partials, and lattice ported to Rust
+(`rust/gate_step4.py`): layer SNR >100 dB vs Python oracle on
+synthetic + Kun segment, fractions/block choices exact, `.ttp`
+cross-decoded both ways. Partials 44.6 s stereo: Rust 5.5 s
+(Python 5 s alone 24.2 s, 34.9x on 5 s). Bound named: Rust
+`.ttp` body uses stored-block zlib (valid, Python-loadable,
+larger); reading implements full inflate.

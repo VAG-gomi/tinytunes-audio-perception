@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// TinyTunes TypeScript wrapper (steps 1-3 hybrid).
-// Calls the Rust core binary; JSON contract expands only (step 2 melody+rhythm, step 3 texture/peakiness/structure).
+// TinyTunes TypeScript wrapper (steps 1-4 hybrid).
+// Calls the Rust core binary; JSON contract expands only (step 2 melody+rhythm, step 3 texture/peakiness/structure, step 4 split/lattice/partials/ttp modes).
 // Runs with Node >=22 type stripping, no build step, no deps.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -56,12 +56,16 @@ if (!bin) {
   }));
   process.exit(2);
 }
+interface Step4Result { engine: string; [key: string]: unknown }
+const step4Modes: string[] = ["split", "lattice", "partials", "ttp-encode", "ttp-decode"];
 const input: string = process.argv[2] ?? "-";
-const proc = spawnSync(bin, [input], { maxBuffer: 64 * 1024 * 1024 });
+const proc = step4Modes.includes(input)
+  ? spawnSync(bin, process.argv.slice(2), { maxBuffer: 64 * 1024 * 1024 })
+  : spawnSync(bin, [input], { maxBuffer: 64 * 1024 * 1024 });
 if (proc.status !== 0) {
   process.stderr.write(proc.stderr);
   process.exit(proc.status ?? 1);
 }
-const result = JSON.parse(proc.stdout.toString()) as CoreResult;
+const result = JSON.parse(proc.stdout.toString()) as CoreResult | Step4Result;
 result.engine = "rust+typescript";
 console.log(JSON.stringify(result));

@@ -188,3 +188,4 @@
 - Rust+TypeScript hybrid step 1: std-only Rust core (contracts/bands/picture), TS wrapper, record/replay gate vs Python oracle, 12.3x measured on 60 s bands+picture (owner direction).
 - Rust+TypeScript hybrid step 2 (v0.22.0): melody + rhythm ported to Rust, gate 7/7 exact pitch/beats, 10.5x full speed; rust-anything doctor/analyze recorded in rust/README.md.
 - Rust+TypeScript hybrid step 3 (v0.23.0): texture, structure, peakiness ported to Rust, gate 7/7 (structure exact), TS contract expanded only.
+- Rust+TypeScript hybrid step 4 (v0.24.0): split, stereo adaptive partials + .ttp, lattice ported to Rust; gate SNR >100 dB vs oracle, .ttp cross-decoded both ways, partials 44.6 s stereo Rust 5.5 s (34.9x on 5 s); stored-block zlib bound named.

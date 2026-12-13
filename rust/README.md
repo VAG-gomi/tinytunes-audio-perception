@@ -12,6 +12,17 @@ Step 3 (v0.23.0): texture (separation+timbre), structure
 + peak position. Gate 7/7: texture/peakiness within rounding
 tolerance, structure exact. Unknowns recorded source=None:
 discard unknowns need decoder report, join at decoder step.
+Step 4 (v0.24.0): split, partials (+.ttp), lattice in
+`src/step4.rs`; binary modes split|lattice|partials|
+ttp-encode|ttp-decode (f32le in, WAV/.ttp + JSON summary out),
+TS wrapper passes modes through. Gate `rust/gate_step4.py`:
+SNR >100 dB layers vs oracle (mixed + Kun15), fractions and
+block choices exact, .ttp Python->Rust and Rust->Python both
+cross-decoded. Python Random replicated (MT19937+gauss) so
+residual noise matches oracle. Bound: Rust .ttp writes
+stored-block zlib (larger, Python-loadable); inflate reader
+is full RFC1951. Speed: partials 44.6 s stereo Rust 5.5 s;
+5 s Python 24.2 s vs Rust 0.69 s = 34.9x.
 
 ## rust-anything doctor / analyze (2026-12-13, step 2)
 
