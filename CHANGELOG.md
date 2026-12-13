@@ -51,3 +51,10 @@
   thin audio; removing it fixed that layer). Listening render is
   now clean: volume 101% + safety limiter only, no bass boost,
   hiss clean, or lowpass. Version 0.4.1.
+- Stereo partials + residual built into the tool, replacing
+  mono partials (owner direction 2026-12-12): 44.1 kHz stereo,
+  top-128 peaks/channel/frame, 40-18,000 Hz, residual stored
+  only as 96 log-band RMS levels and regenerated as shaped
+  noise, pure Python. Owner ear: Weight of Reason segment
+  "100% resembles original", Kun dense segment passes.
+  Version 0.5.0.

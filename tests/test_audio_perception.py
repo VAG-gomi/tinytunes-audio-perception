@@ -934,7 +934,7 @@ class AudioPerceptionTests(unittest.TestCase):
     def test_full_setup_ministries(self):
         # Full setup 2026-12-12: partials, lattice, listening
         # ministries in the tool, pure Python.
-        from ministries.partials import partials_reconstruct
+        from ministries.partials import partials_reconstruct_stereo
         from ministries.lattice import lattice_layers
         from ministries.listening import VOLUME_DEFAULT, listening_filters
 
@@ -944,9 +944,26 @@ class AudioPerceptionTests(unittest.TestCase):
             + 0.25 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE)
             for i in range(n)
         ]
-        rec, stats = partials_reconstruct(samples)
-        self.assertEqual(len(rec), n)
+        # Stereo partials + residual (owner ear pass on Weight
+        # of Reason and Kun, 2026-12-12) replaces mono partials.
+        sr = 44100
+        left = [0.5 * math.sin(2 * math.pi * 220 * i / sr)
+                + 0.25 * math.sin(2 * math.pi * 440 * i / sr)
+                for i in range(sr)]
+        right = [0.4 * math.sin(2 * math.pi * 330 * i / sr)
+                 for i in range(sr)]
+        rec_l, rec_r, stats = partials_reconstruct_stereo(left, right)
+        self.assertEqual(len(rec_l), sr)
+        self.assertEqual(len(rec_r), sr)
         self.assertGreater(stats["mean_partials"], 0)
+        self.assertEqual(stats["channels"], 2)
+        self.assertEqual(stats["sample_rate"], 44100)
+        # Tonal input: partials must hold most of the energy and
+        # the rebuild must stay close to the input level.
+        self.assertGreater(stats["partial_energy_frac"], 0.8)
+        rms_in = math.sqrt(sum(v * v for v in left) / sr)
+        rms_out = math.sqrt(sum(v * v for v in rec_l) / sr)
+        self.assertAlmostEqual(rms_out / rms_in, 1.0, delta=0.2)
         layers, lstats = lattice_layers(samples)
         self.assertEqual(len(layers), 3)
         self.assertTrue(all(len(layer) == n for layer in layers))

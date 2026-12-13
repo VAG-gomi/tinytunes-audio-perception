@@ -348,8 +348,8 @@ def main() -> int:
                         help="Also split holding/hitting layers (split ministry) "
                              "to PREFIX-holding.wav and PREFIX-hitting.wav")
     parser.add_argument("--partials-prefix", default=None,
-                        help="Also rebuild tracked partials (partials ministry) "
-                             "to PREFIX-partials.wav")
+                        help="Also rebuild stereo partials + residual "
+                             "(partials ministry) to PREFIX-partials.wav")
     parser.add_argument("--lattice-prefix", default=None,
                         help="Also write geometric lattice layers (lattice ministry) "
                              "to PREFIX-lattice-1/2/residual.wav")
