@@ -31,34 +31,59 @@ _BLOCK_SEC = 30
 _CONTEXT_SEC = 1
 
 
+_FFT_PLANS: dict = {}
+
+
+def _fft_plan(n: int, invert: bool):
+    """Cached bit-reversal order + twiddle table per size.
+
+    Step 3 speed work (2026-12-13): the FFT was 57% of adaptive
+    partials runtime; recomputing twiddles by repeated
+    multiplication every call was waste. Same arithmetic result
+    (twiddles now exact cos/sin per step instead of accumulated
+    products, which is also more accurate).
+    """
+    key = (n, invert)
+    plan = _FFT_PLANS.get(key)
+    if plan is None:
+        rev = [0] * n
+        bits = n.bit_length() - 1
+        for i in range(n):
+            r = 0
+            v = i
+            for _ in range(bits):
+                r = (r << 1) | (v & 1)
+                v >>= 1
+            rev[i] = r
+        stages = []
+        length = 2
+        while length <= n:
+            half = length // 2
+            sign = 1 if invert else -1
+            twiddles = [complex(math.cos(sign * 2 * math.pi * k / length),
+                                math.sin(sign * 2 * math.pi * k / length))
+                        for k in range(half)]
+            stages.append((length, half, twiddles))
+            length <<= 1
+        plan = (rev, stages)
+        _FFT_PLANS[key] = plan
+    return plan
+
+
 def _fft(a: list[complex], invert: bool = False) -> list[complex]:
     n = len(a)
-    j = 0
-    for i in range(1, n):
-        bit = n >> 1
-        while j & bit:
-            j ^= bit
-            bit >>= 1
-        j |= bit
-        if i < j:
-            a[i], a[j] = a[j], a[i]
-    length = 2
-    while length <= n:
-        ang = 2 * math.pi / length * (1 if invert else -1)
-        wlen = complex(math.cos(ang), math.sin(ang))
-        half = length // 2
+    rev, stages = _fft_plan(n, invert)
+    a = [a[rev[i]] for i in range(n)]
+    for length, half, twiddles in stages:
         for i in range(0, n, length):
-            w = 1 + 0j
             for k in range(half):
                 u = a[i + k]
-                v = a[i + k + half] * w
+                v = a[i + k + half] * twiddles[k]
                 a[i + k] = u + v
                 a[i + k + half] = u - v
-                w *= wlen
-        length <<= 1
     if invert:
-        for i in range(n):
-            a[i] /= n
+        inv_n = 1.0 / n
+        a = [v * inv_n for v in a]
     return a
 
 

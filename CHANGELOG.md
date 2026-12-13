@@ -65,3 +65,8 @@
   white-noise change (no delay was measured; smearing, not
   delay). Fast rhythm, white noise, and Kun pass by owner ear.
   Version 0.6.0.
+- Smaller and faster (step 3, 2026-12-13): FFT plan cache
+  (exact twiddles), seeded gaussian table for residual noise,
+  residual bands 96 -> 48 and short-frame top-128 -> top-64
+  (both measured SNR-neutral on fast/white/Kun/Weight).
+  Stored-size estimate now reported per run. Version 0.6.1.

@@ -57,10 +57,12 @@ STEREO_HOP = 1024
 STEREO_TOP_K = 128
 STEREO_FMIN = 40.0
 STEREO_FMAX = 18000.0
-RESIDUAL_BANDS = 96
+RESIDUAL_BANDS = 48  # was 96; 48 measured SNR-neutral (step 3)
 SEED = 7
 SHORT_FRAME = 1024
 SHORT_HOP = 256
+SHORT_TOP_K = 64  # short frame has 513 bins; top-64 measured
+                  # SNR-equal to top-128 on fast/white/Kun (step 3)
 ADAPTIVE_BLOCK = STEREO_SR        # 1 s choice blocks
 ADAPTIVE_CONTEXT = STEREO_SR // 4
 ADAPTIVE_XFADE = 2205             # 50 ms raised-cosine crossfade
@@ -105,6 +107,17 @@ def _decode(path: Path, max_seconds: float | None) -> list[float]:
     return list(struct.unpack(f"<{count}f", proc.stdout[:count * 4]))
 
 
+_GAUSS_TABLE = None
+
+
+def _gauss_table() -> list[float]:
+    global _GAUSS_TABLE
+    if _GAUSS_TABLE is None:
+        rng = random.Random(SEED)
+        _GAUSS_TABLE = [rng.gauss(0.0, 1.0) for _ in range(1 << 20)]
+    return _GAUSS_TABLE
+
+
 def _band_ids(frame: int = STEREO_FRAME) -> list[int]:
     bins = frame // 2 + 1
     edges = [30.0 * (20000.0 / 30.0) ** (i / RESIDUAL_BANDS)
@@ -120,7 +133,8 @@ def _band_ids(frame: int = STEREO_FRAME) -> list[int]:
 
 
 def _reconstruct_channel(samples, window, band_ids, rng,
-                         frame: int = STEREO_FRAME, hop: int = STEREO_HOP):
+                         frame: int = STEREO_FRAME, hop: int = STEREO_HOP,
+                         top_k: int = STEREO_TOP_K):
     """One channel: top-K partials + shaped-noise residual."""
     bins = frame // 2 + 1
     lo_bin = int(STEREO_FMIN * frame / STEREO_SR)
@@ -136,6 +150,12 @@ def _reconstruct_channel(samples, window, band_ids, rng,
     total_power = 0.0
     partial_power = 0.0
     peak_count = 0
+    # Step 3 speed: gauss() calls were 18% of runtime. A seeded
+    # table of gaussian values, cycled with a per-frame offset,
+    # keeps the same distribution at list-index cost.
+    table = _gauss_table()
+    table_len = len(table)
+    table_pos = rng.randrange(table_len)
     for s in starts:
         spec = _fft([complex(padded[s + i] * window[i], 0.0)
                      for i in range(frame)])
@@ -143,7 +163,7 @@ def _reconstruct_channel(samples, window, band_ids, rng,
         peaks = [b for b in range(max(1, lo_bin), min(bins - 1, hi_bin))
                  if mag[b] > mag[b - 1] and mag[b] >= mag[b + 1] and mag[b] > 0]
         peaks.sort(key=lambda b: -mag[b])
-        peaks = peaks[:STEREO_TOP_K]
+        peaks = peaks[:top_k]
         peak_count += len(peaks)
         keep = bytearray(bins)
         for b in peaks:
@@ -174,7 +194,9 @@ def _reconstruct_channel(samples, window, band_ids, rng,
         noise_power = [0.0] * RESIDUAL_BANDS
         for b in range(bins):
             if not keep[b]:
-                value = complex(rng.gauss(0.0, 1.0), rng.gauss(0.0, 1.0))
+                value = complex(table[table_pos],
+                                table[(table_pos + 1) % table_len])
+                table_pos = (table_pos + 2) % table_len
                 noise_spec[b] = value
                 noise_power[band_ids[b]] += abs(value) ** 2
         scale = [band_rms[i] / math.sqrt(noise_power[i] / resid_count[i])
@@ -203,7 +225,8 @@ def _reconstruct_channel(samples, window, band_ids, rng,
 
 def partials_reconstruct_stereo(left, right, seed: int = SEED,
                                 frame: int = STEREO_FRAME,
-                                hop: int = STEREO_HOP):
+                                hop: int = STEREO_HOP,
+                                top_k: int = STEREO_TOP_K):
     """Rebuild stereo samples from partials + residual.
 
     Returns (left, right, stats). Output RMS is matched to the
@@ -214,9 +237,9 @@ def partials_reconstruct_stereo(left, right, seed: int = SEED,
     band_ids = _band_ids(frame)
     rng = random.Random(seed)
     out_left, stats_l = _reconstruct_channel(
-        left, window, band_ids, rng, frame, hop)
+        left, window, band_ids, rng, frame, hop, top_k)
     out_right, stats_r = _reconstruct_channel(
-        right, window, band_ids, rng, frame, hop)
+        right, window, band_ids, rng, frame, hop, top_k)
     in_power = sum(v * v for v in left) + sum(v * v for v in right)
     out_power = sum(v * v for v in out_left) + sum(v * v for v in out_right)
     gain = math.sqrt(in_power / out_power) if out_power > 0 else 1.0
@@ -258,11 +281,12 @@ def partials_reconstruct_adaptive(left, right, seed: int = SEED):
         keep = min(ADAPTIVE_BLOCK, n - start)
         body_lo = start - lo
         candidates = {}
-        for name, frame, hop in (("long", STEREO_FRAME, STEREO_HOP),
-                                 ("short", SHORT_FRAME, SHORT_HOP)):
+        for name, frame, hop, top_k in (
+                ("long", STEREO_FRAME, STEREO_HOP, STEREO_TOP_K),
+                ("short", SHORT_FRAME, SHORT_HOP, SHORT_TOP_K)):
             rec_l, rec_r, st = partials_reconstruct_stereo(
                 left[lo:hi], right[lo:hi], seed=seed + index,
-                frame=frame, hop=hop)
+                frame=frame, hop=hop, top_k=top_k)
             err = sum((left[start + i] - rec_l[body_lo + i]) ** 2
                       + (right[start + i] - rec_r[body_lo + i]) ** 2
                       for i in range(keep))
@@ -383,6 +407,13 @@ def partials_audio_file(audio_path: str, out_prefix: str,
             sum(s["mean_partials"] for s in stats) / len(stats), 1) if stats else None,
         "partial_energy_frac": round(
             sum(s["partial_energy_frac"] for s in stats) / len(stats), 4) if stats else None,
+        "stored_kb_per_sec_estimate": round(
+            ((sum(s["long_blocks"] for s in stats)
+              * (STEREO_SR / STEREO_HOP) * 2 * (STEREO_TOP_K * 3 + RESIDUAL_BANDS)
+              + sum(s["short_blocks"] for s in stats)
+              * (STEREO_SR / SHORT_HOP) * 2 * (SHORT_TOP_K * 3 + RESIDUAL_BANDS))
+             / max(1, sum(s["long_blocks"] + s["short_blocks"] for s in stats)))
+            * 4 / 1024, 1),
         "short_blocks": sum(s["short_blocks"] for s in stats),
         "long_blocks": sum(s["long_blocks"] for s in stats),
     }
