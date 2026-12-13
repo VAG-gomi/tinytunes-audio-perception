@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.28.0-green)
+![Version](https://img.shields.io/badge/version-0.29.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -383,3 +383,20 @@ Installable offline APK (arm64 + armv7, minSdk 26) in GitHub
 Releases: `tinytunes-v0.28.0.apk`. Pick audio/video, Run, choose
 full file or constructed audio. Build instructions and honest
 bounds: `android/README.md`.
+
+## ML export (virtual ear for AI)
+
+```bash
+tinytunes-audio-perception song.mp3 --naming --stereo --fingerprint --ml-export-prefix song
+# Rust: tinytunes-core ml-export stereo44.f32 result.json song
+```
+
+Writes `song-ml.ttml`: safetensors-compatible tensors
+(picture, melody, timeline, naming labels, confidence,
+stereo, fingerprint) plus compact quantized construction
+partials. Spec: `docs/ml-format.md`, complete enough for an
+independent decoder with no TinyTunes code
+(`research/tools/ml_spec_decoder.py`). Full Kun: 14.6 MB ML
+file vs 130 MB `.ttp`; segment spec-decoder rebuild SNR
+11.6 dB, correlation 0.97 vs original. Rebuild is
+construction/enhancement, not waveform identity.

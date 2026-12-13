@@ -51,6 +51,7 @@ from ministries.stereo import stereo_audio_file
 from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
 from ministries.eye import write_eye_page
+from ministries.ml_export import ml_export_audio_file
 from ministries.decoder import (
     DECODER_FFMPEG, aac_fallback_report, is_owned_aac,
     is_owned_flac, is_owned_mp3, is_owned_wav,
@@ -452,6 +453,10 @@ def main() -> int:
     parser.add_argument("--naming", action="store_true",
                         help="Also name what is sounding (naming ministry), "
                              "evidence-labelled, texture only")
+    parser.add_argument("--ml-export-prefix", default=None,
+                        help="Also export ML tensors + compact construction "
+                             "partials to PREFIX-ml.ttml (ML ministry, "
+                             "safetensors-compatible, docs/ml-format.md)")
     parser.add_argument("--listen", action="store_true",
                         help="With --split-prefix, also render the holding layer "
                              "clean listening render (vol 101%%, no EQ)")
@@ -490,6 +495,9 @@ def main() -> int:
     if args.lattice_prefix:
         result["lattice"] = lattice_audio_file(
             args.audio_path, args.lattice_prefix, args.max_seconds)
+    if args.ml_export_prefix:
+        result["ml_export"] = ml_export_audio_file(
+            result, args.audio_path, args.ml_export_prefix, args.max_seconds)
     if args.eye_prefix:
         result["eye"] = write_eye_page(result, args.eye_prefix)
     print(json.dumps(result, indent=2))

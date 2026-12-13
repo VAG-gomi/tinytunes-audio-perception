@@ -191,7 +191,7 @@ fn step6_mode(args: &[String]) -> bool {
     use tinytunes_core::step6::*;
     let mode = match args.get(1).map(|s| s.as_str()) {
         Some(m @ ("naming" | "stereo" | "fingerprint" | "confidence"
-                  | "eye" | "npc" | "listening")) => m,
+                  | "eye" | "npc" | "listening" | "ml-export")) => m,
         _ => return false,
     };
     let fail = |e: String| -> ! {
@@ -271,6 +271,22 @@ fn step6_mode(args: &[String]) -> bool {
                 npc_proof_markdown(&info_name, &wav_name, &report))
                 .expect("write proof md");
             println!("{}", report.to_string_compact());
+        }
+        "ml-export" => {
+            // ml-export <stereo44.f32> <analysis.json> <prefix>
+            let inter = read_f32(&args[2]);
+            let left: Vec<f64> = inter.iter().step_by(2).copied().collect();
+            let right: Vec<f64> = inter.iter().skip(1).step_by(2).copied().collect();
+            let n = left.len().min(right.len());
+            let text = std::fs::read_to_string(&args[3])
+                .unwrap_or_else(|e| fail(e.to_string()));
+            let analysis = parse_json(&text).unwrap_or_else(|e| fail(e));
+            let (bytes, size, frames) = tinytunes_core::ml::ml_export(&analysis, &left[..n], &right[..n]);
+            let path = format!("{}-ml.ttml", args[4]);
+            std::fs::write(&path, &bytes).expect("write ttml");
+            println!("{{\"engine\":\"rust\",\"ml_file\":{},\"file_bytes\":{},\"kb_per_sec\":{},\"construction_frames\":{}}}",
+                json_quote(&path), size,
+                tinytunes_core::round_dp(size as f64 / (n as f64 / 44100.0) / 1000.0, 1), frames);
         }
         "listening" => {
             let input = &args[2];

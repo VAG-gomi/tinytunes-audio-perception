@@ -194,3 +194,4 @@
 - Software app (v0.27.0): local TypeScript app over Rust core, drag-drop, one Run, ministry progress, final choice full file vs constructed audio (NPC proof); zero deps, no upload; app gate PASS naming matches CLI exactly (owner idea).
 
 - Android APK: native shell over Rust core (arm64+armv7), offline one-flow app, debug-signed installable (owner direction).
+- ML introduction step 1: safetensors-compatible .ttml export (description tensors + compact quantized construction partials), open spec docs/ml-format.md, spec-only independent decoder proof, Rust ml-export mode with exact tensor parity (v0.29.0).

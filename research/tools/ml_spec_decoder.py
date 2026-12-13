@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Independent .ttml decoder written ONLY from docs/ml-format.md.
+No TinyTunes imports. Proof: creation without TinyTunes."""
+import cmath, json, math, struct, sys
+from pathlib import Path
+
+DT = {"F32":("f",4),"F16":("e",2),"I64":("q",8),"I16":("h",2),"U8":("B",1)}
+def load(path):
+    data=Path(path).read_bytes(); (hl,)=struct.unpack("<Q",data[:8])
+    header=json.loads(data[8:8+hl]); base=8+hl; tensors={}
+    for name,info in header.items():
+        if name=="__metadata__": continue
+        fmt,size=DT[info["dtype"]]; s,e=info["data_offsets"]
+        tensors[name]=(info["shape"],list(struct.unpack(f"<{(e-s)//size}{fmt}",data[base+s:base+e])))
+    return header["__metadata__"],tensors
+def fft(x,invert=False):
+    n=len(x)
+    if n==1: return x
+    even=fft(x[0::2],invert); odd=fft(x[1::2],invert)
+    ang=(2j if invert else -2j)*math.pi/n; w=1+0j; out=[0j]*n
+    for k in range(n//2):
+        t=w*odd[k]; out[k]=even[k]+t; out[k+n//2]=even[k]-t; w*=cmath.exp(ang)
+    if invert and n==2048: out=[v/n for v in out]
+    return out
+def main():
+    meta,t=load(sys.argv[1]); sr=int(meta["sample_rate"]); frame=int(meta["frame"])
+    hop=int(meta["hop"]); topk=int(meta["top_k"]); bands=int(meta["residual_bands"])
+    dur=float(meta["duration_sec"]); n=int(dur*sr)
+    shape,bins=t["partial_bin"]; frames=shape[0]
+    _,amps=t["partial_amp_q"]; _,phases=t["partial_phase_q"]; _,resid=t["residual_band_q"]
+    window=[0.5-0.5*math.cos(2*math.pi*i/(frame-1)) for i in range(frame)]; wsum=sum(window)
+    edges=[30*(20000/30)**(i/bands) for i in range(bands+1)]
+    def band_of(b):
+        freq=b*sr/frame; band=0
+        while band<bands-1 and freq>=edges[band+1]: band+=1
+        return band
+    band_count=[0]*bands
+    for b in range(frame//2+1): band_count[band_of(b)]+=1
+    out=[[0.0]*(n+frame) for _ in range(2)]; norm=[0.0]*(n+frame)
+    for ch in range(2):
+        state=12345+ch
+        for f in range(frames):
+            spec=[0j]*frame; keep=set(); base=(f*2+ch)*topk
+            for k in range(topk):
+                b=bins[base+k]
+                if b<0: continue
+                keep.update((b-1,b,b+1))
+                db=-80+amps[base+k]/255*80; amp=10**(db/20)
+                phase=phases[base+k]/255*2*math.pi-math.pi
+                spec[b]=amp*wsum/2*cmath.exp(1j*phase); spec[frame-b]=spec[b].conjugate()
+            rbase=(f*2+ch)*bands
+            for b in range(1,frame//2):
+                state=(1103515245*state+12345)%(2**31)
+                if b in keep: continue
+                band=band_of(b); db=-80+resid[rbase+band]/255*80; rms=10**(db/20)
+                mag=rms*math.sqrt(band_count[band])*wsum/2/math.sqrt(frame//2)*2
+                spec[b]=mag*cmath.exp(1j*2*math.pi*state/2**31); spec[frame-b]=spec[b].conjugate()
+            seg=fft(spec,invert=True); s=f*hop
+            for i in range(frame):
+                out[ch][s+i]+=seg[i].real*window[i]
+                if ch==0: norm[s+i]+=window[i]
+    inter=[]
+    for i in range(n):
+        d=norm[i]/2 if norm[i]>0.2 else 1.0
+        inter.extend((max(-1,min(1,out[0][i]/d)),max(-1,min(1,out[1][i]/d))))
+    pcm=struct.pack(f"<{len(inter)}h",*[int(v*32767) for v in inter])
+    hdr=b"RIFF"+struct.pack("<I",36+len(pcm))+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,2,sr,sr*4,4,16)+b"data"+struct.pack("<I",len(pcm))
+    Path(sys.argv[2]).write_bytes(hdr+pcm)
+    print(json.dumps({"decoded_from_spec_only":True,"samples":n,"tensors":sorted(t)}))
+if __name__=="__main__": main()

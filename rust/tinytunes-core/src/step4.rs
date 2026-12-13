@@ -17,10 +17,10 @@ pub struct Cplx {
     pub im: f64,
 }
 impl Cplx {
-    fn new(re: f64, im: f64) -> Self {
+    pub fn new(re: f64, im: f64) -> Self {
         Cplx { re, im }
     }
-    fn abs(self) -> f64 {
+    pub fn abs(self) -> f64 {
         (self.re * self.re + self.im * self.im).sqrt()
     }
     fn conj(self) -> Self {

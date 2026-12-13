@@ -1,0 +1,35 @@
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+from ministries.ml_export import ml_export_file, read_safetensors
+
+
+class MlExportTests(unittest.TestCase):
+    def test_tensors_and_construction_present(self):
+        sr = 44100
+        left = [0.4 * math.sin(2 * math.pi * 220 * i / sr) for i in range(sr)]
+        right = [0.4 * math.sin(2 * math.pi * 330 * i / sr) for i in range(sr)]
+        analysis = {
+            "picture": {"frequencies_hz": [100.0, 200.0],
+                        "windows_db": [[-20.0, -30.0]] * 4},
+            "melody": {"pitch_hz": [220.0, 0.0]},
+            "naming": {"timeline": {"windows": [{"name": "tonal"}]}},
+            "confidence": {"picture": {"confidence": 0.6}},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out = str(Path(tmp) / "x-ml.ttml")
+            result = ml_export_file(analysis, left, right, out)
+            self.assertGreater(result["file_bytes"], 0)
+            meta, tensors = read_safetensors(out)
+            self.assertEqual(meta["format"],
+                             "tinytunes-ml/v1 safetensors-compatible")
+            self.assertEqual(tensors["picture_db"][1], [4, 2])
+            self.assertEqual(tensors["naming_label_ids"][2], [0])
+            self.assertEqual(tensors["partial_bin"][1][1:], [2, 32])
+            self.assertIn("quantization_discards", meta)
+
+
+if __name__ == "__main__":
+    unittest.main()
