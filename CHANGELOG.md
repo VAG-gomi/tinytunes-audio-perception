@@ -169,3 +169,4 @@
   an encoder-shaped bound (name unchanged); eye page shows a
   discards summary line. No measurement changes; additive JSON.
   Version 0.18.0.
+- NPC verifier bot added: separate tool rebuilds full audio from TinyTunes information alone and writes proof report; original audio refused by design (owner idea).

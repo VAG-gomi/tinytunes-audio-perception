@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.18.0-green)
+![Version](https://img.shields.io/badge/version-0.19.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -299,3 +299,16 @@ Research prototypes and chronological evidence reports are in
   confidence/naming, tests vs evidence, API/security, limits
 - `research/README.md` — prototypes and evidence reports index
 - `CONTRIBUTING.md` — how changes earn their place here
+
+## NPC verifier bot (proof without the builder)
+
+```bash
+tinytunes-npc song-partials.ttp --out-prefix proof
+# or: tinytunes-npc analysis.json --out-prefix proof
+```
+
+A separate tool that exists only for TinyTunes: it refuses
+original audio by design, receives only TinyTunes information,
+itself creates the full rebuilt audio, and writes a proof
+report naming what information was used and what was missing.
+Owner ear remains the final bar.
