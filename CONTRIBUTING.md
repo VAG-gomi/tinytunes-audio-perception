@@ -1,6 +1,6 @@
 # Contributing to TinyTunes
 
-TinyTunes is a private research project. These rules keep it honest.
+TinyTunes is an MIT-licensed research project. These rules keep it honest.
 
 ## The working method
 

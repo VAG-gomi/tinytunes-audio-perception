@@ -4,7 +4,7 @@
 ![Version](https://img.shields.io/badge/version-0.14.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
-![Status](https://img.shields.io/badge/status-private%20research-yellow)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 **An ear — and an eye — for AI agents, built from measurement.**
 
@@ -109,8 +109,7 @@ FFmpeg/FFprobe is the only external helper (decode + render).
   regenerated from stored band levels.
 - The D8 verification gate's picture bar is not passed whole;
   the gate, its bars, and every ruling are in `research/reports/`.
-- Private project, no license yet (owner ruling 2026-12-13):
-  please do not redistribute.
+- MIT licensed (owner ruling 2026-12-13).
 
 ## Requirements
 
@@ -258,6 +257,6 @@ Research prototypes and chronological evidence reports are in
 - `CHANGELOG.md` — chronological history, version by version
 - `docs/reconstruction-from-tinytunes-info.md` — can another AI
   rebuild audio from only TinyTunes JSON? Measured bound included
-- `docs/shipping-decisions.md` — private/no-license rulings
+- `docs/shipping-decisions.md` — MIT/public rulings
 - `research/README.md` — prototypes and evidence reports index
 - `CONTRIBUTING.md` — how changes earn their place here
