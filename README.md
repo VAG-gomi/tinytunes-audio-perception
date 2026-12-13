@@ -135,9 +135,10 @@ tinytunes-audio-perception song.mp3 \
   --partials-prefix song --lattice-prefix song
 ```
 
-Writes holding/hitting split layers, the holding layer rendered
-with the owner listening setup (EQ preset, hiss clean, volume
-101%), tracked-partials reconstruction, and geometric lattice
+Writes holding/hitting split layers, the holding layer as a
+clean listening render (volume 101%, safety limiter, no EQ —
+the default equalizer was removed 2026-12-12 by owner ear
+verdict), tracked-partials reconstruction, and geometric lattice
 layers (lattice-1, lattice-2, residual). All pure Python.
 Research prototypes and chronological evidence reports are in
 `research/`.

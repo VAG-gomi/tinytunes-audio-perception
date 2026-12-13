@@ -46,3 +46,8 @@
 - Research tools added to repo (`research/tools/`, 83 scripts) and open shipping decisions recorded, owner direction.
 - Evidence reports added to repo (`research/reports/`), owner direction: codes and features from hearing Kun clearly are essential.
 - Full setup completed in tool: partials, lattice, and listening ministries added with CLI flags, owner direction.
+- Default EQ removed from the listening ministry (owner ear
+  verdict 2026-12-12 evening: EQ was an extra problem colouring
+  thin audio; removing it fixed that layer). Listening render is
+  now clean: volume 101% + safety limiter only, no bass boost,
+  hiss clean, or lowpass. Version 0.4.1.

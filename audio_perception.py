@@ -355,7 +355,7 @@ def main() -> int:
                              "to PREFIX-lattice-1/2/residual.wav")
     parser.add_argument("--listen", action="store_true",
                         help="With --split-prefix, also render the holding layer "
-                             "with the owner listening setup (EQ, hiss clean, vol 101%%)")
+                             "clean listening render (vol 101%%, no EQ)")
     args = parser.parse_args()
     if args.stdio:
         return _run_stdio()

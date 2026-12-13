@@ -1,32 +1,31 @@
-"""Listening ministry: owner listening setup as a tool part.
+"""Listening ministry: clean listening render as a tool part.
 
-Owner defaults (2026-12-12): equalizer preset "ci mobile",
-bass boost, hiss cleaning, volume 101%. One job: render a
-listening version of a layer for the owner's ear. This does
-not change file analysis; TinyTunes measures the file itself.
+Owner ruling (2026-12-12 evening): the default equalizer was
+removed after the owner's ear found it was an extra problem
+colouring already-thin audio; removing it fixed that layer.
+The render is now clean: volume 101% and a safety limiter only.
+No EQ, no bass boost, no hiss cleaning, no lowpass. One job:
+render a listening version of a layer for the owner's ear.
+This does not change file analysis; TinyTunes measures the
+file itself.
 """
 from __future__ import annotations
 
 import subprocess
 from pathlib import Path
 
-EQ_BANDS = [
-    (31, -3.7), (62, 0.7), (125, 0.5), (250, -5.7), (500, -5.9),
-    (1000, -0.5), (2000, -5.3), (4000, 3.7), (8000, 1.2),
-    (16000, -7.2),
-]
 VOLUME_DEFAULT = 1.01
+
+
+def listening_filters(volume: float = VOLUME_DEFAULT) -> list[str]:
+    """The exact ffmpeg filter chain: clean, no colouring."""
+    return ["aresample=44100", f"volume={volume}",
+            "alimiter=limit=0.95"]
 
 
 def listening_render(input_wav: str, output_mp3: str,
                      volume: float = VOLUME_DEFAULT) -> dict:
-    filters = ["aresample=44100"]
-    for freq, gain in EQ_BANDS:
-        filters.append(
-            f"equalizer=f={freq}:width_type=o:width=1:g={gain}")
-    filters += ["bass=g=3:f=100", "afftdn=nr=12:nf=-35",
-                "lowpass=f=7500", f"volume={volume}",
-                "alimiter=limit=0.95"]
+    filters = listening_filters(volume)
     proc = subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-i", input_wav,
          "-af", ",".join(filters), output_mp3],
@@ -35,8 +34,9 @@ def listening_render(input_wav: str, output_mp3: str,
         raise ValueError("ffmpeg listening render failed: "
                          + proc.stderr.decode("utf-8", errors="replace").strip()[-400:])
     return {
-        "method": "owner listening setup: ci mobile EQ, bass boost, "
-                  "hiss clean, volume 101% default",
+        "method": "clean listening render: volume 101% default, "
+                  "safety limiter; no EQ, no bass boost, "
+                  "no hiss clean, no lowpass",
         "listening_mp3": str(Path(output_mp3)),
         "volume": volume,
     }

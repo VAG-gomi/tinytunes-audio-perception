@@ -936,7 +936,7 @@ class AudioPerceptionTests(unittest.TestCase):
         # ministries in the tool, pure Python.
         from ministries.partials import partials_reconstruct
         from ministries.lattice import lattice_layers
-        from ministries.listening import EQ_BANDS, VOLUME_DEFAULT
+        from ministries.listening import VOLUME_DEFAULT, listening_filters
 
         n = SAMPLE_RATE * 2
         samples = [
@@ -952,7 +952,13 @@ class AudioPerceptionTests(unittest.TestCase):
         self.assertTrue(all(len(layer) == n for layer in layers))
         self.assertAlmostEqual(sum(lstats["assigned_fraction"]), 1.0, places=2)
         self.assertEqual(VOLUME_DEFAULT, 1.01)
-        self.assertEqual(len(EQ_BANDS), 10)
+        # Owner ruling 2026-12-12 evening: default EQ removed;
+        # the listening render must stay clean (volume + limiter
+        # only, no equalizer/bass/hiss/lowpass colouring).
+        chain = ",".join(listening_filters())
+        for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
+            self.assertNotIn(colouring, chain)
+        self.assertIn("volume=1.01", chain)
 
     def test_stdio_returns_machine_readable_success(self):
         with tempfile.TemporaryDirectory() as directory:
