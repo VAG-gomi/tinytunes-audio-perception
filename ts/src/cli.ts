@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// TinyTunes TypeScript wrapper (steps 1-2 hybrid).
-// Calls the Rust core binary; JSON contract expands only (step 2 adds melody+rhythm).
+// TinyTunes TypeScript wrapper (steps 1-3 hybrid).
+// Calls the Rust core binary; JSON contract expands only (step 2 melody+rhythm, step 3 texture/peakiness/structure).
 // Runs with Node >=22 type stripping, no build step, no deps.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -16,10 +16,31 @@ interface Rhythm {
   beats_sec: number[]; tempo_bpm: number | null;
   tempo_window: [number, number] | null;
 }
+interface Texture {
+  separation: { window_sec: number; harmonic_fraction: number[];
+    overall_harmonic_fraction: number | null };
+  timbre: { window_sec: number; centroid_hz: (number | null)[];
+    flatness: (number | null)[]; rolloff_hz: (number | null)[];
+    median_centroid_hz: number | null; median_flatness: number | null;
+    median_rolloff_hz: number | null };
+}
+interface Peakiness {
+  window_sec: number; windows: number[][];
+  peak_position_windows: number[][]; median: number | null;
+}
+interface Structure {
+  sections: { start_sec: number; end_sec: number; label: string }[];
+  arc: Record<string, unknown>[]; dynamic_range_db: number;
+  self_check: { passed: boolean;
+    checks: { name: string; passed: boolean; detail: string }[] };
+  unknowns: { topic: string; what: string; evidence: string }[];
+  unknowns_timeline: { start_sec: number; unknowns: string[] }[];
+}
 interface CoreResult {
   schema_version: string; sample_rate: number; window_seconds: number;
   engine: string; frequencies_hz: number[]; windows: WindowResult[];
   melody: Melody; rhythm: Rhythm;
+  texture: Texture; peakiness: Peakiness; structure: Structure;
 }
 
 const here: string = dirname(fileURLToPath(import.meta.url));

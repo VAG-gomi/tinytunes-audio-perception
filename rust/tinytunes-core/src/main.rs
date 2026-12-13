@@ -1,6 +1,8 @@
 //! tinytunes-core binary: f32le mono 16 kHz samples in, JSON out:
-//! bands+picture per 0.25 s window (step 1, unchanged), plus melody
-//! pitch/source per 50 ms frame and rhythm beats/tempo (step 2).
+//! bands+picture per 0.25 s window (step 1, unchanged), melody
+//! pitch/source and rhythm beats/tempo (step 2), texture
+//! separation/timbre, peakiness+position, structure
+//! sections/arc/self-check/unknowns/dynamic-range (step 3).
 //! Same contract the TypeScript wrapper exposes; Python is oracle.
 use std::io::Read;
 use tinytunes_core::*;
@@ -26,18 +28,28 @@ fn main() {
     let window = (SAMPLE_RATE as f64 * WINDOW_SECONDS) as usize;
     let freqs = picture_frequencies();
     let coeffs = picture_coefficients(&freqs);
+    let pk_coeffs = peakiness_coefficients(&freqs);
     let mut filters = BandFilters::new();
     let mut framer = MelodyFramer::new();
     let mut sub_energies: Vec<[f64; 8]> = Vec::new();
     let mut starts: Vec<f64> = Vec::new();
     let mut start_sec = 0.0f64;
     let mut windows_json: Vec<String> = Vec::new();
+    let mut frames: Vec<Frame> = Vec::new();
+    let mut energies: Vec<f64> = Vec::new();
+    let mut picture_rows: Vec<Vec<f64>> = Vec::new();
+    let mut peakiness_rows: Vec<Vec<f64>> = Vec::new();
+    let mut peak_position_rows: Vec<Vec<f64>> = Vec::new();
     for chunk in samples.chunks(window) {
         if chunk.len() < window / 2 {
             break;
         }
         let (bands, sum_sq, sub_rms) = filters.process_window(chunk);
         let row = picture_row(chunk, &coeffs);
+        let (pk_row, pos_row) = peakiness_and_position_row(chunk, &pk_coeffs);
+        peakiness_rows.push(pk_row);
+        peak_position_rows.push(pos_row);
+        picture_rows.push(row.clone());
         framer.push_window(chunk);
         sub_energies.push(sub_rms);
         // audio_perception.py rounds frame start_sec to 3 decimals and
@@ -49,6 +61,14 @@ fn main() {
         } else {
             -140.0
         };
+        energies.push(rms_db);
+        frames.push(Frame {
+            start_sec: starts[starts.len() - 1],
+            end_sec: round_dp(start_sec, 3),
+            rms_db: round_dp(rms_db, 2),
+            bands,
+            onset: false,
+        });
         windows_json.push(format!(
             "{{\"bands\":{{\"bass\":{},\"mid\":{},\"treble\":{}}},\"rms_db\":{:.2},\"sub_rms\":[{}],\"picture\":[{}]}}",
             bands.bass,
@@ -60,8 +80,99 @@ fn main() {
         ));
     }
     let (pitch_hz, source) = framer.finish();
-    let (beats, _onset_windows) = detect_onsets(&sub_energies, &starts);
+    let (beats, onset_windows) = detect_onsets(&sub_energies, &starts);
+    for &index in &onset_windows {
+        if index < frames.len() {
+            frames[index].onset = true;
+        }
+    }
     let (tempo_bpm, tempo_window) = estimate_tempo(&beats, duration);
+    let spans = build_sections(&energies);
+    let sections: Vec<(f64, f64, &'static str)> = spans
+        .iter()
+        .map(|&(a, b, label)| (frames[a].start_sec, frames[b - 1].end_sec, label))
+        .collect();
+    let arc = build_arc(&frames, &spans);
+    let (harmonic_fractions, overall_harmonic) = separation(&picture_rows);
+    let timbre_result = timbre(&picture_rows, &freqs);
+    let flat_pk: Vec<f64> = peakiness_rows.iter().flatten().cloned().collect();
+    let pk_median = if flat_pk.is_empty() {
+        None
+    } else {
+        let mut sorted = flat_pk.clone();
+        sorted.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        let n = sorted.len();
+        Some(round_dp(
+            if n % 2 == 1 { sorted[n / 2] } else { (sorted[n / 2 - 1] + sorted[n / 2]) / 2.0 },
+            2,
+        ))
+    };
+    let (check_passed, checks) =
+        self_check(&frames, duration, &beats, &sections, &arc, &freqs, &picture_rows);
+    let tempo_window_rounded = tempo_window.map(|(a, b)| (round_dp(a, 2), round_dp(b, 2)));
+    let (unknowns, unknowns_timeline) = build_unknowns(
+        &frames, duration, &beats, tempo_bpm, tempo_window_rounded,
+        &sections, &freqs, &picture_rows,
+    );
+    let dyn_range = dynamic_range_db(&energies);
+    let opt = |v: Option<f64>| v.map(|x| format!("{}", x)).unwrap_or_else(|| "null".into());
+    let opt_list = |vs: &[Option<f64>]| {
+        vs.iter().map(|v| opt(*v)).collect::<Vec<_>>().join(",")
+    };
+    let esc = |t: &str| t.replace('\\', "\\\\").replace('"', "\\\"");
+    let texture_json = format!(
+        "{{\"separation\":{{\"window_sec\":{},\"harmonic_fraction\":[{}],\"overall_harmonic_fraction\":{}}},\"timbre\":{{\"window_sec\":{},\"centroid_hz\":[{}],\"flatness\":[{}],\"rolloff_hz\":[{}],\"median_centroid_hz\":{},\"median_flatness\":{},\"median_rolloff_hz\":{}}}}}",
+        WINDOW_SECONDS,
+        harmonic_fractions.iter().map(|f| format!("{}", round_dp(*f, 3))).collect::<Vec<_>>().join(","),
+        opt(overall_harmonic.map(|v| round_dp(v, 3))),
+        WINDOW_SECONDS,
+        opt_list(&timbre_result.centroid_hz),
+        opt_list(&timbre_result.flatness),
+        opt_list(&timbre_result.rolloff_hz),
+        opt(timbre_result.median_centroid_hz),
+        opt(timbre_result.median_flatness),
+        opt(timbre_result.median_rolloff_hz),
+    );
+    let rows_json = |rows: &[Vec<f64>]| {
+        rows.iter()
+            .map(|r| format!("[{}]", r.iter().map(|v| format!("{}", v)).collect::<Vec<_>>().join(",")))
+            .collect::<Vec<_>>().join(",")
+    };
+    let peakiness_json = format!(
+        "{{\"window_sec\":{},\"windows\":[{}],\"peak_position_windows\":[{}],\"median\":{}}}",
+        WINDOW_SECONDS,
+        rows_json(&peakiness_rows),
+        rows_json(&peak_position_rows),
+        opt(pk_median),
+    );
+    let sections_json = sections.iter()
+        .map(|(a, b, label)| format!(
+            "{{\"start_sec\":{},\"end_sec\":{},\"label\":\"{}\"}}", a, b, label))
+        .collect::<Vec<_>>().join(",");
+    let arc_json = arc.iter().map(|p| format!(
+        "{{\"index\":{},\"start_sec\":{},\"end_sec\":{},\"duration_sec\":{},\"label\":\"{}\",\"mean_rms_db\":{},\"peak_rms_db\":{},\"bands\":{{\"bass\":{},\"mid\":{},\"treble\":{}}},\"onset_count\":{},\"onsets_per_minute\":{},\"change_db\":{},\"bass_change\":{}}}",
+        p.index, p.start_sec, p.end_sec, p.duration_sec, p.label,
+        p.mean_rms_db, p.peak_rms_db, p.bands.bass, p.bands.mid, p.bands.treble,
+        p.onset_count, p.onsets_per_minute, opt(p.change_db), opt(p.bass_change),
+    )).collect::<Vec<_>>().join(",");
+    let checks_json = checks.iter().map(|c| format!(
+        "{{\"name\":\"{}\",\"passed\":{},\"detail\":\"{}\"}}",
+        c.name, c.passed, esc(&c.detail),
+    )).collect::<Vec<_>>().join(",");
+    let unknowns_json = unknowns.iter().map(|u| format!(
+        "{{\"topic\":\"{}\",\"what\":\"{}\",\"evidence\":\"{}\"}}",
+        u.topic, esc(&u.what), esc(&u.evidence),
+    )).collect::<Vec<_>>().join(",");
+    let unknowns_timeline_json = unknowns_timeline.iter().map(|(start, kinds)| format!(
+        "{{\"start_sec\":{},\"unknowns\":[{}]}}",
+        start,
+        kinds.iter().map(|k| format!("\"{}\"", k)).collect::<Vec<_>>().join(","),
+    )).collect::<Vec<_>>().join(",");
+    let structure_json = format!(
+        "{{\"sections\":[{}],\"arc\":[{}],\"dynamic_range_db\":{},\"self_check\":{{\"passed\":{},\"checks\":[{}]}},\"unknowns\":[{}],\"unknowns_timeline\":[{}]}}",
+        sections_json, arc_json, dyn_range, check_passed, checks_json,
+        unknowns_json, unknowns_timeline_json,
+    );
     let tempo_json = match tempo_bpm {
         Some(t) => t.to_string(),
         None => "null".to_string(),
@@ -71,7 +182,7 @@ fn main() {
         None => "null".to_string(),
     };
     println!(
-        "{{\"schema_version\":\"{}\",\"sample_rate\":{},\"window_seconds\":{},\"engine\":\"rust\",\"frequencies_hz\":[{}],\"windows\":[{}],\"melody\":{{\"frame_sec\":{},\"pitch_hz\":[{}],\"source\":[{}]}},\"rhythm\":{{\"beats_sec\":[{}],\"tempo_bpm\":{},\"tempo_window\":{}}}}}",
+        "{{\"schema_version\":\"{}\",\"sample_rate\":{},\"window_seconds\":{},\"engine\":\"rust\",\"frequencies_hz\":[{}],\"windows\":[{}],\"melody\":{{\"frame_sec\":{},\"pitch_hz\":[{}],\"source\":[{}]}},\"rhythm\":{{\"beats_sec\":[{}],\"tempo_bpm\":{},\"tempo_window\":{}}},\"texture\":{},\"peakiness\":{},\"structure\":{}}}",
         SCHEMA_VERSION,
         SAMPLE_RATE,
         WINDOW_SECONDS,
@@ -82,6 +193,9 @@ fn main() {
         source.iter().map(|s| format!("\"{}\"", s)).collect::<Vec<_>>().join(","),
         beats.iter().map(|v| format!("{:.3}", v)).collect::<Vec<_>>().join(","),
         tempo_json,
-        tempo_window_json
+        tempo_window_json,
+        texture_json,
+        peakiness_json,
+        structure_json
     );
 }

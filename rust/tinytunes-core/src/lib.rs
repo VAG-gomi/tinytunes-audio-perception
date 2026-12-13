@@ -1,6 +1,6 @@
-//! TinyTunes Rust core, steps 1-2 of Rust+TypeScript hybrid.
+//! TinyTunes Rust core, steps 1-3 of Rust+TypeScript hybrid.
 //! Port of Python ministries/core.py, bands.py, picture.py,
-//! melody.py, rhythm.py.
+//! melody.py, rhythm.py, texture.py, structure.py, peakiness.py.
 //! Python remains reference oracle; behaviour recorded and
 //! replayed (rust-anything method). Std only, no crates.
 
@@ -663,6 +663,571 @@ pub fn estimate_tempo(beat_times: &[f64], duration: f64) -> (Option<i64>, Option
     (Some(py_round(median(&tempos))), Some((best.3, best.4)))
 }
 
+
+// ---------------------------------------------------------------------
+// Texture ministry (port of ministries/texture.py): separation balance
+// + timbre fingerprint from picture. Holding vs hitting, texture not
+// naming. Peakiness ministry (peakiness.py). Structure ministry
+// (structure.py): sections/arc/self-check/unknowns/dynamic range.
+// Unknowns here take source=None (binary contract has no decoder
+// report yet); discard unknowns join when decoders port.
+// ---------------------------------------------------------------------
+
+pub fn round_dp(v: f64, dp: i32) -> f64 {
+    let m = 10.0f64.powi(dp);
+    (v * m).round_ties_even() / m
+}
+
+pub const SEPARATION_TIME_MEDIAN: usize = 5;
+pub const SEPARATION_FREQ_MEDIAN: usize = 9;
+
+fn picture_power(row: &[f64]) -> Vec<f64> {
+    row.iter()
+        .map(|&db| if db <= PICTURE_DB_FLOOR + 1.0 { 0.0 } else { 10.0f64.powf(db / 10.0) })
+        .collect()
+}
+
+/// (harmonic_fraction per window, overall share or None)
+pub fn separation(picture_rows: &[Vec<f64>]) -> (Vec<f64>, Option<f64>) {
+    let n_win = picture_rows.len();
+    if n_win == 0 {
+        return (Vec::new(), None);
+    }
+    let n_bin = picture_rows[0].len();
+    let power: Vec<Vec<f64>> = picture_rows.iter().map(|r| picture_power(r)).collect();
+    let th = SEPARATION_TIME_MEDIAN / 2;
+    let fh = SEPARATION_FREQ_MEDIAN / 2;
+    let mut harmonic = vec![vec![0.0; n_bin]; n_win];
+    for b in 0..n_bin {
+        let column: Vec<f64> = (0..n_win).map(|w| power[w][b]).collect();
+        for w in 0..n_win {
+            let lo = w.saturating_sub(th);
+            let hi = (w + th + 1).min(n_win);
+            harmonic[w][b] = median(&column[lo..hi]);
+        }
+    }
+    let mut percussive = vec![vec![0.0; n_bin]; n_win];
+    for w in 0..n_win {
+        for b in 0..n_bin {
+            let lo = b.saturating_sub(fh);
+            let hi = (b + fh + 1).min(n_bin);
+            percussive[w][b] = median(&power[w][lo..hi]);
+        }
+    }
+    let mut fractions = Vec::new();
+    let (mut total_h, mut total_e) = (0.0, 0.0);
+    for w in 0..n_win {
+        let (mut wh, mut wt) = (0.0, 0.0);
+        for b in 0..n_bin {
+            let p = power[w][b];
+            if p <= 0.0 { continue; }
+            let h2 = harmonic[w][b] * harmonic[w][b];
+            let p2 = percussive[w][b] * percussive[w][b];
+            let denom = h2 + p2;
+            let mask_h = if denom > 0.0 { h2 / denom } else { 0.5 };
+            wh += mask_h * p;
+            wt += p;
+        }
+        fractions.push(if wt > 0.0 { wh / wt } else { 0.5 });
+        total_h += wh;
+        total_e += wt;
+    }
+    (fractions, if total_e > 0.0 { Some(total_h / total_e) } else { None })
+}
+
+pub const TIMBRE_ROLLOFF_FRACTION: f64 = 0.85;
+
+#[derive(Debug, Clone)]
+pub struct Timbre {
+    pub centroid_hz: Vec<Option<f64>>,
+    pub flatness: Vec<Option<f64>>,
+    pub rolloff_hz: Vec<Option<f64>>,
+    pub median_centroid_hz: Option<f64>,
+    pub median_flatness: Option<f64>,
+    pub median_rolloff_hz: Option<f64>,
+}
+
+pub fn timbre(picture_rows: &[Vec<f64>], picture_freqs: &[f64]) -> Timbre {
+    let (mut centroid, mut flatness, mut rolloff) = (Vec::new(), Vec::new(), Vec::new());
+    for row in picture_rows {
+        let power = picture_power(row);
+        let total: f64 = power.iter().sum();
+        if total <= 0.0 {
+            centroid.push(None); flatness.push(None); rolloff.push(None);
+            continue;
+        }
+        centroid.push(Some(
+            power.iter().zip(picture_freqs).map(|(p, f)| p * f).sum::<f64>() / total,
+        ));
+        let positive: Vec<f64> = power.iter().cloned().filter(|p| *p > 0.0).collect();
+        let geometric = (positive.iter().map(|p| p.ln()).sum::<f64>()
+            / positive.len() as f64).exp();
+        let arithmetic = total / positive.len() as f64;
+        flatness.push(Some(geometric / arithmetic));
+        let mut cumulative = 0.0;
+        let mut edge = *picture_freqs.last().unwrap();
+        for (p, f) in power.iter().zip(picture_freqs) {
+            cumulative += p;
+            if cumulative >= TIMBRE_ROLLOFF_FRACTION * total {
+                edge = *f;
+                break;
+            }
+        }
+        rolloff.push(Some(edge));
+    }
+    let med = |values: &[Option<f64>]| -> Option<f64> {
+        let sounding: Vec<f64> = values.iter().filter_map(|v| *v).collect();
+        if sounding.is_empty() { None } else { Some(median(&sounding)) }
+    };
+    Timbre {
+        median_centroid_hz: med(&centroid).map(|m| round_dp(m, 1)),
+        median_flatness: med(&flatness).map(|m| round_dp(m, 4)),
+        median_rolloff_hz: med(&rolloff).map(|m| round_dp(m, 1)),
+        centroid_hz: centroid.iter().map(|v| v.map(|x| round_dp(x, 1))).collect(),
+        flatness: flatness.iter().map(|v| v.map(|x| round_dp(x, 4))).collect(),
+        rolloff_hz: rolloff.iter().map(|v| v.map(|x| round_dp(x, 1))).collect(),
+    }
+}
+
+pub const PEAKINESS_SUBPOINTS: usize = 5;
+
+pub fn peakiness_coefficients(frequencies: &[f64]) -> Vec<Vec<f64>> {
+    let mut edges = vec![frequencies[0]];
+    for pair in frequencies.windows(2) {
+        edges.push((pair[0] * pair[1]).sqrt());
+    }
+    edges.push(*frequencies.last().unwrap());
+    (0..frequencies.len())
+        .map(|i| {
+            let (lo, hi) = (edges[i], edges[i + 1]);
+            (0..PEAKINESS_SUBPOINTS)
+                .map(|j| {
+                    let frac = (j as f64 + 0.5) / PEAKINESS_SUBPOINTS as f64;
+                    let f = if hi > lo { lo * (hi / lo).powf(frac) } else { lo };
+                    2.0 * (2.0 * std::f64::consts::PI * f / SAMPLE_RATE as f64).cos()
+                })
+                .collect()
+        })
+        .collect()
+}
+
+pub fn peakiness_and_position_row(
+    samples: &[f64],
+    groups: &[Vec<f64>],
+) -> (Vec<f64>, Vec<f64>) {
+    let (mut peak_row, mut pos_row) = (Vec::new(), Vec::new());
+    for group in groups {
+        let mut powers = Vec::new();
+        for &coeff in group {
+            let (mut s1, mut s2) = (0.0f64, 0.0f64);
+            for &x in samples {
+                let s = x + coeff * s1 - s2;
+                s2 = s1;
+                s1 = s;
+            }
+            powers.push((s1 * s1 + s2 * s2 - coeff * s1 * s2).max(0.0));
+        }
+        let med = median(&powers);
+        let peak = powers.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        peak_row.push(if med > 0.0 { round_dp(peak / med, 2) } else { 1.0 });
+        let best = powers.iter().position(|p| *p == peak).unwrap();
+        pos_row.push(round_dp(((best as f64 + 0.5) / group.len() as f64) * 2.0 - 1.0, 2));
+    }
+    (peak_row, pos_row)
+}
+
+#[derive(Debug, Clone)]
+pub struct Frame {
+    pub start_sec: f64,
+    pub end_sec: f64,
+    pub rms_db: f64,
+    pub bands: Bands,
+    pub onset: bool,
+}
+
+pub fn build_sections(energies: &[f64]) -> Vec<(usize, usize, &'static str)> {
+    let n = energies.len();
+    if n == 0 {
+        return Vec::new();
+    }
+    let smoothed: Vec<f64> = (0..n)
+        .map(|i| {
+            let lo = i.saturating_sub(3);
+            mean(&energies[lo..=i])
+        })
+        .collect();
+    let mut cuts = vec![0usize];
+    let mut section_sum = smoothed[0];
+    let mut section_count = 1usize;
+    let mut run = 0usize;
+    for i in 1..n {
+        let section_mean = section_sum / section_count as f64;
+        if (smoothed[i] - section_mean).abs() >= 3.0 {
+            run += 1;
+        } else {
+            run = 0;
+        }
+        if run >= 8 {
+            let cut = i - 7;
+            cuts.push(cut);
+            section_sum = smoothed[cut..=i].iter().sum();
+            section_count = i + 1 - cut;
+            run = 0;
+        } else {
+            section_sum += smoothed[i];
+            section_count += 1;
+        }
+    }
+    cuts.push(n);
+    let peak = energies.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+    let floor = energies.iter().cloned().fold(f64::INFINITY, f64::min);
+    let mut result: Vec<(usize, usize, &'static str)> = Vec::new();
+    for pair in cuts.windows(2) {
+        let (start, end) = (pair[0], pair[1]);
+        let mean_e = mean(&energies[start..end]);
+        let label = if peak <= -60.0 {
+            "quiet"
+        } else if peak - floor < 3.0 {
+            if mean_e <= -40.0 { "quiet" } else { "steady" }
+        } else if mean_e <= peak - 12.0 {
+            "quiet"
+        } else if mean_e >= peak - 3.0 {
+            "peak"
+        } else {
+            "steady"
+        };
+        result.push((start, end, label));
+    }
+    let mut merged: Vec<(usize, usize, &'static str)> = Vec::new();
+    for (start, end, label) in result {
+        if let Some(last) = merged.last_mut() {
+            if last.2 == label {
+                last.1 = end;
+                continue;
+            }
+        }
+        merged.push((start, end, label));
+    }
+    merged
+}
+
+#[derive(Debug, Clone)]
+pub struct ArcPart {
+    pub index: usize,
+    pub start_sec: f64,
+    pub end_sec: f64,
+    pub duration_sec: f64,
+    pub label: &'static str,
+    pub mean_rms_db: f64,
+    pub peak_rms_db: f64,
+    pub bands: Bands,
+    pub onset_count: usize,
+    pub onsets_per_minute: f64,
+    pub change_db: Option<f64>,
+    pub bass_change: Option<f64>,
+}
+
+pub fn build_arc(frames: &[Frame], spans: &[(usize, usize, &'static str)]) -> Vec<ArcPart> {
+    let mut parts: Vec<ArcPart> = Vec::new();
+    for &(start, end, label) in spans {
+        let seg = &frames[start..end];
+        if seg.is_empty() {
+            continue;
+        }
+        let mean_db = seg.iter().map(|f| f.rms_db).sum::<f64>() / seg.len() as f64;
+        let peak_db = seg.iter().map(|f| f.rms_db).fold(f64::NEG_INFINITY, f64::max);
+        let bands = Bands {
+            bass: round_dp(seg.iter().map(|f| f.bands.bass).sum::<f64>() / seg.len() as f64, 3),
+            mid: round_dp(seg.iter().map(|f| f.bands.mid).sum::<f64>() / seg.len() as f64, 3),
+            treble: round_dp(seg.iter().map(|f| f.bands.treble).sum::<f64>() / seg.len() as f64, 3),
+        };
+        let onsets = seg.iter().filter(|f| f.onset).count();
+        let duration = seg.last().unwrap().end_sec - seg[0].start_sec;
+        let mut part = ArcPart {
+            index: parts.len(),
+            start_sec: seg[0].start_sec,
+            end_sec: seg.last().unwrap().end_sec,
+            duration_sec: round_dp(duration, 2),
+            label,
+            mean_rms_db: round_dp(mean_db, 2),
+            peak_rms_db: round_dp(peak_db, 2),
+            bands,
+            onset_count: onsets,
+            onsets_per_minute: if duration > 0.0 {
+                round_dp(onsets as f64 / (duration / 60.0), 1)
+            } else {
+                0.0
+            },
+            change_db: None,
+            bass_change: None,
+        };
+        if let Some(prev) = parts.last() {
+            part.change_db = Some(round_dp(mean_db - prev.mean_rms_db, 2));
+            part.bass_change = Some(round_dp(bands.bass - prev.bands.bass, 3));
+        }
+        parts.push(part);
+    }
+    parts
+}
+
+#[derive(Debug, Clone)]
+pub struct Check {
+    pub name: &'static str,
+    pub passed: bool,
+    pub detail: String,
+}
+
+fn py_float(v: f64) -> String {
+    // Python str(float): integral values keep ".0".
+    if v == v.trunc() && v.abs() < 1e16 {
+        format!("{:.1}", v)
+    } else {
+        format!("{}", v)
+    }
+}
+
+pub fn self_check(
+    frames: &[Frame],
+    duration: f64,
+    beats: &[f64],
+    sections: &[(f64, f64, &'static str)],
+    arc: &[ArcPart],
+    picture_freqs: &[f64],
+    picture_rows: &[Vec<f64>],
+) -> (bool, Vec<Check>) {
+    let mut checks: Vec<Check> = Vec::new();
+    let mut add = |name: &'static str, passed: bool, detail: String| {
+        checks.push(Check { name, passed, detail });
+    };
+    let mx = frames.iter()
+        .map(|f| f.bands.bass.max(f.bands.mid).max(f.bands.treble))
+        .fold(0.0f64, f64::max);
+    let mx_sum = frames.iter()
+        .map(|f| f.bands.bass + f.bands.mid + f.bands.treble)
+        .fold(0.0f64, f64::max);
+    add(
+        "bands_in_range",
+        frames.iter().all(|f| {
+            [f.bands.bass, f.bands.mid, f.bands.treble]
+                .iter().all(|v| (0.0..=1.0).contains(v))
+        }),
+        format!("max share {}, max sum {}", py_float(mx), py_float(round_dp(mx_sum, 4))),
+    );
+    let silent: Vec<&Frame> = frames.iter().filter(|f| f.rms_db <= -60.0).collect();
+    add(
+        "silent_windows_zero",
+        silent.iter().all(|f| f.bands == Bands { bass: 0.0, mid: 0.0, treble: 0.0 }),
+        format!("{} silent windows", silent.len()),
+    );
+    add(
+        "timeline_complete",
+        frames.is_empty()
+            || (frames[0].start_sec == 0.0
+                && (1..frames.len()).all(|i| {
+                    (frames[i].start_sec - frames[i - 1].end_sec).abs() <= 0.001
+                })
+                && (0.0..0.25).contains(&round_dp(duration - frames.last().unwrap().end_sec, 3))),
+        format!(
+            "{} windows, last ends {}, duration {}",
+            frames.len(),
+            frames.last().map(|f| py_float(f.end_sec)).unwrap_or_else(|| "None".into()),
+            py_float(round_dp(duration, 3))
+        ),
+    );
+    let flags = frames.iter().filter(|f| f.onset).count();
+    add(
+        "onsets_in_range",
+        beats.iter().all(|b| (0.0..=duration).contains(b)) && flags == beats.len(),
+        format!("{} beats, {} onset flags", beats.len(), flags),
+    );
+    add(
+        "sections_cover_timeline",
+        sections.is_empty()
+            || (sections[0].0 == 0.0
+                && (1..sections.len()).all(|i| (sections[i].0 - sections[i - 1].1).abs() <= 0.001)
+                && (frames.is_empty()
+                    || (sections.last().unwrap().1 - frames.last().unwrap().end_sec).abs() <= 0.001)),
+        format!("{} sections", sections.len()),
+    );
+    add(
+        "arc_matches_sections",
+        arc.len() == sections.len()
+            && arc.iter().zip(sections).all(|(a, s)| {
+                a.start_sec == s.0 && a.end_sec == s.1 && a.label == s.2
+            }),
+        format!("{} arc parts, {} sections", arc.len(), sections.len()),
+    );
+    add(
+        "picture_shape",
+        picture_freqs.len() == PICTURE_BINS
+            && picture_rows.len() == frames.len()
+            && picture_rows.iter().all(|r| r.len() == PICTURE_BINS)
+            && picture_rows.iter().flatten()
+                .all(|v| (PICTURE_DB_FLOOR..=0.0).contains(v)),
+        format!("{} freqs, {} rows", picture_freqs.len(), picture_rows.len()),
+    );
+    (checks.iter().all(|c| c.passed), checks)
+}
+
+#[derive(Debug, Clone)]
+pub struct Unknown {
+    pub topic: &'static str,
+    pub what: String,
+    pub evidence: String,
+}
+
+/// Stage 1 unknowns, source=None path (no discard unknowns until
+/// decoders port). tempo_window is the rounded [start, end] pair
+/// audio_perception.py passes in.
+pub fn build_unknowns(
+    frames: &[Frame],
+    duration: f64,
+    beats: &[f64],
+    tempo_bpm: Option<i64>,
+    tempo_window: Option<(f64, f64)>,
+    sections: &[(f64, f64, &'static str)],
+    picture_freqs: &[f64],
+    picture_rows: &[Vec<f64>],
+) -> (Vec<Unknown>, Vec<(f64, Vec<&'static str>)>) {
+    let mut unknowns: Vec<Unknown> = Vec::new();
+    match tempo_bpm {
+        None => unknowns.push(Unknown {
+            topic: "tempo",
+            what: "tempo unknown".into(),
+            evidence: "no 60-second window supported a single steady tempo, so none is reported".into(),
+        }),
+        Some(tempo) => {
+            let coverage = tempo_window
+                .map(|w| round_dp(100.0 * (w.1 - w.0) / duration, 1))
+                .unwrap_or(0.0);
+            let window_str = tempo_window
+                .map(|w| format!("[{}, {}]", py_float(w.0), py_float(w.1)))
+                .unwrap_or_else(|| "None".into());
+            unknowns.push(Unknown {
+                topic: "tempo",
+                what: format!("tempo {} BPM is unverified", tempo),
+                evidence: format!(
+                    "read from the best supporting window {} s, which covers {}% of the file; no ground truth for this file was checked, and windows outside it did not set the number",
+                    window_str, py_float(coverage)
+                ),
+            });
+        }
+    }
+    unknowns.push(Unknown {
+        topic: "content",
+        what: "words, voices, instruments, and sound events not determined".into(),
+        evidence: format!(
+            "the tool measured shape only for this file: {} windows, {} onsets, {} sections",
+            frames.len(), beats.len(), sections.len()
+        ),
+    });
+    let gaps: Vec<f64> = beats.windows(2).map(|p| round_dp(p[1] - p[0], 3)).collect();
+    let near_floor: Vec<f64> = gaps.iter().cloned()
+        .filter(|g| *g <= ONSET_MIN_GAP_SEC + 0.05).collect();
+    if !gaps.is_empty() {
+        let fastest = gaps.iter().cloned().fold(f64::INFINITY, f64::min);
+        unknowns.push(Unknown {
+            topic: "fast_beats",
+            what: "a pulse faster than 150 BPM cannot be ruled out".into(),
+            evidence: if !near_floor.is_empty() {
+                format!(
+                    "fastest beat gap {} s; {} of {} gaps sit at the 0.40 s detector floor, where faster beats read at half rate",
+                    py_float(fastest), near_floor.len(), gaps.len()
+                )
+            } else {
+                format!(
+                    "fastest beat gap {} s; no gaps sit at the 0.40 s detector floor, but a faster pulse would still read at half rate",
+                    py_float(fastest)
+                )
+            },
+        });
+    } else {
+        unknowns.push(Unknown {
+            topic: "fast_beats",
+            what: "no beat grid at all, so no tempo or pulse can be ruled in or out".into(),
+            evidence: "0 onsets detected in this file".into(),
+        });
+    }
+    let silent = frames.iter().filter(|f| f.rms_db <= -60.0).count();
+    if silent > 0 {
+        unknowns.push(Unknown {
+            topic: "silent_windows",
+            what: "content of near-silent windows not determined".into(),
+            evidence: format!(
+                "{} of {} windows at or below -60.0 dB report 0/0/0 bands; very quiet sound and true silence read the same",
+                silent, frames.len()
+            ),
+        });
+    }
+    unknowns.push(Unknown {
+        topic: "picture_range",
+        what: "sound outside the picture's range not separated".into(),
+        evidence: format!(
+            "picture covers {:.0}-{:.0} Hz in {} bins over {} windows; content below {:.0} Hz, above {:.0} Hz, and tones closer than about 4 Hz apart are not pictured",
+            PICTURE_LOW_HZ, PICTURE_HIGH_HZ, picture_freqs.len(), picture_rows.len(),
+            PICTURE_LOW_HZ, PICTURE_HIGH_HZ
+        ),
+    });
+    unknowns.push(Unknown {
+        topic: "sections",
+        what: "musical structure not determined".into(),
+        evidence: format!(
+            "{} section{} mark sustained loudness changes only; where verse, chorus, or any named part falls is not known",
+            sections.len(), if sections.len() != 1 { "s" } else { "" }
+        ),
+    });
+    unknowns.push(Unknown {
+        topic: "stereo_space",
+        what: "left/right placement and content above 8000 Hz not measured".into(),
+        evidence: format!(
+            "decoded to mono {} Hz; channel placement and anything above {} Hz is lost before measuring",
+            SAMPLE_RATE, SAMPLE_RATE / 2
+        ),
+    });
+    let mut floor_windows: Vec<usize> = Vec::new();
+    for (i, gap) in gaps.iter().enumerate() {
+        if *gap <= ONSET_MIN_GAP_SEC + 0.05 {
+            let w = ((beats[i + 1] / WINDOW_SECONDS) as usize)
+                .min(frames.len().saturating_sub(1));
+            if !floor_windows.contains(&w) {
+                floor_windows.push(w);
+            }
+        }
+    }
+    let mut timeline: Vec<(f64, Vec<&'static str>)> = Vec::new();
+    for (i, f) in frames.iter().enumerate() {
+        let mut kinds: Vec<&'static str> = Vec::new();
+        if f.rms_db <= -60.0 {
+            kinds.push("silent");
+        }
+        if floor_windows.contains(&i) {
+            kinds.push("floor_gap");
+        }
+        let row = &picture_rows[i];
+        let peak = row.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        let peak_bin = row.iter().position(|v| *v == peak).unwrap();
+        if peak_bin == 0 || peak_bin == row.len() - 1 {
+            kinds.push("picture_edge");
+        }
+        if !kinds.is_empty() {
+            timeline.push((f.start_sec, kinds));
+        }
+    }
+    (unknowns, timeline)
+}
+
+pub fn dynamic_range_db(energies: &[f64]) -> f64 {
+    let mut sounding: Vec<f64> = energies.iter().cloned().filter(|v| *v > -60.0).collect();
+    if sounding.is_empty() {
+        return 0.0;
+    }
+    sounding.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let peak = *sounding.last().unwrap();
+    let floor = sounding[(0.05 * (sounding.len() - 1) as f64) as usize];
+    round_dp((peak - floor).max(0.0), 2)
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -771,5 +1336,42 @@ mod tests {
         let starts: Vec<f64> = (0..40).map(|w| w as f64 * 0.25).collect();
         let (beats, _) = detect_onsets(&sub, &starts);
         assert!(beats.is_empty(), "{beats:?}");
+    }
+
+    #[test]
+    fn texture_peakiness_structure_silence_and_tone() {
+        let freqs = picture_frequencies();
+        let coeffs = picture_coefficients(&freqs);
+        let pk = peakiness_coefficients(&freqs);
+        let silence = vec![0.0; 4000];
+        let row = picture_row(&silence, &coeffs);
+        let (frac, overall) = separation(&[row.clone()]);
+        assert_eq!(frac, vec![0.5]);
+        assert_eq!(overall, None);
+        let t = timbre(&[row], &freqs);
+        assert_eq!(t.centroid_hz, vec![None]);
+        assert_eq!(t.median_flatness, None);
+        let (pk_row, pos_row) = peakiness_and_position_row(&silence, &pk);
+        assert!(pk_row.iter().all(|v| *v == 1.0));
+        assert!(pos_row.iter().all(|v| (-1.0..=1.0).contains(v)));
+        // Held 440 tone: harmonic fraction high, peakiness > 1 somewhere.
+        let tone: Vec<f64> = (0..4000)
+            .map(|i| 0.5 * (2.0 * std::f64::consts::PI * 440.0 * i as f64 / 16000.0).sin())
+            .collect();
+        let rows: Vec<Vec<f64>> = (0..8).map(|_| picture_row(&tone, &coeffs)).collect();
+        let (frac, overall) = separation(&rows);
+        assert!(frac.iter().all(|f| *f > 0.9), "{frac:?}");
+        assert!(overall.unwrap() > 0.9);
+        let (pk_row, _) = peakiness_and_position_row(&tone, &pk);
+        assert!(pk_row.iter().cloned().fold(0.0f64, f64::max) > 2.0);
+        // Sections: quiet then loud sustained -> two labels merged.
+        let mut energies = vec![-50.0; 16];
+        energies.extend(vec![-10.0; 16]);
+        let spans = build_sections(&energies);
+        assert_eq!(spans.len(), 2, "{spans:?}");
+        assert_eq!(spans[0].2, "quiet");
+        assert_eq!(dynamic_range_db(&energies), 40.0);
+        assert_eq!(dynamic_range_db(&[]), 0.0);
+        assert!(build_sections(&[]).is_empty());
     }
 }

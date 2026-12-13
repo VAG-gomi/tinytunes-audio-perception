@@ -1,8 +1,8 @@
 [package]
 name = "tinytunes-core"
-version = "0.22.0"
+version = "0.23.0"
 edition = "2021"
-description = "TinyTunes Rust core: core contracts, bands, picture ministries (std only)"
+description = "TinyTunes Rust core: core/bands/picture/melody/rhythm/texture/structure/peakiness ministries (std only)"
 license = "MIT"
 
 [dependencies]

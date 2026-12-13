@@ -4,9 +4,13 @@
 Tolerances stated: bands/sub_rms within 1e-4, picture within
 0.1 dB (Python rounds picture to 0.1); melody pitch within 1%
 or 1 semitone (either passes; max deviation reported), melody
-source exact; beats within 0.032 s (one 31.25 ms slice, rounded
-up), beat count exact; tempo_bpm and tempo_window exact.
-Mismatches reported.
+source exact; beats within 0.032 s, beat count exact;
+tempo exact. Step 3: harmonic_fraction within 0.001 (rounded
+3dp), timbre centroid/rolloff within 0.1 Hz, flatness 0.0001,
+nulls exact; peakiness/position within 0.01 (rounded 2dp),
+median within 0.01; sections/arc/self-check/unknowns exact
+(structure is deterministic post-processing), dynamic range
+exact. Mismatches reported.
 """
 import json, math, struct, subprocess, sys, time
 from pathlib import Path
@@ -90,6 +94,52 @@ def main():
         if gr.get("tempo_window") != er["tempo_window"]:
             failures.append(f"{case['case']}: tempo_window {gr.get('tempo_window')} "
                             f"!= {er['tempo_window']}")
+        # Step 3 texture/peakiness/structure.
+        gt, et = result.get("texture", {}), case["texture"]
+        gs, es = gt.get("separation", {}), et["separation"]
+        if len(gs.get("harmonic_fraction", [])) != len(es["harmonic_fraction"]):
+            failures.append(f"{case['case']}: harmonic_fraction len")
+        else:
+            for wi, (gv, ev) in enumerate(zip(gs["harmonic_fraction"],
+                                              es["harmonic_fraction"])):
+                if abs(gv - ev) > 0.001:
+                    failures.append(f"{case['case']} w{wi} harmonic {gv} != {ev}")
+        if gs.get("overall_harmonic_fraction") != es["overall_harmonic_fraction"]:
+            failures.append(f"{case['case']}: overall_harmonic "
+                            f"{gs.get('overall_harmonic_fraction')} != {es['overall_harmonic_fraction']}")
+        gtb, etb = gt.get("timbre", {}), et["timbre"]
+        for key, tol in (("centroid_hz", 0.1), ("flatness", 0.0001),
+                         ("rolloff_hz", 0.1)):
+            gv_list, ev_list = gtb.get(key, []), etb[key]
+            if len(gv_list) != len(ev_list):
+                failures.append(f"{case['case']}: timbre {key} len")
+                continue
+            for wi, (gv, ev) in enumerate(zip(gv_list, ev_list)):
+                if (gv is None) != (ev is None) or (gv is not None and abs(gv - ev) > tol):
+                    failures.append(f"{case['case']} w{wi} timbre {key} {gv} != {ev}")
+        for key in ("median_centroid_hz", "median_flatness", "median_rolloff_hz"):
+            if gtb.get(key) != etb[key]:
+                failures.append(f"{case['case']}: timbre {key} {gtb.get(key)} != {etb[key]}")
+        gpk, epk = result.get("peakiness", {}), case["peakiness"]
+        for key in ("windows", "peak_position_windows"):
+            grows, erows = gpk.get(key, []), epk[key]
+            if len(grows) != len(erows):
+                failures.append(f"{case['case']}: peakiness {key} rows")
+                continue
+            for wi, (grow, erow) in enumerate(zip(grows, erows)):
+                for j, (gv, ev) in enumerate(zip(grow, erow)):
+                    if abs(gv - ev) > 0.01:
+                        failures.append(f"{case['case']} w{wi} {key}[{j}] {gv} != {ev}")
+        if (gpk.get("median") is None) != (epk["median"] is None) or (
+                gpk.get("median") is not None
+                and abs(gpk["median"] - epk["median"]) > 0.01):
+            failures.append(f"{case['case']}: peakiness median {gpk.get('median')} != {epk['median']}")
+        gst, est = result.get("structure", {}), case["structure"]
+        for key in ("sections", "arc", "dynamic_range_db", "self_check",
+                    "unknowns", "unknowns_timeline"):
+            if gst.get(key) != est[key]:
+                failures.append(f"{case['case']}: structure {key} differs: "
+                                f"{gst.get(key)} != {est[key]}")
         print(f"{case['case']}: {len(exp)} windows, {len(em['pitch_hz'])} melody frames, "
               f"{len(er['beats_sec'])} beats, tempo {er['tempo_bpm']} replayed")
     print(f"melody pitch: {pitch_frames} frames, max deviation {max_pitch_st:.4f} semitones, "
@@ -103,9 +153,9 @@ def main():
     t0 = time.perf_counter(); oracle_full(samples); py_full = time.perf_counter() - t0
     t0 = time.perf_counter(); rust_result(samples, binary); rs = time.perf_counter() - t0
     print(f"speed 60s bands+picture: python {py_bp:.3f}s")
-    print(f"speed 60s melody+rhythm increment: python {py_full - py_bp:.3f}s "
+    print(f"speed 60s rest increment: python {py_full - py_bp:.3f}s "
           f"(full {py_full:.3f}s - bands+picture {py_bp:.3f}s)")
-    print(f"speed 60s full bands+picture+melody+rhythm: python {py_full:.3f}s "
+    print(f"speed 60s full through step 3: python {py_full:.3f}s "
           f"rust {rs:.3f}s ratio {py_full / rs:.1f}x")
     if failures:
         print("GATE FAIL"); [print(" ", f) for f in failures[:20]]

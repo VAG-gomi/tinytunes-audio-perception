@@ -6,7 +6,12 @@ record, replay, diff, gate). TypeScript wraps the Rust binary;
 JSON contract unchanged.
 
 Step 1 (v0.21.0): core + bands + picture, gate 6/6, 12.3x.
-Step 2: melody + rhythm.
+Step 2: melody + rhythm, gate 7/7, 10.5x.
+Step 3 (v0.23.0): texture (separation+timbre), structure
+(sections/arc/self-check/unknowns/dynamic range), peakiness
++ peak position. Gate 7/7: texture/peakiness within rounding
+tolerance, structure exact. Unknowns recorded source=None:
+discard unknowns need decoder report, join at decoder step.
 
 ## rust-anything doctor / analyze (2026-12-13, step 2)
 
