@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ear-ish arcs over a sound wave: simple vector, no bitmaps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#18794e"
+        android:pathData="M54,18 a36,36 0 1,0 36,36 l-10,0 a26,26 0 1,1 -26,-26 z" />
+    <path android:fillColor="#ffffff"
+        android:pathData="M30,54 h6 v14 h-6 z M42,46 h6 v30 h-6 z M54,38 h6 v46 h-6 z M66,48 h6 v26 h-6 z" />
+</vector>

@@ -8,3 +8,4 @@ dist/
 target/
 node_modules/
 app/.jobs/
+android/build/

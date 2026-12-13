@@ -192,3 +192,5 @@
 - Rust+TypeScript hybrid step 5 (v0.25.0): decoders WAV/FLAC/MP3/MP4-AAC + resample + discards/discard-unknowns joined in std-only Rust; gate_step5 PASS lengths exact, SNR >=151 dB vs oracle, discards/unknowns parsed-equal, fallback named exit 3; decode speed FLAC 25x, MP3 46x, AAC 24x vs Python.
 - Rust+TypeScript hybrid step 6 final pieces (v0.26.0): NPC verifier, naming, stereo, fingerprint, eye HTML, confidence, listening WAV render ported to std-only Rust; gate_step6 PASS synthetic + Kun15 (labels/evidence exact, confidence exact, NPC/listening SNR 999 dB gate cases, ~40x naming/stereo/fingerprint); listening MP3 bound FFmpeg-named exit 3; CLI parity list in rust/README.md.
 - Software app (v0.27.0): local TypeScript app over Rust core, drag-drop, one Run, ministry progress, final choice full file vs constructed audio (NPC proof); zero deps, no upload; app gate PASS naming matches CLI exactly (owner idea).
+
+- Android APK: native shell over Rust core (arm64+armv7), offline one-flow app, debug-signed installable (owner direction).

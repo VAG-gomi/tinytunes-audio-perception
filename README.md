@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.27.0-green)
+![Version](https://img.shields.io/badge/version-0.28.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -376,3 +376,10 @@ Drag-drop audio/video, one Run, ministries progress visible,
 then choose: full file (analysis JSON + `.ttp` + eye page) or
 constructed audio made by TinyTunes (NPC rebuilt WAV + proof).
 Local only, zero dependencies. See `app/README.md`.
+
+## Android APK
+
+Installable offline APK (arm64 + armv7, minSdk 26) in GitHub
+Releases: `tinytunes-v0.28.0.apk`. Pick audio/video, Run, choose
+full file or constructed audio. Build instructions and honest
+bounds: `android/README.md`.
