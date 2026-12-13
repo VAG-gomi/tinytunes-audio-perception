@@ -16,7 +16,7 @@ import subprocess
 from pathlib import Path
 
 from ministries.decoder import (
-    is_owned_flac, is_owned_mp3, is_owned_wav,
+    is_owned_aac, is_owned_flac, is_owned_mp3, is_owned_wav,
     render_listening_wav)
 
 VOLUME_DEFAULT = 1.01
@@ -33,12 +33,13 @@ def listening_render(input_wav: str, output_mp3: str,
     if output_mp3.lower().endswith(".wav") and \
             (is_owned_wav(Path(input_wav).expanduser().resolve())
              or is_owned_flac(Path(input_wav).expanduser().resolve())
-             or is_owned_mp3(Path(input_wav).expanduser().resolve())):
+             or is_owned_mp3(Path(input_wav).expanduser().resolve())
+             or is_owned_aac(Path(input_wav).expanduser().resolve())):
         return render_listening_wav(input_wav, output_mp3, volume)
     if shutil.which("ffmpeg") is None:
         raise ValueError(
             "listening render to MP3 needs FFmpeg (not installed); "
-            "render to a .wav output from a WAV/FLAC/owned-MP3 "
+            "render to a .wav output from a WAV/FLAC/owned-MP3/owned-MP4-AAC "
             "input works "
             "without FFmpeg")
     filters = listening_filters(volume)

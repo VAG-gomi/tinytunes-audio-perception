@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.19.0-green)
+![Version](https://img.shields.io/badge/version-0.20.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -89,7 +89,8 @@ ministries/
   lattice.py listening.py                layers + clean render
   naming.py stereo.py fingerprint.py     naming evidence
   confidence.py eye.py discards.py       honesty + owner view
-  decoder.py + flac.py + mp3.py          owned WAV/FLAC/MP3 decode/
+  decoder.py + flac.py + mp3.py          owned WAV/FLAC/MP3/MP4-AAC
+  mp4.py + aac.py + aac_tables.py        decode/
                                          probe/resample/render/report
 tests/                     unittest suite (full run ~4 min)
 research/                  83 prototypes + 50 evidence reports
@@ -98,8 +99,8 @@ examples/                  agent integration example
 ```
 
 Pure Python standard library — zero Python dependencies.
-WAV, FLAC and MP3 are decoded by TinyTunes itself (decoder
-ministry, steps 1-3 of `docs/own-decoder-design.md`):
+WAV, FLAC, MP3 and MP4/AAC-LC are decoded by TinyTunes itself
+(decoder ministry, steps 1-4 of `docs/own-decoder-design.md`):
 WAV/FLAC sample-identical to FFmpeg, CRC-verified for FLAC;
 MP3 (MPEG Layer III, algorithm lineage minimp3 CC0, credited
 in `ministries/mp3.py`) is lossy and labelled reconstructed,
@@ -125,10 +126,29 @@ is reduced with the discard evidence in its basis (documented
 weights, still uncalibrated evidence-strength), naming
 evidence carries an encoder-shaped bound, and the eye page
 shows a discards summary line.
+MP4/AAC-LC (step 4, owner order 2026-12-13 to surpass the
+FFmpeg dependence his phone exposed): owned ISO-BMFF demux
+(`ministries/mp4.py`: mp4a track, sample tables, edit-list
+priming) plus a pure-Python AAC-LC decoder
+(`ministries/aac.py`: SCE/CPE/LFE, long/start/short/stop
+windows, Huffman spectral data, pulse, TNS, PNS, M/S and
+intensity stereo, FFT IMDCT). Measured SNR 137.5 dB vs
+FFmpeg on the owner's 44.6 s camera video (AAC-LC stereo
+44.1 kHz, 149 kbps, 1922 frames) and >130 dB on generated
+mono/stereo/video files; analysis of that video is identical
+with FFmpeg hidden from PATH. Bounds, never guessed:
+HE-AAC (SBR/PS), Main/SSR/LTP/ER/LD/ELD, gain control,
+coupling elements, PCE config, 960-sample frames, >2
+channels, fragmented/encrypted MP4 fall back to FFmpeg named
+in the JSON, explicit error when FFmpeg is absent. Speed,
+honestly: ~1.7x realtime stereo decode in pure Python
+(44.6 s in ~26 s), slower than FFmpeg, in exchange for
+independence and discards (bitrate, encoder bandwidth,
+window sequences, M/S/intensity/PNS/TNS/pulse counts).
 FFmpeg/FFprobe remains the fallback helper for other
-formats (AAC/video, Ogg-FLAC) and MP3 encoding/render;
-without it, WAV/FLAC/owned-MP3 still work and unowned
-formats refuse honestly.
+formats (Ogg-FLAC, HE-AAC, the bounds above) and MP3
+encoding/render; without it, WAV/FLAC/owned-MP3/owned
+MP4-AAC-LC still work and unowned formats refuse honestly.
 
 ## Verification status (honest)
 
@@ -147,7 +167,8 @@ formats refuse honestly.
 
 - Python 3.10 or newer
 - FFmpeg and FFprobe on `PATH` (only for formats TinyTunes
-  does not own: AAC/video, Ogg-FLAC, MP3 bounds above)
+  does not own: HE-AAC, Ogg-FLAC, MP3/AAC bounds above;
+  MP4/AAC-LC video needs neither)
 
 ## Install
 

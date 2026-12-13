@@ -1,4 +1,4 @@
-"""Decoder ministry: TinyTunes' own 1% of FFmpeg (WAV + FLAC + MP3).
+"""Decoder ministry: TinyTunes' own 1% of FFmpeg (WAV + FLAC + MP3 + MP4/AAC).
 
 Design: docs/own-decoder-design.md. An instruction machine in
 QGRIM's logic (moved, not copied): OPEN / PROBE / DECODE /
@@ -39,17 +39,25 @@ from ministries.flac import FlacStats as _FlacStats
 from ministries.mp3 import (
     Mp3Error, Mp3FallbackError, Mp3Info, decode_mp3_native,
     is_owned_mp3, iter_mp3_native, scan_mp3)
+from ministries.aac import (
+    AacError, AacFallbackError, decode_aac_native, is_owned_aac,
+    iter_aac_native)
+from ministries.mp4 import Mp4Info, scan_mp4
 
 DECODER_WAV = "tinytunes-wav"
 DECODER_FLAC = "tinytunes-flac"
 DECODER_MP3 = "tinytunes-mp3"
+DECODER_AAC = "tinytunes-aac"
 DECODER_FFMPEG = "ffmpeg"
 
-__all__ = ["DECODER_WAV", "DECODER_FLAC", "DECODER_MP3",
+__all__ = ["DECODER_WAV", "DECODER_FLAC", "DECODER_MP3", "DECODER_AAC",
            "DECODER_FFMPEG",
            "FlacError", "FlacInfo", "probe_flac", "is_owned_flac",
            "Mp3Error", "Mp3FallbackError", "Mp3Info", "scan_mp3",
            "is_owned_mp3", "decode_mp3_native", "mp3_probe_report",
+           "AacError", "AacFallbackError", "Mp4Info", "scan_mp4",
+           "is_owned_aac", "decode_aac_native", "aac_probe_report",
+           "aac_fallback_report",
            "decode_flac_native", "decode_audio", "probe_report",
            "is_owned_wav", "probe_wav", "decode_wav_native",
            "iter_mono_windows", "render_listening_wav",
@@ -318,8 +326,103 @@ def mp3_fallback_report(info: Mp3Info) -> dict:
     }
 
 
+def aac_discards(info: Mp4Info, stats=None) -> list:
+    """REPORT: what the AAC encoder threw away or decided."""
+    discards = []
+    if info.bitrate_bps:
+        discards.append({
+            "kind": "bitrate",
+            "detail": f"AAC-LC {info.bitrate_bps / 1000:.0f} kbps "
+                      f"{info.channels}ch {info.sample_rate} Hz "
+                      "in MP4 container (owned demux)",
+            "bitrate_bps": info.bitrate_bps,
+            "max_bitrate_bps": info.max_bitrate_bps,
+        })
+    if stats is not None:
+        rep = stats.report(info)
+        discards.append({
+            "kind": "encoder-bandwidth",
+            "detail": "highest scalefactor band used reaches "
+                      f"{rep['bandwidth_hz_max']} Hz of "
+                      f"{info.sample_rate // 2} Hz Nyquist; "
+                      "content above the encoder lowpass was "
+                      "discarded",
+            "bandwidth_hz_max": rep["bandwidth_hz_max"],
+            "nyquist_hz": info.sample_rate // 2,
+        })
+        discards.append({
+            "kind": "aac-tools",
+            "detail": "window sequences "
+                      + ", ".join(f"{k} {v}" for k, v in
+                                  rep["window_sequences"].items())
+                      + f"; M/S bands {rep['ms_bands']}, "
+                      f"intensity bands {rep['intensity_bands']}, "
+                      f"PNS noise bands {rep['noise_bands_pns']}, "
+                      f"TNS frames {rep['tns_frames']}, "
+                      f"pulse frames {rep['pulse_frames']}",
+            **rep,
+        })
+    if info.edit_offset_samples:
+        discards.append({
+            "kind": "encoder-delay",
+            "detail": "MP4 edit list priming offset "
+                      f"{info.edit_offset_samples} samples/channel "
+                      "trimmed at start",
+            "trimmed_start_samples": info.edit_offset_samples,
+        })
+    return discards
+
+
+def aac_probe_report(path: Path, info: Mp4Info | None = None,
+                     stats=None) -> dict:
+    """PROBE + REPORT for owned MP4/AAC-LC; discards real."""
+    info = info or scan_mp4(path)
+    if info is None:
+        raise AacError("not an MP4/AAC file")
+    report = {
+        "decoder": DECODER_AAC,
+        "format": info.format_name,
+        "sample_rate_hz": info.sample_rate,
+        "channels": info.channels,
+        "bits_per_sample": None,
+        "duration_sec": round(info.duration_sec, 6),
+        "frames": info.frames,
+        "discards": aac_discards(info, stats),
+        "exactness": "lossy: samples reconstructed from AAC-LC "
+                     "frames in an owned MP4 demux, not the "
+                     "stored original",
+    }
+    if stats is not None:
+        report["aac"] = stats.report(info)
+    return report
+
+
+def aac_fallback_report(info: Mp4Info) -> dict:
+    """Honest fallback record: FFmpeg decodes, reason named."""
+    return {
+        "decoder": DECODER_FFMPEG,
+        "format": info.format_name,
+        "sample_rate_hz": info.sample_rate,
+        "channels": info.channels,
+        "duration_sec": round(info.duration_sec, 6),
+        "discards": [{
+            "kind": "owned-decoder-fallback",
+            "detail": info.fallback_reason
+                      + "; decoded by FFmpeg fallback, "
+                        "named here, never guessed",
+        }],
+        "exactness": "ffmpeg decode (owned MP4/AAC bound); "
+                     "discards beyond the fallback reason "
+                     "not reported by ffmpeg",
+        "fallback_reason": info.fallback_reason,
+    }
+
+
 def probe_report(path: Path) -> dict:
-    """PROBE + REPORT for an owned WAV, FLAC or MP3 file."""
+    """PROBE + REPORT for an owned WAV, FLAC, MP3 or MP4/AAC file."""
+    aac_info = is_owned_aac(path)
+    if aac_info is not None:
+        return aac_probe_report(path, aac_info)
     mp3_info = is_owned_mp3(path)
     if mp3_info is not None:
         return mp3_probe_report(path, mp3_info)
@@ -555,11 +658,11 @@ def _ffmpeg_decode(path: Path, rate: int, channels: int,
             raise ValueError(
                 f"{fallback_reason}; FFmpeg fallback is not "
                 "installed, so this file cannot be decoded "
-                "honestly (WAV, FLAC and owned MP3 work "
+                "honestly (WAV, FLAC, owned MP3 and owned MP4/AAC work "
                 "without FFmpeg)")
         raise ValueError(
             "this format is not owned by TinyTunes yet and FFmpeg "
-            "is not installed: WAV, FLAC and owned MP3 work "
+            "is not installed: WAV, FLAC, owned MP3 and owned MP4/AAC work "
             "without FFmpeg; other formats need FFmpeg on PATH")
     command = ["ffmpeg", "-v", "error", "-i", str(path)]
     if max_seconds is not None:
@@ -586,9 +689,13 @@ def decode_audio(path: Path, rate: int, channels: int,
     info = is_owned_wav(path)
     flac_info = None if info is not None else is_owned_flac(path)
     mp3_info = None
+    aac_info = None
     if info is None and flac_info is None:
         mp3_info = scan_mp3(path)
     if info is None and flac_info is None and mp3_info is None:
+        aac_info = scan_mp4(path)
+    if info is None and flac_info is None and mp3_info is None \
+            and aac_info is None:
         samples = _ffmpeg_decode(path, rate, channels, max_seconds)
         return samples, {"decoder": DECODER_FFMPEG, "discards": None,
                          "exactness": "ffmpeg decode; discards not "
@@ -598,8 +705,18 @@ def decode_audio(path: Path, rate: int, channels: int,
         samples = _ffmpeg_decode(path, rate, channels, max_seconds,
                                  mp3_info.fallback_reason)
         return samples, mp3_fallback_report(mp3_info)
+    if aac_info is not None \
+            and aac_info.fallback_reason is not None:
+        samples = _ffmpeg_decode(path, rate, channels, max_seconds,
+                                 aac_info.fallback_reason)
+        return samples, aac_fallback_report(aac_info)
     stats = None
-    if mp3_info is not None:
+    if aac_info is not None:
+        native, info, stats = decode_aac_native(
+            path, aac_info, max_seconds)
+        chan = _convert_channels(
+            _deinterleave(native, info.channels), channels)
+    elif mp3_info is not None:
         native, info, stats = decode_mp3_native(
             path, mp3_info, max_seconds)
         chan = _convert_channels(
@@ -623,7 +740,9 @@ def decode_audio(path: Path, rate: int, channels: int,
         samples = [0.0] * (len(chan[0]) * channels)
         for c in range(channels):
             samples[c::channels] = chan[c]
-    if mp3_info is not None:
+    if aac_info is not None:
+        report = aac_probe_report(path, aac_info, stats)
+    elif mp3_info is not None:
         report = mp3_probe_report(path, mp3_info, stats)
     elif flac_info is not None:
         report = flac_probe_report(path, stats)
@@ -643,9 +762,14 @@ def iter_mono_windows(path: Path, rate: int, window: int,
                       max_seconds: float | None = None):
     """Yield (samples, report) windows for the coordinator:
     streaming owned decode, never holding the samples whole.
-    Caller must have checked the file is owned (WAV/FLAC/MP3).
+    Caller must have checked the file is owned (WAV/FLAC/MP3/MP4-AAC).
     The report dict is finalized in place when the stream
     ends (MP3 discards need decode statistics)."""
+    aac_info = is_owned_aac(path)
+    if aac_info is not None:
+        yield from _iter_aac_mono_windows(
+            path, aac_info, rate, window, max_seconds)
+        return
     mp3_info = is_owned_mp3(path)
     if mp3_info is not None:
         yield from _iter_mp3_mono_windows(
@@ -757,6 +881,36 @@ def _iter_mp3_mono_windows(path: Path, info: Mp3Info, rate: int,
         yield pending, report
 
 
+def _iter_aac_mono_windows(path: Path, info: Mp4Info, rate: int,
+                           window: int,
+                           max_seconds: float | None = None):
+    """Streaming owned-MP4/AAC windows: demux + decode frame
+    by frame. Report finalized in place at end."""
+    report = aac_probe_report(path, info)
+    limit = (int(max_seconds * info.sample_rate)
+             if max_seconds is not None else None)
+    resampler = StreamingResampler(info.sample_rate, rate)
+    pending: list[float] = []
+    stats_out: list = []
+    for chunk in iter_aac_native(path, info, limit, stats_out):
+        mono = _convert_channels(
+            _deinterleave(chunk, info.channels), 1)[0]
+        pending.extend(resampler.push(mono))
+        while len(pending) >= window:
+            yield pending[:window], report
+            pending = pending[window:]
+    pending.extend(resampler.finish())
+    if stats_out:
+        final = aac_probe_report(path, info, stats_out[0])
+        report.clear()
+        report.update(final)
+    while len(pending) >= window:
+        yield pending[:window], report
+        pending = pending[window:]
+    if pending:
+        yield pending, report
+
+
 # ---------------------------------------------------------------- RENDER
 
 def write_wav(path: Path, chan: list[list[float]], rate: int) -> None:
@@ -787,13 +941,20 @@ def render_listening_wav(input_path: str, output_wav: str,
     info = is_owned_wav(path)
     flac_info = None if info is not None else is_owned_flac(path)
     mp3_info = None
+    aac_info = None
     if info is None and flac_info is None:
         mp3_info = is_owned_mp3(path)
     if info is None and flac_info is None and mp3_info is None:
-        raise ValueError("owned render needs a WAV, FLAC or "
-                         "owned MP3 input; other formats use "
-                         "the FFmpeg render")
-    if mp3_info is not None:
+        aac_info = is_owned_aac(path)
+    if info is None and flac_info is None and mp3_info is None \
+            and aac_info is None:
+        raise ValueError("owned render needs a WAV, FLAC, "
+                         "owned MP3 or owned MP4/AAC input; "
+                         "other formats use the FFmpeg render")
+    if aac_info is not None:
+        native, info, _stats = decode_aac_native(path, aac_info)
+        chan = _deinterleave(native, info.channels)
+    elif mp3_info is not None:
         native, info, _stats = decode_mp3_native(path, mp3_info)
         chan = _deinterleave(native, info.channels)
     elif flac_info is not None:
@@ -841,7 +1002,8 @@ def render_listening_wav(input_path: str, output_wav: str,
                   "no lowpass",
         "listening_wav": str(Path(output_wav)),
         "volume": volume,
-        "decoder": (DECODER_MP3 if mp3_info is not None else
+        "decoder": (DECODER_AAC if aac_info is not None else
+                    DECODER_MP3 if mp3_info is not None else
                     DECODER_FLAC if flac_info is not None
                     else DECODER_WAV),
     }

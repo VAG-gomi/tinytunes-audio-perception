@@ -52,9 +52,10 @@ from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
 from ministries.eye import write_eye_page
 from ministries.decoder import (
-    DECODER_FFMPEG, is_owned_flac, is_owned_mp3, is_owned_wav,
+    DECODER_FFMPEG, aac_fallback_report, is_owned_aac,
+    is_owned_flac, is_owned_mp3, is_owned_wav,
     iter_mono_windows, mp3_fallback_report, probe_report,
-    scan_mp3)
+    scan_mp3, scan_mp4)
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -109,28 +110,34 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         raise ValueError("Audio file exceeds the 512 MB safety limit")
     limit = max(1.0, float(max_seconds)) if max_seconds is not None else None
     wav_info = (is_owned_wav(path) or is_owned_flac(path)
-                or is_owned_mp3(path))
+                or is_owned_mp3(path) or is_owned_aac(path))
     if wav_info is not None:
         decoder_report = probe_report(path)
         probed = decoder_report["duration_sec"]
     else:
         mp3_scan = scan_mp3(path)
+        mp4_scan = scan_mp4(path) if mp3_scan is None else None
+        fallback_scan = mp3_scan or mp4_scan
         if shutil.which("ffmpeg") is None:
-            if mp3_scan is not None \
-                    and mp3_scan.fallback_reason is not None:
+            if fallback_scan is not None \
+                    and fallback_scan.fallback_reason is not None:
                 raise ValueError(
-                    f"{mp3_scan.fallback_reason}; FFmpeg "
+                    f"{fallback_scan.fallback_reason}; FFmpeg "
                     "fallback is not installed, so this file "
-                    "cannot be decoded honestly (WAV, FLAC "
-                    "and owned MP3 work without FFmpeg)")
+                    "cannot be decoded honestly (WAV, FLAC, "
+                    "owned MP3 and owned MP4/AAC work without "
+                    "FFmpeg)")
             raise ValueError(
                 "this format is not owned by TinyTunes yet and "
-                "FFmpeg is not installed: WAV, FLAC and owned "
-                "MP3 work without FFmpeg; other formats need "
-                "FFmpeg on PATH")
+                "FFmpeg is not installed: WAV, FLAC, owned "
+                "MP3 and owned MP4/AAC work without FFmpeg; "
+                "other formats need FFmpeg on PATH")
         if mp3_scan is not None \
                 and mp3_scan.fallback_reason is not None:
             decoder_report = mp3_fallback_report(mp3_scan)
+        elif mp4_scan is not None \
+                and mp4_scan.fallback_reason is not None:
+            decoder_report = aac_fallback_report(mp4_scan)
         else:
             decoder_report = {"decoder": DECODER_FFMPEG,
                               "discards": None,
@@ -167,7 +174,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     pitch_pending: list[float] | None = None
 
     # Time-based sequence: one streaming decode, one window after
-    # another. Owned WAV/FLAC/MP3 streams through the decoder
+    # another. Owned WAV/FLAC/MP3/MP4-AAC streams through the decoder
     # ministry; other formats stream through one ffmpeg process.
     def _windows():
         if wav_info is not None:

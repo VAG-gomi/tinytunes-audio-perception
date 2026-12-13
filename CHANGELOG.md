@@ -170,3 +170,18 @@
   discards summary line. No measurement changes; additive JSON.
   Version 0.18.0.
 - NPC verifier bot added: separate tool rebuilds full audio from TinyTunes information alone and writes proof report; original audio refused by design (owner idea).
+- Decoder step 4: MP4 demux + AAC-LC (owner order 2026-12-13,
+  after Termux FFmpeg broke on his phone: surpass the FFmpeg
+  dependence). Owned ISO-BMFF demux (`ministries/mp4.py`) and
+  pure-Python AAC-LC decoder (`ministries/aac.py` +
+  standard Huffman tables in `ministries/aac_tables.py`):
+  SCE/CPE/LFE, all window sequences, pulse, TNS, PNS, M/S and
+  intensity stereo, FFT IMDCT. Measured SNR 137.5 dB vs
+  FFmpeg on the owner's camera video (1922 frames, stereo
+  44.1 kHz 149 kbps), >130 dB generated matrix in tests,
+  FFmpeg-hidden analysis identical. Bounds never guessed:
+  HE-AAC SBR/PS, other profiles, gain control, coupling, PCE,
+  960 frames, >2 channels, fragmented/encrypted MP4 fall back
+  named in JSON. Discards REPORT: bitrate, encoder bandwidth,
+  AAC tool counts. Speed honest: ~1.7x realtime stereo decode.
+  Version 0.20.0.
