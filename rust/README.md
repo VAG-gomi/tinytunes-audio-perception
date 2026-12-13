@@ -38,6 +38,21 @@ lines, 7 units; 4 ready, 2 caution, 1 blocked. `ministries/`
 is pick 1 (leaf, wave 0) but caution: 6609 lines, readiness
 0, risks string slicing x178, integer overflow x96, division
 x93, number semantics x276, hash order in rhythm.py:107.
+Step 5 (v0.25.0): decoders WAV/FLAC/MP3/MP4-AAC + resample
++ discards/discard-unknowns joined, std-only Rust
+(`src/dec_wav_flac.rs`, `dec_mp3.rs`, `dec_aac.rs`); binary
+mode `decode <file> <out.f32> [rate] [channels]`, TS passes
+through. Gate `rust/gate_step5.py` PASS: generated
+WAV/FLAC/MP3/MP3-64k/AAC at 44100/2 and 16000/1 lengths
+exact, SNR >=151 dB vs oracle (WAV/FLAC exact), discards and
+discard-unknowns parsed-equal, MP2/garbage fallback exit 3
+named, owner video 5 s SNR 152 dB, Rust full decode 1.27 s.
+Speed vs Python decode: FLAC 25x, MP3 46x, AAC 24x native;
+resampled mono 31-53x. Bounds preserved exactly (intensity/
+free-format/Layer I-II MP3; HE-AAC/non-LC/fragmented/>2ch
+AAC; unowned WAV codecs): fallback named, never guessed.
+CI green is Python suite (workflow scope); cargo test local.
+
 Next ready units after ministries: tinytunes_npc.py (83),
 api_server.py (72), audio_perception.py (70). Bridge PyO3
 suggested; we instead port ministry by ministry behind the

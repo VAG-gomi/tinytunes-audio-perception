@@ -1,10 +1,13 @@
-//! TinyTunes Rust core, steps 1-4 of Rust+TypeScript hybrid.
+//! TinyTunes Rust core, steps 1-5 of Rust+TypeScript hybrid.
 //! Port of Python ministries/core.py, bands.py, picture.py,
 //! melody.py, rhythm.py, texture.py, structure.py, peakiness.py.
 //! Python remains reference oracle; behaviour recorded and
 //! replayed (rust-anything method). Std only, no crates.
 
 pub mod step4;
+pub mod dec_wav_flac;
+pub mod dec_mp3;
+pub mod dec_aac;
 
 pub const SAMPLE_RATE: u32 = 16_000;
 pub const WINDOW_SECONDS: f64 = 0.25;

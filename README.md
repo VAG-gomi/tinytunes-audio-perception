@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.24.0-green)
+![Version](https://img.shields.io/badge/version-0.25.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)

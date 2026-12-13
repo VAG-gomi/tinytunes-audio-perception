@@ -189,3 +189,4 @@
 - Rust+TypeScript hybrid step 2 (v0.22.0): melody + rhythm ported to Rust, gate 7/7 exact pitch/beats, 10.5x full speed; rust-anything doctor/analyze recorded in rust/README.md.
 - Rust+TypeScript hybrid step 3 (v0.23.0): texture, structure, peakiness ported to Rust, gate 7/7 (structure exact), TS contract expanded only.
 - Rust+TypeScript hybrid step 4 (v0.24.0): split, stereo adaptive partials + .ttp, lattice ported to Rust; gate SNR >100 dB vs oracle, .ttp cross-decoded both ways, partials 44.6 s stereo Rust 5.5 s (34.9x on 5 s); stored-block zlib bound named.
+- Rust+TypeScript hybrid step 5 (v0.25.0): decoders WAV/FLAC/MP3/MP4-AAC + resample + discards/discard-unknowns joined in std-only Rust; gate_step5 PASS lengths exact, SNR >=151 dB vs oracle, discards/unknowns parsed-equal, fallback named exit 3; decode speed FLAC 25x, MP3 46x, AAC 24x vs Python.

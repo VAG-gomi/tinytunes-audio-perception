@@ -99,8 +99,94 @@ fn step4_mode(args: &[String]) -> bool {
     }
 }
 
+
+/// Step 5 mode: decode <file> <out.f32> [rate] [channels]
+/// Owned WAV/FLAC/MP3/MP4-AAC decode + resample + discards +
+/// discard unknowns (joined). Honest fallback: JSON error with
+/// FALLBACK reason, exit 3, never guessed samples.
+fn decode_mode(args: &[String]) -> bool {
+    if args.get(1).map(|s| s.as_str()) != Some("decode") { return false; }
+    use tinytunes_core::dec_wav_flac::*;
+    let bytes = std::fs::read(&args[2]).unwrap_or_else(|e| {
+        eprintln!("{{\"error\": \"cannot read {}: {}\"}}", args[2], e);
+        std::process::exit(2);
+    });
+    let rate: u32 = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(44100);
+    let target: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(2);
+    let decoded: Result<Decoded, String> = (|| {
+        if let Some(d) = decode_wav_flac(&bytes)? { return Ok(d); }
+        if tinytunes_core::dec_mp3::is_owned_mp3(&bytes) {
+            let d = tinytunes_core::dec_mp3::decode_mp3(&bytes)?;
+            return Ok(Decoded { channels: d.channels, sample_rate: d.sample_rate,
+                decoder: "tinytunes-mp3", discards_json: d.discards_json,
+                report_json: d.report_json });
+        }
+        if tinytunes_core::dec_aac::is_mp4(&bytes) {
+            let d = tinytunes_core::dec_aac::decode_mp4_aac(&bytes)?;
+            return Ok(Decoded { channels: d.channels, sample_rate: d.sample_rate,
+                decoder: "tinytunes-aac", discards_json: d.discards_json,
+                report_json: d.report_json });
+        }
+        // Try MP3/AAC anyway to surface exact fallback reason.
+        if let Err(e) = tinytunes_core::dec_mp3::decode_mp3(&bytes) {
+            if e.starts_with("FALLBACK:") { return Err(e); }
+        }
+        if let Err(e) = tinytunes_core::dec_aac::decode_mp4_aac(&bytes) {
+            if e.starts_with("FALLBACK:") { return Err(e); }
+        }
+        Err("FALLBACK: format not owned by TinyTunes yet; FFmpeg fallback required".into())
+    })();
+    let d = match decoded {
+        Ok(d) => d,
+        Err(e) => {
+            let reason = e.strip_prefix("FALLBACK: ").unwrap_or(&e);
+            let unknowns = discard_unknowns_json("ffmpeg", "null", Some(reason));
+            println!("{{\"engine\":\"rust\",\"decoder\":\"ffmpeg\",\"fallback_reason\":\"{}\",\"discard_unknowns\":{}}}",
+                reason.replace('\\', "\\\\").replace('"', "\\\""),
+                unknowns);
+            std::process::exit(3);
+        }
+    };
+    // Channel conversion matching Python _convert_channels.
+    let mut chan = d.channels.clone();
+    if chan.len() != target {
+        if target == 1 {
+            let n = chan[0].len();
+            if chan.len() == 2 {
+                let k = 1.0 / 2.0f64.sqrt();
+                chan = vec![(0..n).map(|i| k * (chan[0][i] + chan[1][i])).collect()];
+            } else {
+                let k = 1.0 / chan.len() as f64;
+                chan = vec![(0..n).map(|i| k * chan.iter().map(|c| c[i]).sum::<f64>()).collect()];
+            }
+        } else if target == 2 {
+            if chan.len() == 1 {
+                let k = 1.0 / 2.0f64.sqrt();
+                let c: Vec<f64> = chan[0].iter().map(|v| v * k).collect();
+                chan = vec![c.clone(), c];
+            } else { chan.truncate(2); }
+        } else {
+            chan.truncate(target);
+            while chan.len() < target { chan.push(vec![0.0; chan[0].len()]); }
+        }
+    }
+    let resampled: Vec<Vec<f64>> = chan.iter()
+        .map(|c| resample(c, d.sample_rate, rate)).collect();
+    let n = resampled.iter().map(|c| c.len()).min().unwrap_or(0);
+    let mut out = Vec::with_capacity(n * target * 4);
+    for i in 0..n { for c in &resampled { out.extend_from_slice(&(c[i] as f32).to_le_bytes()); } }
+    std::fs::write(&args[3], &out).expect("write f32");
+    let unknowns = discard_unknowns_json(d.decoder, &d.discards_json, None);
+    println!("{{\"engine\":\"rust\",\"decoder\":\"{}\",\"sample_rate\":{},\"channels\":{},\"frames\":{},\"discards\":{},\"report\":{},\"discard_unknowns\":{}}}",
+        d.decoder, rate, target, n, d.discards_json, d.report_json, unknowns);
+    true
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if decode_mode(&args) {
+        return;
+    }
     if step4_mode(&args) {
         return;
     }
