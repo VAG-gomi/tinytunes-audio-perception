@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyTunes — an ear for AI agents</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; line-height: 1.5; }
+  #drop { border: 2px dashed #888; border-radius: 12px; padding: 2.5rem 1rem; text-align: center; }
+  #drop.over { border-color: #2a7; background: #eefaf4; }
+  button { font-size: 1.05rem; padding: .6rem 1.4rem; border-radius: 8px; cursor: pointer; }
+  .stage { margin: .25rem 0; }
+  .done { color: #18794e; } .running { color: #b26a00; } .failed { color: #c00; }
+  pre { background: #f4f4f4; padding: 1rem; overflow: auto; border-radius: 8px; }
+  .choice { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+  .choice a { border: 1px solid #888; border-radius: 10px; padding: 1rem; text-decoration: none; color: inherit; }
+</style>
+</head>
+<body>
+<h1>TinyTunes</h1>
+<p>An ear — and an eye — for AI agents. Drop audio or video; the
+software places everything itself. Local only: your file never
+leaves this machine.</p>
+
+<div id="drop">
+  <p>Drag &amp; drop audio/video here, or</p>
+  <input type="file" id="file" accept="audio/*,video/*,.mp3,.wav,.flac,.mp4,.m4a">
+  <p><button id="run" disabled>Run TinyTunes</button></p>
+  <p id="picked"></p>
+</div>
+
+<h2 id="progressTitle" hidden>Ministries working</h2>
+<div id="stages"></div>
+<div id="error" class="failed"></div>
+
+<div id="results" hidden>
+  <h2>What TinyTunes heard</h2>
+  <div id="hearing"></div>
+  <h2>Would you want the full file, or constructed audio made by TinyTunes?</h2>
+  <div class="choice">
+    <div>
+      <strong>Full file</strong><br>
+      <a id="dlAnalysis" href="#">analysis JSON</a><br>
+      <a id="dlTtp" href="#">.ttp information</a><br>
+      <a id="dlEye" href="#">eye page</a>
+    </div>
+    <div>
+      <strong>Constructed audio</strong><br>
+      <a id="dlConstructed" href="#">NPC rebuilt WAV</a><br>
+      <a id="dlProof" href="#">proof report</a>
+    </div>
+  </div>
+  <details><summary>Confidence, unknowns, discards (honest limits)</summary>
+  <pre id="honest"></pre></details>
+</div>
+
+<script>
+let picked = null;
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('file');
+const runBtn = document.getElementById('run');
+function pick(f) {
+  picked = f;
+  document.getElementById('picked').textContent = f ? f.name : '';
+  runBtn.disabled = !f;
+}
+fileInput.addEventListener('change', () => pick(fileInput.files[0]));
+drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', (e) => {
+  e.preventDefault(); drop.classList.remove('over');
+  pick(e.dataTransfer.files[0]);
+});
+runBtn.addEventListener('click', async () => {
+  runBtn.disabled = true;
+  document.getElementById('results').hidden = true;
+  document.getElementById('error').textContent = '';
+  document.getElementById('progressTitle').hidden = false;
+  const res = await fetch('/api/jobs?name=' + encodeURIComponent(picked.name),
+    { method: 'POST', body: picked });
+  const { id } = await res.json();
+  const timer = setInterval(async () => {
+    const job = await (await fetch('/api/jobs/' + id)).json();
+    document.getElementById('stages').innerHTML = job.stages.map(s =>
+      '<div class="stage ' + s.state + '">' +
+      (s.state === 'done' ? '✓' : s.state === 'failed' ? '✗' : '…') +
+      ' ' + s.name + (s.detail ? ' — ' + s.detail : '') + '</div>').join('');
+    if (job.state === 'failed') {
+      clearInterval(timer);
+      document.getElementById('error').textContent = job.error || 'failed';
+      runBtn.disabled = false;
+    }
+    if (job.state === 'done') {
+      clearInterval(timer);
+      const dl = (kind) => '/api/jobs/' + id + '/download?kind=' + kind;
+      document.getElementById('dlAnalysis').href = dl('analysis');
+      document.getElementById('dlTtp').href = dl('ttp');
+      document.getElementById('dlEye').href = dl('eye');
+      document.getElementById('dlConstructed').href = dl('constructed');
+      document.getElementById('dlProof').href = dl('proof');
+      const s = job.summary || {}, n = job.naming || {}, f = job.fingerprint || {};
+      document.getElementById('hearing').innerHTML =
+        '<p>Tempo: ' + (s.estimated_tempo_bpm ?? 'unknown (honest)') +
+        ' · onsets: ' + s.onset_count +
+        ' · average loudness: ' + s.average_rms_db + ' dB' +
+        ' · dynamic range: ' + s.dynamic_range_db + ' dB</p>' +
+        '<p>Naming: <strong>' + (n.name ?? '') + '</strong> (' + (n.name_label ?? '') +
+        ') — evidence: ' + (n.evidence ?? '') +
+        '; unknown: ' + (n.unknown ?? '') + '</p>' +
+        '<p>Fingerprint pitch: ' + (f.pitch_hz ?? 'unknown') +
+        ' Hz · formant peak: ' + (f.formant_peak_hz ?? 'unknown') + ' Hz</p>' +
+        '<p>Sections: ' + (job.sections || []).map(x =>
+          x.label + ' ' + x.start_sec + '–' + x.end_sec + 's').join(', ') + '</p>';
+      document.getElementById('honest').textContent = JSON.stringify(
+        { confidence: job.confidence, unknowns: job.unknowns,
+          discards: job.discards }, null, 2);
+      document.getElementById('results').hidden = false;
+      runBtn.disabled = false;
+    }
+  }, 700);
+});
+</script>
+</body>
+</html>

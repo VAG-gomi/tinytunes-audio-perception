@@ -1,7 +1,7 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.26.0-green)
+![Version](https://img.shields.io/badge/version-0.27.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -364,3 +364,15 @@ evidence exact, confidence exact, NPC/listening rebuild SNR
 ~40x). Bound named: listening MP3 render stays FFmpeg-named
 (exit 3), WAV render owned. Full CLI parity list and what
 remains Python-only: `rust/README.md`.
+
+## Software app (one flow, no terminal one-by-one)
+
+```bash
+cargo build --release --manifest-path rust/tinytunes-core/Cargo.toml
+node app/src/server.ts   # open http://127.0.0.1:8734
+```
+
+Drag-drop audio/video, one Run, ministries progress visible,
+then choose: full file (analysis JSON + `.ttp` + eye page) or
+constructed audio made by TinyTunes (NPC rebuilt WAV + proof).
+Local only, zero dependencies. See `app/README.md`.
