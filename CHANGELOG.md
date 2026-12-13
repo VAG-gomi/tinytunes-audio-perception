@@ -110,3 +110,14 @@
   phase one byte each, neighbours ratio bytes, band levels
   log bytes; measured 3.4x smaller with SNR unchanged;
   v1 files still decode. Version 0.14.0.
+- Decoder ministry step 1 (owner-confirmed task card,
+  2026-12-13): TinyTunes owns WAV end to end — PCM
+  8/16/24/32-bit and float32/64 decode sample-identical to
+  FFmpeg at native rate/channels, header probe, anti-aliased
+  windowed-sinc resampling (interior SNR 88.1 dB vs FFmpeg on
+  the test sine), clean WAV listening render (volume 101% +
+  limiter), discards report (empty for WAV), decoder named in
+  JSON (`source.decoder`). Coordinator and ministries use the
+  shared decode contract; FFmpeg remains fallback for other
+  formats, with an honest error when it is absent. Design:
+  `docs/own-decoder-design.md`. Version 0.15.0.

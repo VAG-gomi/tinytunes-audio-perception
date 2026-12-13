@@ -38,11 +38,11 @@ from __future__ import annotations
 import math
 import random
 import struct
-import subprocess
 from array import array
 from pathlib import Path
 
 from ministries.core import SAMPLE_RATE
+from ministries.decoder import decode_audio
 from ministries.split import _fft
 
 # Lattice-shared mono peak measurement (legacy constants).
@@ -94,17 +94,10 @@ def _peaks(samples, starts, window):
 
 
 def _decode(path: Path, max_seconds: float | None) -> list[float]:
-    """Mono 16 kHz decode shared with the lattice ministry."""
-    command = ["ffmpeg", "-v", "error", "-i", str(path)]
-    if max_seconds is not None:
-        command += ["-t", f"{max_seconds:.3f}"]
-    command += ["-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "pipe:1"]
-    proc = subprocess.run(command, capture_output=True, check=False)
-    if proc.returncode != 0:
-        raise ValueError("ffmpeg could not decode the audio: "
-                         + proc.stderr.decode("utf-8", errors="replace").strip()[-400:])
-    count = len(proc.stdout) // 4
-    return list(struct.unpack(f"<{count}f", proc.stdout[:count * 4]))
+    """Mono 16 kHz via the shared decoder contract, shared with
+    the lattice ministry."""
+    samples, _report = decode_audio(path, SAMPLE_RATE, 1, max_seconds)
+    return samples
 
 
 _GAUSS_TABLE = None
@@ -333,18 +326,10 @@ def partials_reconstruct_adaptive(left, right, seed: int = SEED):
 
 
 def _decode_stereo(path: Path, max_seconds: float | None):
-    command = ["ffmpeg", "-v", "error", "-i", str(path)]
-    if max_seconds is not None:
-        command += ["-t", f"{max_seconds:.3f}"]
-    command += ["-ac", "2", "-ar", str(STEREO_SR), "-f", "f32le", "pipe:1"]
-    proc = subprocess.run(command, capture_output=True, check=False)
-    if proc.returncode != 0:
-        raise ValueError("ffmpeg could not decode the audio: "
-                         + proc.stderr.decode("utf-8", errors="replace").strip()[-400:])
-    data = array("f")
-    data.frombytes(proc.stdout[:len(proc.stdout) // 4 * 4])
-    left = list(data[0::2])
-    right = list(data[1::2])
+    """Stereo 44.1 kHz via the shared decoder contract."""
+    samples, _report = decode_audio(path, STEREO_SR, 2, max_seconds)
+    left = samples[0::2]
+    right = samples[1::2]
     n = min(len(left), len(right))
     return left[:n], right[:n]
 

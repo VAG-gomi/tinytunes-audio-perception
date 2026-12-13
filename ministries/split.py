@@ -19,10 +19,10 @@ from __future__ import annotations
 import math
 import statistics
 import struct
-import subprocess
 from pathlib import Path
 
 from ministries.core import SAMPLE_RATE
+from ministries.decoder import decode_audio
 
 SPLIT_WIN = 1024
 SPLIT_HOP = 512
@@ -163,17 +163,7 @@ def split_audio_file(audio_path: str, out_prefix: str,
     path = Path(audio_path).expanduser().resolve()
     if not path.is_file():
         raise FileNotFoundError(f"Audio file does not exist: {path}")
-    command = ["ffmpeg", "-v", "error", "-i", str(path)]
-    if max_seconds is not None:
-        command += ["-t", f"{max_seconds:.3f}"]
-    command += ["-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "pipe:1"]
-    proc = subprocess.run(command, capture_output=True, check=False)
-    if proc.returncode != 0:
-        raise ValueError(
-            "ffmpeg could not decode the audio: "
-            + proc.stderr.decode("utf-8", errors="replace").strip()[-400:])
-    count = len(proc.stdout) // 4
-    samples = list(struct.unpack(f"<{count}f", proc.stdout[:count * 4]))
+    samples, _report = decode_audio(path, SAMPLE_RATE, 1, max_seconds)
     block = _BLOCK_SEC * SAMPLE_RATE
     context = _CONTEXT_SEC * SAMPLE_RATE
     holding: list[float] = []

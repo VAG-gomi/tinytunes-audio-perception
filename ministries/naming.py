@@ -15,10 +15,9 @@ from __future__ import annotations
 
 import math
 import statistics
-import struct
-import subprocess
 from pathlib import Path
 
+from ministries.decoder import decode_audio
 from ministries.split import _fft
 
 NAMING_SR = 44100
@@ -28,16 +27,10 @@ TOP_K = 128
 
 
 def _decode_mono(path: Path, max_seconds: float | None) -> list[float]:
-    command = ["ffmpeg", "-v", "error", "-i", str(path)]
-    if max_seconds is not None:
-        command += ["-t", f"{max_seconds:.3f}"]
-    command += ["-ac", "1", "-ar", str(NAMING_SR), "-f", "f32le", "pipe:1"]
-    proc = subprocess.run(command, capture_output=True, check=False)
-    if proc.returncode != 0:
-        raise ValueError("ffmpeg could not decode the audio: "
-                         + proc.stderr.decode("utf-8", errors="replace").strip()[-400:])
-    count = len(proc.stdout) // 4
-    return list(struct.unpack(f"<{count}f", proc.stdout[:count * 4]))
+    """Mono 44.1 kHz via the shared decoder contract (owned WAV
+    first, FFmpeg fallback)."""
+    samples, _report = decode_audio(path, NAMING_SR, 1, max_seconds)
+    return samples
 
 
 def naming_features(samples: list[float]) -> dict:

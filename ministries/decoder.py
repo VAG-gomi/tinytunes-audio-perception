@@ -1,0 +1,521 @@
+"""Decoder ministry: TinyTunes' own 1% of FFmpeg, step 1 (WAV).
+
+Design: docs/own-decoder-design.md. An instruction machine in
+QGRIM's logic (moved, not copied): OPEN / PROBE / DECODE /
+RESAMPLE / REPORT, exact state, phase never discarded
+silently, each instruction verifiable against FFmpeg.
+
+Owned today: WAV (PCM 8/16/24/32-bit, float32/64, mono /
+stereo / multi-channel) decoded sample-identical to FFmpeg
+at native rate/channels, header probe, anti-aliased
+windowed-sinc resampling, clean WAV listening render
+(volume 101% + limiter), and a discards report (honestly
+empty for WAV: nothing was thrown away). Other formats fall
+back to FFmpeg behind the same contract; if FFmpeg is absent
+and the format is unowned, the error says so honestly. The
+JSON records which decoder produced the samples.
+"""
+from __future__ import annotations
+
+import math
+import shutil
+import struct
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+DECODER_WAV = "tinytunes-wav"
+DECODER_FFMPEG = "ffmpeg"
+
+
+class UnsupportedWavError(ValueError):
+    """WAV container whose codec step 1 does not own (fallback)."""
+
+
+@dataclass
+class WavInfo:
+    format_tag: int          # 1 = PCM integer, 3 = IEEE float
+    channels: int
+    sample_rate: int
+    bits_per_sample: int
+    data_offset: int
+    data_bytes: int
+    frames: int
+
+    @property
+    def duration_sec(self) -> float:
+        return self.frames / self.sample_rate if self.sample_rate else 0.0
+
+    @property
+    def format_name(self) -> str:
+        kind = "float" if self.format_tag == 3 else "pcm"
+        return f"wav-{kind}{self.bits_per_sample}"
+
+
+# ---------------------------------------------------------------- OPEN/PROBE
+
+def _parse_wav_header(fh) -> WavInfo:
+    head = fh.read(12)
+    if len(head) < 12 or head[0:4] not in (b"RIFF", b"RF64") or head[8:12] != b"WAVE":
+        raise UnsupportedWavError("not a WAV file")
+    fmt = None
+    data_offset = data_bytes = None
+    ds64_data_bytes = None
+    while True:
+        chunk_head = fh.read(8)
+        if len(chunk_head) < 8:
+            break
+        chunk_id = chunk_head[0:4]
+        chunk_size = struct.unpack("<I", chunk_head[4:8])[0]
+        body_start = fh.tell()
+        if chunk_id == b"ds64" and chunk_size >= 28:
+            body = fh.read(min(chunk_size, 28))
+            ds64_data_bytes = struct.unpack("<Q", body[8:16])[0]
+        elif chunk_id == b"fmt " and chunk_size >= 16:
+            body = fh.read(min(chunk_size, 40))
+            tag, channels, rate, _br, _ba, bits = struct.unpack(
+                "<HHIIHH", body[:16])
+            if tag == 0xFFFE and len(body) >= 40:
+                # WAVE_FORMAT_EXTENSIBLE: subformat GUID first word
+                tag = struct.unpack("<H", body[24:26])[0]
+            fmt = (tag, channels, rate, bits)
+        elif chunk_id == b"data":
+            data_offset = body_start
+            data_bytes = chunk_size
+            if data_bytes == 0xFFFFFFFF and ds64_data_bytes is not None:
+                data_bytes = ds64_data_bytes
+            break
+        fh.seek(body_start + chunk_size + (chunk_size & 1))
+    if fmt is None or data_offset is None:
+        raise UnsupportedWavError("WAV file missing fmt/data chunk")
+    tag, channels, rate, bits = fmt
+    if tag not in (1, 3):
+        raise UnsupportedWavError(
+            f"WAV codec tag {tag} is not owned yet (PCM/float only)")
+    if tag == 1 and bits not in (8, 16, 24, 32):
+        raise UnsupportedWavError(f"PCM{bits} WAV is not owned yet")
+    if tag == 3 and bits not in (32, 64):
+        raise UnsupportedWavError(f"float{bits} WAV is not owned yet")
+    if channels < 1 or rate < 1:
+        raise UnsupportedWavError("WAV header has no channels/rate")
+    frame_bytes = channels * (bits // 8)
+    # Clamp to what the file actually holds (truncated data chunk).
+    fh.seek(0, 2)
+    available = max(0, fh.tell() - data_offset)
+    data_bytes = min(data_bytes, available)
+    frames = data_bytes // frame_bytes
+    return WavInfo(tag, channels, rate, bits, data_offset,
+                   frames * frame_bytes, frames)
+
+
+def probe_wav(path: Path) -> WavInfo:
+    with open(path, "rb") as fh:
+        return _parse_wav_header(fh)
+
+
+def is_owned_wav(path: Path) -> WavInfo | None:
+    """WavInfo if step 1 owns this file, else None (use fallback)."""
+    try:
+        with open(path, "rb") as fh:
+            magic = fh.read(4)
+            if magic not in (b"RIFF", b"RF64"):
+                return None
+            fh.seek(0)
+            return _parse_wav_header(fh)
+    except (OSError, UnsupportedWavError):
+        return None
+
+
+def probe_report(path: Path) -> dict:
+    """PROBE + REPORT for an owned WAV; discards honestly empty."""
+    info = probe_wav(path)
+    return {
+        "decoder": DECODER_WAV,
+        "format": info.format_name,
+        "sample_rate_hz": info.sample_rate,
+        "channels": info.channels,
+        "bits_per_sample": info.bits_per_sample,
+        "duration_sec": round(info.duration_sec, 6),
+        "discards": [],
+        "exactness": "exact: WAV stores the samples themselves; "
+                     "nothing was discarded by the format",
+    }
+
+
+# ---------------------------------------------------------------- DECODE
+
+def _decode_block(data: bytes, info: WavInfo) -> list[float]:
+    """Interleaved float samples, scaled exactly as FFmpeg scales."""
+    bits, tag = info.bits_per_sample, info.format_tag
+    if tag == 3:
+        code = "f" if bits == 32 else "d"
+        count = len(data) // (bits // 8)
+        return list(struct.unpack(f"<{count}{code}",
+                                  data[:count * (bits // 8)]))
+    if bits == 8:  # unsigned
+        return [(b - 128) / 128.0 for b in data]
+    if bits == 16:
+        count = len(data) // 2
+        return [v / 32768.0 for v in
+                struct.unpack(f"<{count}h", data[:count * 2])]
+    if bits == 32:
+        count = len(data) // 4
+        return [v / 2147483648.0 for v in
+                struct.unpack(f"<{count}i", data[:count * 4])]
+    # 24-bit signed little-endian
+    out = []
+    for i in range(0, len(data) - 2, 3):
+        v = data[i] | (data[i + 1] << 8) | (data[i + 2] << 16)
+        if v & 0x800000:
+            v -= 0x1000000
+        out.append(v / 8388608.0)
+    return out
+
+
+def decode_wav_native(path: Path, info: WavInfo | None = None,
+                      max_seconds: float | None = None) -> list[float]:
+    """DECODE at native rate/channels, interleaved floats."""
+    info = info or probe_wav(path)
+    frames = info.frames
+    if max_seconds is not None:
+        frames = min(frames, int(max_seconds * info.sample_rate))
+    frame_bytes = info.channels * (info.bits_per_sample // 8)
+    with open(path, "rb") as fh:
+        fh.seek(info.data_offset)
+        data = fh.read(frames * frame_bytes)
+    return _decode_block(data, info)
+
+
+def _deinterleave(samples: list[float], channels: int) -> list[list[float]]:
+    return [samples[c::channels] for c in range(channels)]
+
+
+def _convert_channels(chan: list[list[float]],
+                      target: int) -> list[list[float]]:
+    """Channel conversion matching FFmpeg power-preserving
+    coefficients where known: stereo->mono (L+R)/sqrt(2),
+    mono->stereo each channel /sqrt(2) — so WAV numbers do
+    not shift loudness vs the old FFmpeg path. Stereo from
+    multi takes L/R (front pair) — stated bound: FFmpeg
+    surround downmix coefficients differ, REPORT says so."""
+    if len(chan) == target:
+        return chan
+    if target == 1:
+        n = len(chan[0])
+        if len(chan) == 2:
+            a, b = chan
+            k = 1.0 / math.sqrt(2.0)
+            return [[k * (a[i] + b[i]) for i in range(n)]]
+        k = 1.0 / len(chan)
+        return [[k * sum(c[i] for c in chan) for i in range(n)]]
+    if target == 2:
+        if len(chan) == 1:
+            k = 1.0 / math.sqrt(2.0)
+            return [[v * k for v in chan[0]],
+                    [v * k for v in chan[0]]]
+        return [chan[0], chan[1]]
+    # target > 2: pad with silence / truncate (not used today)
+    out = list(chan[:target])
+    while len(out) < target:
+        out.append([0.0] * len(chan[0]))
+    return out
+
+
+# ---------------------------------------------------------------- RESAMPLE
+# Windowed-sinc (Blackman) polyphase-style resampler. Cutoff at
+# 0.92 * min(in,out)/2 for anti-aliasing; kernel half-width 32
+# output-rate zero crossings. Phase-quantised coefficient
+# table (1024 phases) keeps pure Python fast enough; each
+# output sample is one dot product over ~64 taps.
+
+_PHASES = 1024
+_HALF_WIDTH = 32  # zero crossings each side, at the lower rate
+
+
+def _kernel_table(in_rate: int, out_rate: int):
+    ratio = out_rate / in_rate
+    cutoff = min(1.0, ratio) * 0.92
+    # taps span _HALF_WIDTH/cutoff input samples each side
+    half_taps = int(math.ceil(_HALF_WIDTH / cutoff))
+    table = []
+    for phase in range(_PHASES):
+        frac = phase / _PHASES
+        coeffs = []
+        total = 0.0
+        for k in range(-half_taps, half_taps + 1):
+            x = (k - frac) * cutoff
+            if abs(x) < 1e-9:
+                sinc = 1.0
+            else:
+                sinc = math.sin(math.pi * x) / (math.pi * x)
+            # Blackman window over the kernel span
+            t = (k - frac) / half_taps
+            if abs(t) >= 1.0:
+                window = 0.0
+            else:
+                window = (0.42 + 0.5 * math.cos(math.pi * t)
+                          + 0.08 * math.cos(2 * math.pi * t))
+            c = sinc * window * cutoff
+            coeffs.append(c)
+            total += c
+        if total:
+            coeffs = [c / total for c in coeffs]
+        table.append(coeffs)
+    return table, half_taps
+
+
+def resample_channel(samples: list[float], in_rate: int,
+                     out_rate: int) -> list[float]:
+    """Anti-aliased resample of one channel (whole-buffer)."""
+    if in_rate == out_rate or not samples:
+        return list(samples)
+    table, half_taps = _kernel_table(in_rate, out_rate)
+    ratio = in_rate / out_rate  # input samples per output sample
+    out_len = int(len(samples) / ratio)
+    out = [0.0] * out_len
+    n = len(samples)
+    for i in range(out_len):
+        pos = i * ratio
+        base = int(pos)
+        phase = int((pos - base) * _PHASES) % _PHASES
+        coeffs = table[phase]
+        acc = 0.0
+        start = base - half_taps
+        for j, c in enumerate(coeffs):
+            idx = start + j
+            if 0 <= idx < n:
+                acc += c * samples[idx]
+        out[i] = acc
+    return out
+
+
+class StreamingResampler:
+    """Chunked resampling with exact carried state (QGRIM
+    discipline): feed native mono samples, receive output-rate
+    samples; finish() flushes the tail. Output equals the
+    whole-buffer resample of the concatenated input."""
+
+    def __init__(self, in_rate: int, out_rate: int):
+        self.in_rate = in_rate
+        self.out_rate = out_rate
+        self.ratio = in_rate / out_rate
+        self.buffer: list[float] = []
+        self.buffer_start = 0      # absolute index of buffer[0]
+        self.next_out = 0          # absolute output index
+        self.total_in = 0
+        if in_rate != out_rate:
+            self.table, self.half_taps = _kernel_table(in_rate, out_rate)
+
+    def _emit(self, upto_out: int) -> list[float]:
+        out = []
+        buf, start = self.buffer, self.buffer_start
+        while self.next_out < upto_out:
+            pos = self.next_out * self.ratio
+            base = int(pos)
+            phase = int((pos - base) * _PHASES) % _PHASES
+            coeffs = self.table[phase]
+            acc = 0.0
+            s = base - self.half_taps - start
+            for j, c in enumerate(coeffs):
+                idx = s + j
+                if 0 <= idx < len(buf):
+                    acc += c * buf[idx]
+            out.append(acc)
+            self.next_out += 1
+        # Drop input no future output can touch.
+        keep_from = int(self.next_out * self.ratio) - self.half_taps - 1
+        drop = keep_from - self.buffer_start
+        if drop > 0:
+            del self.buffer[:drop]
+            self.buffer_start += drop
+        return out
+
+    def push(self, samples: list[float]) -> list[float]:
+        if self.in_rate == self.out_rate:
+            self.total_in += len(samples)
+            self.next_out += len(samples)
+            return list(samples)
+        self.buffer.extend(samples)
+        self.total_in += len(samples)
+        # Emit only outputs whose full kernel is inside the buffer.
+        safe_in = self.total_in - self.half_taps - 1
+        upto = int(safe_in / self.ratio) if safe_in > 0 else 0
+        return self._emit(max(self.next_out, upto))
+
+    def finish(self) -> list[float]:
+        if self.in_rate == self.out_rate:
+            return []
+        return self._emit(int(self.total_in / self.ratio))
+
+
+# ---------------------------------------------------------------- contract
+
+def _ffmpeg_decode(path: Path, rate: int, channels: int,
+                   max_seconds: float | None) -> list[float]:
+    if shutil.which("ffmpeg") is None:
+        raise ValueError(
+            "this format is not owned by TinyTunes yet and FFmpeg "
+            "is not installed: WAV works without FFmpeg; other "
+            "formats need FFmpeg on PATH")
+    command = ["ffmpeg", "-v", "error", "-i", str(path)]
+    if max_seconds is not None:
+        command += ["-t", f"{max_seconds:.3f}"]
+    command += ["-ac", str(channels), "-ar", str(rate),
+                "-f", "f32le", "pipe:1"]
+    proc = subprocess.run(command, capture_output=True, check=False)
+    if proc.returncode != 0:
+        raise ValueError("ffmpeg could not decode the audio: "
+                         + proc.stderr.decode(
+                             "utf-8", errors="replace").strip()[-400:])
+    count = len(proc.stdout) // 4
+    return list(struct.unpack(f"<{count}f", proc.stdout[:count * 4]))
+
+
+def decode_audio(path: Path, rate: int, channels: int,
+                 max_seconds: float | None = None
+                 ) -> tuple[list[float], dict]:
+    """Shared decode contract: interleaved floats at rate/channels
+    plus the REPORT record naming the decoder. Owned WAV first,
+    FFmpeg fallback behind the same contract."""
+    info = is_owned_wav(path)
+    if info is None:
+        samples = _ffmpeg_decode(path, rate, channels, max_seconds)
+        return samples, {"decoder": DECODER_FFMPEG, "discards": None,
+                         "exactness": "ffmpeg decode; discards not "
+                                      "reported by ffmpeg"}
+    native = decode_wav_native(path, info, max_seconds)
+    chan = _convert_channels(_deinterleave(native, info.channels),
+                              channels)
+    if info.sample_rate != rate:
+        chan = [resample_channel(c, info.sample_rate, rate)
+                for c in chan]
+    if channels == 1:
+        samples = chan[0]
+    else:
+        samples = [0.0] * (len(chan[0]) * channels)
+        for c in range(channels):
+            samples[c::channels] = chan[c]
+    report = probe_report(path)
+    if info.channels > 2 and channels <= 2:
+        report["discards"] = [{
+            "kind": "channel-conversion",
+            "detail": f"{info.channels} channels to {channels}: "
+                      "front pair / mean; surround downmix "
+                      "coefficients not applied",
+        }]
+    return samples, report
+
+
+def iter_mono_windows(path: Path, rate: int, window: int,
+                      max_seconds: float | None = None):
+    """Yield (samples, report) windows for the coordinator:
+    streaming owned-WAV decode, never holding the file whole.
+    Caller must have checked is_owned_wav(path)."""
+    info = probe_wav(path)
+    report = probe_report(path)
+    frame_bytes = info.channels * (info.bits_per_sample // 8)
+    frames_total = info.frames
+    if max_seconds is not None:
+        frames_total = min(frames_total,
+                           int(max_seconds * info.sample_rate))
+    resampler = StreamingResampler(info.sample_rate, rate)
+    pending: list[float] = []
+    chunk_frames = info.sample_rate  # one native second per read
+    read = 0
+    with open(path, "rb") as fh:
+        fh.seek(info.data_offset)
+        while read < frames_total:
+            take = min(chunk_frames, frames_total - read)
+            data = fh.read(take * frame_bytes)
+            if not data:
+                break
+            read += take
+            native = _decode_block(data, info)
+            mono = _convert_channels(
+                _deinterleave(native, info.channels), 1)[0]
+            pending.extend(resampler.push(mono))
+            while len(pending) >= window:
+                yield pending[:window], report
+                pending = pending[window:]
+    pending.extend(resampler.finish())
+    while len(pending) >= window:
+        yield pending[:window], report
+        pending = pending[window:]
+    if pending:
+        yield pending, report
+
+
+# ---------------------------------------------------------------- RENDER
+
+def write_wav(path: Path, chan: list[list[float]], rate: int) -> None:
+    """Float32 WAV write (format 3), interleaved."""
+    channels = len(chan)
+    frames = len(chan[0]) if chan else 0
+    interleaved = [0.0] * (frames * channels)
+    for c in range(channels):
+        interleaved[c::channels] = chan[c]
+    data = struct.pack(f"<{len(interleaved)}f", *interleaved)
+    header = struct.pack(
+        "<4sI4s4sIHHIIHHH4sI", b"RIFF", 36 + len(data) + 2,
+        b"WAVE", b"fmt ", 18, 3, channels, rate,
+        rate * 4 * channels, 4 * channels, 32, 0,
+        b"data", len(data))
+    with open(path, "wb") as fh:
+        fh.write(header)
+        fh.write(data)
+
+
+def render_listening_wav(input_path: str, output_wav: str,
+                         volume: float = 1.01,
+                         limit: float = 0.95) -> dict:
+    """RENDER without FFmpeg: resample 44.1 kHz, volume, limiter.
+    Matches ministries/listening.py clean chain semantics
+    (aresample=44100, volume, alimiter limit=0.95; no EQ)."""
+    path = Path(input_path).expanduser().resolve()
+    info = is_owned_wav(path)
+    if info is None:
+        raise ValueError("owned render needs a WAV input; "
+                         "other formats use the FFmpeg render")
+    native = decode_wav_native(path, info)
+    chan = _deinterleave(native, info.channels)
+    if info.sample_rate != 44100:
+        chan = [resample_channel(c, info.sample_rate, 44100)
+                for c in chan]
+    # Volume then lookahead limiter: gain never lets |x| exceed
+    # limit, smoothed over a 5 ms lookahead window.
+    look = max(1, int(0.005 * 44100))
+    out_chan = []
+    for c in chan:
+        scaled = [v * volume for v in c]
+        out = [0.0] * len(scaled)
+        gain = 1.0
+        # Sliding-window maximum (monotonic deque), O(n).
+        from collections import deque
+        dq: deque[int] = deque()
+        for j in range(min(look, len(scaled))):
+            while dq and abs(scaled[dq[-1]]) <= abs(scaled[j]):
+                dq.pop()
+            dq.append(j)
+        for i, v in enumerate(scaled):
+            while dq and dq[0] < i:
+                dq.popleft()
+            window_peak = abs(scaled[dq[0]]) if dq else abs(v)
+            target = 1.0 if window_peak <= limit else limit / window_peak
+            gain = min(gain + 0.01, target) if target > gain else target
+            out[i] = v * gain
+            j = i + look
+            if j < len(scaled):
+                while dq and abs(scaled[dq[-1]]) <= abs(scaled[j]):
+                    dq.pop()
+                dq.append(j)
+        out_chan.append(out)
+    write_wav(Path(output_wav), out_chan, 44100)
+    return {
+        "method": "clean listening render (owned decoder): "
+                  "resample 44100, volume 101% default, limiter "
+                  "0.95; no EQ, no bass boost, no hiss clean, "
+                  "no lowpass",
+        "listening_wav": str(Path(output_wav)),
+        "volume": volume,
+        "decoder": DECODER_WAV,
+    }

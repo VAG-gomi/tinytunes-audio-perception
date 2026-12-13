@@ -11,8 +11,11 @@ file itself.
 """
 from __future__ import annotations
 
+import shutil
 import subprocess
 from pathlib import Path
+
+from ministries.decoder import is_owned_wav, render_listening_wav
 
 VOLUME_DEFAULT = 1.01
 
@@ -25,6 +28,14 @@ def listening_filters(volume: float = VOLUME_DEFAULT) -> list[str]:
 
 def listening_render(input_wav: str, output_mp3: str,
                      volume: float = VOLUME_DEFAULT) -> dict:
+    if output_mp3.lower().endswith(".wav") and \
+            is_owned_wav(Path(input_wav).expanduser().resolve()):
+        return render_listening_wav(input_wav, output_mp3, volume)
+    if shutil.which("ffmpeg") is None:
+        raise ValueError(
+            "listening render to MP3 needs FFmpeg (not installed); "
+            "render to a .wav output from a WAV input works "
+            "without FFmpeg")
     filters = listening_filters(volume)
     proc = subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-i", input_wav,

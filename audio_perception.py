@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import os
+import shutil
 import statistics
 import struct
 import subprocess
@@ -49,6 +50,8 @@ from ministries.stereo import stereo_audio_file
 from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
 from ministries.eye import write_eye_page
+from ministries.decoder import (
+    DECODER_FFMPEG, is_owned_wav, iter_mono_windows, probe_report)
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -100,8 +103,22 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         raise FileNotFoundError(f"Audio file does not exist: {path}")
     if path.stat().st_size > 512 * 1024 * 1024:
         raise ValueError("Audio file exceeds the 512 MB safety limit")
-    probed = _ffprobe_duration(path)
     limit = max(1.0, float(max_seconds)) if max_seconds is not None else None
+    wav_info = is_owned_wav(path)
+    if wav_info is not None:
+        decoder_report = probe_report(path)
+        probed = decoder_report["duration_sec"]
+    else:
+        if shutil.which("ffmpeg") is None:
+            raise ValueError(
+                "this format is not owned by TinyTunes yet and "
+                "FFmpeg is not installed: WAV works without "
+                "FFmpeg; other formats need FFmpeg on PATH")
+        decoder_report = {"decoder": DECODER_FFMPEG, "discards": None,
+                          "exactness": "ffmpeg decode; discards not "
+                                       "reported by ffmpeg"}
+        probed = (_ffprobe_duration(path)
+                  if shutil.which("ffprobe") else None)
     window_size = int(SAMPLE_RATE * WINDOW_SECONDS)
     window_bytes = window_size * 4
     frames: list[dict[str, Any]] = []
@@ -129,23 +146,46 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     melody_ac: list[float | None] = []
     pitch_pending: list[float] | None = None
 
-    # Time-based sequence: one streaming decode, one window after another.
-    proc = subprocess.Popen(
-        _stream_command(path, limit),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    try:
-        start_sec = 0.0
-        while True:
-            data = proc.stdout.read(window_bytes)
-            if not data:
-                break
-            count = len(data) // 4
-            decoded_seconds += count / SAMPLE_RATE
-            if count < window_size // 2:
-                break  # Short tail at the end of the file: not a window.
-            samples = list(struct.unpack(f"<{count}f", data[: count * 4]))
+    # Time-based sequence: one streaming decode, one window after
+    # another. Owned WAV streams through the decoder ministry;
+    # other formats stream through one ffmpeg process.
+    def _windows():
+        if wav_info is not None:
+            for samples, _report in iter_mono_windows(
+                    path, SAMPLE_RATE, window_size, limit):
+                yield samples
+            return
+        proc = subprocess.Popen(
+            _stream_command(path, limit),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            while True:
+                data = proc.stdout.read(window_bytes)
+                if not data:
+                    break
+                count = len(data) // 4
+                yield list(struct.unpack(
+                    f"<{count}f", data[:count * 4]))
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait()
+            stderr = proc.stderr.read().decode(
+                "utf-8", errors="replace")
+            proc.stdout.close()
+            proc.stderr.close()
+        if proc.returncode != 0:
+            message = stderr.strip()[-400:]
+            raise ValueError(
+                f"ffmpeg could not decode the audio: {message}")
+
+    start_sec = 0.0
+    for samples in _windows():
+        count = len(samples)
+        decoded_seconds += count / SAMPLE_RATE
+        if count < window_size // 2:
+            break  # Short tail at the end of the file: not a window.
+        if True:
             bands, sum_sq, sub_rms = band_filters.process_window(samples)
             picture_rows.append(_picture_row(samples, picture_coeffs))
             _pk_row, _pos_row = _peakiness_and_position_row(samples, peakiness_coeffs)
@@ -198,16 +238,6 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
                 ],
             })
             start_sec += len(samples) / SAMPLE_RATE
-    finally:
-        if proc.poll() is None:
-            proc.kill()
-        proc.wait()
-        stderr = proc.stderr.read().decode("utf-8", errors="replace")
-        proc.stdout.close()
-        proc.stderr.close()
-    if proc.returncode != 0:
-        message = stderr.strip()[-400:]
-        raise ValueError(f"ffmpeg could not decode the audio: {message}")
 
     beat_times, onset_windows = _detect_onsets(sub_energies, [frame["start_sec"] for frame in frames])
     for index in onset_windows:
@@ -287,6 +317,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "probed_duration_sec": probed,
             "sample_rate_hz": SAMPLE_RATE,
             "channels": 1,
+            "decoder": decoder_report["decoder"],
+            "discards": decoder_report["discards"],
+            "decoder_report": decoder_report,
         },
         "summary": {
             "average_rms_db": round(average_db, 2),
