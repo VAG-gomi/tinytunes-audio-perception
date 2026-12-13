@@ -258,6 +258,9 @@ Research prototypes and chronological evidence reports are in
 - `docs/reconstruction-from-tinytunes-info.md` — can another AI
   rebuild audio from only TinyTunes JSON? Measured bound included
 - `docs/shipping-decisions.md` — MIT/public rulings
+- `docs/own-decoder-design.md` — design (not built): owning
+  the 1% of FFmpeg TinyTunes uses, QGRIM instruction-machine
+  logic moved in, discards reported
 - `docs/examination-2026-12-13.md` — eight-stage examination:
   architecture, FFmpeg boundary, mathematics, reconstruction,
   confidence/naming, tests vs evidence, API/security, limits
