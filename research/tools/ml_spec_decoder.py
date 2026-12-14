@@ -7,12 +7,27 @@ import cmath, json, math, struct, sys
 from pathlib import Path
 
 DT = {"F32":("f",4),"F16":("e",2),"I64":("q",8),"I16":("h",2),"I8":("b",1),"U8":("B",1)}
+class SpecRefusal(ValueError):
+    """Truncated/corrupt .ttml: honest refusal, no traceback (B11)."""
 def load(path):
-    data=Path(path).read_bytes(); (hl,)=struct.unpack("<Q",data[:8])
-    header=json.loads(data[8:8+hl]); base=8+hl; tensors={}
+    data=Path(path).read_bytes()
+    if len(data)<8: raise SpecRefusal(f"truncated .ttml: {len(data)} byte(s), no header length")
+    (hl,)=struct.unpack("<Q",data[:8])
+    if hl<=0 or 8+hl>len(data):
+        raise SpecRefusal(f"truncated .ttml: header length {hl} exceeds file size {len(data)}")
+    try: header=json.loads(data[8:8+hl])
+    except (ValueError,UnicodeDecodeError) as e:
+        raise SpecRefusal(f"corrupt .ttml header JSON: {e}") from e
+    if not isinstance(header,dict) or "__metadata__" not in header:
+        raise SpecRefusal("corrupt .ttml: header has no __metadata__")
+    base=8+hl; tensors={}
     for name,info in header.items():
         if name=="__metadata__": continue
+        if info.get("dtype") not in DT:
+            raise SpecRefusal(f"corrupt .ttml: tensor {name} dtype {info.get('dtype')!r} not in spec")
         fmt,size=DT[info["dtype"]]; s,e=info["data_offsets"]
+        if s<0 or e<s or base+e>len(data) or (e-s)%size:
+            raise SpecRefusal(f"truncated .ttml: tensor {name} offsets [{s},{e}) exceed file size {len(data)}")
         tensors[name]=(info["shape"],list(struct.unpack(f"<{(e-s)//size}{fmt}",data[base+s:base+e])))
     return header["__metadata__"],tensors
 def fft(x,invert=False):
@@ -84,4 +99,13 @@ def main():
     hdr=b"RIFF"+struct.pack("<I",36+len(pcm))+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,2,sr,sr*4,4,16)+b"data"+struct.pack("<I",len(pcm))
     Path(sys.argv[2]).write_bytes(hdr+pcm)
     print(json.dumps({"decoded_from_spec_only":True,"samples":n,"tensors":sorted(t)}))
-if __name__=="__main__": main()
+if __name__=="__main__":
+    # B11: structured refusal + nonzero exit, never a traceback.
+    try:
+        if len(sys.argv)!=3:
+            raise SpecRefusal("usage: ml_spec_decoder.py INPUT.ttml OUTPUT.wav")
+        main()
+    except (OSError,ValueError,KeyError,IndexError,struct.error) as e:
+        print(json.dumps({"ok":False,"refusal":True,"error":str(e),
+                          "error_kind":type(e).__name__}))
+        sys.exit(1)

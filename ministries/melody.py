@@ -74,6 +74,25 @@ MELODY_CANDIDATE_SCORE_W = 1.5
 MELODY_CANDIDATE_DIST_W = 0.7
 MELODY_CONTESTED_RATIO = 0.5
 MELODY_CONTESTED_CENTS = 200.0
+# Pitch-null honesty (bug hunt B6/B10/G6, 2026-12-14): a
+# frame with no observation (no YIN, no autocorrelation, no
+# lattice candidate) has no pitch; the Viterbi continuity
+# path through such frames is not a measurement and must
+# not be reported as one (it read silence/DC/clicks as the
+# 43.65 Hz grid floor, an impulse as a sustained 694 Hz).
+# Schema: pitch_hz entries are float or null; source is
+# yin/ac/interp for a reported pitch (interp = bridged gap
+# or candidate-only frame) and "none" exactly where
+# pitch_hz is null. An observed run shorter than
+# MELODY_MIN_SUPPORT_FRAMES consecutive frames is a
+# transient (click/impulse candidate), not a pitched line,
+# and is nulled; gaps up to MELODY_MAX_BRIDGE_FRAMES between
+# supported runs keep the interpolated pitch, longer gaps
+# and leading/trailing unobserved frames are null. The
+# stated bound: a pitched event shorter than ~3 frames
+# (150 ms of hops) is reported as no pitch, not guessed.
+MELODY_MIN_SUPPORT_FRAMES = 3
+MELODY_MAX_BRIDGE_FRAMES = 6
 
 
 def _parabolic_peak(y0: float, y1: float, y2: float) -> float:
@@ -272,7 +291,7 @@ def _track_melody(
     yin_hz: list[float | None],
     ac_hz: list[float | None],
     candidates: list[list[tuple[float, float]]] | None = None,
-) -> tuple[list[float], list[str], list[bool]]:
+) -> tuple[list[float | None], list[str], list[bool]]:
     """Viterbi line-following tracker over per-frame observations.
 
     States are semitones from A4 (-40 to +12, 0.1 steps),
@@ -285,8 +304,13 @@ def _track_melody(
     autocorrelation (0.3) capped-quadratic cost is fallback only
     for frames with no lattice candidate; no observation costs 0
     (continuity interpolates). Returns (pitch_hz, source,
-    contested) per frame. Source enum is stable (yin/ac/interp,
-    from YIN/AC availability); contested marks rival-line frames.
+    contested) per frame. Pitch-null schema (B6/B10/G6):
+    pitch_hz is float or None; unsupported transient runs,
+    long unobserved gaps and leading/trailing unobserved
+    frames are None with source "none" (see
+    MELODY_MIN_SUPPORT_FRAMES); short bridged gaps keep the
+    interpolated pitch with source "interp". Contested marks
+    rival-line frames.
     """
     states = _melody_states()
     n_states = len(states)
@@ -328,10 +352,51 @@ def _track_melody(
     path[n - 1] = min(range(n_states), key=lambda j: delta[j])
     for t in range(n - 1, 0, -1):
         path[t - 1] = back[t - 1][path[t]]
-    pitch_hz = [440.0 * (2.0 ** (states[p] / 12.0)) for p in path]
+    raw_pitch = [440.0 * (2.0 ** (states[p] / 12.0)) for p in path]
+    # Pitch-null mask: observed = YIN/AC/candidate present.
+    # Only runs of >= MELODY_MIN_SUPPORT_FRAMES observed
+    # frames support a pitch; gaps of <=
+    # MELODY_MAX_BRIDGE_FRAMES between supported runs are
+    # bridged (interp), everything else is null/"none".
+    observed = [yin_hz[t] is not None or ac_hz[t] is not None
+                or bool(candidates[t] if t < len(candidates) else [])
+                for t in range(n)]
+    supported = [False] * n
+    t = 0
+    while t < n:
+        if not observed[t]:
+            t += 1
+            continue
+        end = t
+        while end + 1 < n and observed[end + 1]:
+            end += 1
+        if end - t + 1 >= MELODY_MIN_SUPPORT_FRAMES:
+            for i in range(t, end + 1):
+                supported[i] = True
+        t = end + 1
+    keep = list(supported)
+    t = 0
+    while t < n:
+        if supported[t]:
+            t += 1
+            continue
+        end = t
+        while end + 1 < n and not supported[end + 1]:
+            end += 1
+        # Bridge only interior gaps short enough to be a
+        # dropout inside a line, not silence between events.
+        if (t > 0 and end + 1 < n
+                and end - t + 1 <= MELODY_MAX_BRIDGE_FRAMES):
+            for i in range(t, end + 1):
+                keep[i] = True
+        t = end + 1
+    pitch_hz: list[float | None] = [
+        raw_pitch[t] if keep[t] else None for t in range(n)]
     source: list[str] = []
     for t in range(n):
-        if yin_hz[t] is not None:
+        if not keep[t]:
+            source.append("none")
+        elif yin_hz[t] is not None:
             source.append("yin")
         elif ac_hz[t] is not None:
             source.append("ac")
@@ -421,6 +486,6 @@ class MelodyFramer:
             self._buffer = self._buffer[drop:]
             self._buffer_base += drop
 
-    def finish(self) -> tuple[list[float], list[str], list[bool]]:
+    def finish(self) -> tuple[list[float | None], list[str], list[bool]]:
         self._drain(flush=True)
         return _track_melody(self.yin, self.ac, self.candidates)

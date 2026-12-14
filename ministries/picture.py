@@ -16,7 +16,10 @@ from ministries.core import SAMPLE_RATE
 PICTURE_BINS = 64
 PICTURE_LOW_HZ = 50.0
 PICTURE_HIGH_HZ = 8000.0
-PICTURE_DB_FLOOR = -120.0
+# G5 (2026-12-14): one silence floor everywhere. RMS/slice
+# dB clamp at -140 (1e-7); the picture used -120, so silence
+# read two different floors in one report. Unified at -140.
+PICTURE_DB_FLOOR = -140.0
 
 
 def _picture_frequencies() -> list[float]:
@@ -35,7 +38,7 @@ def _picture_row(samples: list[float], coeffs: list[float]) -> list[float]:
 
     Goertzel power at each bin frequency, converted to dB relative to
     full scale: a sine of amplitude 1.0 exactly at a bin frequency reads
-    0 dB. Silence reads the -120 dB floor, never -inf.
+    0 dB. Silence reads the -140 dB floor (the same floor RMS uses), never -inf.
     """
     half = len(samples) / 2.0
     row: list[float] = []

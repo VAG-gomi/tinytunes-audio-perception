@@ -16,9 +16,13 @@
 //!   corruption is Err, never silently wrong samples and never a
 //!   silent fallback: a file with fLaC magic but a broken stream
 //!   raises, exactly as flac.py is_owned_flac does.
-//! - WAV/FLAC discards are honestly empty ([]): lossless, nothing
-//!   discarded by the format. Fallback discards are unknown (null)
-//!   or carry the named owned-decoder-fallback reason.
+//! - WAV/FLAC format discards are honestly empty ([]): lossless,
+//!   nothing discarded by the format. Two measured bounds are
+//!   still named in discards when they fire (B2/B8/G8 parity):
+//!   sample-sanitisation (float NaN/Inf/extreme) and
+//!   stereo-cancellation (antiphase channels). Fallback
+//!   discards are unknown (null) or carry the named
+//!   owned-decoder-fallback reason.
 //! - Resample: Blackman windowed-sinc, cutoff 0.92*min(in,out)/2,
 //!   kernel half-width 32 zero crossings, 1024 phase-quantised
 //!   coefficient table, per-phase normalisation (decoder.py).
@@ -1037,13 +1041,85 @@ fn decode_flac(data: &[u8]) -> Result<Decoded, String> {
 /// magic present but stream corrupt/unsupported (reported, never
 /// silently handed to fallback — flac.py is_owned_flac bound).
 pub fn decode_wav_flac(bytes: &[u8]) -> Result<Option<Decoded>, String> {
-    if bytes.len() >= 4 && &bytes[0..4] == b"fLaC" {
-        return decode_flac(bytes).map(Some);
+    let decoded = if bytes.len() >= 4 && &bytes[0..4] == b"fLaC" {
+        decode_flac(bytes).map(Some)
+    } else if bytes.len() >= 4
+        && (&bytes[0..4] == b"RIFF" || &bytes[0..4] == b"RF64") {
+        Ok(decode_wav(bytes))
+    } else {
+        Ok(None)
+    }?;
+    Ok(decoded.map(sanitize_and_surface_antiphase))
+}
+
+/// B2/B8 float sanitise + G8 antiphase surfacing, decoder.py
+/// SanitizeStats/AntiphaseTracker parity. Sanitising is a
+/// named bound, never silent: non-finite -> 0.0, magnitude
+/// above 4.0 clamped, counts in discards as
+/// "sample-sanitisation". Antiphase stereo (both channels
+/// sounding, correlation <= -0.9, >=1024 frames) is named
+/// "stereo-cancellation" so a mono downmix is UNKNOWN, not
+/// silence/noise. Python surfaces antiphase only on a mono
+/// target; Rust Decoded is native-channel, so the bound is
+/// surfaced at native decode for any mono consumer to join.
+fn sanitize_and_surface_antiphase(mut d: Decoded) -> Decoded {
+    let (mut nonfinite, mut clamped, mut total) = (0usize, 0usize, 0usize);
+    for chan in d.channels.iter_mut() {
+        total += chan.len();
+        for v in chan.iter_mut() {
+            if !v.is_finite() { *v = 0.0; nonfinite += 1; }
+            else if *v > 4.0 { *v = 4.0; clamped += 1; }
+            else if *v < -4.0 { *v = -4.0; clamped += 1; }
+        }
     }
-    if bytes.len() >= 4 && (&bytes[0..4] == b"RIFF" || &bytes[0..4] == b"RF64") {
-        return Ok(decode_wav(bytes));
+    let mut entries: Vec<String> = Vec::new();
+    if nonfinite > 0 || clamped > 0 {
+        entries.push(format!(
+            "{{\"kind\":\"sample-sanitisation\",\"detail\":{},\"nonfinite_replaced\":{},\"extreme_clamped\":{},\"clamp_bound\":4.0,\"total_samples\":{}}}",
+            json_str(&format!(
+                "{} non-finite sample(s) replaced with 0.0 and {} extreme sample(s) clamped to +/-4.0 of {} decoded sample(s); the stored values were not analysable audio and are not reported as heard",
+                nonfinite, clamped, total)),
+            nonfinite, clamped, total));
     }
-    Ok(None)
+    if d.channels.len() == 2 {
+        let (l, r) = (&d.channels[0], &d.channels[1]);
+        let n = l.len().min(r.len());
+        if n >= 1024 {
+            let (mut sl2, mut sr2, mut slr) = (0.0, 0.0, 0.0);
+            for i in 0..n {
+                sl2 += l[i] * l[i];
+                sr2 += r[i] * r[i];
+                slr += l[i] * r[i];
+            }
+            let rms_l = (sl2 / n as f64).sqrt();
+            let rms_r = (sr2 / n as f64).sqrt();
+            if rms_l >= 1e-3 && rms_r >= 1e-3 {
+                let corr = (slr / n as f64) / (rms_l * rms_r);
+                if corr <= -0.9 {
+                    let mono_rms = ((sl2 + sr2 + 2.0 * slr)
+                        / n as f64).max(0.0).sqrt() / 2.0f64.sqrt();
+                    let mono_db = 20.0 * mono_rms.max(1e-7).log10();
+                    entries.push(format!(
+                        "{{\"kind\":\"stereo-cancellation\",\"detail\":{},\"correlation\":{},\"left_rms_db\":{},\"right_rms_db\":{},\"mono_rms_db\":{}}}",
+                        json_str(&format!(
+                            "stereo channels are in antiphase (correlation {:.3}); the mono downmix cancels to {:.1} dB RMS while each channel sounds at {:.1}/{:.1} dB RMS: mono hearing of this file is UNKNOWN, not silence",
+                            corr, mono_db,
+                            20.0 * rms_l.log10(), 20.0 * rms_r.log10())),
+                        py_num(round_dp(corr, 4)),
+                        py_num(round_dp(20.0 * rms_l.log10(), 2)),
+                        py_num(round_dp(20.0 * rms_r.log10(), 2)),
+                        py_num(round_dp(mono_db, 2))));
+                }
+            }
+        }
+    }
+    if !entries.is_empty() {
+        d.discards_json = format!("[{}]", entries.join(","));
+        d.report_json = d.report_json.replacen(
+            "\"discards\":[]",
+            &format!("\"discards\":{}", d.discards_json), 1);
+    }
+    d
 }
 
 /// FFmpeg-fallback Decoded record (decoder.py decode_audio /
@@ -1577,6 +1653,47 @@ mod tests {
             .unwrap();
         assert_eq!(d.channels[0], vec![0.25]);
         assert!(d.report_json.contains("wav-float32"));
+    }
+
+    #[test]
+    fn float_sanitize_and_antiphase_discards() {
+        // B2/B8: NaN/Inf -> 0, 1e30 clamped, counts named.
+        let mut data = Vec::new();
+        for v in [f32::NAN, f32::INFINITY, 1e30f32, -1e30, 0.5] {
+            data.extend_from_slice(&v.to_le_bytes());
+        }
+        let d = decode_wav_flac(&wav_bytes(3, 1, 44100, 32, &data))
+            .unwrap().unwrap();
+        assert_eq!(d.channels[0], vec![0.0, 0.0, 4.0, -4.0, 0.5]);
+        assert!(d.discards_json.contains("sample-sanitisation"),
+                "{}", d.discards_json);
+        assert!(d.discards_json.contains("\"nonfinite_replaced\":2"));
+        assert!(d.discards_json.contains("\"extreme_clamped\":2"));
+        assert!(d.report_json.contains("sample-sanitisation"));
+        // G8: antiphase stereo named stereo-cancellation.
+        let mut data = Vec::new();
+        for i in 0..44100 {
+            let v = (0.5 * (2.0 * std::f64::consts::PI * 440.0
+                            * i as f64 / 44100.0).sin() * 32767.0) as i16;
+            data.extend_from_slice(&v.to_le_bytes());
+            data.extend_from_slice(&(-v).to_le_bytes());
+        }
+        let d = decode_wav_flac(&wav_bytes(1, 2, 44100, 16, &data))
+            .unwrap().unwrap();
+        assert!(d.discards_json.contains("stereo-cancellation"),
+                "{}", d.discards_json);
+        assert!(d.report_json.contains("stereo-cancellation"));
+        // In-phase stereo: no discard invented.
+        let mut data = Vec::new();
+        for i in 0..44100 {
+            let v = (0.5 * (2.0 * std::f64::consts::PI * 440.0
+                            * i as f64 / 44100.0).sin() * 32767.0) as i16;
+            data.extend_from_slice(&v.to_le_bytes());
+            data.extend_from_slice(&v.to_le_bytes());
+        }
+        let d = decode_wav_flac(&wav_bytes(1, 2, 44100, 16, &data))
+            .unwrap().unwrap();
+        assert_eq!(d.discards_json, "[]");
     }
 
     #[test]

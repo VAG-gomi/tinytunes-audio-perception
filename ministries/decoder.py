@@ -61,7 +61,9 @@ __all__ = ["DECODER_WAV", "DECODER_FLAC", "DECODER_MP3", "DECODER_AAC",
            "decode_flac_native", "decode_audio", "probe_report",
            "is_owned_wav", "probe_wav", "decode_wav_native",
            "iter_mono_windows", "render_listening_wav",
-           "resample_channel", "StreamingResampler", "write_wav"]
+           "resample_channel", "StreamingResampler", "write_wav",
+           "sanitize_samples", "SanitizeStats", "SANITIZE_CLAMP",
+           "AntiphaseTracker"]
 
 
 class UnsupportedWavError(ValueError):
@@ -86,6 +88,161 @@ class WavInfo:
     def format_name(self) -> str:
         kind = "float" if self.format_tag == 3 else "pcm"
         return f"wav-{kind}{self.bits_per_sample}"
+
+
+# ---------------------------------------------------------------- SANITIZE
+# Bug hunt B2/B8 (2026-12-14): float WAV can carry NaN/Inf or
+# extreme magnitudes (1e30 read as 600 dB RMS; NaN crashed
+# statistics.pstdev downstream). Sanitising is a named bound,
+# never silent: non-finite samples become 0.0, magnitudes above
+# SANITIZE_CLAMP (full scale +12 dB headroom, so legit hot
+# float masters pass untouched) clamp to the bound, and the
+# counts land in the REPORT discards as kind
+# "sample-sanitisation" whenever either fired.
+SANITIZE_CLAMP = 4.0
+
+
+class SanitizeStats:
+    """Running counts for sample sanitisation (see above)."""
+
+    def __init__(self) -> None:
+        self.nonfinite = 0
+        self.clamped = 0
+        self.total = 0
+
+    def discard(self) -> dict | None:
+        if not (self.nonfinite or self.clamped):
+            return None
+        return {
+            "kind": "sample-sanitisation",
+            "detail": (
+                f"{self.nonfinite} non-finite sample(s) replaced "
+                f"with 0.0 and {self.clamped} extreme sample(s) "
+                f"clamped to +/-{SANITIZE_CLAMP} of "
+                f"{self.total} decoded sample(s); the stored "
+                "values were not analysable audio and are not "
+                "reported as heard"),
+            "nonfinite_replaced": self.nonfinite,
+            "extreme_clamped": self.clamped,
+            "clamp_bound": SANITIZE_CLAMP,
+            "total_samples": self.total,
+        }
+
+
+def sanitize_samples(samples: list[float],
+                     stats: SanitizeStats | None = None
+                     ) -> list[float]:
+    """Finite, bounded copy; identity (same list) when clean."""
+    bad = False
+    for v in samples:
+        if not math.isfinite(v) or v > SANITIZE_CLAMP \
+                or v < -SANITIZE_CLAMP:
+            bad = True
+            break
+    if stats is not None:
+        stats.total += len(samples)
+    if not bad:
+        return samples
+    out = []
+    for v in samples:
+        if not math.isfinite(v):
+            out.append(0.0)
+            if stats is not None:
+                stats.nonfinite += 1
+        elif v > SANITIZE_CLAMP:
+            out.append(SANITIZE_CLAMP)
+            if stats is not None:
+                stats.clamped += 1
+        elif v < -SANITIZE_CLAMP:
+            out.append(-SANITIZE_CLAMP)
+            if stats is not None:
+                stats.clamped += 1
+        else:
+            out.append(v)
+    return out
+
+
+def _set_sanitize_discard(report: dict,
+                          stats: SanitizeStats) -> None:
+    """Insert/replace the sanitisation discard in a report
+    being finalised in place (streaming windows)."""
+    entry = stats.discard()
+    discards = [d for d in (report.get("discards") or [])
+                if d.get("kind") != "sample-sanitisation"]
+    if entry is not None:
+        discards.append(entry)
+    report["discards"] = discards
+
+
+class AntiphaseTracker:
+    """G8/B4: stereo channels in antiphase cancel in the mono
+    downmix; the core then hears silence that is not silence.
+    Accumulates channel energies/correlation over native
+    stereo chunks so the mono REPORT can name the bound
+    (discard kind "stereo-cancellation") instead of the
+    content being named noise/silence with no warning."""
+
+    def __init__(self) -> None:
+        self.n = 0
+        self.sum_l2 = 0.0
+        self.sum_r2 = 0.0
+        self.sum_lr = 0.0
+
+    def add_channels(self, left: list[float],
+                     right: list[float]) -> None:
+        for a, b in zip(left, right):
+            self.sum_l2 += a * a
+            self.sum_r2 += b * b
+            self.sum_lr += a * b
+        self.n += min(len(left), len(right))
+
+    def add_interleaved(self, samples: list[float],
+                        channels: int) -> None:
+        if channels != 2:
+            return
+        self.add_channels(samples[0::2], samples[1::2])
+
+    def discard(self) -> dict | None:
+        if self.n < 1024:
+            return None
+        rms_l = math.sqrt(self.sum_l2 / self.n)
+        rms_r = math.sqrt(self.sum_r2 / self.n)
+        # Both channels must actually sound (above -60 dBFS)
+        # and correlate near -1: mono cancellation, not quiet.
+        if rms_l < 1e-3 or rms_r < 1e-3:
+            return None
+        corr = (self.sum_lr / self.n) / (rms_l * rms_r)
+        if corr > -0.9:
+            return None
+        mono_rms = math.sqrt(max(
+            0.0, (self.sum_l2 + self.sum_r2 + 2.0 * self.sum_lr)
+            / self.n)) / math.sqrt(2.0)
+        return {
+            "kind": "stereo-cancellation",
+            "detail": (
+                f"stereo channels are in antiphase "
+                f"(correlation {corr:.3f}); the mono downmix "
+                f"cancels to {20.0 * math.log10(max(mono_rms, 1e-7)):.1f} dB "
+                f"RMS while each channel sounds at "
+                f"{20.0 * math.log10(rms_l):.1f}/"
+                f"{20.0 * math.log10(rms_r):.1f} dB RMS: mono "
+                "hearing of this file is UNKNOWN, not silence"),
+            "correlation": round(corr, 4),
+            "left_rms_db": round(20.0 * math.log10(rms_l), 2),
+            "right_rms_db": round(20.0 * math.log10(rms_r), 2),
+            "mono_rms_db": round(
+                20.0 * math.log10(max(mono_rms, 1e-7)), 2),
+        }
+
+
+def _set_antiphase_discard(report: dict,
+                           tracker: AntiphaseTracker) -> None:
+    entry = tracker.discard()
+    discards = [d for d in (report.get("discards") or [])
+                if d.get("kind") != "stereo-cancellation"]
+    if entry is not None:
+        discards.append(entry)
+    report["discards"] = discards
 
 
 # ---------------------------------------------------------------- OPEN/PROBE
@@ -444,14 +601,19 @@ def probe_report(path: Path) -> dict:
 
 # ---------------------------------------------------------------- DECODE
 
-def _decode_block(data: bytes, info: WavInfo) -> list[float]:
-    """Interleaved float samples, scaled exactly as FFmpeg scales."""
+def _decode_block(data: bytes, info: WavInfo,
+                  stats: SanitizeStats | None = None) -> list[float]:
+    """Interleaved float samples, scaled exactly as FFmpeg scales.
+    Float samples are sanitised (B2/B8: NaN/Inf -> 0.0, extreme
+    magnitudes clamped, counted in stats when given); integer
+    PCM is bounded by construction and untouched."""
     bits, tag = info.bits_per_sample, info.format_tag
     if tag == 3:
         code = "f" if bits == 32 else "d"
         count = len(data) // (bits // 8)
-        return list(struct.unpack(f"<{count}{code}",
-                                  data[:count * (bits // 8)]))
+        return sanitize_samples(
+            list(struct.unpack(f"<{count}{code}",
+                               data[:count * (bits // 8)])), stats)
     if bits == 8:  # unsigned
         return [(b - 128) / 128.0 for b in data]
     if bits == 16:
@@ -473,8 +635,12 @@ def _decode_block(data: bytes, info: WavInfo) -> list[float]:
 
 
 def decode_wav_native(path: Path, info: WavInfo | None = None,
-                      max_seconds: float | None = None) -> list[float]:
-    """DECODE at native rate/channels, interleaved floats."""
+                      max_seconds: float | None = None,
+                      stats: SanitizeStats | None = None
+                      ) -> list[float]:
+    """DECODE at native rate/channels, interleaved floats.
+    Float WAV is sanitised (see SanitizeStats); pass stats to
+    receive the counts for the REPORT discards."""
     info = info or probe_wav(path)
     frames = info.frames
     if max_seconds is not None:
@@ -483,7 +649,7 @@ def decode_wav_native(path: Path, info: WavInfo | None = None,
     with open(path, "rb") as fh:
         fh.seek(info.data_offset)
         data = fh.read(frames * frame_bytes)
-    return _decode_block(data, info)
+    return _decode_block(data, info, stats)
 
 
 def _deinterleave(samples: list[float], channels: int) -> list[list[float]]:
@@ -652,7 +818,8 @@ class StreamingResampler:
 
 def _ffmpeg_decode(path: Path, rate: int, channels: int,
                    max_seconds: float | None,
-                   fallback_reason: str | None = None) -> list[float]:
+                   fallback_reason: str | None = None,
+                   stats: SanitizeStats | None = None) -> list[float]:
     if shutil.which("ffmpeg") is None:
         if fallback_reason is not None:
             raise ValueError(
@@ -675,7 +842,9 @@ def _ffmpeg_decode(path: Path, rate: int, channels: int,
                          + proc.stderr.decode(
                              "utf-8", errors="replace").strip()[-400:])
     count = len(proc.stdout) // 4
-    return list(struct.unpack(f"<{count}f", proc.stdout[:count * 4]))
+    return sanitize_samples(
+        list(struct.unpack(f"<{count}f", proc.stdout[:count * 4])),
+        stats)
 
 
 def decode_audio(path: Path, rate: int, channels: int,
@@ -696,39 +865,68 @@ def decode_audio(path: Path, rate: int, channels: int,
         aac_info = scan_mp4(path)
     if info is None and flac_info is None and mp3_info is None \
             and aac_info is None:
-        samples = _ffmpeg_decode(path, rate, channels, max_seconds)
-        return samples, {"decoder": DECODER_FFMPEG, "discards": None,
-                         "exactness": "ffmpeg decode; discards not "
-                                      "reported by ffmpeg"}
+        san = SanitizeStats()
+        samples = _ffmpeg_decode(path, rate, channels, max_seconds,
+                                 stats=san)
+        entry = san.discard()
+        return samples, {
+            "decoder": DECODER_FFMPEG,
+            # Sanitisation is named even on the FFmpeg path;
+            # encoder discards stay unknown (stated in detail).
+            "discards": ([entry, {
+                "kind": "ffmpeg-discards-unknown",
+                "detail": "encoder discards not reported by "
+                          "ffmpeg; unknown, not absent"}]
+                if entry else None),
+            "exactness": "ffmpeg decode; discards not "
+                         "reported by ffmpeg"}
     if mp3_info is not None \
             and mp3_info.fallback_reason is not None:
+        san = SanitizeStats()
         samples = _ffmpeg_decode(path, rate, channels, max_seconds,
-                                 mp3_info.fallback_reason)
-        return samples, mp3_fallback_report(mp3_info)
+                                 mp3_info.fallback_reason, stats=san)
+        report = mp3_fallback_report(mp3_info)
+        _set_sanitize_discard(report, san)
+        return samples, report
     if aac_info is not None \
             and aac_info.fallback_reason is not None:
+        san = SanitizeStats()
         samples = _ffmpeg_decode(path, rate, channels, max_seconds,
-                                 aac_info.fallback_reason)
-        return samples, aac_fallback_report(aac_info)
+                                 aac_info.fallback_reason, stats=san)
+        report = aac_fallback_report(aac_info)
+        _set_sanitize_discard(report, san)
+        return samples, report
     stats = None
+    san = SanitizeStats()
+    antiphase = AntiphaseTracker()
     if aac_info is not None:
         native, info, stats = decode_aac_native(
             path, aac_info, max_seconds)
+        native = sanitize_samples(native, san)
+        if channels == 1:
+            antiphase.add_interleaved(native, info.channels)
         chan = _convert_channels(
             _deinterleave(native, info.channels), channels)
     elif mp3_info is not None:
         native, info, stats = decode_mp3_native(
             path, mp3_info, max_seconds)
+        native = sanitize_samples(native, san)
+        if channels == 1:
+            antiphase.add_interleaved(native, info.channels)
         chan = _convert_channels(
             _deinterleave(native, info.channels), channels)
     elif flac_info is not None:
         int_chan, flac_info, stats = decode_flac_channels(
             path, flac_info, max_seconds)
         info = flac_info
-        chan = _convert_channels(
-            ints_to_floats(int_chan, info.bits_per_sample), channels)
+        floats = ints_to_floats(int_chan, info.bits_per_sample)
+        if channels == 1 and info.channels == 2:
+            antiphase.add_channels(floats[0], floats[1])
+        chan = _convert_channels(floats, channels)
     else:
-        native = decode_wav_native(path, info, max_seconds)
+        native = decode_wav_native(path, info, max_seconds, stats=san)
+        if channels == 1:
+            antiphase.add_interleaved(native, info.channels)
         chan = _convert_channels(_deinterleave(native, info.channels),
                                   channels)
     if info.sample_rate != rate:
@@ -755,6 +953,11 @@ def decode_audio(path: Path, rate: int, channels: int,
                       "front pair / mean; surround downmix "
                       "coefficients not applied",
         }]
+    # B2/B8 sanitisation + G8 antiphase bounds, named in the
+    # REPORT whenever they fired (never silent).
+    _set_sanitize_discard(report, san)
+    if channels == 1:
+        _set_antiphase_discard(report, antiphase)
     return samples, report
 
 
@@ -791,6 +994,8 @@ def iter_mono_windows(path: Path, rate: int, window: int,
     pending: list[float] = []
     chunk_frames = info.sample_rate  # one native second per read
     read = 0
+    san = SanitizeStats()
+    antiphase = AntiphaseTracker()
     with open(path, "rb") as fh:
         fh.seek(info.data_offset)
         while read < frames_total:
@@ -799,7 +1004,12 @@ def iter_mono_windows(path: Path, rate: int, window: int,
             if not data:
                 break
             read += take
-            native = _decode_block(data, info)
+            native = _decode_block(data, info, san)
+            antiphase.add_interleaved(native, info.channels)
+            # Bounds named in the report as they accumulate,
+            # before any window from this chunk is yielded.
+            _set_sanitize_discard(report, san)
+            _set_antiphase_discard(report, antiphase)
             mono = _convert_channels(
                 _deinterleave(native, info.channels), 1)[0]
             pending.extend(resampler.push(mono))
@@ -828,9 +1038,13 @@ def _iter_flac_mono_windows(path: Path, info: FlacInfo, rate: int,
     pending: list[float] = []
     produced = 0
     scale = 1.0 / (1 << (info.bits_per_sample - 1))
+    antiphase = AntiphaseTracker()
     for frame_chan, _header in iter_flac_frames(
             data, info, _FlacStats(), limit):
         floats = [[v * scale for v in c] for c in frame_chan]
+        if info.channels == 2:
+            antiphase.add_channels(floats[0], floats[1])
+            _set_antiphase_discard(report, antiphase)
         mono = _convert_channels(floats, 1)[0]
         if limit is not None:
             mono = mono[:max(0, limit - produced)]
@@ -862,7 +1076,13 @@ def _iter_mp3_mono_windows(path: Path, info: Mp3Info, rate: int,
     resampler = StreamingResampler(info.sample_rate, rate)
     pending: list[float] = []
     stats_out: list = []
+    san = SanitizeStats()
+    antiphase = AntiphaseTracker()
     for chunk in iter_mp3_native(data, info, limit, stats_out):
+        chunk = sanitize_samples(chunk, san)
+        antiphase.add_interleaved(chunk, info.channels)
+        _set_sanitize_discard(report, san)
+        _set_antiphase_discard(report, antiphase)
         mono = _convert_channels(
             _deinterleave(chunk, info.channels), 1)[0]
         pending.extend(resampler.push(mono))
@@ -874,6 +1094,8 @@ def _iter_mp3_mono_windows(path: Path, info: Mp3Info, rate: int,
         final = mp3_probe_report(path, info, stats_out[0])
         report.clear()
         report.update(final)
+        _set_sanitize_discard(report, san)
+        _set_antiphase_discard(report, antiphase)
     while len(pending) >= window:
         yield pending[:window], report
         pending = pending[window:]
@@ -892,7 +1114,13 @@ def _iter_aac_mono_windows(path: Path, info: Mp4Info, rate: int,
     resampler = StreamingResampler(info.sample_rate, rate)
     pending: list[float] = []
     stats_out: list = []
+    san = SanitizeStats()
+    antiphase = AntiphaseTracker()
     for chunk in iter_aac_native(path, info, limit, stats_out):
+        chunk = sanitize_samples(chunk, san)
+        antiphase.add_interleaved(chunk, info.channels)
+        _set_sanitize_discard(report, san)
+        _set_antiphase_discard(report, antiphase)
         mono = _convert_channels(
             _deinterleave(chunk, info.channels), 1)[0]
         pending.extend(resampler.push(mono))
@@ -904,6 +1132,8 @@ def _iter_aac_mono_windows(path: Path, info: Mp4Info, rate: int,
         final = aac_probe_report(path, info, stats_out[0])
         report.clear()
         report.update(final)
+        _set_sanitize_discard(report, san)
+        _set_antiphase_discard(report, antiphase)
     while len(pending) >= window:
         yield pending[:window], report
         pending = pending[window:]

@@ -172,7 +172,8 @@ class AudioPerceptionTests(unittest.TestCase):
     def test_picture_row_peaks_at_the_tone_frequency(self):
         # Picture feature 2026-12-09 (64 bins, the pure count from the
         # 1-199 sweep): a pure tone's loudest bin must be the bin nearest
-        # its frequency, and silence must read the -120 dB floor.
+        # its frequency, and silence must read the -140 dB floor
+        # (G5 unified silence floor, 2026-12-14).
         freqs = _picture_frequencies()
         coeffs = _picture_coefficients(freqs)
         self.assertEqual(len(freqs), PICTURE_BINS)
@@ -187,7 +188,7 @@ class AudioPerceptionTests(unittest.TestCase):
             self.assertAlmostEqual(peak, tone, delta=tol)
             self.assertLessEqual(max(row), 0.0)
         row = _picture_row([0.0] * 4000, coeffs)
-        self.assertEqual(row, [-120.0] * PICTURE_BINS)
+        self.assertEqual(row, [-140.0] * PICTURE_BINS)
 
     def test_cli_picture_present_and_consistent(self):
         # End to end: the picture rides with the analysis — 64
@@ -666,7 +667,7 @@ class AudioPerceptionTests(unittest.TestCase):
             clicks_result["separation"]["overall_harmonic_fraction"], 0.5
         )
         # Silence has nothing to split: fractions 0.5, overall None.
-        fractions, overall = _separation([[-120.0] * PICTURE_BINS] * 4)
+        fractions, overall = _separation([[-140.0] * PICTURE_BINS] * 4)
         self.assertEqual(fractions, [0.5] * 4)
         self.assertIsNone(overall)
         self.assertEqual(_separation([]), ([], None))
@@ -739,7 +740,7 @@ class AudioPerceptionTests(unittest.TestCase):
         )
         # Silence has no texture: nulls, medians None.
         freqs = _picture_frequencies()
-        silent = _timbre([[-120.0] * PICTURE_BINS] * 4, freqs)
+        silent = _timbre([[-140.0] * PICTURE_BINS] * 4, freqs)
         self.assertEqual(silent["centroid_hz"], [None] * 4)
         self.assertEqual(silent["flatness"], [None] * 4)
         self.assertEqual(silent["rolloff_hz"], [None] * 4)

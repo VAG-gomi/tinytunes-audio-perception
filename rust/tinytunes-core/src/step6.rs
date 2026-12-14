@@ -216,13 +216,28 @@ pub struct NamingFeatures {
     pub partial_frac: f64, pub residual_frac: f64,
     pub env_cv: f64, pub onset_rate: f64, pub crest: f64,
     pub pitch_median_hz: Option<f64>, pub pitch_confidence: f64,
+    // Audibility/DC gates (B4/B5) + core bound (G3), naming.py parity.
+    pub rms_db: f64, pub peak_db: f64,
+    pub dc_offset: f64, pub dc_share: f64,
+    pub ultrasonic_share: f64, pub above_core_share: f64,
+    pub duration_sec: f64,
 }
-pub fn naming_features(samples: &[f64]) -> NamingFeatures {
+pub fn naming_features(samples_in: &[f64]) -> NamingFeatures {
+    // B2/B8 defence in depth, naming.py parity.
+    let cleaned: Vec<f64>;
+    let samples: &[f64] = if samples_in.iter()
+        .any(|v| !v.is_finite() || v.abs() > 4.0) {
+        cleaned = samples_in.iter().map(|v| {
+            if v.is_finite() { v.clamp(-4.0, 4.0) } else { 0.0 }
+        }).collect();
+        &cleaned
+    } else { samples_in };
     let frame = 4096usize;
     let hop = 2048usize;
     let window = hann(frame);
     let bins = frame / 2 + 1;
     let (mut bass, mut mid, mut treble) = (0.0, 0.0, 0.0);
+    let (mut ultrasonic_power, mut above_core_power) = (0.0, 0.0);
     let mut total = 0.0;
     let mut keep_power = 0.0;
     let mut centroid_num = 0.0;
@@ -235,6 +250,8 @@ pub fn naming_features(samples: &[f64]) -> NamingFeatures {
         for b in 0..bins {
             let freq = b as f64 * SR44 / frame as f64;
             centroid_num += power[b] * freq;
+            if freq >= 16000.0 { ultrasonic_power += power[b]; }
+            if freq >= 8000.0 { above_core_power += power[b]; }
             if (20.0..250.0).contains(&freq) { bass += power[b]; }
             else if (250.0..4000.0).contains(&freq) { mid += power[b]; }
             else if (4000.0..18000.0).contains(&freq) { treble += power[b]; }
@@ -276,7 +293,10 @@ pub fn naming_features(samples: &[f64]) -> NamingFeatures {
     let rms = if samples.is_empty() { 0.0 } else {
         (samples.iter().map(|v| v * v).sum::<f64>() / samples.len() as f64).sqrt()
     };
-    let crest = samples.iter().map(|v| v.abs()).fold(0.0, f64::max) / (rms + 1e-12);
+    let peak = samples.iter().map(|v| v.abs()).fold(0.0, f64::max);
+    let crest = peak / (rms + 1e-12);
+    let dc_offset = if samples.is_empty() { 0.0 } else { mean(samples) };
+    let dc_share = if rms > 0.0 { dc_offset * dc_offset / (rms * rms) } else { 0.0 };
     let (pitches, confs) = pitch_track(samples, 0.3);
     NamingFeatures {
         bass: band(bass), mid: band(mid), treble: band(treble),
@@ -289,6 +309,13 @@ pub fn naming_features(samples: &[f64]) -> NamingFeatures {
         crest: round_dp(crest, 2),
         pitch_median_hz: if pitches.is_empty() { None } else { Some(median(&pitches).round_ties_even()) },
         pitch_confidence: if confs.is_empty() { 0.0 } else { round_dp(median(&confs), 3) },
+        rms_db: round_dp(20.0 * rms.max(1e-7).log10(), 2),
+        peak_db: round_dp(20.0 * peak.max(1e-7).log10(), 2),
+        dc_offset: round_dp(dc_offset, 6),
+        dc_share: round_dp(dc_share, 4),
+        ultrasonic_share: if total > 0.0 { round_dp(ultrasonic_power / total, 4) } else { 0.0 },
+        above_core_share: if total > 0.0 { round_dp(above_core_power / total, 4) } else { 0.0 },
+        duration_sec: round_dp(samples.len() as f64 / SR44, 3),
     }
 }
 fn pitch_track(samples: &[f64], conf_min: f64) -> (Vec<f64>, Vec<f64>) {
@@ -332,16 +359,63 @@ fn features_json(f: &NamingFeatures) -> Json {
         ("crest", num(f.crest)),
         ("pitch_median_hz", opt_num(f.pitch_median_hz)),
         ("pitch_confidence", num(f.pitch_confidence)),
+        ("rms_db", num(f.rms_db)), ("peak_db", num(f.peak_db)),
+        ("dc_offset", num(f.dc_offset)), ("dc_share", num(f.dc_share)),
+        ("ultrasonic_share", num(f.ultrasonic_share)),
+        ("above_core_share", num(f.above_core_share)),
+        ("duration_sec", num(f.duration_sec)),
     ])
 }
 pub fn name_from_features(f: &NamingFeatures) -> Json {
     let (name, unknown, evidence): (&str, &str, String) =
-        if f.crest > 15.0 {
+        if f.peak_db <= -60.0 {
+            ("silence / below audibility gate",
+             "any content below the -60 dBFS peak gate",
+             format!("peak {} dBFS, RMS {} dBFS: nothing sounds above the audibility gate",
+                     py_num(f.peak_db), py_num(f.rms_db)))
+        } else if f.duration_sec < 4096.0 / SR44 {
+            // B7 too-short: no FFT frame; not noise (naming.py).
+            ("too short to name, content UNKNOWN",
+             "what the too-short sound is",
+             format!("duration {} s is under one naming frame ({:.3} s); peak {} dBFS, RMS {} dBFS measured, texture not established",
+                     py_num(f.duration_sec), 4096.0 / SR44,
+                     py_num(f.peak_db), py_num(f.rms_db)))
+        } else if f.rms_db <= -60.0 && f.crest <= 15.0 {
+            // G5 quiet bound: bands read 0.0 at this RMS.
+            ("silence / below audibility gate",
+             "any content at or below -60 dBFS RMS",
+             format!("RMS {} dBFS (peak {} dBFS, crest {}): at/below the -60 dB RMS gate where core band shares read 0.0; not named tonal",
+                     py_num(f.rms_db), py_num(f.peak_db), py_num(f.crest)))
+        } else if f.dc_share >= 0.99 && f.dc_offset.abs() >= 1e-3 {
+            ("DC offset, no audible oscillation",
+             "whether any sound sits under the offset",
+             format!("constant offset {} carries {:.1}% of the power; RMS {} dBFS is offset, not sound",
+                     py_num(f.dc_offset), f.dc_share * 100.0, py_num(f.rms_db)))
+        } else if f.ultrasonic_share >= 0.9 {
+            ("ultrasonic content above audibility gate",
+             "any audible content under the ultrasonic energy",
+             format!("{:.1}% of power above 16000 Hz, centroid {} Hz: above the audibility gate, not an audible ensemble",
+                     f.ultrasonic_share * 100.0,
+                     f.centroid_hz.map(py_int).unwrap_or_else(|| "None".into())))
+        } else if f.crest > 15.0 {
             ("sparse events in silence", "what the events are",
              format!("crest factor {}, envelope variation {}", py_num(f.crest), py_num(f.env_cv)))
         } else if f.onset_rate >= 2.5 && f.env_cv > 0.8 {
             ("percussive / rhythmic hits", "which drum/instrument",
              format!("{} onsets/s, envelope variation {}", py_num(f.onset_rate), py_num(f.env_cv)))
+        } else if f.above_core_share >= 0.5
+            || f.centroid_hz.map(|c| c >= 8000.0).unwrap_or(false) {
+            // G3 centroid/core gate (naming.py parity).
+            (if f.partial_frac > 0.88 {
+                "high-frequency tonal sound above core bound"
+             } else {
+                "high-frequency noise-like sound above core bound"
+             },
+             "source identity; content the 16 kHz mono core cannot hear",
+             format!("{:.1}% of power above 8000 Hz, centroid {} Hz, partials {}: naming hears 44.1 kHz, the core hears mono 16 kHz, so core pitch/level there is alias/discarded residue, not voice evidence",
+                     f.above_core_share * 100.0,
+                     f.centroid_hz.map(py_int).unwrap_or_else(|| "None".into()),
+                     py_num(f.partial_frac)))
         } else if f.partial_frac < 0.82 && f.pitch_confidence < 0.5 {
             ("noise-like sound, no stable pitch", "exact noise source",
              format!("residual {}, pitch confidence {}", py_num(f.residual_frac), py_num(f.pitch_confidence)))
@@ -376,6 +450,12 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
                      f.flatness.map(py_num).unwrap_or_else(|| "None".into())))
         };
     let conf_value = match name {
+        "silence / below audibility gate" => 0.95,
+        "too short to name, content UNKNOWN" => 0.95,
+        "DC offset, no audible oscillation" => 0.95,
+        "ultrasonic content above audibility gate" => 0.90,
+        "high-frequency tonal sound above core bound" => 0.85,
+        "high-frequency noise-like sound above core bound" => 0.80,
         "sparse events in silence" => 0.90,
         "noise-like sound, no stable pitch" => 0.90,
         "percussive / rhythmic hits" => 0.85,
@@ -386,7 +466,7 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
         "tonal ensemble with rhythmic layer" => 0.80,
         _ => 0.50,
     };
-    obj(vec![
+    let mut result = match obj(vec![
         ("confidence", obj(vec![
             ("confidence", num(conf_value)),
             ("level", s(if conf_value >= 0.75 { "high" } else if conf_value >= 0.4 { "medium" } else { "low" })),
@@ -399,7 +479,15 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
         ("proof_state", s("tuned-on-known")),
         ("proof_detail", s("texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN")),
         ("features", features_json(f)),
-    ])
+    ]) {
+        Json::Obj(m) => m,
+        _ => unreachable!(),
+    };
+    if name.ends_with("above core bound") {
+        result.push(("core_bound".into(), s(
+            "majority/centroid power above 8000 Hz: the 16 kHz mono core cannot measure it; any core pitch or level there is alias/discarded residue")));
+    }
+    Json::Obj(result)
 }
 pub fn naming_json(samples: &[f64]) -> Json {
     let mut result = match name_from_features(&naming_features(samples)) {
@@ -414,7 +502,7 @@ pub fn naming_json(samples: &[f64]) -> Json {
         let seg = &samples[start..(start + width).min(samples.len())];
         if seg.len() < SR44 as usize { break; }
         let named = name_from_features(&naming_features(seg));
-        windows.push(obj(vec![
+        let mut win = match obj(vec![
             ("start_sec", num(round_dp(start as f64 / SR44, 3))),
             ("end_sec", num(round_dp((start + seg.len()) as f64 / SR44, 3))),
             ("name", named.get("name").cloned().unwrap()),
@@ -425,7 +513,14 @@ pub fn naming_json(samples: &[f64]) -> Json {
             ("unknown_label", s("UNKNOWN")),
             ("proof_state", s("tuned-on-known")),
             ("confidence", named.get("confidence").cloned().unwrap()),
-        ]));
+        ]) {
+            Json::Obj(m) => m,
+            _ => unreachable!(),
+        };
+        if let Some(cb) = named.get("core_bound") {
+            win.push(("core_bound".into(), cb.clone()));
+        }
+        windows.push(Json::Obj(win));
         start += width;
     }
     let mut segments: Vec<Json> = Vec::new();
@@ -451,13 +546,17 @@ pub fn naming_json(samples: &[f64]) -> Json {
             ("windows", num(1.0)),
         ]));
     }
+    let timeline_too_short = windows.is_empty();
     result.push(("timeline".into(), obj(vec![
         ("window_sec", num(5.0)),
         ("windows", Json::Arr(windows)),
         ("segments", Json::Arr(segments)),
+        ("min_segment_sec", num(1.0)),
+        ("too_short", Json::Bool(timeline_too_short)),
+        ("duration_sec", num(round_dp(samples.len() as f64 / SR44, 3))),
     ])));
     result.push(("method".into(), s(
-        "naming ministry: transparent rules on partials/residual/pitch/onset/band features; texture names only, identity UNKNOWN where evidence does not separate it; pure Python")));
+        "naming ministry: transparent rules on partials/residual/pitch/onset/band features; texture names only, identity UNKNOWN where evidence does not separate it; pure Python (B12 bound: ~0.35 s per second of audio for whole-file features plus the same again for the 5 s timeline windows, measured 2026-12-14; the Rust naming path is the fast path)")));
     result.push(("duration_sec".into(), num(round_dp(samples.len() as f64 / SR44, 3))));
     Json::Obj(result)
 }
@@ -982,6 +1081,59 @@ mod tests6 {
         assert!(f.partial_frac > 0.9, "{}", f.partial_frac);
         let named = name_from_features(&f);
         assert_eq!(named.get("name_label").and_then(|v| v.as_str()), Some("INFERRED"));
+    }
+    #[test]
+    fn naming_too_short_quiet_and_silence() {
+        // B7: 0.01 s tone is too-short, not noise; empty is
+        // silence. G5: RMS -61 dB tone below gate, not tonal.
+        let tiny: Vec<f64> = (0..441)
+            .map(|i| 0.5 * (2.0 * std::f64::consts::PI * 440.0 * i as f64 / SR44).sin())
+            .collect();
+        let named = naming_json(&tiny);
+        assert_eq!(named.get("name").and_then(|v| v.as_str()),
+                   Some("too short to name, content UNKNOWN"));
+        assert_eq!(named.get("timeline")
+                       .and_then(|t| t.get("too_short")),
+                   Some(&Json::Bool(true)));
+        let named = naming_json(&[]);
+        assert_eq!(named.get("name").and_then(|v| v.as_str()),
+                   Some("silence / below audibility gate"));
+        let amp = 10f64.powf(-61.0 / 20.0) * 2.0f64.sqrt();
+        let quiet: Vec<f64> = (0..44100 * 2)
+            .map(|i| amp * (2.0 * std::f64::consts::PI * 440.0 * i as f64 / SR44).sin())
+            .collect();
+        let named = naming_json(&quiet);
+        assert_eq!(named.get("name").and_then(|v| v.as_str()),
+                   Some("silence / below audibility gate"));
+        // NaN/Inf direct input sanitised, never crashes (B2).
+        let mut bad = vec![f64::NAN, f64::INFINITY, 1e30];
+        bad.extend((0..44100 * 2).map(|i| {
+            0.5 * (2.0 * std::f64::consts::PI * 440.0 * i as f64 / SR44).sin()
+        }));
+        let named = naming_json(&bad);
+        assert!(named.get("name").and_then(|v| v.as_str())
+                    .unwrap().contains("pitched source"));
+    }
+    #[test]
+    fn glitch_g3_12khz_not_voice_like() {
+        let samples: Vec<f64> = (0..44100 * 3)
+            .map(|i| 0.5 * (2.0 * std::f64::consts::PI * 12000.0 * i as f64 / SR44).sin())
+            .collect();
+        let f = naming_features(&samples);
+        assert_eq!(f.centroid_hz, Some(12000.0));
+        assert!(f.above_core_share >= 0.5, "{}", f.above_core_share);
+        let named = name_from_features(&f);
+        assert_eq!(named.get("name").and_then(|v| v.as_str()),
+                   Some("high-frequency tonal sound above core bound"));
+        assert!(named.get("core_bound").is_some());
+        // Voice-range tone untouched.
+        let tone: Vec<f64> = (0..44100 * 3)
+            .map(|i| 0.5 * (2.0 * std::f64::consts::PI * 220.0 * i as f64 / SR44).sin())
+            .collect();
+        let named = name_from_features(&naming_features(&tone));
+        assert!(named.get("name").and_then(|v| v.as_str())
+                .unwrap().contains("voice-like"));
+        assert!(named.get("core_bound").is_none());
     }
     #[test]
     fn confidence_levels() {

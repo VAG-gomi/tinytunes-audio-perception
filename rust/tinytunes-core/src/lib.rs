@@ -151,7 +151,9 @@ impl BandFilters {
 pub const PICTURE_BINS: usize = 64;
 pub const PICTURE_LOW_HZ: f64 = 50.0;
 pub const PICTURE_HIGH_HZ: f64 = 8000.0;
-pub const PICTURE_DB_FLOOR: f64 = -120.0;
+// G5: one silence floor everywhere (-140 dB, as RMS/slices);
+// the picture used -120. Port of picture.py.
+pub const PICTURE_DB_FLOOR: f64 = -140.0;
 
 pub fn picture_frequencies() -> Vec<f64> {
     let ratio = (PICTURE_HIGH_HZ / PICTURE_LOW_HZ).powf(1.0 / (PICTURE_BINS - 1) as f64);
@@ -420,12 +422,20 @@ fn distance_transform_min(d: &[f64], lam: f64) -> (Vec<f64>, Vec<usize>) {
 }
 
 /// Viterbi line-following tracker; port of melody.py `_track_melody`.
-/// Returns (pitch_hz, source yin/ac/interp, contested) per frame.
+/// Returns (pitch_hz, source, contested) per frame. Pitch-null
+/// schema (B6/B10/G6 parity): pitch is None with source "none"
+/// where no supported observation exists (silence/DC/clicks/
+/// impulse read the 43.65 Hz grid floor before); unsupported
+/// runs under MELODY_MIN_SUPPORT_FRAMES, gaps over
+/// MELODY_MAX_BRIDGE_FRAMES and leading/trailing unobserved
+/// frames are null; short bridged gaps keep interp pitch.
+pub const MELODY_MIN_SUPPORT_FRAMES: usize = 3;
+pub const MELODY_MAX_BRIDGE_FRAMES: usize = 6;
 pub fn track_melody(
     yin_hz: &[Option<f64>],
     ac_hz: &[Option<f64>],
     candidates: &[Vec<(f64, f64)>],
-) -> (Vec<f64>, Vec<&'static str>, Vec<bool>) {
+) -> (Vec<Option<f64>>, Vec<&'static str>, Vec<bool>) {
     let states = melody_states();
     let n_states = states.len();
     let n = yin_hz.len();
@@ -475,10 +485,42 @@ pub fn track_melody(
     for t in (1..n).rev() {
         path[t - 1] = back[t - 1][path[t]];
     }
-    let pitch_hz: Vec<f64> = path.iter()
+    let raw_pitch: Vec<f64> = path.iter()
         .map(|&p| 440.0 * 2.0f64.powf(states[p] / 12.0)).collect();
+    // Pitch-null mask, melody.py _track_melody exactly.
+    let observed: Vec<bool> = (0..n).map(|t| {
+        yin_hz[t].is_some() || ac_hz[t].is_some()
+            || (t < candidates.len() && !candidates[t].is_empty())
+    }).collect();
+    let mut supported = vec![false; n];
+    let mut t = 0usize;
+    while t < n {
+        if !observed[t] { t += 1; continue; }
+        let mut end = t;
+        while end + 1 < n && observed[end + 1] { end += 1; }
+        if end - t + 1 >= MELODY_MIN_SUPPORT_FRAMES {
+            for i in t..=end { supported[i] = true; }
+        }
+        t = end + 1;
+    }
+    let mut keep = supported.clone();
+    let mut t = 0usize;
+    while t < n {
+        if supported[t] { t += 1; continue; }
+        let mut end = t;
+        while end + 1 < n && !supported[end + 1] { end += 1; }
+        if t > 0 && end + 1 < n
+            && end - t + 1 <= MELODY_MAX_BRIDGE_FRAMES {
+            for i in t..=end { keep[i] = true; }
+        }
+        t = end + 1;
+    }
+    let pitch_hz: Vec<Option<f64>> = (0..n)
+        .map(|t| if keep[t] { Some(raw_pitch[t]) } else { None })
+        .collect();
     let source: Vec<&'static str> = (0..n).map(|t| {
-        if yin_hz[t].is_some() { "yin" }
+        if !keep[t] { "none" }
+        else if yin_hz[t].is_some() { "yin" }
         else if ac_hz[t].is_some() { "ac" }
         else { "interp" }
     }).collect();
@@ -579,7 +621,7 @@ impl MelodyFramer {
         }
     }
 
-    pub fn finish(mut self) -> (Vec<f64>, Vec<&'static str>, Vec<bool>) {
+    pub fn finish(mut self) -> (Vec<Option<f64>>, Vec<&'static str>, Vec<bool>) {
         self.drain(true);
         track_melody(&self.yin, &self.ac, &self.candidates)
     }
@@ -603,6 +645,11 @@ pub const ONSET_MIN_RISE_DB: f64 = 2.5;
 pub const ONSET_MIN_GAP_SEC: f64 = 0.40;
 pub const ONSET_FAST_MIN_GAP_SEC: f64 = 0.20; // sweep 2026-12-14
 pub const FAST_TEMPO_MIN_SUPPORT: f64 = 0.75;
+// Ultra pass (G1) + file-start onset (G7): port of rhythm.py.
+pub const ONSET_ULTRA_MIN_GAP_SEC: f64 = 0.15;
+pub const ULTRA_TEMPO_MIN_SUPPORT: f64 = 0.90;
+pub const ULTRA_TEMPO_MAX_BPM: i64 = 360;
+pub const ONSET_START_MIN_DB: f64 = -40.0;
 pub const ONSET_SHARP_RISE_DB: f64 = 2.5;
 pub const ONSET_SHARP_SLICES: usize = 4;
 pub const ONSET_DECAY_START_SLICES: usize = 8;
@@ -631,13 +678,17 @@ fn py_round(x: f64) -> i64 {
 /// and window start seconds. Returns (beat times, window indices
 /// holding an onset, ascending). Port of rhythm.py `_detect_onsets`.
 pub fn detect_onsets(sub_energies: &[[f64; 8]], starts: &[f64]) -> (Vec<f64>, Vec<usize>) {
-    detect_onsets_gap(sub_energies, starts, ONSET_MIN_GAP_SEC)
+    detect_onsets_gap(sub_energies, starts, ONSET_MIN_GAP_SEC, None)
 }
-pub fn detect_onsets_gap(sub_energies: &[[f64; 8]], starts: &[f64], min_gap_sec: f64) -> (Vec<f64>, Vec<usize>) {
+pub fn detect_onsets_gap(sub_energies: &[[f64; 8]], starts: &[f64], min_gap_sec: f64, durations: Option<&[f64]>) -> (Vec<f64>, Vec<usize>) {
     let mut times: Vec<f64> = Vec::new();
     let mut decibels: Vec<f64> = Vec::new();
     for (window_index, sub_rms) in sub_energies.iter().enumerate() {
-        let slice_sec = WINDOW_SECONDS / sub_rms.len() as f64;
+        // G4: partial seam-tail slices span its actual duration.
+        let win_sec = durations
+            .and_then(|d| d.get(window_index).copied())
+            .unwrap_or(WINDOW_SECONDS);
+        let slice_sec = win_sec / sub_rms.len() as f64;
         for (slice_index, rms) in sub_rms.iter().enumerate() {
             times.push(starts[window_index] + slice_index as f64 * slice_sec);
             decibels.push(20.0 * rms.max(1e-7).log10());
@@ -645,6 +696,11 @@ pub fn detect_onsets_gap(sub_energies: &[[f64; 8]], starts: &[f64], min_gap_sec:
     }
     let mut beats: Vec<f64> = Vec::new();
     let mut last_beat = -10.0;
+    if !decibels.is_empty() && decibels[0] >= ONSET_START_MIN_DB {
+        // G7: attack at/before the file edge counts once.
+        beats.push(times[0]);
+        last_beat = times[0];
+    }
     if decibels.len() >= 3 {
         for index in 1..decibels.len() - 1 {
             let prev_start = index.saturating_sub(ONSET_SLICE_BASELINE);
@@ -691,22 +747,22 @@ pub fn detect_onsets_gap(sub_energies: &[[f64; 8]], starts: &[f64], min_gap_sec:
     (beats, windows)
 }
 
-fn fold_tempo(mut tempo: i64) -> i64 {
+fn fold_tempo_max(mut tempo: i64, max_bpm: i64) -> i64 {
     while tempo < 40 {
         tempo *= 2;
     }
-    while tempo > 240 {
+    while tempo > max_bpm {
         tempo = py_round(tempo as f64 / 2.0);
     }
     tempo
 }
 
 /// (tempo, kept-gap count, fraction within 10% of median gap) or None.
-fn window_tempo(beats: &[f64], start: f64, end: f64) -> Option<(i64, usize, f64)> {
+fn window_tempo_params(beats: &[f64], start: f64, end: f64, min_gap: f64, max_bpm: i64) -> Option<(i64, usize, f64)> {
     let gaps: Vec<f64> = beats
         .windows(2)
         .map(|pair| (pair[0], pair[1]))
-        .filter(|&(a, b)| start <= a && b < end && (0.20..=1.5).contains(&(b - a)))
+        .filter(|&(a, b)| start <= a && b < end && (min_gap..=1.5).contains(&(b - a)))
         .map(|(a, b)| b - a)
         .collect();
     if gaps.len() < TEMPO_MIN_GAPS {
@@ -723,11 +779,13 @@ fn window_tempo(beats: &[f64], start: f64, end: f64) -> Option<(i64, usize, f64)
         return None;
     }
     let med = median(&gaps);
-    let within = gaps.iter().filter(|g| (*g - med).abs() <= 0.15 * med).count();
-    let inliers: Vec<f64> = gaps.iter().cloned().filter(|g| (*g - med).abs() <= 0.15 * med).collect();
+    // One-slice quantization tolerance (G1, port of rhythm.py).
+    let tolerance = (0.15 * med).max(WINDOW_SECONDS / 8.0);
+    let within = gaps.iter().filter(|g| (*g - med).abs() <= tolerance).count();
+    let inliers: Vec<f64> = gaps.iter().cloned().filter(|g| (*g - med).abs() <= tolerance).collect();
     let mean_gap = if inliers.is_empty() || (within as f64 / gaps.len() as f64) < 0.75 { med } else { inliers.iter().sum::<f64>() / inliers.len() as f64 };
     Some((
-        fold_tempo(py_round(60.0 / mean_gap)),
+        fold_tempo_max(py_round(60.0 / mean_gap), max_bpm),
         gaps.len(),
         within as f64 / gaps.len() as f64,
     ))
@@ -737,6 +795,9 @@ fn window_tempo(beats: &[f64], start: f64, end: f64) -> Option<(i64, usize, f64)
 /// Port of rhythm.py `_estimate_tempo`; returns (tempo_bpm, best
 /// supporting window (start, end) seconds).
 pub fn estimate_tempo_support(beat_times: &[f64], duration: f64) -> (Option<i64>, Option<(f64, f64)>, f64) {
+    estimate_tempo_support_params(beat_times, duration, 0.20, 240)
+}
+pub fn estimate_tempo_support_params(beat_times: &[f64], duration: f64, min_gap: f64, max_bpm: i64) -> (Option<i64>, Option<(f64, f64)>, f64) {
     let mut windows: Vec<(f64, f64)> = Vec::new();
     if duration <= TEMPO_WINDOW_SEC {
         windows.push((0.0, duration));
@@ -753,7 +814,7 @@ pub fn estimate_tempo_support(beat_times: &[f64], duration: f64) -> (Option<i64>
     // (tempo, gaps, support fraction, start, end)
     let mut supporting: Vec<(i64, usize, f64, f64, f64)> = Vec::new();
     for (start, end) in windows {
-        if let Some(result) = window_tempo(beat_times, start, end) {
+        if let Some(result) = window_tempo_params(beat_times, start, end, min_gap, max_bpm) {
             if result.2 >= TEMPO_SUPPORT_FRAC {
                 supporting.push((result.0, result.1, result.2, start, end));
             }
@@ -994,6 +1055,11 @@ pub fn build_sections(energies: &[f64]) -> Vec<(usize, usize, &'static str)> {
         }
     }
     cuts.push(n);
+    // G2: a first section shorter than the 8-window hold
+    // (first-window warm-up transient) merges into the next.
+    if cuts.len() > 2 && cuts[1] - cuts[0] < 8 {
+        cuts.remove(1);
+    }
     let peak = energies.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
     let floor = energies.iter().cloned().fold(f64::INFINITY, f64::min);
     let mut result: Vec<(usize, usize, &'static str)> = Vec::new();
@@ -1043,6 +1109,9 @@ pub struct ArcPart {
 }
 
 pub fn build_arc(frames: &[Frame], spans: &[(usize, usize, &'static str)]) -> Vec<ArcPart> {
+    build_arc_beats(frames, spans, None)
+}
+pub fn build_arc_beats(frames: &[Frame], spans: &[(usize, usize, &'static str)], beats: Option<&[f64]>) -> Vec<ArcPart> {
     let mut parts: Vec<ArcPart> = Vec::new();
     for &(start, end, label) in spans {
         let seg = &frames[start..end];
@@ -1056,7 +1125,14 @@ pub fn build_arc(frames: &[Frame], spans: &[(usize, usize, &'static str)]) -> Ve
             mid: round_dp(seg.iter().map(|f| f.bands.mid).sum::<f64>() / seg.len() as f64, 3),
             treble: round_dp(seg.iter().map(|f| f.bands.treble).sum::<f64>() / seg.len() as f64, 3),
         };
-        let onsets = seg.iter().filter(|f| f.onset).count();
+        // Count beats, not flags: >240 BPM beats can share a
+        // window (G1). No beats -> flag count (older callers).
+        let onsets = match beats {
+            Some(bs) => bs.iter()
+                .filter(|b| seg[0].start_sec <= **b && **b < seg[seg.len() - 1].end_sec)
+                .count(),
+            None => seg.iter().filter(|f| f.onset).count(),
+        };
         let duration = seg.last().unwrap().end_sec - seg[0].start_sec;
         let mut part = ArcPart {
             index: parts.len(),
@@ -1134,35 +1210,62 @@ pub fn self_check(
         silent.iter().all(|f| f.bands == Bands { bass: 0.0, mid: 0.0, treble: 0.0 }),
         format!("{} silent windows", silent.len()),
     );
+    // G4/B7 parity: timeline must end at the duration (no
+    // dropped seam tail) and hold at least half a window;
+    // empty/tiny fails explicitly, never vacuously passes.
+    let seam_gap = frames.last()
+        .map(|f| round_dp(duration - f.end_sec, 3));
     add(
         "timeline_complete",
-        frames.is_empty()
-            || (frames[0].start_sec == 0.0
-                && (1..frames.len()).all(|i| {
-                    (frames[i].start_sec - frames[i - 1].end_sec).abs() <= 0.001
-                })
-                && (0.0..0.25).contains(&round_dp(duration - frames.last().unwrap().end_sec, 3))),
+        !frames.is_empty()
+            && duration >= WINDOW_SECONDS / 2.0
+            && frames[0].start_sec == 0.0
+            && (1..frames.len()).all(|i| {
+                (frames[i].start_sec - frames[i - 1].end_sec).abs() <= 0.001
+            })
+            && seam_gap.map(|g| g.abs() <= 0.001).unwrap_or(false),
         format!(
-            "{} windows, last ends {}, duration {}",
+            "{} windows, last ends {}, duration {}, seam gap {}{}",
             frames.len(),
             frames.last().map(|f| py_float(f.end_sec)).unwrap_or_else(|| "None".into()),
-            py_float(round_dp(duration, 3))
+            py_float(round_dp(duration, 3)),
+            seam_gap.map(py_float).unwrap_or_else(|| "None".into()),
+            if duration < WINDOW_SECONDS / 2.0 {
+                format!("; too short: {} s is under half a {} s window",
+                        py_float(round_dp(duration, 3)), py_float(WINDOW_SECONDS))
+            } else { String::new() }
         ),
     );
     let flags = frames.iter().filter(|f| f.onset).count();
+    // Flags are per window; >240 BPM beats can share one (G1).
+    let mut beat_windows: Vec<usize> = Vec::new();
+    if !frames.is_empty() {
+        for b in beats {
+            let w = ((*b / WINDOW_SECONDS) as usize).min(frames.len() - 1);
+            if !beat_windows.contains(&w) { beat_windows.push(w); }
+        }
+    }
+    let flagged: Vec<usize> = frames.iter().enumerate()
+        .filter(|(_, f)| f.onset).map(|(i, _)| i).collect();
     add(
         "onsets_in_range",
-        beats.iter().all(|b| (0.0..=duration).contains(b)) && flags == beats.len(),
+        beats.iter().all(|b| (0.0..=duration).contains(b))
+            && flagged.iter().all(|i| beat_windows.contains(i))
+            && beat_windows.iter().all(|i| flagged.contains(i)),
         format!("{} beats, {} onset flags", beats.len(), flags),
     );
     add(
         "sections_cover_timeline",
-        sections.is_empty()
-            || (sections[0].0 == 0.0
-                && (1..sections.len()).all(|i| (sections[i].0 - sections[i - 1].1).abs() <= 0.001)
-                && (frames.is_empty()
-                    || (sections.last().unwrap().1 - frames.last().unwrap().end_sec).abs() <= 0.001)),
-        format!("{} sections", sections.len()),
+        !sections.is_empty()
+            && sections[0].0 == 0.0
+            && (1..sections.len()).all(|i| (sections[i].0 - sections[i - 1].1).abs() <= 0.001)
+            && (sections.last().unwrap().1 - round_dp(duration, 3)).abs() <= 0.001,
+        format!(
+            "{} sections, last ends {}, duration {}",
+            sections.len(),
+            sections.last().map(|s| py_float(s.1)).unwrap_or_else(|| "None".into()),
+            py_float(round_dp(duration, 3))
+        ),
     );
     add(
         "arc_matches_sections",
@@ -1205,6 +1308,16 @@ pub fn build_unknowns(
     picture_rows: &[Vec<f64>],
 ) -> (Vec<Unknown>, Vec<(f64, Vec<&'static str>)>) {
     let mut unknowns: Vec<Unknown> = Vec::new();
+    // B7 too-short (structure.py parity).
+    if duration < WINDOW_SECONDS / 2.0 {
+        unknowns.push(Unknown {
+            topic: "too_short",
+            what: "file too short to analyse".into(),
+            evidence: format!(
+                "duration {} s is under half a {} s window ({} window(s)); levels are a partial-window reading and tempo/sections/melody are not established",
+                py_float(round_dp(duration, 3)), py_float(WINDOW_SECONDS), frames.len()),
+        });
+    }
     match tempo_bpm {
         None => unknowns.push(Unknown {
             topic: "tempo",
@@ -1243,15 +1356,20 @@ pub fn build_unknowns(
         let fastest = gaps.iter().cloned().fold(f64::INFINITY, f64::min);
         unknowns.push(Unknown {
             topic: "fast_beats",
-            what: "a pulse faster than 240 BPM cannot be ruled out".into(),
-            evidence: if !near_floor.is_empty() {
+            what: "a pulse faster than 360 BPM cannot be ruled out".into(),
+            evidence: if tempo_bpm.map(|t| t >= 150).unwrap_or(false) {
                 format!(
-                    "fastest beat gap {} s; {} of {} gaps sit at the 0.40 s primary detector floor; fast pass found no tight >150 BPM support",
+                    "fastest beat gap {} s; the reported grid is the tight fast/ultra pass at {} BPM (G1); a pulse above 360 BPM could still hide inside it",
+                    py_float(fastest), tempo_bpm.unwrap()
+                )
+            } else if !near_floor.is_empty() {
+                format!(
+                    "fastest beat gap {} s; {} of {} gaps sit at the 0.40 s primary detector floor; fast/ultra passes found no tight >150 BPM support",
                     py_float(fastest), near_floor.len(), gaps.len()
                 )
             } else {
                 format!(
-                    "fastest beat gap {} s; no gaps sit at the 0.40 s primary detector floor; fast pass resolves tight pulses to 240 BPM",
+                    "fastest beat gap {} s; no gaps sit at the 0.40 s primary detector floor; fast/ultra passes resolve tight pulses to 360 BPM",
                     py_float(fastest)
                 )
             },
@@ -1300,7 +1418,11 @@ pub fn build_unknowns(
         ),
     });
     let mut floor_windows: Vec<usize> = Vec::new();
-    for (i, gap) in gaps.iter().enumerate() {
+    // Resolved fast/ultra grid: short gaps are measured (G1).
+    let floor_gaps: &[f64] = if tempo_bpm.map(|t| t >= 150).unwrap_or(false) {
+        &[]
+    } else { &gaps };
+    for (i, gap) in floor_gaps.iter().enumerate() {
         if *gap <= ONSET_MIN_GAP_SEC + 0.05 {
             let w = ((beats[i + 1] / WINDOW_SECONDS) as usize)
                 .min(frames.len().saturating_sub(1));
@@ -1355,7 +1477,7 @@ mod tests {
         assert_eq!(bands, Bands { bass: 0.0, mid: 0.0, treble: 0.0 });
         assert_eq!(sum_sq, 0.0);
         let row = picture_row(&samples, &picture_coefficients(&picture_frequencies()));
-        assert!(row.iter().all(|&v| v == -120.0));
+        assert!(row.iter().all(|&v| v == -140.0));
     }
 
     #[test]
@@ -1393,12 +1515,13 @@ mod tests {
         let (pitch, source, contested) = framer.finish();
         assert_eq!(pitch.len(), 19);
         assert!(source.iter().all(|s| *s == "yin"), "{source:?}");
-        assert!(pitch.iter().all(|p| (p - 440.0).abs() < 0.01), "{pitch:?}");
+        assert!(pitch.iter().all(|p| p.map(|v| (v - 440.0).abs() < 0.01).unwrap_or(false)), "{pitch:?}");
         assert!(contested.iter().all(|c| !c), "{contested:?}");
     }
 
     #[test]
-    fn silence_pitch_none_interp() {
+    fn silence_pitch_null_none() {
+        // B6/G6 parity: silence is pitch-null, not 43.65 Hz.
         let seg = vec![0.0; 1600];
         assert_eq!(pitch_window(&seg, -140.0), (None, None));
         let mut framer = MelodyFramer::new();
@@ -1407,8 +1530,53 @@ mod tests {
         }
         let (pitch, source, contested) = framer.finish();
         assert_eq!(pitch.len(), 19);
-        assert!(source.iter().all(|s| *s == "interp"), "{source:?}");
+        assert!(pitch.iter().all(|p| p.is_none()), "{pitch:?}");
+        assert!(source.iter().all(|s| *s == "none"), "{source:?}");
         assert!(contested.iter().all(|c| !c));
+    }
+
+    #[test]
+    fn impulse_and_dc_pitch_null() {
+        // B6/B10 parity: no invented pitch for impulse/DC.
+        let mut imp = vec![0.0f64; 64000];
+        imp[16000] = 0.9;
+        for samples in [imp, vec![0.5f64; 64000]] {
+            let mut framer = MelodyFramer::new();
+            for chunk in samples.chunks(4000) { framer.push_window(chunk); }
+            let (pitch, source, _) = framer.finish();
+            assert!(pitch.iter().all(|p| p.is_none()), "{pitch:?}");
+            assert!(source.iter().all(|s| *s == "none"), "{source:?}");
+        }
+    }
+
+    #[test]
+    fn self_check_catches_seam_tail_and_too_short() {
+        // G4/B7 parity with structure.py.
+        let frames: Vec<Frame> = (0..8).map(|i| Frame {
+            start_sec: i as f64 * 0.25, end_sec: (i + 1) as f64 * 0.25,
+            rms_db: -20.0,
+            bands: Bands { bass: 0.4, mid: 0.5, treble: 0.1 },
+            onset: false,
+        }).collect();
+        let sections = vec![(0.0, 2.0, "steady")];
+        let arc = build_arc(&frames, &[(0, 8, "steady")]);
+        let freqs = picture_frequencies();
+        let rows = vec![vec![-20.0; PICTURE_BINS]; 8];
+        let (passed, checks) = self_check(
+            &frames, 2.125, &[], &sections, &arc, &freqs, &rows);
+        assert!(!passed);
+        assert!(checks.iter().any(|c| c.name == "timeline_complete"
+                                    && !c.passed));
+        assert!(checks.iter().any(|c| c.name == "sections_cover_timeline"
+                                    && !c.passed));
+        // Empty: fails, never vacuously passes.
+        let (passed, _) = self_check(
+            &[], 0.0, &[], &[], &[], &freqs, &[]);
+        assert!(!passed);
+        // Exact cover passes.
+        let (passed, checks) = self_check(
+            &frames, 2.0, &[], &sections, &arc, &freqs, &rows);
+        assert!(passed, "{checks:?}");
     }
 
     #[test]
@@ -1420,12 +1588,13 @@ mod tests {
             gain * (1..9).map(|k| (2.0 * std::f64::consts::PI * f0 * k as f64 * t).sin() / k as f64).sum::<f64>()
         }
         fn run<F: Fn(f64) -> f64>(dur: f64, f: F) -> (Vec<f64>, Vec<bool>) {
+            // Voiced frames only; gates below are on reported pitch.
             let samples: Vec<f64> = (0..(dur * 16000.0) as usize)
                 .map(|i| f(i as f64 / 16000.0)).collect();
             let mut framer = MelodyFramer::new();
             for chunk in samples.chunks(4000) { framer.push_window(chunk); }
             let (pitch, _source, contested) = framer.finish();
-            (pitch, contested)
+            (pitch.into_iter().flatten().collect(), contested)
         }
         fn median_cents(pitch: &[f64], trues: &[f64]) -> f64 {
             let mut cents: Vec<f64> = pitch.iter().map(|p| {
@@ -1478,6 +1647,69 @@ mod tests {
         assert_eq!(estimate_tempo(&direct, 10.0).0, Some(120));
         assert_eq!(estimate_tempo(&[0.5, 1.0], 10.0), (None, None));
         assert_eq!(estimate_tempo(&[], 10.0), (None, None));
+    }
+
+    #[test]
+    fn glitch_g1_click_sweep_and_g7_start_onset() {
+        // G1: selected grid counts approx the clicks and tempo
+        // within 2 BPM, 60-300 (180/240 were halved, 300 was 148).
+        for bpm in [60.0, 90.0, 120.0, 150.0, 180.0, 210.0, 240.0, 270.0, 300.0] {
+            let n = 640usize; // 20 s of slices
+            let mut rms = vec![0.001f64; n];
+            let mut clicks = 0usize;
+            let mut t = 0.0f64;
+            while t < 19.99 {
+                let i = (t / 0.03125).round() as usize;
+                rms[i] = 0.5;
+                rms[i + 1] = 0.1;
+                clicks += 1;
+                t += 60.0 / bpm;
+            }
+            let sub: Vec<[f64; 8]> = rms.chunks(8)
+                .map(|c| c.try_into().unwrap()).collect();
+            let starts: Vec<f64> = (0..sub.len()).map(|w| w as f64 * 0.25).collect();
+            let (primary, _) = detect_onsets(&sub, &starts);
+            let (fast, _) = detect_onsets_gap(&sub, &starts, ONSET_FAST_MIN_GAP_SEC, None);
+            let (ultra, _) = detect_onsets_gap(&sub, &starts, ONSET_ULTRA_MIN_GAP_SEC, None);
+            let (beats, tempo, _) = select_beats(
+                &primary, 20.0, Some(&fast), Some(&ultra));
+            assert!((beats.len() as i64 - clicks as i64).abs() <= 1,
+                    "{bpm} BPM: {} onsets for {clicks} clicks", beats.len());
+            let tempo = tempo.expect("tempo");
+            assert!((tempo as f64 - bpm).abs() <= 2.0, "{bpm} -> {tempo}");
+        }
+        // Kun guard: subdivisions in half the bars never promote.
+        let primary: Vec<f64> = (0..61).map(|i| i as f64 * 60.0 / 91.0).collect();
+        let mut fast: Vec<f64> = Vec::new();
+        for (i, beat) in primary.iter().enumerate() {
+            fast.push(*beat);
+            if i % 2 == 0 && i + 1 < primary.len() {
+                fast.push(beat + 30.0 / 91.0);
+            }
+        }
+        let (beats, tempo, _) = select_beats(&primary, 40.0, Some(&fast), Some(&fast));
+        assert_eq!(beats.len(), primary.len());
+        assert_eq!(tempo, Some(91));
+        // G7: loud tone from slice 0 is one onset at t=0;
+        // quiet start is not claimed.
+        let starts: Vec<f64> = (0..40).map(|w| w as f64 * 0.25).collect();
+        let loud: Vec<[f64; 8]> = vec![[0.35; 8]; 40];
+        assert_eq!(detect_onsets(&loud, &starts).0, vec![0.0]);
+        let quiet: Vec<[f64; 8]> = vec![[0.001; 8]; 40];
+        assert!(detect_onsets(&quiet, &starts).0.is_empty());
+    }
+
+    #[test]
+    fn glitch_g2_first_window_false_peak_section() {
+        // 12 kHz core energies: warm-up first window, rest quiet.
+        let mut energies = vec![-104.87f64; 40];
+        energies[0] = -56.94;
+        assert_eq!(build_sections(&energies), vec![(0, 40, "quiet")]);
+        // Sustained step still sections.
+        let mut step = vec![-23.01f64; 8];
+        step.extend(vec![-10.97f64; 8]);
+        assert_eq!(build_sections(&step),
+                   vec![(0, 8, "quiet"), (8, 16, "peak")]);
     }
 
     #[test]
@@ -1540,14 +1772,35 @@ pub fn estimate_tempo(beat_times: &[f64], duration: f64) -> (Option<i64>, Option
     estimate_tempo_fast(beat_times, duration, None)
 }
 pub fn estimate_tempo_fast(beat_times: &[f64], duration: f64, fast: Option<&[f64]>) -> (Option<i64>, Option<(f64, f64)>) {
-    let (tempo, window, _) = estimate_tempo_support(beat_times, duration);
-    if let Some(fast_beats) = fast {
-        let (f_tempo, f_window, f_support) = estimate_tempo_support(fast_beats, duration);
-        if let Some(ft) = f_tempo {
-            if ft > 150 && f_support >= FAST_TEMPO_MIN_SUPPORT {
-                return (f_tempo, f_window);
+    let (_beats, tempo, window) = select_beats(beat_times, duration, fast, None);
+    (tempo, window)
+}
+/// Pick the beat grid the evidence supports (G1, port of
+/// rhythm.py `_select_beats`): ultra >240 on support >=0.90,
+/// then fast >=150 on support >=0.75, else primary — so
+/// subdivisions never double a slower song (Kun 91).
+/// Returns (selected beats, tempo, tempo window).
+pub fn select_beats<'a>(beat_times: &'a [f64], duration: f64,
+                        fast: Option<&'a [f64]>, ultra: Option<&'a [f64]>)
+                        -> (&'a [f64], Option<i64>, Option<(f64, f64)>) {
+    if let Some(ultra_beats) = ultra {
+        let (u_tempo, u_window, u_support) = estimate_tempo_support_params(
+            ultra_beats, duration, ONSET_ULTRA_MIN_GAP_SEC, ULTRA_TEMPO_MAX_BPM);
+        if let Some(ut) = u_tempo {
+            if ut > 240 && u_support >= ULTRA_TEMPO_MIN_SUPPORT {
+                return (ultra_beats, u_tempo, u_window);
             }
         }
     }
-    (tempo, window)
+    if let Some(fast_beats) = fast {
+        let (f_tempo, f_window, f_support) =
+            estimate_tempo_support(fast_beats, duration);
+        if let Some(ft) = f_tempo {
+            if ft >= 150 && f_support >= FAST_TEMPO_MIN_SUPPORT {
+                return (fast_beats, f_tempo, f_window);
+            }
+        }
+    }
+    let (tempo, window, _) = estimate_tempo_support(beat_times, duration);
+    (beat_times, tempo, window)
 }

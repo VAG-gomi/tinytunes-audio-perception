@@ -65,7 +65,11 @@ class BS:
 
 
 def hdr_valid(h):
-    return (h[0] == 0xFF and ((h[1] & 0xF0) == 0xF0 or (h[1] & 0xFE) == 0xE2)
+    # B1 (bug hunt 2026-12-14): an empty/short file is not a
+    # valid header, never an IndexError. Callers treat False
+    # as "not owned MP3" and refuse/fall back honestly.
+    return (len(h) >= 4
+            and h[0] == 0xFF and ((h[1] & 0xF0) == 0xF0 or (h[1] & 0xFE) == 0xE2)
             and ((h[1] >> 1) & 3) != 0 and (h[2] >> 4) != 15 and ((h[2] >> 2) & 3) != 3)
 
 

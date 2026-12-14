@@ -33,7 +33,7 @@ from ministries.picture import (
 from ministries.bands import _BandFilters, _biquad_coefficients
 from ministries.texture import _separation, _timbre
 from ministries.melody import MELODY_FRAME_SEC, MelodyFramer, _distance_transform_min, _pitch_window, _track_melody
-from ministries.rhythm import ONSET_FAST_MIN_GAP_SEC, _detect_onsets, _estimate_tempo
+from ministries.rhythm import ONSET_FAST_MIN_GAP_SEC, ONSET_ULTRA_MIN_GAP_SEC, _detect_onsets, _estimate_tempo, _select_beats
 from ministries.structure import _build_arc, _build_sections, _build_unknowns, _dynamic_range_db, _self_check, join_naming_story
 from ministries.peakiness import (
     PEAKINESS_SUBPOINTS,
@@ -53,10 +53,10 @@ from ministries.confidence import build_confidence
 from ministries.eye import write_eye_page
 from ministries.ml_export import ml_export_audio_file
 from ministries.decoder import (
-    DECODER_FFMPEG, aac_fallback_report, is_owned_aac,
-    is_owned_flac, is_owned_mp3, is_owned_wav,
+    DECODER_FFMPEG, SanitizeStats, aac_fallback_report,
+    is_owned_aac, is_owned_flac, is_owned_mp3, is_owned_wav,
     iter_mono_windows, mp3_fallback_report, probe_report,
-    scan_mp3, scan_mp4)
+    sanitize_samples, scan_mp3, scan_mp4)
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -169,6 +169,8 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     # Time-based sequence: one streaming decode, one window after
     # another. Owned WAV/FLAC/MP3/MP4-AAC streams through the decoder
     # ministry; other formats stream through one ffmpeg process.
+    ffmpeg_san = SanitizeStats()
+
     def _windows():
         if wav_info is not None:
             for samples, report in iter_mono_windows(
@@ -188,8 +190,10 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
                 if not data:
                     break
                 count = len(data) // 4
-                yield list(struct.unpack(
-                    f"<{count}f", data[:count * 4]))
+                # B2/B8: FFmpeg float output is sanitised
+                # like owned decode; counts named in discards.
+                yield sanitize_samples(list(struct.unpack(
+                    f"<{count}f", data[:count * 4])), ffmpeg_san)
         finally:
             if proc.poll() is None:
                 proc.kill()
@@ -204,11 +208,19 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
                 f"ffmpeg could not decode the audio: {message}")
 
     start_sec = 0.0
+    window_durations: list[float] = []
     for samples in _windows():
         count = len(samples)
         decoded_seconds += count / SAMPLE_RATE
-        if count < window_size // 2:
-            break  # Short tail at the end of the file: not a window.
+        if count == 0:
+            break
+        # G4 seam tail (2026-12-14): a tail under half a
+        # window used to be dropped from the timeline while
+        # duration/story kept it (2.125 s file, timeline and
+        # sections ending 2.0 s, self-check passed). Every
+        # non-empty tail is now the final partial window,
+        # measured at its actual length, so duration,
+        # timeline, sections and naming story end together.
         if True:
             bands, sum_sq, sub_rms = band_filters.process_window(samples)
             picture_rows.append(_picture_row(samples, picture_coeffs))
@@ -223,6 +235,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             melody_framer.push_window(samples)
             energies.append(rms_db)
             sub_energies.append(sub_rms)
+            window_durations.append(len(samples) / SAMPLE_RATE)
             frames.append({
                 "start_sec": round(start_sec, 3),
                 "end_sec": round(start_sec + len(samples) / SAMPLE_RATE, 3),
@@ -241,16 +254,38 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             })
             start_sec += len(samples) / SAMPLE_RATE
 
-    beat_times, onset_windows = _detect_onsets(sub_energies, [frame["start_sec"] for frame in frames])
-    for index in onset_windows:
+    san_entry = ffmpeg_san.discard()
+    if san_entry is not None:
+        discards = decoder_report.get("discards")
+        if discards is None:
+            decoder_report["discards"] = [san_entry, {
+                "kind": "ffmpeg-discards-unknown",
+                "detail": "encoder discards not reported by "
+                          "ffmpeg; unknown, not absent"}]
+        else:
+            decoder_report["discards"] = [
+                d for d in discards
+                if d.get("kind") != "sample-sanitisation"] + [san_entry]
+
+    starts = [frame["start_sec"] for frame in frames]
+    primary_beat_times, _ = _detect_onsets(
+        sub_energies, starts, durations=window_durations)
+    fast_beat_times, _ = _detect_onsets(
+        sub_energies, starts, min_gap_sec=ONSET_FAST_MIN_GAP_SEC,
+        durations=window_durations)
+    ultra_beat_times, _ = _detect_onsets(
+        sub_energies, starts, min_gap_sec=ONSET_ULTRA_MIN_GAP_SEC,
+        durations=window_durations)
+    # G1: reported beats/onset_count are the grid the tempo
+    # came from (fast/ultra promoted only on tight support),
+    # not the primary grid with its count halved above 150 BPM.
+    beat_times, tempo, tempo_window = _select_beats(
+        primary_beat_times, decoded_seconds,
+        fast_beat_times, ultra_beat_times)
+    for beat in beat_times:
+        index = int(beat / WINDOW_SECONDS)
         if 0 <= index < len(frames):
             frames[index]["onset"] = True
-
-    fast_beat_times, _ = _detect_onsets(
-        sub_energies, [frame["start_sec"] for frame in frames],
-        min_gap_sec=ONSET_FAST_MIN_GAP_SEC)
-    tempo, tempo_window = _estimate_tempo(
-        beat_times, decoded_seconds, fast_beat_times)
 
     section_spans = _build_sections(energies)
     sections: list[dict[str, Any]] = []
@@ -265,23 +300,34 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "naming_story": [],
             "story": f"{label} loudness section; naming not run; musical structure UNKNOWN",
         })
-    arc = _build_arc(frames, section_spans)
+    arc = _build_arc(frames, section_spans, beat_times)
 
     # Melody: Viterbi line-following over lattice candidates.
-    # One pitch per 50 ms frame; source enum stable (yin/ac/interp);
-    # contested marks rival-line frames. A pitch is always returned.
+    # One entry per 50 ms frame. Pitch-null schema (B6/B10/G6):
+    # pitch_hz is float or null -- null where no supported
+    # pitch observation exists (silence, DC, clicks, isolated
+    # impulse, long gaps); source is yin/ac/interp for a
+    # reported pitch and "none" exactly where pitch is null;
+    # median_pitch_hz is the median of non-null pitches, or
+    # null when there are none. No pitch is invented.
     melody_pitch, melody_source, melody_contested = melody_framer.finish()
     melody_yin, melody_ac = melody_framer.yin, melody_framer.ac
+    voiced_pitch = [p for p in melody_pitch if p is not None]
     melody = {
         "frame_sec": MELODY_FRAME_SEC,
-        "method": "viterbi line-following over top-2 harmonic-lattice candidates (centre-aligned 4096 frame, 50-880 Hz, harmonic suppression), YIN/autocorrelation fallback only with no candidate; 0.1-semitone grid, transition 1.0/semitone; contested = rival candidate >= half score and >200 cents away (polyphony unknown marking)",
-        "pitch_hz": [round(p, 2) for p in melody_pitch],
+        "method": "viterbi line-following over top-2 harmonic-lattice candidates (centre-aligned 4096 frame, 50-880 Hz, harmonic suppression), YIN/autocorrelation fallback only with no candidate; 0.1-semitone grid, transition 1.0/semitone; contested = rival candidate >= half score and >200 cents away (polyphony unknown marking); pitch_hz null (source none) where no supported pitch observation exists -- unsupported transient runs under 3 frames, gaps over 6 frames, leading/trailing unobserved frames; median_pitch_hz null when no frame has a pitch",
+        "pitch_hz": [round(p, 2) if p is not None else None
+                     for p in melody_pitch],
+        "median_pitch_hz": (round(statistics.median(voiced_pitch), 2)
+                            if voiced_pitch else None),
+        "voiced_frames": len(voiced_pitch),
+        "pitch_null_frames": len(melody_pitch) - len(voiced_pitch),
         "source": melody_source,
         "contested": melody_contested,
         "contested_frames": sum(melody_contested),
         "yin_frames": sum(1 for v in melody_yin if v is not None),
         "ac_only_frames": sum(1 for y, a in zip(melody_yin, melody_ac) if y is None and a is not None),
-        "interp_frames": sum(1 for y, a in zip(melody_yin, melody_ac) if y is None and a is None),
+        "interp_frames": sum(1 for s in melody_source if s == "interp"),
     }
 
     # Separation: the harmonic-percussive balance, measured from the
@@ -312,8 +358,11 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     }
 
     duration = decoded_seconds
-    average_db = statistics.mean(energies) if energies else -120.0
-    peak_db = max(energies) if energies else -120.0
+    # B7/G5: no windows -> no level was measured; report
+    # null, never an invented -120 dB (silence itself reads
+    # the unified -140 dB floor in measured windows).
+    average_db = statistics.mean(energies) if energies else None
+    peak_db = max(energies) if energies else None
     self_check = _self_check(frames, duration, beat_times, sections, arc, picture_freqs, picture_rows)
     tempo_window_sec = [round(tempo_window[0], 2), round(tempo_window[1], 2)] if tempo_window else None
     unknowns, unknowns_timeline = _build_unknowns(
@@ -337,8 +386,11 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "decoder_report": decoder_report,
         },
         "summary": {
-            "average_rms_db": round(average_db, 2),
-            "peak_rms_db": round(peak_db, 2),
+            "average_rms_db": (round(average_db, 2)
+                               if average_db is not None else None),
+            "peak_rms_db": (round(peak_db, 2)
+                            if peak_db is not None else None),
+            "too_short": duration < WINDOW_SECONDS / 2,
             "dynamic_range_db": _dynamic_range_db(energies),
             "estimated_tempo_bpm": tempo,
             "tempo_window_sec": tempo_window_sec,
@@ -363,14 +415,14 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
             "Dynamic range is peak loudness minus the 5th percentile of sounding windows (above -60 dB); near-silence does not set the floor, so digital silence cannot inflate it.",
-            "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; primary onsets closer than 0.40 s are one event; a fast pass resolves 150-240 BPM only on tight support (>=0.75), sweep 60-240 BPM within 2 BPM or honest null (2026-12-14). Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
+            "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; primary onsets closer than 0.40 s are one event; a fast pass resolves 150-240 BPM only on tight support (>=0.75) and an ultra pass 241-360 BPM only on support >=0.90, and the reported onsets are the grid the tempo came from; click sweep 60-300 BPM onset count approx clicks and tempo within 2 BPM or honest null (2026-12-14). Sound already loud in the first slice is an onset at t=0; a quieter file start is not claimed. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
-            "The melody is one tracked pitch per 50 ms frame, from a Viterbi line-following tracker over top-2 harmonic-lattice candidates (YIN/autocorrelation fallback only where no candidate exists; stdlib-only). It follows one candidate line through dominance changes in polyphonic music rather than switching to the loudest voice, so which line it follows is a continuity choice, not a claim that the line is the melody; frames with a rival candidate are marked contested (polyphony unknown marking). The per-frame source says whether YIN anchored (yin), autocorrelation filled (ac), or neither (interp). It is a line, not a transcription: it names no notes, instruments, or words.",
+            "The melody is one tracked pitch per 50 ms frame, from a Viterbi line-following tracker over top-2 harmonic-lattice candidates (YIN/autocorrelation fallback only where no candidate exists; stdlib-only). It follows one candidate line through dominance changes in polyphonic music rather than switching to the loudest voice, so which line it follows is a continuity choice, not a claim that the line is the melody; frames with a rival candidate are marked contested (polyphony unknown marking). The per-frame source says whether YIN anchored (yin), autocorrelation filled (ac), or neither (interp: bridged gap or candidate-only frame). Where no supported pitch observation exists -- silence, DC, clicks, an isolated impulse, gaps over 6 frames, leading/trailing unobserved frames -- pitch_hz is null and source is none, and median_pitch_hz is null when no frame has a pitch; a pitched event under 3 frames (150 ms of hops) is reported as no pitch, not guessed. It is a line, not a transcription: it names no notes, instruments, or words.",
             "The separation reports, per window, the fraction of the picture energy that is holding (harmonic: a sustained note, steady across windows) and, by subtraction, the fraction that is hitting (percussive: a burst across frequencies). The split is by behaviour, not by instrument, and it is measured from the coarse 0.25 s picture, so transients repeating at the window rate read partly holding, and percussion under a loud sustained sound registers by its energy share. It names no instruments.",
             "The timbre reports, per window, a spectral fingerprint from the picture: the centroid (brightness), the flatness (near 0 tonal, near 1 noise-like), and the rolloff (the frequency below which 85% of the picture energy sits), with the file's medians; silent windows are null. It is texture, not naming: it distinguishes holding from hitting but does not identify instruments, because inside the holding part the instruments are still blended.",
             "The peakiness reports, per window and picture bin, how concentrated the energy inside the bin is (peak power over median power across 5 sub-frequencies): near 1 for flat noise, large for a harmonic peak. It is concentration structure the smoothed picture discards; it stores no phase and no fine magnitudes, and names nothing.",
-            "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken, onsets matching, sections covering, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers.",
+            "The self-check verifies the tool's own output every run — band shares in range, silent windows zero, timeline unbroken and ending at the duration (a dropped seam tail fails), onsets matching, sections covering the whole duration, arc matching, picture shaped — and reports pass or fail; a failure reports, it does not change the numbers. A file under half a window (0.125 s) is explicit too-short: self-check fails, summary levels are null when no window was measured, and no level is invented. Silence reads one floor everywhere: -140 dB for RMS, slices and picture bins.",
             "Unknowns are reported per file and per window (Stage 1): each names what the tool could not determine, with the measured evidence from that file's own numbers. Naming the content of an unknown needs a hearer and is Stage 2, not this tool.",
             "The tool does not upload audio and should only be given files the caller is authorized to analyze.",
         ],
@@ -439,6 +491,24 @@ def main() -> int:
                         help="With --split-prefix, also render the holding layer "
                              "clean listening render (vol 101%%, no EQ)")
     args = parser.parse_args()
+    try:
+        return _dispatch(args, parser)
+    except (OSError, ValueError) as error:
+        # B1/B3 honest refusal: empty/fake/missing/undecodable
+        # input is a structured JSON refusal with a nonzero
+        # exit, never a raw traceback. Decoder errors are
+        # ValueError subclasses; file errors are OSError.
+        print(json.dumps({
+            "ok": False,
+            "refusal": True,
+            "error": str(error),
+            "error_kind": type(error).__name__,
+            "audio_path": args.audio_path,
+        }, indent=2))
+        return 1
+
+
+def _dispatch(args, parser) -> int:
     if args.stdio:
         return _run_stdio()
     if args.decode_partials:

@@ -26,7 +26,17 @@ def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
     Each section is labelled by its own mean against the file peak:
     12 dB or more below peak is quiet, within 3 dB of peak is peak,
     otherwise steady. Silence is all quiet, and a file with almost
-    no dynamic range is one section. Adjacent sections that land on
+    no dynamic range is one section. A first section shorter than
+    the 2 s hold (8 windows) is merged into the next before
+    labelling (glitch hunt G2): the first window carries the
+    decoder/envelope warm-up transient (constant 12 kHz tone:
+    first window -57 dB, rest -105 dB; sparse clicks: first click
+    window at peak, rest near silence), and a level that does not
+    sustain for the hold is not a section anywhere else in the
+    file either — a brief burst mid-file makes no section. A
+    genuine loud intro under 2 s is likewise not a section; that
+    bound is the sustained-level definition, stated here.
+    Adjacent sections that land on
     the same label are merged into one: a cut marks a level shift,
     but if both sides are quiet the listener hears one quiet stretch,
     not three — a near-silent opening drags the running section mean
@@ -62,6 +72,11 @@ def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
             section_sum += smoothed[i]
             section_count += 1
     cuts.append(n)
+    # G2: drop a first cut that leaves a first section shorter
+    # than the 8-window hold; it merges into the next section
+    # and the combined span is labelled by its combined mean.
+    if len(cuts) > 2 and cuts[1] - cuts[0] < 8:
+        cuts.pop(1)
     peak = max(energies)
     floor = min(energies)
     result = []
@@ -87,7 +102,8 @@ def _build_sections(energies: list[float]) -> list[tuple[int, int, str]]:
     return merged
 
 
-def _build_arc(frames: list[dict[str, Any]], spans: list[tuple[int, int, str]]) -> list[dict[str, Any]]:
+def _build_arc(frames: list[dict[str, Any]], spans: list[tuple[int, int, str]],
+               beats: list[float] | None = None) -> list[dict[str, Any]]:
     """The arc: one part per section, told as a story of measured change.
 
     A post-processing of the timeline and sections — no new measurement,
@@ -106,7 +122,14 @@ def _build_arc(frames: list[dict[str, Any]], spans: list[tuple[int, int, str]]) 
         peak_db = max(f["rms_db"] for f in seg)
         bands = {k: round(sum(f["bands"][k] for f in seg) / len(seg), 3)
                  for k in ("bass", "mid", "treble")}
-        onsets = sum(1 for f in seg if f["onset"])
+        # Count beats, not onset flags: above 240 BPM two beats
+        # can share one 0.25 s window, and the flag is per window
+        # (G1). Without beats (older callers) flags are the count.
+        if beats is not None:
+            onsets = sum(1 for b in beats
+                         if seg[0]["start_sec"] <= b < seg[-1]["end_sec"])
+        else:
+            onsets = sum(1 for f in seg if f["onset"])
         duration = seg[-1]["end_sec"] - seg[0]["start_sec"]
         part: dict[str, Any] = {
             "index": len(parts),
@@ -163,24 +186,49 @@ def _self_check(
         all(f["bands"] == {"bass": 0.0, "mid": 0.0, "treble": 0.0} for f in silent),
         f"{len(silent)} silent windows")
 
+    # G4 seam tail + B7 empty/tiny (2026-12-14): the old check
+    # allowed the timeline to end up to 0.25 s before the
+    # duration (a dropped tail passed) and an empty timeline
+    # passed vacuously. Now the timeline must end at the
+    # duration (3-decimal rounding tolerance only) and the
+    # file must hold at least half a window (0.125 s) for the
+    # analysis to count as measured; shorter is explicit
+    # too-short, reported as a failed check, never passed.
+    seam_gap = (round(duration - frames[-1]["end_sec"], 3)
+                if frames else None)
     add("timeline_complete",
-        (not frames) or (frames[0]["start_sec"] == 0.0
-                         and all(abs(frames[i]["start_sec"] - frames[i - 1]["end_sec"]) <= 0.001
-                                 for i in range(1, len(frames)))
-                         and 0.0 <= round(duration - frames[-1]["end_sec"], 3) < 0.25),
-        f"{len(frames)} windows, last ends {frames[-1]['end_sec'] if frames else None}, duration {round(duration, 3)}")
+        bool(frames) and duration >= WINDOW_SECONDS / 2
+        and frames[0]["start_sec"] == 0.0
+        and all(abs(frames[i]["start_sec"] - frames[i - 1]["end_sec"]) <= 0.001
+                for i in range(1, len(frames)))
+        and abs(seam_gap) <= 0.001,
+        f"{len(frames)} windows, last ends {frames[-1]['end_sec'] if frames else None}, "
+        f"duration {round(duration, 3)}, seam gap {seam_gap}"
+        + (f"; too short: {round(duration, 3)} s is under half a "
+           f"{WINDOW_SECONDS} s window" if duration < WINDOW_SECONDS / 2 else ""))
 
     flags = sum(1 for f in frames if f["onset"])
+    # Flags are per window; beats above 240 BPM can share a
+    # window (G1), so flags must equal the number of distinct
+    # beat windows, not the beat count.
+    beat_windows = {min(int(b / WINDOW_SECONDS), len(frames) - 1)
+                    for b in beats} if frames else set()
+    flagged = {i for i, f in enumerate(frames) if f["onset"]}
     add("onsets_in_range",
-        all(0.0 <= b <= duration for b in beats) and flags == len(beats),
+        all(0.0 <= b <= duration for b in beats)
+        and flagged == beat_windows,
         f"{len(beats)} beats, {flags} onset flags")
 
+    # G4: sections must cover the whole duration, not stop at
+    # a dropped seam tail; empty sections cover nothing.
     add("sections_cover_timeline",
-        (not sections) or (sections[0]["start_sec"] == 0.0
-                           and all(abs(sections[i]["start_sec"] - sections[i - 1]["end_sec"]) <= 0.001
-                                   for i in range(1, len(sections)))
-                           and (not frames or abs(sections[-1]["end_sec"] - frames[-1]["end_sec"]) <= 0.001)),
-        f"{len(sections)} sections")
+        bool(sections) and sections[0]["start_sec"] == 0.0
+        and all(abs(sections[i]["start_sec"] - sections[i - 1]["end_sec"]) <= 0.001
+                for i in range(1, len(sections)))
+        and abs(sections[-1]["end_sec"] - round(duration, 3)) <= 0.001,
+        f"{len(sections)} sections, last ends "
+        f"{sections[-1]['end_sec'] if sections else None}, "
+        f"duration {round(duration, 3)}")
 
     add("arc_matches_sections",
         len(arc) == len(sections) and all(
@@ -220,6 +268,19 @@ def _build_unknowns(
     """
     unknowns: list[dict[str, Any]] = []
 
+    # 0. Too short (B7): under half a window the numbers are
+    # a partial-window reading, not a measured analysis.
+    if duration < WINDOW_SECONDS / 2:
+        unknowns.append({
+            "topic": "too_short",
+            "what": "file too short to analyse",
+            "evidence": (
+                f"duration {round(duration, 3)} s is under half a "
+                f"{WINDOW_SECONDS} s window ({len(frames)} window(s)); "
+                "levels are a partial-window reading and tempo/"
+                "sections/melody are not established"),
+        })
+
     # 1. Tempo: reported or null, it is never verified from the file alone.
     if tempo_bpm is None:
         unknowns.append({
@@ -258,13 +319,17 @@ def _build_unknowns(
     if gaps:
         unknowns.append({
             "topic": "fast_beats",
-            "what": "a pulse faster than 240 BPM cannot be ruled out",
+            "what": "a pulse faster than 360 BPM cannot be ruled out",
             "evidence": (
+                f"fastest beat gap {fastest} s; the reported grid is the "
+                f"tight fast/ultra pass at {tempo_bpm} BPM (G1); a pulse "
+                f"above 360 BPM could still hide inside it"
+                if tempo_bpm is not None and tempo_bpm >= 150 else
                 f"fastest beat gap {fastest} s; {len(near_floor)} of {len(gaps)} gaps "
-                f"sit at the 0.40 s primary detector floor; fast pass found no tight >150 BPM support"
+                f"sit at the 0.40 s primary detector floor; fast/ultra passes found no tight >150 BPM support"
                 if near_floor else
                 f"fastest beat gap {fastest} s; no gaps sit at the 0.40 s primary detector "
-                f"floor; fast pass resolves tight pulses to 240 BPM"
+                f"floor; fast/ultra passes resolve tight pulses to 360 BPM"
             ),
         })
     else:
@@ -332,9 +397,13 @@ def _build_unknowns(
     # kinds that vary by window. The floor threshold matches the
     # per-file one (0.40 s + 0.05 s) so the two agree.
     floor_windows: set[int] = set()
-    for i, gap in enumerate(gaps, start=1):
-        if gap <= ONSET_MIN_GAP_SEC + 0.05:
-            floor_windows.add(min(int(beats[i] // WINDOW_SECONDS), len(frames) - 1))
+    # A resolved fast/ultra grid's short gaps are measured, not
+    # floor unknowns (G1); only an unresolved primary grid's
+    # floor gaps may hide a faster pulse.
+    if tempo_bpm is None or tempo_bpm < 150:
+        for i, gap in enumerate(gaps, start=1):
+            if gap <= ONSET_MIN_GAP_SEC + 0.05:
+                floor_windows.add(min(int(beats[i] // WINDOW_SECONDS), len(frames) - 1))
     timeline: list[dict[str, Any]] = []
     for i, f in enumerate(frames):
         kinds: list[str] = []
@@ -389,6 +458,12 @@ def join_naming_story(sections: list[dict], naming: dict | None) -> list[dict]:
     verse/chorus remain UNKNOWN.
     """
     segments = ((naming or {}).get("timeline") or {}).get("segments") or []
+    # B9 (2026-12-14): "naming not run" was printed even when
+    # --naming ran and named the whole file, because the
+    # naming timeline needs >=1 s segments and a 0.2 s file
+    # has none. Distinguish not-run from ran-but-no-segment.
+    naming_ran = naming is not None and "name" in naming
+    timeline_info = (naming or {}).get("timeline") or {}
     for section in sections:
         section["section_basis"] = "loudness"
         story = []
@@ -402,10 +477,24 @@ def join_naming_story(sections: list[dict], naming: dict | None) -> list[dict]:
                               "name_label": seg.get("name_label", "INFERRED"),
                               "overlap_sec": round(overlap, 3)})
         section["naming_story"] = story
+        if story:
+            naming_part = "; naming: " + " -> ".join(
+                dict.fromkeys(x["name"] for x in story))
+        elif not naming_ran:
+            naming_part = "; naming not run"
+        elif not segments:
+            naming_part = (
+                f"; naming ran (whole file: {naming['name']}) but "
+                f"the naming timeline is too short for a section "
+                f"story (segments need >= "
+                f"{timeline_info.get('min_segment_sec', 1.0)} s; "
+                f"file {naming.get('duration_sec')} s)")
+        else:
+            naming_part = (
+                f"; naming ran (whole file: {naming['name']}) but "
+                "no naming segment overlaps this section")
         section["story"] = (
             f"{section['label']} loudness section"
-            + ("; naming: " + " -> ".join(
-                dict.fromkeys(x["name"] for x in story)) if story else
-               "; naming not run")
+            + naming_part
             + "; musical structure UNKNOWN")
     return sections

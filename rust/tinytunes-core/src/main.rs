@@ -7,14 +7,47 @@
 use std::io::Read;
 use tinytunes_core::*;
 
+/// CLI honest refusal (B3 parity with audio_perception.py):
+/// structured JSON on stdout, exit 1, never a panic/traceback
+/// for missing/fake/undecodable input or missing arguments.
+fn refuse(error: &str, error_kind: &str, path: Option<&str>) -> ! {
+    let q = tinytunes_core::step6::json_quote;
+    println!("{{\"ok\":false,\"refusal\":true,\"error\":{},\"error_kind\":{},\"audio_path\":{}}}",
+        q(error), q(error_kind),
+        path.map(|p| q(p)).unwrap_or_else(|| "null".into()));
+    std::process::exit(1);
+}
+
+fn read_bytes(path: &str) -> Vec<u8> {
+    std::fs::read(path).unwrap_or_else(|e| {
+        refuse(&format!("cannot read {}: {}", path, e), "IoError", Some(path))
+    })
+}
+
+/// B2/B8 float sanitise for raw f32 input (decoder.py bound):
+/// non-finite -> 0.0, magnitude clamped to +/-4.0, so NaN/Inf
+/// can never reach the JSON output.
+fn sanitize(samples: &mut [f64]) {
+    for v in samples.iter_mut() {
+        if !v.is_finite() { *v = 0.0; }
+        else if *v > 4.0 { *v = 4.0; }
+        else if *v < -4.0 { *v = -4.0; }
+    }
+}
+
 fn read_f32(path: &str) -> Vec<f64> {
-    let bytes = std::fs::read(path).unwrap_or_else(|e| {
-        eprintln!("{{\"error\": \"cannot read {}: {}\"}}", path, e);
-        std::process::exit(2);
-    });
-    bytes.chunks_exact(4)
+    let bytes = read_bytes(path);
+    let mut samples: Vec<f64> = bytes.chunks_exact(4)
         .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]) as f64)
-        .collect()
+        .collect();
+    sanitize(&mut samples);
+    samples
+}
+
+fn write_or_refuse(path: &str, bytes: &[u8]) {
+    if let Err(e) = std::fs::write(path, bytes) {
+        refuse(&format!("cannot write {}: {}", path, e), "IoError", Some(path));
+    }
 }
 
 fn opt(v: Option<f64>) -> String {
@@ -73,7 +106,7 @@ fn step4_mode(args: &[String]) -> bool {
             let data = encode_partials(&left[..n], &right[..n], SEED);
             let bytes = save_partials(&data);
             let path = format!("{}-partials.ttp", args[3]);
-            std::fs::write(&path, &bytes).expect("write ttp");
+            write_or_refuse(&path, &bytes);
             println!("{{\"engine\":\"rust\",\"partials_data_file\":\"{}\",\"file_bytes\":{},\"duration_sec\":{},\"blocks\":{},\"short_blocks\":{},\"long_blocks\":{}}}",
                 path, bytes.len(), tinytunes_core::round_dp(n as f64 / 44100.0, 3),
                 data.blocks.len(),
@@ -82,7 +115,7 @@ fn step4_mode(args: &[String]) -> bool {
             true
         }
         Some("ttp-decode") => {
-            let bytes = std::fs::read(&args[2]).expect("read ttp");
+            let bytes = read_bytes(&args[2]);
             let data = load_partials(&bytes).unwrap_or_else(|e| {
                 eprintln!("{{\"error\": \"{}\"}}", e);
                 std::process::exit(2);
@@ -107,10 +140,7 @@ fn step4_mode(args: &[String]) -> bool {
 fn decode_mode(args: &[String]) -> bool {
     if args.get(1).map(|s| s.as_str()) != Some("decode") { return false; }
     use tinytunes_core::dec_wav_flac::*;
-    let bytes = std::fs::read(&args[2]).unwrap_or_else(|e| {
-        eprintln!("{{\"error\": \"cannot read {}: {}\"}}", args[2], e);
-        std::process::exit(2);
-    });
+    let bytes = read_bytes(&args[2]);
     let rate: u32 = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(44100);
     let target: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(2);
     let decoded: Result<Decoded, String> = (|| {
@@ -175,7 +205,7 @@ fn decode_mode(args: &[String]) -> bool {
     let n = resampled.iter().map(|c| c.len()).min().unwrap_or(0);
     let mut out = Vec::with_capacity(n * target * 4);
     for i in 0..n { for c in &resampled { out.extend_from_slice(&(c[i] as f32).to_le_bytes()); } }
-    std::fs::write(&args[3], &out).expect("write f32");
+    write_or_refuse(&args[3], &out);
     let unknowns = discard_unknowns_json(d.decoder, &d.discards_json, None);
     println!("{{\"engine\":\"rust\",\"decoder\":\"{}\",\"sample_rate\":{},\"channels\":{},\"frames\":{},\"discards\":{},\"report\":{},\"discard_unknowns\":{}}}",
         d.decoder, rate, target, n, d.discards_json, d.report_json, unknowns);
@@ -195,8 +225,7 @@ fn step6_mode(args: &[String]) -> bool {
         _ => return false,
     };
     let fail = |e: String| -> ! {
-        eprintln!("{{\"error\": {}}}", json_quote(&e));
-        std::process::exit(2);
+        refuse(&e, "ValueError", args.get(2).map(|s| s.as_str()))
     };
     match mode {
         "naming" | "fingerprint" => {
@@ -227,7 +256,7 @@ fn step6_mode(args: &[String]) -> bool {
             let result = parse_json(&text).unwrap_or_else(|e| fail(e));
             let html = render_eye_html(&result).unwrap_or_else(|e| fail(e));
             let path = format!("{}-eye.html", args[3]);
-            std::fs::write(&path, &html).expect("write eye");
+            write_or_refuse(&path, html.as_bytes());
             println!("{{\"engine\":\"rust\",\"method\":{},\"eye_html\":{},\"file_bytes\":{}}}",
                 json_quote("owner-eye ministry: visual page of the information TinyTunes provides (picture, arc, naming timeline, confidence)"),
                 json_quote(&path), html.len());
@@ -243,7 +272,7 @@ fn step6_mode(args: &[String]) -> bool {
             let lower = info.to_lowercase();
             let detail = if lower.ends_with(".ttp") {
                 use tinytunes_core::step4::*;
-                let bytes = std::fs::read(info).expect("read ttp");
+                let bytes = read_bytes(info);
                 let data = load_partials(&bytes).unwrap_or_else(|e| fail(e));
                 let (out_l, out_r) = decode_partials(&data);
                 let mut interleaved = Vec::with_capacity(data.n * 2);
@@ -261,15 +290,14 @@ fn step6_mode(args: &[String]) -> bool {
                 .map(|p| p.to_string_lossy().to_string())
                 .unwrap_or_else(|_| info.clone());
             let report = npc_proof_report(&abs_info, prefix, detail);
-            std::fs::write(format!("{}-npc-proof.json", prefix),
-                report.to_string_compact()).expect("write proof json");
+            write_or_refuse(&format!("{}-npc-proof.json", prefix),
+                report.to_string_compact().as_bytes());
             let info_name = std::path::Path::new(info).file_name()
                 .map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| info.clone());
             let wav_name = std::path::Path::new(&out_wav).file_name()
                 .map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| out_wav.clone());
-            std::fs::write(format!("{}-npc-proof.md", prefix),
-                npc_proof_markdown(&info_name, &wav_name, &report))
-                .expect("write proof md");
+            write_or_refuse(&format!("{}-npc-proof.md", prefix),
+                npc_proof_markdown(&info_name, &wav_name, &report).as_bytes());
             println!("{}", report.to_string_compact());
         }
         "ml-export" => {
@@ -283,7 +311,7 @@ fn step6_mode(args: &[String]) -> bool {
             let analysis = parse_json(&text).unwrap_or_else(|e| fail(e));
             let (bytes, size, frames) = tinytunes_core::ml::ml_export(&analysis, &left[..n], &right[..n]);
             let path = format!("{}-ml.ttml", args[4]);
-            std::fs::write(&path, &bytes).expect("write ttml");
+            write_or_refuse(&path, &bytes);
             println!("{{\"engine\":\"rust\",\"ml_file\":{},\"file_bytes\":{},\"kb_per_sec\":{},\"construction_frames\":{}}}",
                 json_quote(&path), size,
                 tinytunes_core::round_dp(size as f64 / (n as f64 / 44100.0) / 1000.0, 1), frames);
@@ -339,7 +367,37 @@ fn step6_mode(args: &[String]) -> bool {
 }
 
 fn main() {
+    // B3 safety net: any residual panic (index/expect in a
+    // library path) becomes the same structured refusal,
+    // with the panic message suppressed from stderr.
+    std::panic::set_hook(Box::new(|_| {}));
+    let result = std::panic::catch_unwind(real_main);
+    if let Err(payload) = result {
+        let msg = payload.downcast_ref::<&str>().map(|s| s.to_string())
+            .or_else(|| payload.downcast_ref::<String>().cloned())
+            .unwrap_or_else(|| "internal error".into());
+        let args: Vec<String> = std::env::args().collect();
+        refuse(&msg, "Panic", args.get(1).map(|s| s.as_str()));
+    }
+}
+
+fn real_main() {
     let args: Vec<String> = std::env::args().collect();
+    // Missing-argument refusal per mode (was index panic).
+    let required = match args.get(1).map(|s| s.as_str()) {
+        Some("split" | "lattice" | "partials" | "ttp-encode"
+             | "ttp-decode" | "decode" | "eye" | "npc"
+             | "listening") => 4,
+        Some("ml-export") => 5,
+        Some("naming" | "stereo" | "fingerprint"
+             | "confidence") => 3,
+        _ => 0,
+    };
+    if args.len() < required {
+        refuse(&format!("mode {} needs {} arguments, got {}",
+                        args[1], required - 1, args.len() - 1),
+               "UsageError", None);
+    }
     if step6_mode(&args) {
         return;
     }
@@ -351,17 +409,15 @@ fn main() {
     }
     let mut bytes: Vec<u8> = Vec::new();
     if args.len() > 1 && args[1] != "-" {
-        bytes = std::fs::read(&args[1]).unwrap_or_else(|e| {
-            eprintln!("{{\"error\": \"cannot read {}: {}\"}}", args[1], e);
-            std::process::exit(2);
-        });
-    } else {
-        std::io::stdin().read_to_end(&mut bytes).expect("read stdin");
+        bytes = read_bytes(&args[1]);
+    } else if let Err(e) = std::io::stdin().read_to_end(&mut bytes) {
+        refuse(&format!("cannot read stdin: {}", e), "IoError", None);
     }
-    let samples: Vec<f64> = bytes
+    let mut samples: Vec<f64> = bytes
         .chunks_exact(4)
         .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]) as f64)
         .collect();
+    sanitize(&mut samples);
     // Python decoded_seconds counts every decoded sample, including a
     // short tail that is not a window; tempo windows use it.
     let duration = samples.len() as f64 / SAMPLE_RATE as f64;
@@ -380,10 +436,11 @@ fn main() {
     let mut picture_rows: Vec<Vec<f64>> = Vec::new();
     let mut peakiness_rows: Vec<Vec<f64>> = Vec::new();
     let mut peak_position_rows: Vec<Vec<f64>> = Vec::new();
+    let mut durations: Vec<f64> = Vec::new();
+    // G4 seam tail: every non-empty tail chunk is the final
+    // partial window (was dropped under half a window while
+    // duration kept it), so timeline/sections end at duration.
     for chunk in samples.chunks(window) {
-        if chunk.len() < window / 2 {
-            break;
-        }
         let (bands, sum_sq, sub_rms) = filters.process_window(chunk);
         let row = picture_row(chunk, &coeffs);
         let (pk_row, pos_row) = peakiness_and_position_row(chunk, &pk_coeffs);
@@ -392,6 +449,7 @@ fn main() {
         picture_rows.push(row.clone());
         framer.push_window(chunk);
         sub_energies.push(sub_rms);
+        durations.push(chunk.len() as f64 / SAMPLE_RATE as f64);
         // audio_perception.py rounds frame start_sec to 3 decimals and
         // the onset detector consumes those rounded starts.
         starts.push((start_sec * 1000.0).round_ties_even() / 1000.0);
@@ -420,20 +478,28 @@ fn main() {
         ));
     }
     let (pitch_hz, source, contested) = framer.finish();
-    let (beats, onset_windows) = detect_onsets(&sub_energies, &starts);
-    for &index in &onset_windows {
+    let (primary_beats, _) = detect_onsets_gap(
+        &sub_energies, &starts, ONSET_MIN_GAP_SEC, Some(&durations));
+    let (fast_beats, _) = detect_onsets_gap(
+        &sub_energies, &starts, ONSET_FAST_MIN_GAP_SEC, Some(&durations));
+    let (ultra_beats, _) = detect_onsets_gap(
+        &sub_energies, &starts, ONSET_ULTRA_MIN_GAP_SEC, Some(&durations));
+    // G1: reported beats are the grid the tempo came from.
+    let (selected, tempo_bpm, tempo_window) = select_beats(
+        &primary_beats, duration, Some(&fast_beats), Some(&ultra_beats));
+    let beats: Vec<f64> = selected.to_vec();
+    for beat in &beats {
+        let index = (*beat / WINDOW_SECONDS) as usize;
         if index < frames.len() {
             frames[index].onset = true;
         }
     }
-    let (fast_beats, _) = detect_onsets_gap(&sub_energies, &starts, ONSET_FAST_MIN_GAP_SEC);
-    let (tempo_bpm, tempo_window) = estimate_tempo_fast(&beats, duration, Some(&fast_beats));
     let spans = build_sections(&energies);
     let sections: Vec<(f64, f64, &'static str)> = spans
         .iter()
         .map(|&(a, b, label)| (frames[a].start_sec, frames[b - 1].end_sec, label))
         .collect();
-    let arc = build_arc(&frames, &spans);
+    let arc = build_arc_beats(&frames, &spans, Some(&beats));
     let (harmonic_fractions, overall_harmonic) = separation(&picture_rows);
     let timbre_result = timbre(&picture_rows, &freqs);
     let flat_pk: Vec<f64> = peakiness_rows.iter().flatten().cloned().collect();
@@ -522,15 +588,31 @@ fn main() {
         Some((a, b)) => format!("[{:.2},{:.2}]", a, b),
         None => "null".to_string(),
     };
+    // B6 median over voiced frames only, null when none.
+    let mut voiced: Vec<f64> = pitch_hz.iter().flatten().copied().collect();
+    voiced.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let median_pitch = if voiced.is_empty() { None } else {
+        let n = voiced.len();
+        Some(round_dp(if n % 2 == 1 { voiced[n / 2] }
+                      else { (voiced[n / 2 - 1] + voiced[n / 2]) / 2.0 }, 2))
+    };
     println!(
-        "{{\"schema_version\":\"{}\",\"sample_rate\":{},\"window_seconds\":{},\"engine\":\"rust\",\"frequencies_hz\":[{}],\"windows\":[{}],\"melody\":{{\"frame_sec\":{},\"pitch_hz\":[{}],\"source\":[{}],\"contested\":[{}]}},\"rhythm\":{{\"beats_sec\":[{}],\"tempo_bpm\":{},\"tempo_window\":{}}},\"texture\":{},\"peakiness\":{},\"structure\":{}}}",
+        "{{\"schema_version\":\"{}\",\"sample_rate\":{},\"window_seconds\":{},\"engine\":\"rust\",\"duration_sec\":{},\"too_short\":{},\"frequencies_hz\":[{}],\"windows\":[{}],\"melody\":{{\"frame_sec\":{},\"pitch_hz\":[{}],\"median_pitch_hz\":{},\"voiced_frames\":{},\"pitch_null_frames\":{},\"source\":[{}],\"contested\":[{}]}},\"rhythm\":{{\"beats_sec\":[{}],\"tempo_bpm\":{},\"tempo_window\":{}}},\"texture\":{},\"peakiness\":{},\"structure\":{}}}",
         SCHEMA_VERSION,
         SAMPLE_RATE,
         WINDOW_SECONDS,
+        round_dp(duration, 3),
+        duration < WINDOW_SECONDS / 2.0,
         freqs.iter().map(|v| format!("{:.4}", v)).collect::<Vec<_>>().join(","),
         windows_json.join(","),
         MELODY_FRAME_SEC,
-        pitch_hz.iter().map(|v| format!("{:.2}", v)).collect::<Vec<_>>().join(","),
+        pitch_hz.iter().map(|v| match v {
+            Some(p) => format!("{:.2}", round_dp(*p, 2)),
+            None => "null".to_string(),
+        }).collect::<Vec<_>>().join(","),
+        opt(median_pitch),
+        voiced.len(),
+        pitch_hz.len() - voiced.len(),
         source.iter().map(|s| format!("\"{}\"", s)).collect::<Vec<_>>().join(","),
         contested.iter().map(|c| c.to_string()).collect::<Vec<_>>().join(","),
         beats.iter().map(|v| format!("{:.3}", v)).collect::<Vec<_>>().join(","),
