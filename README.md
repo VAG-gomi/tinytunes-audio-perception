@@ -48,7 +48,7 @@ genre, emotion, or meaning. It never uploads audio.
 | Lattice layers | `--lattice-prefix` | geometric partial groupings (lattice-1, lattice-2, residual) |
 
 Naming is texture-level (voice-like, percussive, dense bass-heavy
-ensemble, tonal bed, noise-like, sparse events) with every name
+sound, tonal bed, noise-like, sparse events) with every name
 labelled by its evidence; exact instruments and words stay
 `UNKNOWN` until the evidence earns them.
 

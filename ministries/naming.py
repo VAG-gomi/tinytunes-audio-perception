@@ -33,7 +33,7 @@ TOP_K = 128
 # not name what cannot be heard as if it were sounding.
 # Peak at/below -60 dBFS (the tool's silence threshold) is
 # silence/below-gate, however tonal its shape; power mostly
-# above 16 kHz is ultrasonic content, not an audible ensemble;
+# above 16 kHz is ultrasonic content, not an audible sound;
 # a constant offset is DC, not noise. Bounds are stated in
 # the evidence, and what sits under the gate stays UNKNOWN.
 AUDIBILITY_PEAK_DB = -60.0
@@ -47,7 +47,7 @@ DC_MIN_OFFSET = 1e-3
 # named it "voice-like range" while the core measured only
 # alias/discarded residue (-105 dB). When most power sits
 # above the core Nyquist, or the centroid does, no
-# voice-like/ensemble name may fire; the bound is surfaced
+# voice-like/layered name may fire; the bound is surfaced
 # as core_bound instead of feeding alias evidence onward.
 CORE_NYQUIST_HZ = 8000
 ABOVE_CORE_SHARE = 0.5
@@ -66,6 +66,18 @@ NAMING_MIN_SEC = FRAME / NAMING_SR
 # in silence and still named as such.
 QUIET_RMS_DB = -60.0
 QUIET_MAX_CREST = 15.0
+# Duty-cycle bound (blind pilot fix, 2026-12-14): crest factor
+# measures peak-vs-average, not sparseness. Rain on tin and
+# frying fish tripped the sparse rule at 0.9 confidence because
+# poppy continuous noise has high crest over a sounding bed.
+# quiet_fraction = share of 10 ms envelope frames whose RMS is
+# below -50 dBFS; bed_level_db = 10th-percentile envelope RMS
+# in dBFS (floored at the tool's -140 dB silence floor). True
+# sparse events sit in actual quiet between events (high
+# quiet_fraction); eventful noise does not (pilot rain/frying
+# measured 0.014/0.015). Sparse naming requires both.
+QUIET_ENV_DB = -50.0
+SPARSE_MIN_QUIET_FRACTION = 0.5
 # B12 performance (2026-12-14, measured): naming_features on
 # 10 s took ~5.5 s; profile: _fft 75% (frame FFTs 4096 +
 # pitch autocorrelation FFTs 16384), the rest per-bin/per-
@@ -173,6 +185,18 @@ def naming_features(samples: list[float]) -> dict:
         env.append(math.sqrt(sum(map(mul, seg, seg)) / w + 1e-18))
     env_mean = statistics.mean(env) if env else 0.0
     env_cv = (statistics.pstdev(env) / env_mean) if env_mean else 0.0
+    # Duty cycle: how much of the time is actually quiet, and
+    # how loud the bed under the events is (see QUIET_ENV_DB).
+    quiet_thr = 10 ** (QUIET_ENV_DB / 20.0)
+    quiet_fraction = (sum(1 for e in env if e < quiet_thr)
+                      / len(env)) if env else 0.0
+    if env:
+        env_sorted = sorted(env)
+        bed = env_sorted[min(len(env_sorted) - 1,
+                             int(0.10 * len(env_sorted)))]
+        bed_level_db = max(-140.0, 20.0 * math.log10(max(bed, 1e-9)))
+    else:
+        bed_level_db = -140.0
     jumps = [math.log(env[i + 1] + 1e-9) - math.log(env[i] + 1e-9)
              for i in range(len(env) - 1)]
     duration = len(samples) / NAMING_SR
@@ -216,6 +240,8 @@ def naming_features(samples: list[float]) -> dict:
         "partial_frac": round(partial_frac, 3),
         "residual_frac": round(1 - partial_frac, 3),
         "env_cv": round(env_cv, 3),
+        "quiet_fraction": round(quiet_fraction, 3),
+        "bed_level_db": round(bed_level_db, 2),
         "onset_rate_per_sec": round(onset_rate, 2),
         "crest": round(crest, 2),
         "pitch_median_hz": round(statistics.median(pitches)) if pitches else None,
@@ -237,7 +263,7 @@ def name_from_features(f: dict) -> dict:
 
     Audibility/DC gates run first (B4/B5): silence, DC offset
     and ultrasonic content are named as what they are, never
-    fall through to noise/ensemble. Missing gate features
+    fall through to noise/layered names. Missing gate features
     (older feature dicts) skip the gates, as before."""
     peak_db = f.get("peak_db")
     rms_db = f.get("rms_db")
@@ -278,13 +304,17 @@ def name_from_features(f: dict) -> dict:
         evidence = (f"{f['ultrasonic_share']:.1%} of power above "
                     f"{ULTRASONIC_HZ} Hz, centroid "
                     f"{f['centroid_hz']} Hz: above the audibility "
-                    "gate, not an audible ensemble")
-    elif f["crest"] > 15:
+                    "gate, not an audible sound")
+    elif (f.get("quiet_fraction", 0.0) >= SPARSE_MIN_QUIET_FRACTION
+          and f["onset_rate_per_sec"] <= 3.0 and f["env_cv"] >= 1.0):
+        # Duty-cycle sparse (pilot fix): actual quiet between
+        # events, confirmed in evidence. Crest alone no longer
+        # names sparse; eventful noise routes below instead.
         name, unknown = "sparse events in silence", "what the events are"
-        evidence = f"crest factor {f['crest']}, envelope variation {f['env_cv']}"
-    elif f["onset_rate_per_sec"] >= 2.5 and f["env_cv"] > 0.8:
-        name, unknown = "percussive / rhythmic hits", "which drum/instrument"
-        evidence = f"{f['onset_rate_per_sec']} onsets/s, envelope variation {f['env_cv']}"
+        evidence = (f"quiet fraction {f['quiet_fraction']} of 10 ms "
+                    f"frames below {QUIET_ENV_DB:.0f} dBFS, bed level "
+                    f"{f.get('bed_level_db')} dBFS, crest factor "
+                    f"{f['crest']}, envelope variation {f['env_cv']}")
     elif (f.get("above_core_share", 0.0) >= ABOVE_CORE_SHARE
           or (f.get("centroid_hz") or 0) >= CORE_NYQUIST_HZ):
         # G3 centroid/core gate: majority power (or the
@@ -304,9 +334,30 @@ def name_from_features(f: dict) -> dict:
                     "the core hears mono 16 kHz, so core pitch/"
                     "level there is alias/discarded residue, "
                     "not voice evidence")
-    elif f["partial_frac"] < 0.82 and f["pitch_confidence"] < 0.5:
+    elif ((f["partial_frac"] < 0.82 and f["pitch_confidence"] < 0.5)
+          or ((f.get("flatness") or 0.0) >= 0.30
+              and f["pitch_confidence"] <= 0.75)):
+        # Widened noise route (pilot fix, fixture sweep
+        # research/tools/naming_fixture_sweep.py): rain/frying/
+        # fan carry a flat noise bed even when partial fraction
+        # or hum pitch confidence blocked the old gate. Runs
+        # before percussive so eventful noise is not hits.
         name, unknown = "noise-like sound, no stable pitch", "exact noise source"
-        evidence = f"residual {f['residual_frac']}, pitch confidence {f['pitch_confidence']}"
+        evidence = (f"flatness {f.get('flatness')}, residual "
+                    f"{f['residual_frac']}, pitch confidence "
+                    f"{f['pitch_confidence']}, quiet fraction "
+                    f"{f.get('quiet_fraction')}, bed level "
+                    f"{f.get('bed_level_db')} dBFS")
+    elif ((f["onset_rate_per_sec"] >= 2.5 and f["env_cv"] > 0.8)
+          or (f["onset_rate_per_sec"] >= 4.0
+              and f["env_cv"] >= 0.62)):
+        # Second percussive leg (pilot fix): tonal drum hits
+        # and scratch bursts onset fast with moderate envelope
+        # variation; the old env_cv > 0.8 leg alone dropped
+        # them into generic mixed. Onset floor 4/s keeps
+        # Kun/Weight (2.26/s) and rickshaw env_cv 0.596 out.
+        name, unknown = "percussive / rhythmic hits", "which drum/instrument"
+        evidence = f"{f['onset_rate_per_sec']} onsets/s, envelope variation {f['env_cv']}"
     elif (f["pitch_confidence"] >= 0.8 and f["pitch_median_hz"]
           and f["pitch_median_hz"] <= 200 and f["partial_frac"] > 0.9
           and f["onset_rate_per_sec"] < 2.0):
@@ -327,13 +378,13 @@ def name_from_features(f: dict) -> dict:
         evidence = (f"pitch {f['pitch_median_hz']} Hz conf "
                     f"{f['pitch_confidence']}, partials {f['partial_frac']}")
     elif f["partial_frac"] > 0.88 and f["bands"]["bass"] > 0.35:
-        name, unknown = "dense bass-heavy ensemble", \
-            "individual instruments/voices, acoustic vs electronic"
+        name, unknown = "dense bass-heavy sound", \
+            "individual sources, acoustic vs electronic"
         evidence = (f"bass share {f['bands']['bass']}, partials "
                     f"{f['partial_frac']}, centroid {f['centroid_hz']} Hz")
     elif f["partial_frac"] > 0.88:
-        name, unknown = "tonal ensemble with rhythmic layer", \
-            "individual instruments/voices"
+        name, unknown = "tonal layered sound with rhythmic layer", \
+            "individual sources"
         evidence = (f"partials {f['partial_frac']}, onsets "
                     f"{f['onset_rate_per_sec']}/s, centroid {f['centroid_hz']} Hz")
     else:
@@ -341,6 +392,11 @@ def name_from_features(f: dict) -> dict:
         evidence = f"partials {f['partial_frac']}, flatness {f['flatness']}"
     # Confidence calibrated on known-truth fixtures 2026-12-14
     # (research/tools/confidence_calibration.py); texture only.
+    # Margin-aware since the blind-pilot fix: the per-name base
+    # is adjusted by distance from the deciding boundary, so a
+    # call sitting on a threshold cannot report the full base.
+    # Sparse confidence is earned by quiet fraction (duty-cycle
+    # confirmation in evidence); mixed stays at 0.50.
     conf_value = {
         "silence / below audibility gate": 0.95,
         "too short to name, content UNKNOWN": 0.95,
@@ -353,16 +409,41 @@ def name_from_features(f: dict) -> dict:
         "sustained pitched source, voice-like": 0.95,
         "sustained tonal bed / pad, no single pitch": 0.85,
         "sustained pitched source, voice-like range": 0.90,
-        "dense bass-heavy ensemble": 0.75,
-        "tonal ensemble with rhythmic layer": 0.80,
+        "dense bass-heavy sound": 0.75,
+        "tonal layered sound with rhythmic layer": 0.80,
         "mixed sound, texture only": 0.50,
         "high-frequency tonal sound above core bound": 0.85,
         "high-frequency noise-like sound above core bound": 0.80,
     }.get(name, 0.50)
+    margin_note = "base rule confidence"
+    if name == "sparse events in silence":
+        qf = f.get("quiet_fraction", 0.0)
+        conf_value = round(0.65 + 0.30 * min(
+            1.0, max(0.0, (qf - SPARSE_MIN_QUIET_FRACTION) / 0.4)), 2)
+        margin_note = f"quiet fraction {qf} margin over duty-cycle gate"
+    elif name == "noise-like sound, no stable pitch":
+        flat = f.get("flatness") or 0.0
+        conf_value = round(0.72 + 0.18 * min(
+            1.0, max(0.0, (flat - 0.30) / 0.30)), 2)
+        margin_note = f"flatness {flat} margin over noise gate"
+    elif name == "percussive / rhythmic hits":
+        conf_value = round(0.68 + 0.17 * min(
+            1.0, max(0.0, (f["env_cv"] - 0.62) / 0.38)), 2)
+        margin_note = f"envelope variation {f['env_cv']} margin"
+    elif name == "dense bass-heavy sound":
+        bass = f["bands"]["bass"]
+        conf_value = round(0.65 + 0.20 * min(
+            1.0, max(0.0, (bass - 0.35) / 0.50)), 2)
+        margin_note = f"bass share {bass} margin"
+    elif name == "mixed sound, texture only":
+        conf_value = 0.50
+        margin_note = "generic bucket; no specific texture claimed"
     result = {
         "confidence": {"confidence": conf_value,
                        "level": "high" if conf_value >= 0.75 else "medium" if conf_value >= 0.4 else "low",
-                       "basis": "rule evidence strength; calibrated-on-fixtures 2026-12-14, blind test owed",
+                       "basis": ("margin-aware rule evidence strength ("
+                                 + margin_note + "); calibrated-on-"
+                                 "fixtures 2026-12-14, blind test owed"),
                        "proof_state": "calibrated-on-fixtures"},
         "name": name,
         "name_label": "INFERRED",

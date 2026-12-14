@@ -215,6 +215,8 @@ pub struct NamingFeatures {
     pub centroid_hz: Option<f64>, pub flatness: Option<f64>,
     pub partial_frac: f64, pub residual_frac: f64,
     pub env_cv: f64, pub onset_rate: f64, pub crest: f64,
+    // Duty cycle (blind pilot fix): quiet fraction + bed level.
+    pub quiet_fraction: f64, pub bed_level_db: f64,
     pub pitch_median_hz: Option<f64>, pub pitch_confidence: f64,
     // Audibility/DC gates (B4/B5) + core bound (G3), naming.py parity.
     pub rms_db: f64, pub peak_db: f64,
@@ -285,6 +287,18 @@ pub fn naming_features(samples_in: &[f64]) -> NamingFeatures {
     }
     let env_mean = mean(&env);
     let env_cv = if env_mean != 0.0 { pstdev(&env) / env_mean } else { 0.0 };
+    let quiet_thr = 10f64.powf(-50.0 / 20.0);
+    let quiet_fraction = if env.is_empty() { 0.0 } else {
+        env.iter().filter(|e| **e < quiet_thr).count() as f64 / env.len() as f64
+    };
+    let bed_level_db = if env.is_empty() { -140.0 } else {
+        let mut sorted = env.clone();
+        sorted.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        let bed_idx = ((0.10 * sorted.len() as f64) as usize)
+            .min(sorted.len() - 1);
+        let bed = sorted[bed_idx];
+        (-140.0f64).max(20.0 * bed.max(1e-9).log10())
+    };
     let duration = samples.len() as f64 / SR44;
     let jumps = env.windows(2)
         .filter(|p| (p[1] + 1e-9).ln() - (p[0] + 1e-9).ln() > 0.5)
@@ -305,6 +319,8 @@ pub fn naming_features(samples_in: &[f64]) -> NamingFeatures {
         partial_frac: round_dp(partial_frac_raw, 3),
         residual_frac: round_dp(1.0 - partial_frac_raw, 3),
         env_cv: round_dp(env_cv, 3),
+        quiet_fraction: round_dp(quiet_fraction, 3),
+        bed_level_db: round_dp(bed_level_db, 2),
         onset_rate: round_dp(onset_rate, 2),
         crest: round_dp(crest, 2),
         pitch_median_hz: if pitches.is_empty() { None } else { Some(median(&pitches).round_ties_even()) },
@@ -355,6 +371,8 @@ fn features_json(f: &NamingFeatures) -> Json {
         ("partial_frac", num(f.partial_frac)),
         ("residual_frac", num(f.residual_frac)),
         ("env_cv", num(f.env_cv)),
+        ("quiet_fraction", num(f.quiet_fraction)),
+        ("bed_level_db", num(f.bed_level_db)),
         ("onset_rate_per_sec", num(f.onset_rate)),
         ("crest", num(f.crest)),
         ("pitch_median_hz", opt_num(f.pitch_median_hz)),
@@ -394,15 +412,16 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
         } else if f.ultrasonic_share >= 0.9 {
             ("ultrasonic content above audibility gate",
              "any audible content under the ultrasonic energy",
-             format!("{:.1}% of power above 16000 Hz, centroid {} Hz: above the audibility gate, not an audible ensemble",
+             format!("{:.1}% of power above 16000 Hz, centroid {} Hz: above the audibility gate, not an audible sound",
                      f.ultrasonic_share * 100.0,
                      f.centroid_hz.map(py_int).unwrap_or_else(|| "None".into())))
-        } else if f.crest > 15.0 {
+        } else if f.quiet_fraction >= 0.5 && f.onset_rate <= 3.0
+            && f.env_cv >= 1.0 {
+            // Duty-cycle sparse (pilot fix, naming.py parity).
             ("sparse events in silence", "what the events are",
-             format!("crest factor {}, envelope variation {}", py_num(f.crest), py_num(f.env_cv)))
-        } else if f.onset_rate >= 2.5 && f.env_cv > 0.8 {
-            ("percussive / rhythmic hits", "which drum/instrument",
-             format!("{} onsets/s, envelope variation {}", py_num(f.onset_rate), py_num(f.env_cv)))
+             format!("quiet fraction {} of 10 ms frames below -50 dBFS, bed level {} dBFS, crest factor {}, envelope variation {}",
+                     py_num(f.quiet_fraction), py_num(f.bed_level_db),
+                     py_num(f.crest), py_num(f.env_cv)))
         } else if f.above_core_share >= 0.5
             || f.centroid_hz.map(|c| c >= 8000.0).unwrap_or(false) {
             // G3 centroid/core gate (naming.py parity).
@@ -416,9 +435,20 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
                      f.above_core_share * 100.0,
                      f.centroid_hz.map(py_int).unwrap_or_else(|| "None".into()),
                      py_num(f.partial_frac)))
-        } else if f.partial_frac < 0.82 && f.pitch_confidence < 0.5 {
+        } else if (f.partial_frac < 0.82 && f.pitch_confidence < 0.5)
+            || (f.flatness.map(|v| v >= 0.30).unwrap_or(false)
+                && f.pitch_confidence <= 0.75) {
+            // Widened noise route (pilot fix, naming.py parity).
             ("noise-like sound, no stable pitch", "exact noise source",
-             format!("residual {}, pitch confidence {}", py_num(f.residual_frac), py_num(f.pitch_confidence)))
+             format!("flatness {}, residual {}, pitch confidence {}, quiet fraction {}, bed level {} dBFS",
+                     f.flatness.map(py_num).unwrap_or_else(|| "None".into()),
+                     py_num(f.residual_frac), py_num(f.pitch_confidence),
+                     py_num(f.quiet_fraction), py_num(f.bed_level_db)))
+        } else if (f.onset_rate >= 2.5 && f.env_cv > 0.8)
+            || (f.onset_rate >= 4.0 && f.env_cv >= 0.62) {
+            // Percussive second leg (pilot fix, naming.py parity).
+            ("percussive / rhythmic hits", "which drum/instrument",
+             format!("{} onsets/s, envelope variation {}", py_num(f.onset_rate), py_num(f.env_cv)))
         } else if f.pitch_confidence >= 0.8
             && f.pitch_median_hz.map(|p| p <= 200.0).unwrap_or(false)
             && f.partial_frac > 0.9 && f.onset_rate < 2.0 {
@@ -435,12 +465,12 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
              format!("pitch {} Hz conf {}, partials {}",
                      py_int(f.pitch_median_hz.unwrap()), py_num(f.pitch_confidence), py_num(f.partial_frac)))
         } else if f.partial_frac > 0.88 && f.bass > 0.35 {
-            ("dense bass-heavy ensemble", "individual instruments/voices, acoustic vs electronic",
+            ("dense bass-heavy sound", "individual sources, acoustic vs electronic",
              format!("bass share {}, partials {}, centroid {} Hz",
                      py_num(f.bass), py_num(f.partial_frac),
                      f.centroid_hz.map(py_int).unwrap_or_else(|| "None".into())))
         } else if f.partial_frac > 0.88 {
-            ("tonal ensemble with rhythmic layer", "individual instruments/voices",
+            ("tonal layered sound with rhythmic layer", "individual sources",
              format!("partials {}, onsets {}/s, centroid {} Hz",
                      py_num(f.partial_frac), py_num(f.onset_rate),
                      f.centroid_hz.map(py_int).unwrap_or_else(|| "None".into())))
@@ -449,7 +479,7 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
              format!("partials {}, flatness {}", py_num(f.partial_frac),
                      f.flatness.map(py_num).unwrap_or_else(|| "None".into())))
         };
-    let conf_value = match name {
+    let mut conf_value = match name {
         "silence / below audibility gate" => 0.95,
         "too short to name, content UNKNOWN" => 0.95,
         "DC offset, no audible oscillation" => 0.95,
@@ -462,15 +492,46 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
         "sustained pitched source, voice-like" => 0.95,
         "sustained tonal bed / pad, no single pitch" => 0.85,
         "sustained pitched source, voice-like range" => 0.90,
-        "dense bass-heavy ensemble" => 0.75,
-        "tonal ensemble with rhythmic layer" => 0.80,
+        "dense bass-heavy sound" => 0.75,
+        "tonal layered sound with rhythmic layer" => 0.80,
         _ => 0.50,
     };
+    // Margin-aware confidence (pilot fix, naming.py parity).
+    let margin_note: String = match name {
+        "sparse events in silence" => {
+            conf_value = round_dp(0.65 + 0.30
+                * ((f.quiet_fraction - 0.5) / 0.4).clamp(0.0, 1.0), 2);
+            format!("quiet fraction {} margin over duty-cycle gate",
+                    py_num(f.quiet_fraction))
+        }
+        "noise-like sound, no stable pitch" => {
+            let flat = f.flatness.unwrap_or(0.0);
+            conf_value = round_dp(0.72 + 0.18
+                * ((flat - 0.30) / 0.30).clamp(0.0, 1.0), 2);
+            format!("flatness {} margin over noise gate", py_num(flat))
+        }
+        "percussive / rhythmic hits" => {
+            conf_value = round_dp(0.68 + 0.17
+                * ((f.env_cv - 0.62) / 0.38).clamp(0.0, 1.0), 2);
+            format!("envelope variation {} margin", py_num(f.env_cv))
+        }
+        "dense bass-heavy sound" => {
+            conf_value = round_dp(0.65 + 0.20
+                * ((f.bass - 0.35) / 0.50).clamp(0.0, 1.0), 2);
+            format!("bass share {} margin", py_num(f.bass))
+        }
+        "mixed sound, texture only" => {
+            conf_value = 0.50;
+            "generic bucket; no specific texture claimed".to_string()
+        }
+        _ => "base rule confidence".to_string(),
+    };
+    let basis = format!("margin-aware rule evidence strength ({}); calibrated-on-fixtures 2026-12-14, blind test owed", margin_note);
     let mut result = match obj(vec![
         ("confidence", obj(vec![
             ("confidence", num(conf_value)),
             ("level", s(if conf_value >= 0.75 { "high" } else if conf_value >= 0.4 { "medium" } else { "low" })),
-            ("basis", s("rule evidence strength; calibrated-on-fixtures 2026-12-14, blind test owed")),
+            ("basis", s(&basis)),
             ("proof_state", s("calibrated-on-fixtures")),
         ])),
         ("name", s(name)), ("name_label", s("INFERRED")),
@@ -1502,6 +1563,46 @@ mod tests6 {
         assert!(f.partial_frac > 0.9, "{}", f.partial_frac);
         let named = name_from_features(&f);
         assert_eq!(named.get("name_label").and_then(|v| v.as_str()), Some("INFERRED"));
+    }
+    #[test]
+    fn naming_duty_cycle_sparse_vs_eventful_noise() {
+        // Pilot fix: sparse requires actual quiet between
+        // events; a sounding noise bed with pops is noise-like.
+        let mut sparse = vec![0.0; 44100 * 4];
+        for k in 0..3 {
+            let start = 22050 + k * 66150;
+            for j in 0..11025 {
+                let env = (std::f64::consts::PI * j as f64 / 11025.0).sin();
+                sparse[start + j] += 0.6 * env
+                    * (2.0 * std::f64::consts::PI * 880.0 * j as f64 / SR44).sin();
+            }
+        }
+        let f = naming_features(&sparse);
+        assert!(f.quiet_fraction >= 0.5, "{}", f.quiet_fraction);
+        let named = name_from_features(&f);
+        assert_eq!(named.get("name").and_then(|v| v.as_str()),
+                   Some("sparse events in silence"));
+        assert!(named.get("evidence").and_then(|v| v.as_str())
+                    .unwrap().contains("quiet fraction"));
+        // Deterministic pseudo-noise bed + loud pops (frying-like).
+        let mut seed = 123456789u64;
+        let mut rnd = move || {
+            seed = seed.wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            ((seed >> 33) as f64 / (1u64 << 31) as f64) - 1.0
+        };
+        let mut bed: Vec<f64> = (0..44100 * 4).map(|_| 0.05 * rnd()).collect();
+        for k in 0..40 {
+            let start = (k * 4410 + 1000).min(bed.len() - 500);
+            for j in 0..400 {
+                bed[start + j] += 0.9 * (-(j as f64) / 60.0).exp() * rnd();
+            }
+        }
+        let f = naming_features(&bed);
+        assert!(f.quiet_fraction < 0.5, "{}", f.quiet_fraction);
+        let named = name_from_features(&f);
+        assert_ne!(named.get("name").and_then(|v| v.as_str()),
+                   Some("sparse events in silence"));
     }
     #[test]
     fn naming_too_short_quiet_and_silence() {

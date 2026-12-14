@@ -203,3 +203,26 @@
 - Job 5 A5 shared decode contract + cache: one decode per (path/file identity, rate, channels, limit) inside a coordinator-opened scope (ministries/decoder.py SharedDecodeCache, contextvar-isolated per API request, planned-use eviction, report deep-copied per ministry, samples shared read-only). Full CLI report went from 10 decode calls (core/split/lattice 16 kHz mono, fingerprint/naming/evidence 44.1 kHz mono, partials/partials-data/stereo/ML 44.1 kHz stereo) to 3 decodes; API full parity likewise 3. Core-only runs keep the streaming never-held-whole path (scope opened only when another ministry decodes). Pass bar met: full JSON report byte-identical before/after on Kun 30 s segment (455,131 bytes, sha256 4dcd9123…) and Weight seg50-80 (444,879 bytes, sha256 80485c88…); decode count 3 by instrumented counting wrapper (tests/test_shared_decode.py). Rust app already decoded exactly the same three views to shared .f32 files; contract noted there, no Rust behaviour change. Bound: --max-seconds below 1 s keeps core limit max(1.0, …) vs ministries' raw limit as honestly different views (one extra decode, samples unchanged).
 - Job 5 A4 stereo/full-band core decision (docs/core-width-decision.md, sweep research/tools/core_width_sweep.py): stay narrow — core remains 16 kHz mono, 64-bin 50-8000 Hz picture, no schema bump, no naming-rule change. Bars fixed first (materiality, naming/gate benefit, derived-field movement, cost <=2x); variants 16/22.05/32/44.1 kHz x mono/stereo on Kun/Weight + synthetics. Above-8-kHz energy 0.19%/0.09% on real music (rate widening fails materiality); stereo side share 39.4%/21.9% is real but already measured by stereo ministry/partials/ML. No correct naming/gate change at any width, and 32/44.1 kHz regresses the 12 kHz tone to voice-like (reopens G3); derived-field moves under bar / bin-grid artefacts; only 16k stereo (1.99x runtime, 2.00x size) and 22.05k mono (1.42x) pass cost, both fail benefit bars. Core blindness above 8 kHz / to placement stays a named bound; revisit only for a consumer needing per-window stereo/full-band picture, bar fixed first.
 - Job 5 A6 wider NPC proof matrix (docs/npc-proof-matrix.md, research/tools/npc_proof_matrix.py): 8 kinds (speech-like synthetic, noise, silence, transient/clicks, polyphonic, low-bitrate MP3, HE-AAC fallback, tone/music), bars fixed first (D8 hearing bars + per-kind waveform bars, picture >=99% rows r>=0.9 held not lowered), NPC refuses original audio on all 7 fixture kinds and rebuilds from .ttp only. Result 2 PASS (polyphonic SNR 29.76 dB; low-bitrate MP3 27.67 dB, owned tinytunes-mp3 decode named), 6 named BOUNDs: transient/clicks real hearing loss (residual noise fills silent gaps, naming flips sparse-events -> percussive, gate 2/6), noise picture bound (mean r 0.8109), silence gate-artifact picture bound (rebuild exact silence), speech-like and tone/music section-label threshold flips at near-identical RMS, HE-AAC fixture unavailable locally (SBR/PS unowned, fallback named, not exercised, not a pass). Tempo unknown both sides on all kinds (proves nothing about tempo return); owner ear not run; synthetic fixtures only, no real speech/music/words claim.
+- v0.28.2.0 blind-pilot naming fix (owner-confirmed task card,
+  2026-12-14; fixes on v0.28 foundation applied on current main
+  after v0.29.0, history/tags not rewritten, package version
+  stays 0.29.0 as in v0.28.1.0): the 6-clip blind pilot FAILED
+  >=5/6 (2/6 strict, 3/6 generous, zero identity claims) —
+  rain/frying read sparse-events at 0.9 confidence, drum/
+  scratching fell into generic mixed. Fix: duty-cycle features
+  quiet_fraction (10 ms envelope frames below -50 dBFS) +
+  bed_level_db; sparse requires quiet_fraction >= 0.5, onset
+  <= 3/s, env_cv >= 1 with duty-cycle evidence; noise route
+  widened by flatness >= 0.30; percussive fast-onset leg
+  (onset >= 4/s, env_cv >= 0.62); margin-aware naming
+  confidence (sparse/mixed never >0.75 without duty-cycle
+  confirmation); thresholds swept on synthetic fixture families
+  (research/tools/naming_fixture_sweep.py, 28/28 across rain/
+  frying/drum/scratch/sparse/fan/rumble). LABEL BREAK:
+  "dense bass-heavy ensemble" -> "dense bass-heavy sound",
+  "tonal ensemble with rhythmic layer" -> "tonal layered sound
+  with rhythmic layer"; ML naming vocabulary follows the labels,
+  old .ttml keeps its stored vocabulary. Python+Rust parity
+  exact on gate cases; pilot clips burned, now known regression
+  6/6 tuned-on-known, NOT blind proof; fresh 12-clip blind test
+  still owed, CORA learning still waits.

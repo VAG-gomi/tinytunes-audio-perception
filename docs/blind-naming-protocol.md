@@ -12,7 +12,7 @@ not the world. Owner law: answers before CORA learns.
 ## Protocol
 1. Freeze naming rules at a named commit; record commit hash.
 2. Owner supplies >=10 unseen clips across kinds, noises first
-   (owner ruling), then voice-like, percussive, ensemble,
+   (owner ruling), then voice-like, percussive, dense/layered,
    silence/transient edge kinds. Clips never used in tuning.
 3. Predictions committed before reveal: run TinyTunes naming
    on each clip, save name/evidence/unknown/proof_state to a

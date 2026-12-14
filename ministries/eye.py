@@ -57,12 +57,12 @@ D.timeline.forEach((p,i)=>{const x=p.t/D.duration*arc.width;
 const colors={'sustained pitched source, voice-like':'#a5d6a7',
 'sustained pitched source, voice-like range':'#c5e1a5',
 'percussive / rhythmic hits':'#ffcc80',
-'dense bass-heavy ensemble':'#90caf9',
+'dense bass-heavy sound':'#90caf9',
 'mixed sound, texture only':'#ce93d8',
 'noise-like sound, no stable pitch':'#b0bec5',
 'sparse events in silence':'#fff59d',
 'sustained tonal bed / pad, no single pitch':'#80cbc4',
-'tonal ensemble with rhythmic layer':'#9fa8da'};
+'tonal layered sound with rhythmic layer':'#9fa8da'};
 const seg=document.getElementById('seg');
 D.segments.forEach(s=>{const d=document.createElement('div');
  d.style.width=((s.end_sec-s.start_sec)/D.duration*100)+'%';

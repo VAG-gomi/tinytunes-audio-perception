@@ -37,7 +37,7 @@ def fixtures():
     out.append(("step-down", list(reversed(step)), {"sections": 2}))
     out.append(("constant", [0.3*math.sin(2*math.pi*330*i/SR) for i in range(SR*8)], {"sections": 1}))
     chord = [0.2*(math.sin(2*math.pi*261*i/SR)+math.sin(2*math.pi*329*i/SR)+math.sin(2*math.pi*392*i/SR)) for i in range(SR*6)]
-    out.append(("chord", chord, {"name_any": ("tonal", "pad", "ensemble", "pitched")}))
+    out.append(("chord", chord, {"name_any": ("tonal", "pad", "layered", "pitched")}))
     # tone + noise mixtures (harder)
     for snr in (0.1, 0.3):
         out.append((f"tone440+noise{snr}",

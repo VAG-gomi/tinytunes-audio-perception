@@ -43,3 +43,36 @@ picture/separation, which brings both inside the bar):
 **Bound:** synthetic fixtures only. This is not blind-tested
 probability and not real-song calibration; blind naming protocol
 (docs/blind-naming-protocol.md) still owed, owner ruling pending.
+
+## Blind-pilot fix update (2026-12-14, v0.28.2.0)
+
+The 6-clip blind pilot (owner clips, predictions hashed before
+reveal) FAILED its >=5/6 bar: 2/6 strict, 3/6 generous, zero
+identity claims. Two sparse-events calls at 0.9 confidence were
+wrong (rain, frying): crest factor is not sparseness, and
+per-name confidence constants hid boundary distance.
+
+Changes earned by that evidence:
+- Duty-cycle features: `quiet_fraction` (share of 10 ms envelope
+  frames below -50 dBFS) and `bed_level_db` (10th-percentile
+  envelope). Sparse naming requires quiet_fraction >= 0.5 with
+  onset rate <= 3/s; evidence carries the duty-cycle numbers.
+- Noise route widened by spectral flatness; percussive route
+  gained a fast-onset leg. Thresholds swept on synthetic fixture
+  families (research/tools/naming_fixture_sweep.py): 28/28
+  texture agreement across rain/frying/drum/scratch/sparse/fan/
+  rumble variants.
+- Margin-aware naming confidence: sparse confidence is earned by
+  quiet-fraction margin, noise by flatness margin, percussive by
+  envelope-variation margin, dense bass-heavy by bass-share
+  margin; generic mixed stays 0.50. No sparse/mixed call above
+  0.75 without duty-cycle confirmation in evidence.
+- Label break: "dense bass-heavy ensemble" -> "dense bass-heavy
+  sound", "tonal ensemble with rhythmic layer" -> "tonal layered
+  sound with rhythmic layer" (ML naming vocabulary changes with
+  the labels; old .ttml files keep their stored vocabulary).
+
+**Bound unchanged:** pilot clips are burned and now serve only as
+known regression (6/6 after the fix, tuned-on-known). This is not
+blind-tested probability; the fresh 12-clip blind test is still
+owed before CORA/ML learns from naming labels.

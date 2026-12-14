@@ -1110,12 +1110,12 @@ class AudioPerceptionTests(unittest.TestCase):
             "confidence": conf,
             "naming": {"timeline": {"segments": [
                 {"start_sec": 0.0, "end_sec": 10.0,
-                 "name": "dense bass-heavy ensemble"}]}},
+                 "name": "dense bass-heavy sound"}]}},
             "picture": {"windows_db": [[-40.0] * 64]},
             "timeline": [{"end_sec": 10.0, "rms_db": -12.0}],
         })
         self.assertIn("TinyTunes eye", page)
-        self.assertIn("dense bass-heavy ensemble", page)
+        self.assertIn("dense bass-heavy sound", page)
         chain = ",".join(listening_filters())
         for colouring in ("equalizer", "bass=", "afftdn", "lowpass"):
             self.assertNotIn(colouring, chain)
@@ -1157,7 +1157,7 @@ class AudioPerceptionTests(unittest.TestCase):
         sections = [{"start_sec": 0.0, "end_sec": 10.0, "label": "quiet"}]
         join_naming_story(sections, {"timeline": {"segments": [
             {"start_sec": 0.0, "end_sec": 10.0,
-             "name": "tonal ensemble with rhythmic layer",
+             "name": "tonal layered sound with rhythmic layer",
              "name_label": "INFERRED"}]}})
         self.assertEqual(sections[0]["section_basis"], "loudness")
         self.assertIn("musical structure UNKNOWN", sections[0]["story"])

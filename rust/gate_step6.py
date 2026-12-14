@@ -204,8 +204,10 @@ def main():
 
         # NPC refusal + JSON rebuild + .ttp rebuild
         p, _ = run(["npc", "song.mp3", str(Path(tmp) / "npc")])
-        check("npc refuses audio", p.returncode == 2
-              and "refuses original audio" in p.stderr, p.stderr.strip()[:80])
+        # Refusal contract since bug/glitch job: structured JSON
+        # on stdout, exit 1 (gate check updated 2026-12-14).
+        check("npc refuses audio", p.returncode == 1
+              and "refuses original audio" in p.stdout, p.stdout.strip()[:80])
         info = {"picture": {
             "frequencies_hz": [100.0, 200.0, 400.0, 800.0],
             "window_sec": 0.25,
