@@ -76,6 +76,12 @@ async function pipeline(job: Job, inputPath: string): Promise<void> {
     }
   };
   try {
+    // A5 shared decode contract, app form: exactly three
+    // decodes -- 16 kHz mono, 44.1 kHz stereo, 44.1 kHz mono
+    // -- written once as .f32 views; every ministry below
+    // reads a shared view, none re-decodes the input. The
+    // Python coordinator now matches (ministries/decoder.py
+    // SharedDecodeCache, same three views).
     const dec16 = await stage("decoder ministry (mono 16 kHz)", () =>
       run(["decode", inputPath, join(dir, "mono16.f32"), "16000", "1"])) as Record<string, unknown>;
     await stage("decoder ministry (stereo 44.1 kHz)", () =>

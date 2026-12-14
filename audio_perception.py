@@ -42,10 +42,10 @@ from ministries.peakiness import (
     _peakiness_row,
 )
 from ministries.split import split_audio_file
-from ministries.partials import partials_audio_file
+from ministries.partials import STEREO_SR, partials_audio_file
 from ministries.lattice import lattice_audio_file
 from ministries.listening import listening_render
-from ministries.naming import naming_audio_file
+from ministries.naming import NAMING_SR, naming_audio_file
 from ministries.partials_data import decode_partials_file, partials_data_audio_file
 from ministries.stereo import stereo_audio_file
 from ministries.fingerprint import fingerprint_audio_file
@@ -55,9 +55,10 @@ from ministries.ml_export import ml_export_audio_file
 from ministries.evidence import evidence_audio_file
 from ministries.decoder import (
     DECODER_FFMPEG, SanitizeStats, aac_fallback_report,
+    active_decode_cache, decode_audio, decode_plan,
     is_owned_aac, is_owned_flac, is_owned_mp3, is_owned_wav,
     iter_mono_windows, mp3_fallback_report, probe_report,
-    sanitize_samples, scan_mp3, scan_mp4)
+    sanitize_samples, scan_mp3, scan_mp4, shared_decode_cache)
 
 SAMPLE_RATE = 16_000
 WINDOW_SECONDS = 0.25
@@ -173,6 +174,35 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     ffmpeg_san = SanitizeStats()
 
     def _windows():
+        if active_decode_cache() is not None:
+            # A5 shared decode: the coordinator opened a cache
+            # scope because other ministries will hear this
+            # same 16 kHz mono view (split/lattice) or sibling
+            # views; decode once through the shared contract
+            # and slice windows from the identical samples.
+            # Samples equal the streaming path exactly
+            # (streaming resampler == whole-buffer, same
+            # native limit/sanitise/antiphase rules; regression
+            # in tests/test_shared_decode.py). Core-only runs
+            # never open a scope and keep streaming below.
+            samples_all, report = decode_audio(
+                path, SAMPLE_RATE, 1, limit)
+            # Preserve the streaming report shape byte-for-byte:
+            # FLAC prediction stats and the >2-channel
+            # channel-conversion discard are decode_audio
+            # report extras the streaming core never emitted
+            # (other ministries still receive them unchanged
+            # from their own decode_audio return).
+            report.pop("prediction", None)
+            if isinstance(report.get("discards"), list):
+                report["discards"] = [
+                    d for d in report["discards"]
+                    if d.get("kind") != "channel-conversion"]
+            decoder_report.clear()
+            decoder_report.update(report)
+            for start in range(0, len(samples_all), window_size):
+                yield samples_all[start:start + window_size]
+            return
         if wav_info is not None:
             for samples, report in iter_mono_windows(
                     path, SAMPLE_RATE, window_size, limit):
@@ -524,6 +554,49 @@ def _dispatch(args, parser) -> int:
         return 0
     if not args.audio_path:
         parser.error("audio_path is required unless --stdio is used")
+    # A5 shared decode scope: opened only when a ministry
+    # beyond the core will decode, so core-only (and eye-only)
+    # runs keep the streaming never-held-whole path. The plan
+    # names every view this dispatch will request -- core
+    # 16 kHz mono, split/lattice same view, fingerprint/
+    # naming/evidence 44.1 kHz mono, partials/partials-data/
+    # stereo/ML 44.1 kHz stereo -- so each view decodes once
+    # and is evicted after its last ministry. Core limit is
+    # max(1.0, max_seconds) inside analyze_audio while
+    # ministries receive max_seconds raw; below 1 s those are
+    # honestly different views and decode separately.
+    core_limit = (max(1.0, float(args.max_seconds))
+                  if args.max_seconds is not None else None)
+    views = [(SAMPLE_RATE, 1, core_limit)]
+    if args.split_prefix:
+        views.append((SAMPLE_RATE, 1, args.max_seconds))
+    if args.partials_prefix:
+        views.append((STEREO_SR, 2, args.max_seconds))
+    if args.partials_data_prefix:
+        views.append((STEREO_SR, 2, args.max_seconds))
+    if args.stereo:
+        views.append((STEREO_SR, 2, args.max_seconds))
+    if args.fingerprint:
+        views.append((NAMING_SR, 1, args.max_seconds))
+    if args.naming:
+        views.append((NAMING_SR, 1, args.max_seconds))
+    if args.lattice_prefix:
+        views.append((SAMPLE_RATE, 1, args.max_seconds))
+    if args.evidence:
+        views.append((NAMING_SR, 1, args.max_seconds))
+    if args.ml_export_prefix:
+        views.append((STEREO_SR, 2, args.max_seconds))
+    if len(views) == 1:
+        result = _dispatch_report(args)
+    else:
+        with shared_decode_cache(
+                decode_plan(args.audio_path, views)):
+            result = _dispatch_report(args)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def _dispatch_report(args) -> dict[str, Any]:
     result = analyze_audio(args.audio_path, args.max_seconds)
     if args.split_prefix:
         result["split"] = split_audio_file(
@@ -564,8 +637,7 @@ def _dispatch(args, parser) -> int:
             result, args.audio_path, args.ml_export_prefix, args.max_seconds)
     if args.eye_prefix:
         result["eye"] = write_eye_page(result, args.eye_prefix)
-    print(json.dumps(result, indent=2))
-    return 0
+    return result
 
 
 if __name__ == "__main__":

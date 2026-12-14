@@ -45,10 +45,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from audio_perception import analyze_audio
+from audio_perception import SAMPLE_RATE, analyze_audio
+from ministries.decoder import decode_plan, shared_decode_cache
 from ministries.fingerprint import fingerprint_audio_file
 from ministries.ml_export import ml_export_audio_file
-from ministries.naming import naming_audio_file
+from ministries.naming import NAMING_SR, naming_audio_file
+from ministries.partials import STEREO_SR
 from ministries.stereo import stereo_audio_file
 from ministries.structure import join_naming_story
 
@@ -162,7 +164,41 @@ def _attach_evidence(result: dict[str, Any], audio_path: str,
 def analyze_with_options(audio_path: str, max_seconds: float | None,
                          options: dict[str, bool],
                          ml_export_prefix: str | None) -> dict[str, Any]:
-    """Core analysis plus the CLI-parity ministry fields, CLI order."""
+    """Core analysis plus the CLI-parity ministry fields, CLI order.
+
+    A5 shared decode: one cache scope per request (contextvar,
+    so concurrent requests never share samples), opened only
+    when a ministry beyond the core will decode; the plan
+    evicts each view after its last ministry. Full-parity
+    defaults decode 3 views (16 kHz mono core, 44.1 kHz mono
+    fingerprint/naming/evidence, 44.1 kHz stereo stereo/ML)
+    instead of once per ministry."""
+    core_limit = (max(1.0, float(max_seconds))
+                  if max_seconds is not None else None)
+    views = [(SAMPLE_RATE, 1, core_limit)]
+    if options["stereo"]:
+        views.append((STEREO_SR, 2, max_seconds))
+    if options["fingerprint"]:
+        views.append((NAMING_SR, 1, max_seconds))
+    if options["naming"]:
+        views.append((NAMING_SR, 1, max_seconds))
+    if options["evidence"] and evidence_audio_file is not None:
+        views.append((NAMING_SR, 1, max_seconds))
+    if options["ml_export"]:
+        views.append((STEREO_SR, 2, max_seconds))
+    if len(views) == 1:
+        return _analyze_with_options(audio_path, max_seconds,
+                                     options, ml_export_prefix)
+    with shared_decode_cache(decode_plan(audio_path, views)):
+        return _analyze_with_options(audio_path, max_seconds,
+                                     options, ml_export_prefix)
+
+
+def _analyze_with_options(audio_path: str,
+                          max_seconds: float | None,
+                          options: dict[str, bool],
+                          ml_export_prefix: str | None
+                          ) -> dict[str, Any]:
     result = analyze_audio(audio_path, max_seconds)
     if options["stereo"]:
         result["stereo"] = stereo_audio_file(audio_path, max_seconds)

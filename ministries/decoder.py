@@ -25,10 +25,13 @@ JSON records which decoder produced the samples.
 """
 from __future__ import annotations
 
+import contextvars
+import copy
 import math
 import shutil
 import struct
 import subprocess
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -59,6 +62,8 @@ __all__ = ["DECODER_WAV", "DECODER_FLAC", "DECODER_MP3", "DECODER_AAC",
            "is_owned_aac", "decode_aac_native", "aac_probe_report",
            "aac_fallback_report",
            "decode_flac_native", "decode_audio", "probe_report",
+           "SharedDecodeCache", "shared_decode_cache",
+           "active_decode_cache", "decode_plan",
            "is_owned_wav", "probe_wav", "decode_wav_native",
            "iter_mono_windows", "render_listening_wav",
            "resample_channel", "StreamingResampler", "write_wav",
@@ -814,6 +819,101 @@ class StreamingResampler:
         return self._emit(int(self.total_in / self.ratio))
 
 
+# ------------------------------------------------- shared decode cache
+# A5 (job 5, 2026-12-14): one decode per (path, rate, channels,
+# limit) inside an explicit scope, so ministries hearing an
+# identical view hear identical samples instead of each
+# re-decoding the file (full report: 10 decode calls over 3
+# distinct views -- 16 kHz mono core/split/lattice, 44.1 kHz
+# mono fingerprint/naming/evidence, 44.1 kHz stereo
+# partials/partials-data/stereo/ML -- now 3 decodes).
+#
+# Contract:
+# - Scoped, never global: the coordinator (CLI dispatch, API
+#   analyze_with_options) opens the scope for one report; the
+#   contextvar keeps concurrent API requests isolated, and
+#   decode_audio outside a scope decodes exactly as before
+#   (core-only analysis keeps its streaming, never-held-whole
+#   path). Nested scopes reuse the outer cache.
+# - Key is (resolved path, file size, mtime_ns, rate, channels,
+#   limit): a file replaced mid-scope is a different key, never
+#   stale samples. Limit is exact -- a different limit is a
+#   different view and decodes separately.
+# - Samples are shared by identity and are READ-ONLY for
+#   ministries (audited: no ministry mutates decoded samples;
+#   channel slices are copies). The REPORT dict is deep-copied
+#   on every return, so one ministry mutating its report can
+#   never corrupt another's.
+# - Memory: a scope retains each view until it exits, unless
+#   the coordinator passes a plan {(path, rate, channels,
+#   limit): expected_requests}; a view whose planned requests
+#   are exhausted is evicted (the current caller still holds
+#   its reference). Requests beyond the plan simply decode
+#   again -- correctness never depends on the plan.
+
+class SharedDecodeCache:
+    """One-report decode cache; see contract above."""
+
+    def __init__(self, plan: dict | None = None):
+        self._entries: dict[tuple, tuple[list[float], dict]] = {}
+        self._plan = dict(plan) if plan else {}
+        self._lock = threading.Lock()
+        self.decodes = 0    # cache misses = real decodes
+        self.hits = 0       # requests served from the cache
+        self.requests = 0   # decode_audio calls inside scope
+        self._token = None
+        self._nested = False
+
+    def __enter__(self) -> "SharedDecodeCache":
+        active = _ACTIVE_CACHE.get()
+        if active is not None:
+            self._nested = True
+            return active
+        self._token = _ACTIVE_CACHE.set(self)
+        return self
+
+    def __exit__(self, *exc) -> bool:
+        if not self._nested and self._token is not None:
+            _ACTIVE_CACHE.reset(self._token)
+            self._token = None
+            with self._lock:
+                self._entries.clear()
+        return False
+
+    def stats(self) -> dict:
+        return {"requests": self.requests, "decodes": self.decodes,
+                "hits": self.hits,
+                "views_retained": len(self._entries)}
+
+
+_ACTIVE_CACHE: contextvars.ContextVar = contextvars.ContextVar(
+    "tinytunes_shared_decode_cache", default=None)
+
+
+def shared_decode_cache(plan: dict | None = None) -> SharedDecodeCache:
+    """Open a shared-decode scope (context manager)."""
+    return SharedDecodeCache(plan)
+
+
+def active_decode_cache() -> SharedDecodeCache | None:
+    return _ACTIVE_CACHE.get()
+
+
+def decode_plan(path, views) -> dict:
+    """Planned-use counts for shared_decode_cache(plan=...):
+    views is an iterable of (rate, channels, limit) the
+    coordinator is about to request for this one path, in any
+    order, repeats included. A view is evicted after its last
+    planned request; unplanned requests still decode honestly."""
+    resolved = str(Path(path).expanduser().resolve())
+    plan: dict[tuple, int] = {}
+    for rate, channels, limit in views:
+        limit_key = None if limit is None else float(limit)
+        key = (resolved, rate, channels, limit_key)
+        plan[key] = plan.get(key, 0) + 1
+    return plan
+
+
 # ---------------------------------------------------------------- contract
 
 def _ffmpeg_decode(path: Path, rate: int, channels: int,
@@ -847,14 +947,11 @@ def _ffmpeg_decode(path: Path, rate: int, channels: int,
         stats)
 
 
-def decode_audio(path: Path, rate: int, channels: int,
-                 max_seconds: float | None = None
-                 ) -> tuple[list[float], dict]:
-    """Shared decode contract: interleaved floats at rate/channels
-    plus the REPORT record naming the decoder. Owned WAV/FLAC/
-    MP3 first, FFmpeg fallback behind the same contract; MP3
-    bounds (intensity stereo, free format, Layer I/II) fall
-    back with the reason named, never guessed."""
+def _decode_audio_uncached(path: Path, rate: int, channels: int,
+                           max_seconds: float | None = None
+                           ) -> tuple[list[float], dict]:
+    """One real decode; decode_audio wraps this with the
+    shared-decode cache when a scope is active."""
     info = is_owned_wav(path)
     flac_info = None if info is not None else is_owned_flac(path)
     mp3_info = None
@@ -959,6 +1056,58 @@ def decode_audio(path: Path, rate: int, channels: int,
     if channels == 1:
         _set_antiphase_discard(report, antiphase)
     return samples, report
+
+
+def decode_audio(path: Path, rate: int, channels: int,
+                 max_seconds: float | None = None
+                 ) -> tuple[list[float], dict]:
+    """Shared decode contract: interleaved floats at rate/channels
+    plus the REPORT record naming the decoder. Owned WAV/FLAC/
+    MP3 first, FFmpeg fallback behind the same contract; MP3
+    bounds (intensity stereo, free format, Layer I/II) fall
+    back with the reason named, never guessed.
+
+    Inside a shared_decode_cache() scope, an identical view
+    (same path/file identity, rate, channels, limit) is decoded
+    once and the identical samples list is returned to every
+    ministry -- read-only; the report is a fresh deep copy.
+    Outside a scope this decodes on every call, as before."""
+    cache = _ACTIVE_CACHE.get()
+    if cache is None or (max_seconds is not None
+                         and not math.isfinite(max_seconds)):
+        return _decode_audio_uncached(path, rate, channels,
+                                      max_seconds)
+    resolved = Path(path).expanduser().resolve()
+    stat = resolved.stat()
+    limit_key = None if max_seconds is None else float(max_seconds)
+    key = (str(resolved), stat.st_size, stat.st_mtime_ns,
+           rate, channels, limit_key)
+    plan_key = (str(resolved), rate, channels, limit_key)
+    # The lock is held across a miss decode so concurrent
+    # requests for one view still decode exactly once;
+    # ministries run sequentially today, so this serializes
+    # nothing that was parallel.
+    with cache._lock:
+        cache.requests += 1
+        entry = cache._entries.get(key)
+        if entry is None:
+            samples, report = _decode_audio_uncached(
+                resolved, rate, channels, max_seconds)
+            cache.decodes += 1
+            entry = (samples, copy.deepcopy(report))
+            cache._entries[key] = entry
+        else:
+            cache.hits += 1
+            samples, report = entry[0], copy.deepcopy(entry[1])
+        remaining = cache._plan.get(plan_key)
+        if remaining is not None:
+            remaining -= 1
+            if remaining <= 0:
+                del cache._plan[plan_key]
+                cache._entries.pop(key, None)
+            else:
+                cache._plan[plan_key] = remaining
+        return samples, report
 
 
 def iter_mono_windows(path: Path, rate: int, window: int,
