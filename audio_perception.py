@@ -32,7 +32,7 @@ from ministries.picture import (
 )
 from ministries.bands import _BandFilters, _biquad_coefficients
 from ministries.texture import _separation, _timbre
-from ministries.melody import MELODY_FRAME_SEC, _distance_transform_min, _pitch_window, _track_melody
+from ministries.melody import MELODY_FRAME_SEC, MelodyFramer, _distance_transform_min, _pitch_window, _track_melody
 from ministries.rhythm import ONSET_FAST_MIN_GAP_SEC, _detect_onsets, _estimate_tempo
 from ministries.structure import _build_arc, _build_sections, _build_unknowns, _dynamic_range_db, _self_check, join_naming_story
 from ministries.peakiness import (
@@ -160,19 +160,11 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     peakiness_coeffs = _peakiness_coefficients(picture_freqs)
     peakiness_rows: list[list[float]] = []
     peak_position_rows: list[list[float]] = []
-    # Melody observations: one YIN pitch and one autocorrelation pitch
-    # per 50 ms frame, computed during the streaming pass from that
-    # frame's own 0.1 s of audio (0.05 s hop, matching the prototype).
-    # The Viterbi tracker runs after the pass, on the stored
-    # observations — the raw audio is never held whole. The frames
-    # overlap across window boundaries: the frame starting at 0.20 s
-    # of a window needs the next window's first 0.05 s, so it is
-    # deferred one window via _pitch_pending (the last 800 samples).
-    # The final pending tail is discarded, so the frame count matches
-    # the prototype's (9409 for Kun).
-    melody_yin: list[float | None] = []
-    melody_ac: list[float | None] = []
-    pitch_pending: list[float] | None = None
+    # Melody observations per 50 ms frame during the streaming pass
+    # (MelodyFramer: YIN/autocorrelation + centre-aligned lattice
+    # candidates, rolling tail only — raw audio never held whole).
+    # Frame count matches the established scheme (9409 for Kun).
+    melody_framer = MelodyFramer()
 
     # Time-based sequence: one streaming decode, one window after
     # another. Owned WAV/FLAC/MP3/MP4-AAC streams through the decoder
@@ -225,32 +217,10 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             peak_position_rows.append(_pos_row)
             rms = math.sqrt(sum_sq / len(samples))
             rms_db = 20.0 * math.log10(max(rms, 1e-7))
-            # Melody: pitch of each 50 ms frame, on a 0.1 s analysis
-            # window with 0.05 s hop (the prototype's frame scheme).
-            # A 0.05 s frame is too short for pitch — it made the
-            # autocorrelation agree with the prototype in only 64% of
-            # frames. The 0.1 s frame is the prototype's, and it is
-            # what the melody is verified against. Four frames sit
-            # fully inside this window; the fifth (starting at 0.20 s)
-            # spans into the next window and is deferred via
-            # pitch_pending. The frame RMS is from that frame's own
-            # samples, for the silence check.
-            frame_len = int(SAMPLE_RATE * 0.1)
-            hop = int(SAMPLE_RATE * MELODY_FRAME_SEC)
-
-            def _pitch_frame(seg: list[float]) -> None:
-                seg_sq = sum(x * x for x in seg)
-                seg_rms = math.sqrt(seg_sq / len(seg)) if seg else 0.0
-                seg_db = 20.0 * math.log10(max(seg_rms, 1e-7))
-                yin_hz, ac_hz = _pitch_window(seg, seg_db)
-                melody_yin.append(yin_hz)
-                melody_ac.append(ac_hz)
-
-            if pitch_pending is not None:
-                _pitch_frame(pitch_pending + samples[:hop])
-            for start in range(0, len(samples) - frame_len + 1, hop):
-                _pitch_frame(samples[start:start + frame_len])
-            pitch_pending = samples[len(samples) - hop:]
+            # Melody observations via MelodyFramer: 0.1 s frame,
+            # 0.05 s hop, lattice candidates centre-aligned
+            # (queued until the centred 4096 frame is available).
+            melody_framer.push_window(samples)
             energies.append(rms_db)
             sub_energies.append(sub_rms)
             frames.append({
@@ -297,17 +267,18 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         })
     arc = _build_arc(frames, section_spans)
 
-    # Melody: the Viterbi tracker over the per-frame pitch observations.
-    # One pitch per 50 ms frame, with a per-frame source saying how much
-    # to trust it (yin = anchored, ac = filled from the autocorrelation,
-    # interp = interpolated by continuity alone). The melody covers
-    # every frame; a pitch is always returned.
-    melody_pitch, melody_source = _track_melody(melody_yin, melody_ac)
+    # Melody: Viterbi line-following over lattice candidates.
+    # One pitch per 50 ms frame; source enum stable (yin/ac/interp);
+    # contested marks rival-line frames. A pitch is always returned.
+    melody_pitch, melody_source, melody_contested = melody_framer.finish()
+    melody_yin, melody_ac = melody_framer.yin, melody_framer.ac
     melody = {
         "frame_sec": MELODY_FRAME_SEC,
-        "method": "viterbi: YIN anchors (weight 1.0) + autocorrelation coverage (weight 0.3), transition 0.5/semitone",
+        "method": "viterbi line-following over top-2 harmonic-lattice candidates (centre-aligned 4096 frame, 50-880 Hz, harmonic suppression), YIN/autocorrelation fallback only with no candidate; 0.1-semitone grid, transition 1.0/semitone; contested = rival candidate >= half score and >200 cents away (polyphony unknown marking)",
         "pitch_hz": [round(p, 2) for p in melody_pitch],
         "source": melody_source,
+        "contested": melody_contested,
+        "contested_frames": sum(melody_contested),
         "yin_frames": sum(1 for v in melody_yin if v is not None),
         "ac_only_frames": sum(1 for y, a in zip(melody_yin, melody_ac) if y is None and a is not None),
         "interp_frames": sum(1 for y, a in zip(melody_yin, melody_ac) if y is None and a is None),
@@ -395,7 +366,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; primary onsets closer than 0.40 s are one event; a fast pass resolves 150-240 BPM only on tight support (>=0.75), sweep 60-240 BPM within 2 BPM or honest null (2026-12-14). Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
-            "The melody is one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors and autocorrelation coverage (stdlib-only, decimated to 4 kHz). It follows the dominant pitch and can switch sources in polyphonic music; the per-frame source says whether a pitch is anchored (yin), filled (ac), or interpolated (interp). It is a melody, not a transcription: it names no notes, instruments, or words.",
+            "The melody is one tracked pitch per 50 ms frame, from a Viterbi line-following tracker over top-2 harmonic-lattice candidates (YIN/autocorrelation fallback only where no candidate exists; stdlib-only). It follows one candidate line through dominance changes in polyphonic music rather than switching to the loudest voice, so which line it follows is a continuity choice, not a claim that the line is the melody; frames with a rival candidate are marked contested (polyphony unknown marking). The per-frame source says whether YIN anchored (yin), autocorrelation filled (ac), or neither (interp). It is a line, not a transcription: it names no notes, instruments, or words.",
             "The separation reports, per window, the fraction of the picture energy that is holding (harmonic: a sustained note, steady across windows) and, by subtraction, the fraction that is hitting (percussive: a burst across frequencies). The split is by behaviour, not by instrument, and it is measured from the coarse 0.25 s picture, so transients repeating at the window rate read partly holding, and percussion under a loud sustained sound registers by its energy share. It names no instruments.",
             "The timbre reports, per window, a spectral fingerprint from the picture: the centroid (brightness), the flatness (near 0 tonal, near 1 noise-like), and the rolloff (the frequency below which 85% of the picture energy sits), with the file's medians; silent windows are null. It is texture, not naming: it distinguishes holding from hitting but does not identify instruments, because inside the holding part the instruments are still blended.",
             "The peakiness reports, per window and picture bin, how concentrated the energy inside the bin is (peak power over median power across 5 sub-frequencies): near 1 for flat noise, large for a harmonic peak. It is concentration structure the smoothed picture discards; it stores no phase and no fine magnitudes, and names nothing.",

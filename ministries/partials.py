@@ -75,9 +75,10 @@ def _peaks(samples, starts, window):
         seg = [complex(samples[s + i] * window[i], 0.0) for i in range(FRAME)]
         frames.append(_fft(seg))
     bins = FRAME // 2 + 1
+    wsum = sum(window)  # hoisted: was recomputed per bin (identical values)
     all_peaks = []
     for fr in frames:
-        mag = [abs(fr[b]) * 2.0 / sum(window) for b in range(bins)]
+        mag = [abs(fr[b]) * 2.0 / wsum for b in range(bins)]
         peaks = []
         for j in range(2, bins - 2):
             if mag[j] > mag[j - 1] and mag[j] >= mag[j + 1] and mag[j] > 0.0005:
@@ -111,15 +112,16 @@ def _gauss_table() -> list[float]:
     return _GAUSS_TABLE
 
 
-def _band_ids(frame: int = STEREO_FRAME) -> list[int]:
+def _band_ids(frame: int = STEREO_FRAME,
+              bands: int = RESIDUAL_BANDS) -> list[int]:
     bins = frame // 2 + 1
-    edges = [30.0 * (20000.0 / 30.0) ** (i / RESIDUAL_BANDS)
-             for i in range(RESIDUAL_BANDS + 1)]
+    edges = [30.0 * (20000.0 / 30.0) ** (i / bands)
+             for i in range(bands + 1)]
     ids = []
     band = 0
     for b in range(bins):
         freq = b * STEREO_SR / frame
-        while band < RESIDUAL_BANDS - 1 and freq >= edges[band + 1]:
+        while band < bands - 1 and freq >= edges[band + 1]:
             band += 1
         ids.append(band)
     return ids

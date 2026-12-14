@@ -1,31 +1,55 @@
-"""Melody ministry: YIN + autocorrelation pitch, Viterbi tracking."""
+"""Melody ministry: lattice-candidate Viterbi line-following.
+
+History: YIN + autocorrelation pitch, Viterbi tracking (owner
+ruling D4, 2026-12-11), one pitch per 50 ms frame. Fixes job 3
+(v0.28.1.0, 2026-12-14) implements the lattice-candidate
+prototype that passed the evidence sweeps where the old tracker
+failed: median error 15-16 cents on a single voice (bar <10),
+GCD capture in polyphony (220+330 Hz read as 110), 12 line
+switches under alternating dominance, and a 55 Hz sine reading
+800 Hz. Prototype: 0 switches, median 0.03-5 cents, contested
+marking 0% false on a single voice.
+
+Stage A (estimator): YIN cumulative-mean normalisation from
+lag 1 (not from the shortest searched lag), YIN dip refined by
+parabolic interpolation on the autocorrelation r (not on the
+normalised difference), autocorrelation boundary peaks rejected
+(a peak at the edge lag is not a measurement; it read a 55 Hz
+sine as 800 Hz), Viterbi state grid 0.1 semitone with
+lambda_step 0.1, preserving the effective transition cost of
+1.0 per semitone.
+
+Stage B (lattice candidates): per melody hop, the top-2
+harmonic-lattice candidates (score, hz) from a 4096-sample Hann
+frame centred on the melody frame's centre (the lattice
+ministry's frame/hop geometry, centre-aligned to the melody
+hop). Candidate fundamentals are spectral peaks in 50-880 Hz
+scored by harmonic-lattice fit; a candidate near 2x/3x of an
+already-selected candidate is skipped when its score is at
+least half the selected score (harmonic suppression: a strong
+harmonic of one voice must not contest that voice). The
+Viterbi observation cost is the min over candidates of
+1.5*(1 - score/max_score) + 0.7*min((s-target)^2, 25).
+YIN/autocorrelation are fallback only, when a frame has no
+lattice candidate.
+
+Semantics (honest wording change): this is line-following, not
+dominant-pitch tracking. In polyphony the tracker follows one
+candidate line through dominance changes instead of switching
+to whichever voice is loudest; which line it follows is set by
+continuity and the opening frames, not by a claim that the line
+is the melody. Frames where a second candidate scores at least
+half the first and sits more than 200 cents away are marked
+contested: polyphony is present (or at least a rival line) and
+the single reported pitch is an unknown-choice marking, not a
+resolution. Octave/fifth rivals suppressed as harmonics do not
+contest, so uncontested does not prove one voice.
+"""
 
 import math
 
 from ministries.core import SAMPLE_RATE
 
-# The melody: pitch tracking, built into the tool (owner ruling D4,
-# re-run through Modder v4 2026-12-11; build confirmed 2026-12-11).
-# One pitch value per 50 ms frame (5 per 0.25 s window), matching the
-# prototype's frame scheme — not per window. Deviation from the task
-# card (which said per window), reported in the handover: a per-window
-# pitch estimate uses 0.25 s of audio, which smears pitch changes, so
-# YIN found only 91 of 1882 windows (vs 374 windows with a YIN frame
-# in the prototype) and the melody matched the prototype in only 41.6%
-# of windows within 1 semitone. Per 50 ms frames, the same method,
-# matches the prototype. The method is the prototype's (YIN anchors +
-# autocorrelation coverage + Viterbi continuity), reimplemented in
-# stdlib-only Python, because the tool is stdlib-only and the
-# prototype uses numpy. Two changes make pure Python fast enough:
-# (1) the audio is decimated 4x to 4 kHz before pitch estimation —
-# the pitch range is 50-800 Hz, so 4 kHz keeps it with room, and
-# the lag count drops from 301 to 76; (2) the Viterbi transition
-# is an L1 cost, so its min-plus convolution is a distance
-# transform in O(states) per frame instead of O(states^2).
-# The decimation is a boxcar (moving average) of length 4, which
-# has its first null at the new Nyquist (4 kHz). It is a crude
-# anti-aliasing filter; the pitch accuracy against the prototype
-# is the check that it is good enough (see the test).
 MELODY_FRAME_SEC = 0.05  # 50 ms pitch frames, 5 per 0.25 s window
 MELODY_DECIMATE = 4
 MELODY_RATE = SAMPLE_RATE // MELODY_DECIMATE  # 4000 Hz
@@ -33,22 +57,27 @@ MELODY_FMIN_HZ = 50.0
 MELODY_FMAX_HZ = 800.0
 MELODY_YIN_THRESHOLD = 0.1  # same as the prototype
 MELODY_SILENCE_DB = -60.0  # same silence threshold as the tool
-MELODY_W_YIN = 1.0  # YIN is the anchor
-MELODY_W_AC = 0.3  # autocorrelation is the fallback
-MELODY_TRANSITION_LAMBDA = 0.5  # per semitone of jump
+MELODY_W_YIN = 1.0  # fallback weights (no lattice candidate)
+MELODY_W_AC = 0.3
+# Transition cost per state step. Grid step 0.1 semitone and
+# lambda_step 0.1 preserve the effective 1.0 per semitone.
+MELODY_TRANSITION_LAMBDA = 0.1
 MELODY_OBS_CAP = 25.0  # (5 semitones)^2, robust loss
 MELODY_STATE_MIN = -40.0  # semitones from A4
 MELODY_STATE_MAX = 12.0
-MELODY_STATE_STEP = 0.5
+MELODY_STATE_STEP = 0.1
+# Lattice candidates (stage B).
+MELODY_LATTICE_FRAME = 4096  # lattice ministry frame, 16 kHz
+MELODY_LATTICE_FMIN_HZ = 50.0
+MELODY_LATTICE_FMAX_HZ = 880.0
+MELODY_CANDIDATE_SCORE_W = 1.5
+MELODY_CANDIDATE_DIST_W = 0.7
+MELODY_CONTESTED_RATIO = 0.5
+MELODY_CONTESTED_CENTS = 200.0
 
 
 def _parabolic_peak(y0: float, y1: float, y2: float) -> float:
-    """Sub-sample shift of a peak from three values, clamped to +/-0.5.
-
-    The same clamp as the pitch prototype: when the three values are
-    nearly equal the denominator goes near zero and the shift blows
-    up, so it is clamped. Returns the shift to add to the peak index.
-    """
+    """Sub-sample shift of a peak from three values, clamped to +/-0.5."""
     denom = y0 - 2.0 * y1 + y2
     if denom == 0.0:
         return 0.0
@@ -59,20 +88,18 @@ def _parabolic_peak(y0: float, y1: float, y2: float) -> float:
 def _pitch_window(samples: list[float], rms_db: float) -> tuple[float | None, float | None]:
     """Pitch of one 50 ms frame: (YIN Hz or None, autocorrelation Hz or None).
 
-    Decimates 4x to 4 kHz (boxcar low-pass), then computes the
-    autocorrelation at integer lags covering 50-800 Hz, with parabolic
-    interpolation for sub-sample lag. YIN's difference function is
-    recovered from the autocorrelation by the identity
-    d(tau) = E(tau) + E'(tau) - 2R(tau), where E and E' are prefix sums
-    of x^2, so YIN costs no extra autocorrelation. The YIN pitch is
-    the first dip of the cumulative-mean-normalised difference below
-    threshold 0.1 (de Cheveigne & Kawahara 2002); the autocorrelation
-    pitch is the highest peak. Silent frames (at or below -60 dB)
-    report (None, None), the tool's own silence threshold.
+    Decimates 4x to 4 kHz (boxcar low-pass, Hann window), then
+    autocorrelation at integer lags. YIN's difference function is
+    recovered from the autocorrelation by d(tau) = E(tau) +
+    E'(tau) - 2R(tau). Stage A fixes (2026-12-14): the
+    cumulative mean for normalisation runs from lag 1; the YIN
+    dip's lag is refined by parabolic interpolation on r around
+    the dip minimum; an autocorrelation maximum at a boundary
+    lag (shortest/longest searched) is rejected, not reported
+    as 800/50 Hz. Silent frames report (None, None).
     """
     if rms_db <= MELODY_SILENCE_DB:
         return None, None
-    # Decimate 4x: boxcar of length 4, then take every 4th sample.
     n = len(samples)
     m = n // MELODY_DECIMATE
     if m < 100:
@@ -84,14 +111,8 @@ def _pitch_window(samples: list[float], rms_db: float) -> tuple[float | None, fl
         if (i + 1) % MELODY_DECIMATE == 0:
             dec.append(acc / MELODY_DECIMATE)
             acc = 0.0
-    # Hann window on the decimated signal, as in the prototype.
-    # Without it, the autocorrelation agreed with the prototype in
-    # only 73.7% of frames (median 0.13 st); with it, 85.8%
-    # (median 0.06 st) on Kun (2026-12-11). The rectangular window's
-    # edge discontinuity corrupts the autocorrelation.
     L = len(dec)
     dec = [dec[i] * (0.5 - 0.5 * math.cos(2.0 * math.pi * i / (L - 1))) for i in range(L)]
-    # Prefix sums of x^2 for YIN's energies (E and E').
     sq = [v * v for v in dec]
     prefix = [0.0] * (len(dec) + 1)
     for i, v in enumerate(sq):
@@ -99,36 +120,25 @@ def _pitch_window(samples: list[float], rms_db: float) -> tuple[float | None, fl
     total_e = prefix[len(dec)]
     if total_e <= 0.0:
         return None, None
-    # Lags covering 50-800 Hz at 4 kHz: lag = rate / f.
     lag_lo = max(1, int(MELODY_RATE / MELODY_FMAX_HZ))
     lag_hi = int(MELODY_RATE / MELODY_FMIN_HZ)
-    # Autocorrelation R(tau) for each integer lag (the SUM, used by
-    # YIN's identity below). For the AC peak, the un-normalised sum
-    # is used: dividing by the overlap count makes the peaks at the
-    # period and all its multiples equal, which reads 220 and 440 Hz
-    # an octave low, and a shortest-lag rule on top of that read a
-    # 440 Hz sine as 55 Hz (2026-12-11). The un-normalised sum falls
-    # with tau (fewer overlapping pairs), which favours the shortest
-    # lag — the true period over its multiples — and is what the
-    # prototype's FFT autocorrelation effectively does. The Hann
-    # window (above) is what makes the autocorrelation agree with
-    # the prototype on real music (85.8% within 1 semitone on Kun,
-    # vs 73.7% without it). Known limit: a pure low sine (55 Hz,
-    # no harmonics, short frame) can read as the shortest lag
-    # (800 Hz); real music at low pitch carries harmonics that
-    # anchor it, and YIN is the anchor where it is available.
-    lags = list(range(lag_lo, lag_hi + 1))
-    r: list[float] = []
-    for tau in lags:
+    # Autocorrelation R(tau) for tau = 1..lag_hi. Lags below lag_lo
+    # are needed for the cumulative mean from lag 1 and for
+    # r-parabolic refinement at the dip.
+    r_all: list[float] = [0.0] * (lag_hi + 2)
+    for tau in range(1, lag_hi + 1):
         s = 0.0
-        # Sum over t=0..m-tau-1 of dec[t]*dec[t+tau].
         for t in range(len(dec) - tau):
             s += dec[t] * dec[t + tau]
-        r.append(s)
+        r_all[tau] = s
+    lags = list(range(lag_lo, lag_hi + 1))
+    r = [r_all[tau] for tau in lags]
     if not r or max(r) <= 0.0:
         return None, None
-    r0 = total_e  # R(0) = sum of x^2.
-    # Autocorrelation pitch: the highest peak, parabolic interpolation.
+    # Autocorrelation pitch: highest peak, parabolic interpolation.
+    # A maximum at a boundary lag is rejected: the true peak may
+    # lie outside the searched range (a 55 Hz sine's r rises
+    # toward lag 0 and read as the 800 Hz boundary before).
     best_i = max(range(len(r)), key=lambda i: r[i])
     ac_hz: float | None = None
     if 0 < best_i < len(r) - 1:
@@ -136,44 +146,34 @@ def _pitch_window(samples: list[float], rms_db: float) -> tuple[float | None, fl
         lag = lags[best_i] + shift
         if lag > 0:
             ac_hz = MELODY_RATE / lag
-    elif best_i == 0 or best_i == len(r) - 1:
-        lag = float(lags[best_i])
-        if lag > 0:
-            ac_hz = MELODY_RATE / lag
     if ac_hz is not None and not (MELODY_FMIN_HZ <= ac_hz <= MELODY_FMAX_HZ * 1.25):
         ac_hz = None
-    # YIN pitch: first dip of the cumulative-mean-normalised difference
-    # below threshold. d(tau) = E(tau) + E'(tau) - 2R(tau). The threshold
-    # crossing only names the dip; the pitch comes from the dip's local
-    # MINIMUM (parabolic interpolation around it). Interpolating around
-    # the crossing itself is wrong: the crossing sits on the dip's
-    # shoulder, a few samples before the minimum, and reads sharp —
-    # a pure 110 Hz sine read 115.9 Hz that way (2026-12-11).
-    # Compute dn for every lag, then find the first crossing and the
-    # minimum that follows it.
-    dn_vals: list[float] = []
+    # YIN: cumulative-mean-normalised difference, cumulative mean
+    # from lag 1 (de Cheveigne & Kawahara 2002). First dip below
+    # threshold; pitch from the dip's local minimum, refined by
+    # parabolic interpolation on r (the autocorrelation peak at
+    # the period), not on the normalised difference.
+    dn_all: list[float] = [1.0] * (lag_hi + 2)
     run_sum = 0.0
-    for i, tau in enumerate(lags):
+    for tau in range(1, lag_hi + 1):
         e = prefix[len(dec) - tau]
         ep = total_e - prefix[tau]
-        d = e + ep - 2.0 * r[i]
+        d = e + ep - 2.0 * r_all[tau]
         if d < 0.0:
             d = 0.0
         run_sum += d
-        mean = run_sum / (i + 1)
-        dn_vals.append(d / mean if mean > 0.0 else 1.0)
+        mean = run_sum / tau
+        dn_all[tau] = d / mean if mean > 0.0 else 1.0
     yin_hz: float | None = None
-    for i, dn in enumerate(dn_vals):
-        if dn < MELODY_YIN_THRESHOLD:
-            # Local minimum of this dip: scan forward while dn falls.
-            j = i
-            while j + 1 < len(dn_vals) and dn_vals[j + 1] < dn_vals[j]:
+    for tau in lags:
+        if dn_all[tau] < MELODY_YIN_THRESHOLD:
+            j = tau
+            while j + 1 <= lag_hi and dn_all[j + 1] < dn_all[j]:
                 j += 1
-            if 0 < j < len(dn_vals) - 1:
-                shift = _parabolic_peak(dn_vals[j - 1], dn_vals[j], dn_vals[j + 1])
-                lag = lags[j] + shift
+            if lag_lo < j < lag_hi:
+                lag = j + _parabolic_peak(r_all[j - 1], r_all[j], r_all[j + 1])
             else:
-                lag = float(lags[j])
+                lag = float(j)
             if lag > 0:
                 f = MELODY_RATE / lag
                 if MELODY_FMIN_HZ <= f <= MELODY_FMAX_HZ * 1.25:
@@ -182,8 +182,65 @@ def _pitch_window(samples: list[float], rms_db: float) -> tuple[float | None, fl
     return yin_hz, ac_hz
 
 
+def _lattice_candidates(frame_samples: list[float]) -> list[tuple[float, float]]:
+    """Top-2 lattice candidates (score, hz) for one centred frame.
+
+    frame_samples is MELODY_LATTICE_FRAME mono 16 kHz samples
+    centred on the melody frame (zero-padded at file edges by
+    the caller). Peaks and lattice scoring are the lattice
+    ministry's own measurement (_peaks / _lattice_score), so the
+    melody candidates and the lattice layers hear the same
+    geometry. Candidate fundamentals: peaks in 50-880 Hz.
+    Selection in score order, skipping near-duplicates (within
+    0.08 log2, the lattice ministry's separation) and skipping a
+    ~2x/3x harmonic of a selected candidate when its score is
+    at least half the selected score.
+    """
+    from ministries.lattice import _lattice_score
+    from ministries.partials import _peaks
+
+    if len(frame_samples) != MELODY_LATTICE_FRAME:
+        raise ValueError("lattice frame must be 4096 samples")
+    window = [0.5 - 0.5 * math.cos(2 * math.pi * i / (MELODY_LATTICE_FRAME - 1))
+              for i in range(MELODY_LATTICE_FRAME)]
+    peaks = _peaks(frame_samples, [0], window)[0]
+    cand_freqs = [f for f, _amp, _b in peaks
+                  if MELODY_LATTICE_FMIN_HZ <= f <= MELODY_LATTICE_FMAX_HZ]
+    scored = sorted(((_lattice_score(peaks, f0), f0) for f0 in cand_freqs),
+                    reverse=True)
+    selected: list[tuple[float, float]] = []
+    for score, f0 in scored:
+        if score <= 0.0:
+            continue
+        skip = False
+        for sel_score, sel_f0 in selected:
+            if abs(math.log2(f0 / sel_f0)) < 0.08:
+                skip = True
+                break
+            harmonic_dist = min(abs(math.log2(f0 / (2.0 * sel_f0))),
+                                abs(math.log2(f0 / (3.0 * sel_f0))))
+            if harmonic_dist < 0.03 and score >= 0.5 * sel_score:
+                skip = True
+                break
+        if not skip:
+            selected.append((score, f0))
+        if len(selected) == 2:
+            break
+    return selected
+
+
+def _contested(candidates: list[tuple[float, float]]) -> bool:
+    """Rival-line marking: second candidate >= half the first
+    score and more than 200 cents away."""
+    if len(candidates) < 2:
+        return False
+    (s1, f1), (s2, f2) = candidates[0], candidates[1]
+    return (s1 > 0.0 and s2 >= MELODY_CONTESTED_RATIO * s1
+            and abs(1200.0 * math.log2(f2 / f1)) > MELODY_CONTESTED_CENTS)
+
+
 def _melody_states() -> list[float]:
-    """Viterbi state grid: semitones from A4, -40 to +12 in 0.5 steps."""
+    """Viterbi state grid: semitones from A4, -40 to +12 in 0.1 steps."""
     states: list[float] = []
     v = MELODY_STATE_MIN
     while v <= MELODY_STATE_MAX + 1e-9:
@@ -195,12 +252,7 @@ def _melody_states() -> list[float]:
 def _distance_transform_min(d: list[float], lam: float) -> tuple[list[float], list[int]]:
     """Min-plus convolution with an L1 kernel, in O(n), with argmin.
 
-    out[j] = min_i (d[i] + lam * |j - i|), and arg[j] is the i that
-    achieves it. Two passes (Felzenszwalb & Huttenlocher): forward
-    propagates the best value from the left, backward from the right.
-    This is exact for an L1 cost, not an approximation. It replaces
-    the O(n^2) Viterbi transition, which is too slow in pure Python
-    (105 states x 105 states x 1882 windows).
+    out[j] = min_i (d[i] + lam * |j - i|), exact for an L1 cost.
     """
     n = len(d)
     out = list(d)
@@ -217,26 +269,42 @@ def _distance_transform_min(d: list[float], lam: float) -> tuple[list[float], li
 
 
 def _track_melody(
-    yin_hz: list[float | None], ac_hz: list[float | None]
-) -> tuple[list[float], list[str]]:
-    """Viterbi melody tracker over the per-window pitch observations.
+    yin_hz: list[float | None],
+    ac_hz: list[float | None],
+    candidates: list[list[tuple[float, float]]] | None = None,
+) -> tuple[list[float], list[str], list[bool]]:
+    """Viterbi line-following tracker over per-frame observations.
 
-    States are semitones from A4 (-40 to +12, 0.5 steps). Observation
-    cost is a capped quadratic: YIN weight 1.0 where available, else
-    autocorrelation weight 0.3, else 0 (the tracker interpolates by
-    continuity). Transition cost is 0.5 per semitone of jump. Returns
-    (pitch_hz per window, source per window: 'yin' / 'ac' / 'interp').
-    The melody covers every window (100%): a pitch is always returned,
-    and the source says how much to trust it.
+    States are semitones from A4 (-40 to +12, 0.1 steps),
+    transition lambda_step 0.1 (effective 1.0/semitone). With
+    lattice candidates, observation cost is the min over the
+    top-2 candidates of 1.5*(1 - score/max_score) +
+    0.7*min((s-target)^2, 25): the tracker may stay on either
+    line, paying only the score-ratio penalty, so dominance
+    changes do not force line switches. YIN (weight 1.0) /
+    autocorrelation (0.3) capped-quadratic cost is fallback only
+    for frames with no lattice candidate; no observation costs 0
+    (continuity interpolates). Returns (pitch_hz, source,
+    contested) per frame. Source enum is stable (yin/ac/interp,
+    from YIN/AC availability); contested marks rival-line frames.
     """
     states = _melody_states()
     n_states = len(states)
     n = len(yin_hz)
+    if candidates is None:
+        candidates = [[] for _ in range(n)]
     if n == 0:
-        return [], []
-    # Observation cost per window per state, built lazily per window
-    # to avoid a full (n x states) matrix.
+        return [], [], []
+
     def obs_cost(t: int) -> list[float]:
+        cand = candidates[t] if t < len(candidates) else []
+        if cand:
+            max_score = max(score for score, _f in cand)
+            terms = [(MELODY_CANDIDATE_SCORE_W * (1.0 - score / max_score),
+                      12.0 * math.log2(f / 440.0)) for score, f in cand]
+            return [min(penalty + MELODY_CANDIDATE_DIST_W
+                        * min((s - target) ** 2, MELODY_OBS_CAP)
+                        for penalty, target in terms) for s in states]
         y = yin_hz[t]
         a = ac_hz[t]
         if y is not None:
@@ -248,6 +316,7 @@ def _track_melody(
         else:
             return [0.0] * n_states
         return [w * min((s - target) ** 2, MELODY_OBS_CAP) for s in states]
+
     delta = obs_cost(0)
     back: list[list[int]] = []
     for t in range(1, n):
@@ -255,7 +324,6 @@ def _track_melody(
         obs = obs_cost(t)
         delta = [obs[j] + best[j] for j in range(n_states)]
         back.append(arg)
-    # Backtrack.
     path = [0] * n
     path[n - 1] = min(range(n_states), key=lambda j: delta[j])
     for t in range(n - 1, 0, -1):
@@ -269,6 +337,90 @@ def _track_melody(
             source.append("ac")
         else:
             source.append("interp")
-    return pitch_hz, source
+    contested = [_contested(candidates[t]) if t < len(candidates) else False
+                 for t in range(n)]
+    return pitch_hz, source, contested
 
 
+class MelodyFramer:
+    """Streaming melody observations, centre-aligned lattice frames.
+
+    Windows (0.25 s) are pushed in order. Melody frames keep the
+    established scheme (0.1 s analysis frame, 0.05 s hop, fifth
+    frame deferred across the window boundary, final pending
+    never flushed: 5N-1 frames for N windows). Each frame's
+    lattice candidates come from a 4096-sample frame centred on
+    the melody frame's centre, which needs 1248 samples past the
+    melody segment's end, so candidate computation is queued
+    until those samples arrive; finish() flushes the queue with
+    zero padding past the end (and before the start). Only a
+    rolling 12000-sample tail is retained. Silent frames
+    (<= -60 dB) get no candidates.
+    """
+
+    _KEEP = 12000
+
+    def __init__(self) -> None:
+        self.yin: list[float | None] = []
+        self.ac: list[float | None] = []
+        self.candidates: list[list[tuple[float, float]]] = []
+        self._pending: list[float] | None = None
+        self._buffer: list[float] = []
+        self._buffer_base = 0  # absolute index of _buffer[0]
+        self._received = 0  # total samples pushed
+        self._window_start = 0  # absolute start of current window
+        self._queue: list[tuple[int, bool]] = []  # (frame start, silent)
+
+    def _pitch_frame(self, seg: list[float], start: int) -> None:
+        seg_sq = sum(x * x for x in seg)
+        seg_rms = math.sqrt(seg_sq / len(seg)) if seg else 0.0
+        seg_db = 20.0 * math.log10(max(seg_rms, 1e-7))
+        yin_hz, ac_hz = _pitch_window(seg, seg_db)
+        self.yin.append(yin_hz)
+        self.ac.append(ac_hz)
+        self._queue.append((start, seg_db <= MELODY_SILENCE_DB))
+
+    def _drain(self, flush: bool) -> None:
+        hop = int(SAMPLE_RATE * MELODY_FRAME_SEC)  # 800
+        half = MELODY_LATTICE_FRAME // 2
+        while self._queue:
+            start, silent = self._queue[0]
+            lattice_start = start + hop - half
+            lattice_end = lattice_start + MELODY_LATTICE_FRAME
+            if not flush and lattice_end > self._received:
+                break
+            self._queue.pop(0)
+            if silent:
+                self.candidates.append([])
+                continue
+            frame = []
+            for idx in range(lattice_start, lattice_end):
+                pos = idx - self._buffer_base
+                if 0 <= pos < len(self._buffer):
+                    frame.append(self._buffer[pos])
+                else:
+                    frame.append(0.0)
+            self.candidates.append(_lattice_candidates(frame))
+
+    def push_window(self, samples: list[float]) -> None:
+        frame_len = int(SAMPLE_RATE * 0.1)  # 1600
+        hop = int(SAMPLE_RATE * MELODY_FRAME_SEC)  # 800
+        self._buffer.extend(samples)
+        self._received += len(samples)
+        if self._pending is not None:
+            self._pitch_frame(self._pending + samples[:hop],
+                              self._window_start - hop)
+        for start in range(0, len(samples) - frame_len + 1, hop):
+            self._pitch_frame(samples[start:start + frame_len],
+                              self._window_start + start)
+        self._pending = samples[len(samples) - hop:]
+        self._window_start += len(samples)
+        self._drain(flush=False)
+        if len(self._buffer) > self._KEEP:
+            drop = len(self._buffer) - self._KEEP
+            self._buffer = self._buffer[drop:]
+            self._buffer_base += drop
+
+    def finish(self) -> tuple[list[float], list[str], list[bool]]:
+        self._drain(flush=True)
+        return _track_melody(self.yin, self.ac, self.candidates)

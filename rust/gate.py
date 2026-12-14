@@ -79,6 +79,8 @@ def main():
             for fi, (gs, es) in enumerate(zip(gm["source"], em["source"])):
                 if gs != es:
                     failures.append(f"{case['case']} melody source[{fi}] {gs} != {es}")
+            if gm.get("contested") != em.get("contested"):
+                failures.append(f"{case['case']} melody contested differs")
         # Rhythm: beats within 0.032 s, count/tempo/window exact.
         gr, er = result.get("rhythm", {}), case["rhythm"]
         if len(gr.get("beats_sec", [])) != len(er["beats_sec"]):

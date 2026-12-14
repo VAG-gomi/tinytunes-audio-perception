@@ -38,6 +38,7 @@ TENSOR_PROOF_STATES = {
     "partial_bin": "measured",
     "partial_amp_q": "measured",
     "partial_phase_q": "measured",
+    "partial_neigh_q": "measured",
     "residual_band_q": "measured",
 }
 

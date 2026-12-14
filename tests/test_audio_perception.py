@@ -527,11 +527,64 @@ class AudioPerceptionTests(unittest.TestCase):
         # has no next window to complete it (4 + 5*(N-1) = 5N-1).
         self.assertEqual(len(melody["pitch_hz"]), 5 * len(result["timeline"]) - 1)
         self.assertEqual(len(melody["source"]), 5 * len(result["timeline"]) - 1)
+        self.assertEqual(len(melody["contested"]), len(melody["pitch_hz"]))
+        self.assertTrue(all(isinstance(c, bool) for c in melody["contested"]))
+        self.assertEqual(melody["contested_frames"], sum(melody["contested"]))
         self.assertTrue(all(s in ("yin", "ac", "interp") for s in melody["source"]))
         self.assertTrue(all(50.0 <= p <= 1000.0 for p in melody["pitch_hz"]))
         for pitch in melody["pitch_hz"]:
             self.assertAlmostEqual(12.0 * math.log2(pitch / 440.0), 0.0, delta=1.0)
         self.assertEqual(len(result["self_check"]["checks"]), 7)
+
+    def test_melody_lattice_gates(self):
+        # Fixes job 3 gates (bars fixed before implementation):
+        # alt-dominance switches <= 6 (halved; target 0), median
+        # cents < 10 single + two-voice, 55 Hz sine not 800,
+        # single-voice contested false rate 0.
+        import statistics
+        from ministries.melody import MelodyFramer
+
+        def voice(f0, t, gain=0.3):
+            return gain * sum(math.sin(2 * math.pi * f0 * k * t) / k
+                              for k in range(1, 9))
+
+        def run(fn, dur=6.0):
+            samples = [fn(i / SAMPLE_RATE)
+                       for i in range(int(dur * SAMPLE_RATE))]
+            framer = MelodyFramer()
+            for start in range(0, len(samples), 4000):
+                framer.push_window(samples[start:start + 4000])
+            return framer.finish()
+
+        def median_cents(pitch, trues):
+            return statistics.median(
+                min(abs(1200.0 * math.log2(p / t)) for t in trues)
+                for p in pitch)
+
+        pitch, _src, contested = run(lambda t: voice(220.0, t))
+        self.assertLess(median_cents(pitch, [220.0]), 10.0)
+        self.assertEqual(sum(contested), 0)
+        pitch, _src, contested = run(
+            lambda t: voice(220.0, t) + voice(330.0, t))
+        self.assertLess(median_cents(pitch, [220.0, 330.0]), 10.0)
+        self.assertTrue(all(contested))
+        pitch, _src, _c = run(
+            lambda t: 0.5 * math.sin(2 * math.pi * 55.0 * t))
+        self.assertTrue(all(abs(p - 55.0) < 1.0 for p in pitch))
+        seg = [0.5 * math.sin(2 * math.pi * 55.0 * i / SAMPLE_RATE)
+               for i in range(1600)]
+        yin, ac = _pitch_window(seg, -9.0)
+        self.assertNotEqual(ac, 800.0)
+        pitch, _src, _c = run(
+            lambda t: voice(220.0, t, 0.15 + 0.3 * (
+                0.5 + 0.5 * math.sin(2 * math.pi * t)))
+            + voice(330.0, t, 0.15 + 0.3 * (
+                0.5 - 0.5 * math.sin(2 * math.pi * t))), dur=12.0)
+        switches = sum(
+            1 for a, b in zip(pitch, pitch[1:])
+            if abs(1200.0 * math.log2(b / a)) > 200.0)
+        self.assertLessEqual(switches, 6)
+        self.assertLess(median_cents(pitch, [220.0, 330.0]), 10.0)
 
     def test_separation_measurement_in_tool(self):
         # Separation build 2026-12-11 (owner ruling: settle the past,

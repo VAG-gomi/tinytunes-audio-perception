@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Independent .ttml decoder written ONLY from docs/ml-format.md.
-No TinyTunes imports. Proof: creation without TinyTunes."""
+No TinyTunes imports. Proof: creation without TinyTunes.
+Decodes v2 (top-16 + neighbour ratios) and v1 (top-32, no
+neighbour tensor) by tensor presence."""
 import cmath, json, math, struct, sys
 from pathlib import Path
 
-DT = {"F32":("f",4),"F16":("e",2),"I64":("q",8),"I16":("h",2),"U8":("B",1)}
+DT = {"F32":("f",4),"F16":("e",2),"I64":("q",8),"I16":("h",2),"I8":("b",1),"U8":("B",1)}
 def load(path):
     data=Path(path).read_bytes(); (hl,)=struct.unpack("<Q",data[:8])
     header=json.loads(data[8:8+hl]); base=8+hl; tensors={}
@@ -28,6 +30,8 @@ def main():
     dur=float(meta["duration_sec"]); n=int(dur*sr)
     shape,bins=t["partial_bin"]; frames=shape[0]
     _,amps=t["partial_amp_q"]; _,phases=t["partial_phase_q"]; _,resid=t["residual_band_q"]
+    neigh=t.get("partial_neigh_q",[None,None])[1]
+    nscale=float(meta.get("neighbour_scale",64))
     window=[0.5-0.5*math.cos(2*math.pi*i/(frame-1)) for i in range(frame)]; wsum=sum(window)
     edges=[30*(20000/30)**(i/bands) for i in range(bands+1)]
     def band_of(b):
@@ -41,13 +45,26 @@ def main():
         state=12345+ch
         for f in range(frames):
             spec=[0j]*frame; keep=set(); base=(f*2+ch)*topk
+            peak_val={}
             for k in range(topk):
                 b=bins[base+k]
                 if b<0: continue
                 keep.update((b-1,b,b+1))
                 db=-80+amps[base+k]/255*80; amp=10**(db/20)
                 phase=phases[base+k]/255*2*math.pi-math.pi
-                spec[b]=amp*wsum/2*cmath.exp(1j*phase); spec[frame-b]=spec[b].conjugate()
+                peak_val[b]=amp*wsum/2*cmath.exp(1j*phase)
+            # Neighbour ratios first (k order), peaks overwrite.
+            if neigh is not None:
+                for k in range(topk):
+                    b=bins[base+k]
+                    if b<0 or b not in peak_val: continue
+                    nb=(base+k)*4
+                    for off,idx in ((-1,nb),(1,nb+2)):
+                        ratio=complex(neigh[idx]/nscale,neigh[idx+1]/nscale)
+                        spec[b+off]=peak_val[b]*ratio
+                        spec[frame-(b+off)]=spec[b+off].conjugate()
+            for b,val in peak_val.items():
+                spec[b]=val; spec[frame-b]=val.conjugate()
             rbase=(f*2+ch)*bands
             for b in range(1,frame//2):
                 state=(1103515245*state+12345)%(2**31)
@@ -58,10 +75,10 @@ def main():
             seg=fft(spec,invert=True); s=f*hop
             for i in range(frame):
                 out[ch][s+i]+=seg[i].real*window[i]
-                if ch==0: norm[s+i]+=window[i]
+                if ch==0: norm[s+i]+=window[i]**2
     inter=[]
     for i in range(n):
-        d=norm[i]/2 if norm[i]>0.2 else 1.0
+        d=norm[i] if norm[i]>0.2 else 1.0
         inter.extend((max(-1,min(1,out[0][i]/d)),max(-1,min(1,out[1][i]/d))))
     pcm=struct.pack(f"<{len(inter)}h",*[int(v*32767) for v in inter])
     hdr=b"RIFF"+struct.pack("<I",36+len(pcm))+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,2,sr,sr*4,4,16)+b"data"+struct.pack("<I",len(pcm))

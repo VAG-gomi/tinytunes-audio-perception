@@ -11,7 +11,7 @@ interface Bands { bass: number; mid: number; treble: number }
 interface WindowResult {
   bands: Bands; rms_db: number; sub_rms: number[]; picture: number[];
 }
-interface Melody { frame_sec: number; pitch_hz: number[]; source: string[] }
+interface Melody { frame_sec: number; pitch_hz: number[]; source: string[]; contested?: boolean[] }
 interface Rhythm {
   beats_sec: number[]; tempo_bpm: number | null;
   tempo_window: [number, number] | null;

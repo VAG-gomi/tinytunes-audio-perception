@@ -10,6 +10,15 @@ construction partials, spec'd in docs/ml-format.md so an
 independent decoder written only from the spec rebuilds audio.
 Quantization discards are named; rebuild is enhancement/
 construction, not waveform identity. Pure Python, no numpy.
+
+Format v2 (fixes job 3, v0.28.1.0, 2026-12-14): size-knee
+sweep found neighbours the big lever — K=16 peaks plus
+neighbour-bin ratios at the same byte size as v1 K=32 raised
+Kun reconstruction SNR 5.85 -> 11.64 dB (picture 0.9800).
+Construction tensors: top-16 partials/frame/channel, amp/phase
+U8, partial_neigh_q I8 neighbour complex ratios (scale 64,
+order left_re,left_im,right_re,right_im), residual bands U8.
+Residual band count: see RESIDUAL_BANDS below / docs/size-knee.md.
 """
 from __future__ import annotations
 
@@ -25,12 +34,16 @@ from ministries.split import _fft
 SR = 44100
 FRAME = 2048
 HOP = 512
-TOP_K = 32
-RESIDUAL_BANDS = 48
+TOP_K = 16
+# Residual bands: 24 (sweep: 48 -> 24 shrinks ~4.0 KiB/s at
+# -0.02 dB; spec stays clean because band edges are a formula
+# in the band count). Decision recorded in docs/size-knee.md.
+RESIDUAL_BANDS = 24
 AMP_DB_MIN, AMP_DB_MAX = -80.0, 0.0
+NEIGHBOUR_SCALE = 64
 
 DTYPES = {"F32": ("f", 4), "F16": ("e", 2), "I64": ("q", 8),
-          "I16": ("h", 2), "U8": ("B", 1)}
+          "I16": ("h", 2), "I8": ("b", 1), "U8": ("B", 1)}
 
 
 def write_safetensors(path, tensors: dict, metadata: dict) -> int:
@@ -67,16 +80,24 @@ def read_safetensors(path):
     return header.get("__metadata__", {}), tensors
 
 
-def _construction_tensors(left, right):
+def _quantize_neighbour(ratio: complex) -> tuple[int, int]:
+    """Complex neighbour/peak ratio to I8 pair, scale 64."""
+    return (max(-127, min(127, round(ratio.real * NEIGHBOUR_SCALE))),
+            max(-127, min(127, round(ratio.imag * NEIGHBOUR_SCALE))))
+
+
+def _construction_tensors(left, right, top_k: int = TOP_K,
+                          residual_bands: int = RESIDUAL_BANDS,
+                          neighbours: bool = True):
     channels = [left, right]
     n = min(len(left), len(right))
     starts = list(range(0, max(0, n - FRAME), HOP))
     window = [0.5 - 0.5 * math.cos(2 * math.pi * i / (FRAME - 1))
               for i in range(FRAME)]
     wsum = sum(window)
-    band_ids = _band_ids(FRAME)
+    band_ids = _band_ids(FRAME, residual_bands)
     bins = FRAME // 2 + 1
-    p_bin, p_amp, p_phase, resid = [], [], [], []
+    p_bin, p_amp, p_phase, p_neigh, resid = [], [], [], [], []
     for s in starts:
         for ch in range(2):
             spec = _fft([complex(channels[ch][s + i] * window[i], 0.0)
@@ -85,23 +106,23 @@ def _construction_tensors(left, right):
             peaks = [b for b in range(2, bins - 2)
                      if mag[b] > mag[b - 1] and mag[b] >= mag[b + 1]]
             peaks.sort(key=lambda b: -mag[b])
-            peaks = sorted(peaks[:TOP_K])
+            peaks = sorted(peaks[:top_k])
             keep = set()
             for b in peaks:
                 keep.update((b - 1, b, b + 1))
-            power = [0.0] * RESIDUAL_BANDS
-            count = [0] * RESIDUAL_BANDS
+            power = [0.0] * residual_bands
+            count = [0] * residual_bands
             for b in range(bins):
                 if b not in keep:
                     band = band_ids[b]
                     power[band] += mag[b] ** 2
                     count[band] += 1
-            for band in range(RESIDUAL_BANDS):
+            for band in range(residual_bands):
                 rms = math.sqrt(power[band] / count[band]) if count[band] else 0.0
                 db = 20 * math.log10(rms) if rms > 0 else AMP_DB_MIN
                 resid.append(max(0, min(255, round(
                     (db - AMP_DB_MIN) / (AMP_DB_MAX - AMP_DB_MIN) * 255))))
-            for k in range(TOP_K):
+            for k in range(top_k):
                 if k < len(peaks):
                     b = peaks[k]
                     db = 20 * math.log10(mag[b]) if mag[b] > 0 else AMP_DB_MIN
@@ -110,15 +131,24 @@ def _construction_tensors(left, right):
                         (db - AMP_DB_MIN) / (AMP_DB_MAX - AMP_DB_MIN) * 255))))
                     phase = math.atan2(spec[b].imag, spec[b].real)
                     p_phase.append(round((phase + math.pi) / (2 * math.pi) * 255) % 256)
+                    if neighbours:
+                        peak = spec[b] if spec[b] != 0 else 1.0
+                        for nb in (b - 1, b + 1):
+                            p_neigh.extend(_quantize_neighbour(spec[nb] / peak))
                 else:
                     p_bin.append(-1); p_amp.append(0); p_phase.append(0)
+                    if neighbours:
+                        p_neigh.extend((0, 0, 0, 0))
     f = len(starts)
-    return {
-        "partial_bin": ("I16", [f, 2, TOP_K], p_bin),
-        "partial_amp_q": ("U8", [f, 2, TOP_K], p_amp),
-        "partial_phase_q": ("U8", [f, 2, TOP_K], p_phase),
-        "residual_band_q": ("U8", [f, 2, RESIDUAL_BANDS], resid),
-    }, f
+    tensors = {
+        "partial_bin": ("I16", [f, 2, top_k], p_bin),
+        "partial_amp_q": ("U8", [f, 2, top_k], p_amp),
+        "partial_phase_q": ("U8", [f, 2, top_k], p_phase),
+        "residual_band_q": ("U8", [f, 2, residual_bands], resid),
+    }
+    if neighbours:
+        tensors["partial_neigh_q"] = ("I8", [f, 2, top_k, 4], p_neigh)
+    return tensors, f
 
 
 def ml_tensors(analysis: dict, left, right):
@@ -171,18 +201,21 @@ def ml_tensors(analysis: dict, left, right):
     construction, frames = _construction_tensors(left, right)
     tensors.update(construction)
     metadata = {
-        "format": "tinytunes-ml/v1 safetensors-compatible",
+        "format": "tinytunes-ml/v2 safetensors-compatible",
         "spec": "docs/ml-format.md",
         "sample_rate": SR, "frame": FRAME, "hop": HOP, "top_k": TOP_K,
         "residual_bands": RESIDUAL_BANDS, "channels": 2,
         "duration_sec": round(min(len(left), len(right)) / SR, 3),
         "construction_frames": frames,
         "amp_db_min": AMP_DB_MIN, "amp_db_max": AMP_DB_MAX,
+        "neighbour_scale": NEIGHBOUR_SCALE,
+        "neighbour_order": "left_re,left_im,right_re,right_im",
         "naming_vocab_json": json.dumps(vocab),
         "confidence_names_json": json.dumps(conf_names),
         "quantization_discards": "partial amplitude 8-bit log dB, phase "
-        "8-bit, top-32 peaks/frame/channel, residual 48 log bands; "
-        "rebuild is construction/enhancement, not waveform identity",
+        "8-bit, top-16 peaks/frame/channel, neighbour ratios I8 scale 64, "
+        "residual 24 log bands; rebuild is construction/enhancement, "
+        "not waveform identity",
         "judgement": "owner ear is the final bar",
     }
     metadata.update(proof_state_metadata())
@@ -195,7 +228,8 @@ def ml_export_file(analysis: dict, left, right, out_path: str) -> dict:
     duration = float(metadata["duration_sec"]) or 1
     return {
         "method": "ML export ministry: safetensors-compatible tensors "
-                  "+ compact quantized construction partials, spec "
+                  "+ compact quantized construction partials v2 "
+                  "(top-16 + neighbour ratios), spec "
                   "docs/ml-format.md, pure Python",
         "ml_file": str(out_path), "file_bytes": size,
         "kb_per_sec": round(size / duration / 1000, 1),

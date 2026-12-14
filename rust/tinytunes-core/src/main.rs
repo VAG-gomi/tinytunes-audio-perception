@@ -419,7 +419,7 @@ fn main() {
             row.iter().map(|v| format!("{}", v)).collect::<Vec<_>>().join(",")
         ));
     }
-    let (pitch_hz, source) = framer.finish();
+    let (pitch_hz, source, contested) = framer.finish();
     let (beats, onset_windows) = detect_onsets(&sub_energies, &starts);
     for &index in &onset_windows {
         if index < frames.len() {
@@ -523,7 +523,7 @@ fn main() {
         None => "null".to_string(),
     };
     println!(
-        "{{\"schema_version\":\"{}\",\"sample_rate\":{},\"window_seconds\":{},\"engine\":\"rust\",\"frequencies_hz\":[{}],\"windows\":[{}],\"melody\":{{\"frame_sec\":{},\"pitch_hz\":[{}],\"source\":[{}]}},\"rhythm\":{{\"beats_sec\":[{}],\"tempo_bpm\":{},\"tempo_window\":{}}},\"texture\":{},\"peakiness\":{},\"structure\":{}}}",
+        "{{\"schema_version\":\"{}\",\"sample_rate\":{},\"window_seconds\":{},\"engine\":\"rust\",\"frequencies_hz\":[{}],\"windows\":[{}],\"melody\":{{\"frame_sec\":{},\"pitch_hz\":[{}],\"source\":[{}],\"contested\":[{}]}},\"rhythm\":{{\"beats_sec\":[{}],\"tempo_bpm\":{},\"tempo_window\":{}}},\"texture\":{},\"peakiness\":{},\"structure\":{}}}",
         SCHEMA_VERSION,
         SAMPLE_RATE,
         WINDOW_SECONDS,
@@ -532,6 +532,7 @@ fn main() {
         MELODY_FRAME_SEC,
         pitch_hz.iter().map(|v| format!("{:.2}", v)).collect::<Vec<_>>().join(","),
         source.iter().map(|s| format!("\"{}\"", s)).collect::<Vec<_>>().join(","),
+        contested.iter().map(|c| c.to_string()).collect::<Vec<_>>().join(","),
         beats.iter().map(|v| format!("{:.3}", v)).collect::<Vec<_>>().join(","),
         tempo_json,
         tempo_window_json,

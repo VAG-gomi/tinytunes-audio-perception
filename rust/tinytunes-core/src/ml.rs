@@ -1,15 +1,16 @@
-//! ML export ministry (Rust): safetensors-compatible .ttml,
+//! ML export ministry (Rust): safetensors-compatible .ttml v2,
 //! spec docs/ml-format.md. Construction partials quantized
-//! top-32/frame/channel + residual bands; description tensors
-//! from analysis JSON. Std-only.
-use crate::step4::{band_ids, fft, Cplx};
+//! top-16/frame/channel + neighbour ratios I8 + residual bands;
+//! description tensors from analysis JSON. Std-only.
+use crate::step4::{band_ids_bands, fft, Cplx};
 use crate::step6::{json_quote, Json};
 
 const SR: usize = 44100;
 const FRAME: usize = 2048;
 const HOP: usize = 512;
-const TOP_K: usize = 32;
-const BANDS: usize = 48;
+const TOP_K: usize = 16;
+const BANDS: usize = 24;
+const NEIGHBOUR_SCALE: f64 = 64.0;
 
 fn f16_bits(v: f64) -> u16 {
     let x = v as f32;
@@ -109,9 +110,9 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
     let starts: Vec<usize> = (0..n.saturating_sub(FRAME)).step_by(HOP).collect();
     let window: Vec<f64> = (0..FRAME).map(|i| 0.5 - 0.5 * (2.0 * std::f64::consts::PI * i as f64 / (FRAME - 1) as f64).cos()).collect();
     let wsum: f64 = window.iter().sum();
-    let bids = band_ids(FRAME);
+    let bids = band_ids_bands(FRAME, BANDS);
     let bins = FRAME / 2 + 1;
-    let (mut p_bin, mut p_amp, mut p_phase, mut resid) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    let (mut p_bin, mut p_amp, mut p_phase, mut p_neigh, mut resid) = (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
     let channels = [left, right];
     for &s in &starts {
         for ch in 0..2 {
@@ -131,19 +132,31 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
             for band in 0..BANDS {
                 let rms = if count[band] > 0 { (power[band] / count[band] as f64).sqrt() } else { 0.0 };
                 let db = if rms > 0.0 { 20.0 * rms.log10() } else { -80.0 };
-                resid.push((((db + 80.0) / 80.0 * 255.0).round()).clamp(0.0, 255.0) as u8);
+                resid.push((((db + 80.0) / 80.0 * 255.0).round_ties_even()).clamp(0.0, 255.0) as u8);
             }
             for k in 0..TOP_K {
                 if k < peaks.len() {
                     let b = peaks[k];
                     let db: f64 = if mag[b] > 0.0 { 20.0 * mag[b].log10() } else { -80.0 };
                     p_bin.extend_from_slice(&(b as i16).to_le_bytes());
-                    p_amp.push((((db + 80.0) / 80.0 * 255.0).round()).clamp(0.0, 255.0) as u8);
+                    p_amp.push((((db + 80.0) / 80.0 * 255.0).round_ties_even()).clamp(0.0, 255.0) as u8);
                     let phase = spec[b].im.atan2(spec[b].re);
-                    p_phase.push((((phase + std::f64::consts::PI) / (2.0 * std::f64::consts::PI) * 255.0).round() as i64).rem_euclid(256) as u8);
+                    p_phase.push((((phase + std::f64::consts::PI) / (2.0 * std::f64::consts::PI) * 255.0).round_ties_even() as i64).rem_euclid(256) as u8);
+                    let peak = spec[b];
+                    let denom = peak.re * peak.re + peak.im * peak.im;
+                    for nb in [b - 1, b + 1] {
+                        let v = spec[nb];
+                        let (rr, ri) = if denom > 0.0 {
+                            ((v.re * peak.re + v.im * peak.im) / denom,
+                             (v.im * peak.re - v.re * peak.im) / denom)
+                        } else { (0.0, 0.0) };
+                        p_neigh.push((rr * NEIGHBOUR_SCALE).round_ties_even().clamp(-127.0, 127.0) as i8 as u8);
+                        p_neigh.push((ri * NEIGHBOUR_SCALE).round_ties_even().clamp(-127.0, 127.0) as i8 as u8);
+                    }
                 } else {
                     p_bin.extend_from_slice(&(-1i16).to_le_bytes());
                     p_amp.push(0); p_phase.push(0);
+                    p_neigh.extend_from_slice(&[0, 0, 0, 0]);
                 }
             }
         }
@@ -153,12 +166,13 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
     tensors.push(Tensor { name: "partial_amp_q", dtype: "U8", shape: vec![frames, 2, TOP_K], payload: p_amp });
     tensors.push(Tensor { name: "partial_phase_q", dtype: "U8", shape: vec![frames, 2, TOP_K], payload: p_phase });
     tensors.push(Tensor { name: "residual_band_q", dtype: "U8", shape: vec![frames, 2, BANDS], payload: resid });
+    tensors.push(Tensor { name: "partial_neigh_q", dtype: "I8", shape: vec![frames, 2, TOP_K, 4], payload: p_neigh });
 
     let duration = n as f64 / SR as f64;
     let vocab_json = format!("[{}]", vocab.iter().map(|v| json_quote(v)).collect::<Vec<_>>().join(","));
     let conf_json = format!("[{}]", conf_names.iter().map(|v| json_quote(v)).collect::<Vec<_>>().join(","));
     let meta: Vec<(&str, String)> = vec![
-        ("format", "tinytunes-ml/v1 safetensors-compatible".into()),
+        ("format", "tinytunes-ml/v2 safetensors-compatible".into()),
         ("spec", "docs/ml-format.md".into()),
         ("sample_rate", SR.to_string()), ("frame", FRAME.to_string()),
         ("hop", HOP.to_string()), ("top_k", TOP_K.to_string()),
@@ -166,14 +180,16 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
         ("duration_sec", format!("{:.3}", duration)),
         ("construction_frames", frames.to_string()),
         ("amp_db_min", "-80.0".into()), ("amp_db_max", "0.0".into()),
+        ("neighbour_scale", "64".into()),
+        ("neighbour_order", "left_re,left_im,right_re,right_im".into()),
         ("naming_vocab_json", vocab_json), ("confidence_names_json", conf_json),
-        ("quantization_discards", "partial amplitude 8-bit log dB, phase 8-bit, top-32 peaks/frame/channel, residual 48 log bands; rebuild is construction/enhancement, not waveform identity".into()),
+        ("quantization_discards", "partial amplitude 8-bit log dB, phase 8-bit, top-16 peaks/frame/channel, neighbour ratios I8 scale 64, residual 24 log bands; rebuild is construction/enhancement, not waveform identity".into()),
         ("judgement", "owner ear is the final bar".into()),
         ("label_proof_state", "tuned-on-known".into()),
         ("label_proof_detail", "texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN".into()),
         ("confidence_calibration", "calibrated-on-fixtures".into()),
         ("confidence_proof_detail", "calibrated on known-truth synthetic fixtures 2026-12-14 (docs/confidence-calibration.md); not blind-tested probability".into()),
-        ("tensor_proof_states_json", "{\"confidence\": \"calibrated-on-fixtures\", \"fingerprint_harmonics\": \"measured\", \"melody_pitch_hz\": \"measured\", \"naming_label_ids\": \"tuned-on-known\", \"partial_amp_q\": \"measured\", \"partial_bin\": \"measured\", \"partial_phase_q\": \"measured\", \"picture_db\": \"measured\", \"picture_frequencies_hz\": \"measured\", \"residual_band_q\": \"measured\", \"stereo\": \"measured\", \"timeline\": \"measured\"}".into()),
+        ("tensor_proof_states_json", "{\"confidence\": \"calibrated-on-fixtures\", \"fingerprint_harmonics\": \"measured\", \"melody_pitch_hz\": \"measured\", \"naming_label_ids\": \"tuned-on-known\", \"partial_amp_q\": \"measured\", \"partial_bin\": \"measured\", \"partial_neigh_q\": \"measured\", \"partial_phase_q\": \"measured\", \"picture_db\": \"measured\", \"picture_frequencies_hz\": \"measured\", \"residual_band_q\": \"measured\", \"stereo\": \"measured\", \"timeline\": \"measured\"}".into()),
         ("proof_state_law", "unproven labels must not be trusted as ground truth by ML consumers".into()),
     ];
     let mut header = String::from("{\"__metadata__\":{");

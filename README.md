@@ -257,7 +257,7 @@ The complete runnable integration is in `examples/agent_integration.py`. It perf
 - **Onsets:** detected as peaks in the 31.25 ms slice-energy stream, not per 250 ms window — a slice is an onset when it is a local peak and rises at least 2.5 dB above the previous second's mean slice level. The reported time is the first slice reaching half the peak (the attack), so tempo is not quantised to 250 ms. Onsets closer than 0.40 s are treated as one event, so beats faster than 150 BPM read at half rate. (Per-window detection dropped the quieter of two beats in adjacent windows — at 140 BPM it found only 15 of 24.) Each timeline window also stores `slice_rms_db` — the RMS of each of its eight 31.25 ms slices in dB (same −140 dB floor as `rms_db`) — so a decoder can shape attacks from the tool's own output instead of holding the loudness constant inside a window.
 - **Sections:** a new section starts only when the smoothed level (1 s moving average) stays at least 3 dB away from the current section's mean for 2 s. Each section is labelled by its own mean against the file peak: 12 dB or more below peak is quiet, within 3 dB is peak, otherwise steady. Adjacent sections that land on the same label are merged into one, so one quiet stretch reads as one section. Sections mark sustained loudness changes, not musical structure.
 - **Arc:** one part per section, each with its measured loudness (mean and peak), band balance, onset count and rate, and the change from the previous part in dB and in bass share. The arc is a post-processing of the timeline and sections, so it costs no extra time. It names no musical structure — the labels and numbers are the tool's own.
-- **Melody:** one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors (weight 1.0) and autocorrelation coverage (weight 0.3), with a transition cost of 0.5 per semitone of jump — in the `melody` field, with `pitch_hz` and a per-frame `source` (`yin` = anchored, `ac` = filled from the autocorrelation, `interp` = interpolated by continuity alone). Pitch is estimated stdlib-only: the audio is decimated 4× to 4 kHz, Hann-windowed, and the autocorrelation and YIN's difference function are computed directly (YIN's difference from the autocorrelation by d(τ) = E(τ) + E′(τ) − 2R(τ)). The analysis frame is 0.1 s with a 0.05 s hop, the prototype's frame scheme. The melody follows the dominant pitch and can switch sources in polyphonic music; it names no notes, instruments, or words. It is a melody, not a transcription.
+- **Melody:** one tracked pitch per 50 ms frame, from a Viterbi line-following tracker over top-2 harmonic-lattice candidates (centre-aligned 4096-sample frame, candidate fundamentals 50-880 Hz scored by harmonic-lattice fit, strong 2x/3x harmonics suppressed; YIN/autocorrelation fallback only where no candidate exists) — in the `melody` field, with `pitch_hz`, a per-frame `source` (`yin` = YIN anchored, `ac` = autocorrelation filled, `interp` = neither) and `contested` flags. Semantics changed honestly in v0.28.1.0 job 3: this follows one candidate line through dominance changes in polyphonic music rather than reporting the dominant pitch, so which line it follows is a continuity choice, not a claim that the line is the melody; a contested frame (rival candidate at least half the score, >200 cents away) marks polyphony as unknown-choice, not resolved. Pitch estimation is stdlib-only (decimated to 4 kHz for YIN/autocorrelation; lattice peaks from the lattice ministry's measurement). It is a line, not a transcription: it names no notes, instruments, or words.
 - **Separation:** the harmonic-percussive balance, measured from the Picture — in the `separation` field, one `harmonic_fraction` per window plus the file's `overall_harmonic_fraction` (energy-weighted). "Harmonic" is the holding part (a sustained note, steady across windows); "percussive" is the hitting part (a burst across frequencies); the percussive fraction is 1 minus the harmonic fraction. A median filter along time (5 windows) gives the holding part, a median filter along frequency (9 bins) gives the hitting part, and soft Wiener masks split each window's picture energy between them. The split is by behaviour, not by instrument — a harmonica holding a note and a voice holding a note are both harmonic — and it names no instruments. Because the Picture's windows are 0.25 s, transients repeating at the window rate read partly holding, and percussion under a loud sustained sound registers by its energy share. A held tone reads ~1.0 harmonic; irregular clicks read mostly percussive.
 - **Timbre:** the spectral fingerprint of each window, measured from the Picture — in the `timbre` field, `centroid_hz`, `flatness` and `rolloff_hz` per window, plus the file's medians. The centroid is the frequency centre of mass (brightness); the flatness is the geometric over arithmetic mean power (near 0 tonal, near 1 noise-like); the rolloff is the frequency below which 85% of the picture energy sits. Silent windows are null. It is texture, not naming: it distinguishes holding from hitting (on a real song the holding part reads far more tonal than the hitting part) and its centroid is largely independent of the melody pitch, but it does not identify instruments — inside the holding part, voice, harmonium and strings are still blended.
 - **Peakiness and peak position:** per window and picture bin, how concentrated the energy inside the bin is (peak power over median power across 5 sub-frequencies; near 1 flat noise, large harmonic peak) and where inside the bin the peak sits (-1..1). Added 2026-12-12 after paired Monte Carlo evidence that concentration structure carries reconstruction information the smoothed picture discards. It stores no phase and no fine magnitudes.
@@ -312,6 +312,9 @@ Research prototypes and chronological evidence reports are in
 - `docs/reconstruction-from-tinytunes-info.md` — can another AI
   rebuild audio from only TinyTunes JSON? Measured bound included
 - `docs/shipping-decisions.md` — MIT/public rulings
+- `docs/ml-format.md` — .ttml v2 spec (independent-decoder complete)
+- `docs/picture-phase-ruling.md` — picture phase sweep ruling (no channel, bar open)
+- `docs/size-knee.md` — .ttml/.ttp size-knee sweep tables and rulings
 - `docs/own-decoder-design.md` — design (not built): owning
   the 1% of FFmpeg TinyTunes uses, QGRIM instruction-machine
   logic moved in, discards reported
@@ -391,12 +394,16 @@ tinytunes-audio-perception song.mp3 --naming --stereo --fingerprint --ml-export-
 # Rust: tinytunes-core ml-export stereo44.f32 result.json song
 ```
 
-Writes `song-ml.ttml`: safetensors-compatible tensors
-(picture, melody, timeline, naming labels, confidence,
+Writes `song-ml.ttml` (format v2): safetensors-compatible
+tensors (picture, melody, timeline, naming labels, confidence,
 stereo, fingerprint) plus compact quantized construction
-partials. Spec: `docs/ml-format.md`, complete enough for an
-independent decoder with no TinyTunes code
-(`research/tools/ml_spec_decoder.py`). Full Kun: 14.6 MB ML
-file vs 130 MB `.ttp`; segment spec-decoder rebuild SNR
-11.6 dB, correlation 0.97 vs original. Rebuild is
-construction/enhancement, not waveform identity.
+partials — top-16 peaks/frame/channel with neighbour-bin
+ratios (`partial_neigh_q` I8) and 24 residual bands, the
+size-knee point from `docs/size-knee.md` (same byte size as
+v1 top-32 before the residual shrink, Kun SNR 5.85 -> 11.64 dB
+in the sweep). Spec: `docs/ml-format.md`, complete enough for
+an independent decoder with no TinyTunes code
+(`research/tools/ml_spec_decoder.py`, reads v1 and v2).
+Rebuild is construction/enhancement, not waveform identity.
+Picture phase channel: ruled out by sweep, bar not lowered —
+`docs/picture-phase-ruling.md`.

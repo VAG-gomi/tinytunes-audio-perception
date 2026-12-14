@@ -20,13 +20,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from ministries.bands import _BandFilters
-from ministries.melody import MELODY_FRAME_SEC, _pitch_window, _track_melody
+from ministries.melody import MELODY_FRAME_SEC, MelodyFramer
 from ministries.picture import _picture_coefficients, _picture_frequencies, _picture_row
 from ministries.rhythm import _detect_onsets, _estimate_tempo
 from ministries.texture import _separation, _timbre
 from ministries.peakiness import _peakiness_coefficients, _peakiness_and_position_row
 from ministries.structure import (_build_arc, _build_sections,
-    _build_unknowns, _dynamic_range_db, _self_check)
+    _build_unknowns, _dynamic_range_db, _self_check,
+    join_naming_story)
 
 SR = 16000
 WIN = 4000
@@ -72,18 +73,7 @@ def oracle_full(samples):
     sub_energies = []
     starts = []
     start_sec = 0.0
-    melody_yin, melody_ac = [], []
-    pitch_pending = None
-    frame_len = int(SR * 0.1)
-    hop = int(SR * MELODY_FRAME_SEC)
-
-    def pitch_frame(seg):
-        seg_sq = sum(x * x for x in seg)
-        seg_rms = math.sqrt(seg_sq / len(seg)) if seg else 0.0
-        seg_db = 20.0 * math.log10(max(seg_rms, 1e-7))
-        yin_hz, ac_hz = _pitch_window(seg, seg_db)
-        melody_yin.append(yin_hz)
-        melody_ac.append(ac_hz)
+    melody_framer = MelodyFramer()
 
     for start in range(0, len(samples), WIN):
         chunk = samples[start:start + WIN]
@@ -104,15 +94,11 @@ def oracle_full(samples):
             "rms_db": round(rms_db, 2), "bands": bands, "onset": False})
         windows.append({"bands": bands, "picture": row,
                         "sub_rms": [round(v, 6) for v in sub_rms]})
-        if pitch_pending is not None:
-            pitch_frame(pitch_pending + chunk[:hop])
-        for s in range(0, len(chunk) - frame_len + 1, hop):
-            pitch_frame(chunk[s:s + frame_len])
-        pitch_pending = chunk[len(chunk) - hop:]
+        melody_framer.push_window(chunk)
         sub_energies.append(sub_rms)
         starts.append(round(start_sec, 3))
         start_sec += len(chunk) / SR
-    pitch_hz, source = _track_melody(melody_yin, melody_ac)
+    pitch_hz, source, contested = melody_framer.finish()
     beats, onset_windows = _detect_onsets(sub_energies, starts)
     for index in onset_windows:
         if 0 <= index < len(frames):
@@ -120,9 +106,10 @@ def oracle_full(samples):
     duration = len(samples) / SR
     tempo, tempo_window = _estimate_tempo(beats, duration)
     spans = _build_sections(energies)
-    sections = [{"start_sec": frames[a]["start_sec"],
-                 "end_sec": frames[b - 1]["end_sec"], "label": label}
-                for a, b, label in spans]
+    sections = join_naming_story(
+        [{"start_sec": frames[a]["start_sec"],
+          "end_sec": frames[b - 1]["end_sec"], "label": label}
+         for a, b, label in spans], None)
     arc = _build_arc(frames, spans)
     fractions, overall = _separation(picture_rows)
     timbre = _timbre(picture_rows, freqs)
@@ -157,7 +144,7 @@ def oracle_full(samples):
         "windows": windows,
         "melody": {"frame_sec": MELODY_FRAME_SEC,
                    "pitch_hz": [round(p, 2) for p in pitch_hz],
-                   "source": source},
+                   "source": source, "contested": contested},
         "rhythm": {"beats_sec": [round(b, 3) for b in beats],
                    "tempo_bpm": tempo,
                    "tempo_window": ([round(tempo_window[0], 2),

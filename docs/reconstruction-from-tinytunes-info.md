@@ -13,7 +13,9 @@ stores. That bound has been measured, not guessed.
 - `picture.windows_db`: 64 log-spaced bins, 50–8000 Hz, per window.
 - `peakiness.windows` + `peak_position_windows`: concentration
   and true peak position inside each bin.
-- `melody.pitch_hz` + `source`: dominant pitch per 50 ms frame.
+- `melody.pitch_hz` + `source` + `contested`: line-following tracked
+  pitch per 50 ms frame (not dominant pitch; contested frames mark
+  a rival line / polyphony unknown).
 - `separation.harmonic_fraction`: holding share per window.
 - `timbre`: centroid / flatness / rolloff per window.
 - `sections`, `arc`, `beats_sec`, `summary`: structure and tempo.

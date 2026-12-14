@@ -248,7 +248,7 @@ pub fn mono_peaks(samples: &[f64], starts: &[usize], window: &[f64]) -> Vec<Vec<
         .collect()
 }
 
-fn lattice_score(peaks: &[(f64, f64, usize)], f0: f64) -> f64 {
+pub fn lattice_score(peaks: &[(f64, f64, usize)], f0: f64) -> f64 {
     let mut score = 0.0;
     for &(freq, amp, _) in peaks {
         let k = py_round(freq / f0);
@@ -566,15 +566,19 @@ const ADAPTIVE_CONTEXT: usize = STEREO_SR / 4;
 const ADAPTIVE_XFADE: usize = 2205;
 
 pub fn band_ids(frame: usize) -> Vec<usize> {
+    band_ids_bands(frame, RESIDUAL_BANDS)
+}
+
+pub fn band_ids_bands(frame: usize, bands: usize) -> Vec<usize> {
     let bins = frame / 2 + 1;
-    let edges: Vec<f64> = (0..=RESIDUAL_BANDS)
-        .map(|i| 30.0 * (20000.0f64 / 30.0).powf(i as f64 / RESIDUAL_BANDS as f64))
+    let edges: Vec<f64> = (0..=bands)
+        .map(|i| 30.0 * (20000.0f64 / 30.0).powf(i as f64 / bands as f64))
         .collect();
     let mut ids = Vec::with_capacity(bins);
     let mut band = 0usize;
     for b in 0..bins {
         let freq = b as f64 * STEREO_SR as f64 / frame as f64;
-        while band < RESIDUAL_BANDS - 1 && freq >= edges[band + 1] {
+        while band < bands - 1 && freq >= edges[band + 1] {
             band += 1;
         }
         ids.push(band);

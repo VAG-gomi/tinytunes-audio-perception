@@ -189,11 +189,15 @@ pub fn picture_row(samples: &[f64], coeffs: &[f64]) -> Vec<f64> {
 }
 
 // ---------------------------------------------------------------------
-// Melody ministry (port of ministries/melody.py): YIN + autocorrelation
-// pitch per 50 ms frame, Viterbi tracking. Constants and operation
-// order mirror the Python oracle exactly, including passing
-// MELODY_TRANSITION_LAMBDA per state step (0.5-semitone grid) to the
-// distance transform, as the Python code does.
+// Melody ministry (port of ministries/melody.py): lattice-candidate
+// Viterbi line-following per 50 ms frame (fixes job 3, v0.28.1.0).
+// Stage A estimator: CMND cumulative mean from lag 1, r-parabolic
+// YIN refinement, boundary AC peak rejected, 0.1-semitone grid with
+// lambda_step 0.1 (effective 1.0/semitone). Stage B: top-2 lattice
+// candidates (score, hz), centre-aligned 4096 frame, 50-880 Hz,
+// harmonic suppression; YIN/AC fallback only with no candidate.
+// Semantics: line-following, not dominant pitch; contested marks
+// rival-line frames (polyphony unknown marking).
 // ---------------------------------------------------------------------
 
 pub const MELODY_FRAME_SEC: f64 = 0.05;
@@ -205,11 +209,18 @@ pub const MELODY_YIN_THRESHOLD: f64 = 0.1;
 pub const MELODY_SILENCE_DB: f64 = -60.0;
 pub const MELODY_W_YIN: f64 = 1.0;
 pub const MELODY_W_AC: f64 = 0.3;
-pub const MELODY_TRANSITION_LAMBDA: f64 = 0.5;
+pub const MELODY_TRANSITION_LAMBDA: f64 = 0.1;
 pub const MELODY_OBS_CAP: f64 = 25.0;
 pub const MELODY_STATE_MIN: f64 = -40.0;
 pub const MELODY_STATE_MAX: f64 = 12.0;
-pub const MELODY_STATE_STEP: f64 = 0.5;
+pub const MELODY_STATE_STEP: f64 = 0.1;
+pub const MELODY_LATTICE_FRAME: usize = 4096;
+pub const MELODY_LATTICE_FMIN_HZ: f64 = 50.0;
+pub const MELODY_LATTICE_FMAX_HZ: f64 = 880.0;
+pub const MELODY_CANDIDATE_SCORE_W: f64 = 1.5;
+pub const MELODY_CANDIDATE_DIST_W: f64 = 0.7;
+pub const MELODY_CONTESTED_RATIO: f64 = 0.5;
+pub const MELODY_CONTESTED_CENTS: f64 = 200.0;
 
 fn parabolic_peak(y0: f64, y1: f64, y2: f64) -> f64 {
     let denom = y0 - 2.0 * y1 + y2;
@@ -221,10 +232,7 @@ fn parabolic_peak(y0: f64, y1: f64, y2: f64) -> f64 {
 }
 
 /// Pitch of one frame: (YIN Hz or None, autocorrelation Hz or None).
-/// Faithful port of melody.py `_pitch_window` (decimate 4x boxcar,
-/// Hann window, autocorrelation lags 50-800 Hz at 4 kHz, YIN
-/// difference via d(tau) = E + E' - 2R(tau), first cumulative-mean-
-/// normalised dip below threshold, pitch from the dip minimum).
+/// Port of melody.py `_pitch_window` stage A.
 pub fn pitch_window(samples: &[f64], rms_db: f64) -> (Option<f64>, Option<f64>) {
     if rms_db <= MELODY_SILENCE_DB {
         return (None, None);
@@ -257,20 +265,20 @@ pub fn pitch_window(samples: &[f64], rms_db: f64) -> (Option<f64>, Option<f64>) 
     }
     let lag_lo = ((MELODY_RATE / MELODY_FMAX_HZ) as usize).max(1);
     let lag_hi = (MELODY_RATE / MELODY_FMIN_HZ) as usize;
-    let lags: Vec<usize> = (lag_lo..=lag_hi).collect();
-    let mut r: Vec<f64> = Vec::with_capacity(lags.len());
-    for &tau in &lags {
+    let mut r_all = vec![0.0f64; lag_hi + 2];
+    for tau in 1..=lag_hi {
         let mut s = 0.0;
         for t in 0..l - tau {
             s += dec[t] * dec[t + tau];
         }
-        r.push(s);
+        r_all[tau] = s;
     }
+    let lags: Vec<usize> = (lag_lo..=lag_hi).collect();
+    let r: Vec<f64> = lags.iter().map(|&tau| r_all[tau]).collect();
     if r.is_empty() || r.iter().cloned().fold(f64::NEG_INFINITY, f64::max) <= 0.0 {
         return (None, None);
     }
-    // Autocorrelation pitch: highest peak (first maximum, as Python
-    // max), parabolic interpolation.
+    // Autocorrelation pitch; boundary maximum rejected.
     let mut best_i = 0usize;
     for i in 1..r.len() {
         if r[i] > r[best_i] {
@@ -284,43 +292,37 @@ pub fn pitch_window(samples: &[f64], rms_db: f64) -> (Option<f64>, Option<f64>) 
         if lag > 0.0 {
             ac_hz = Some(MELODY_RATE / lag);
         }
-    } else {
-        let lag = lags[best_i] as f64;
-        if lag > 0.0 {
-            ac_hz = Some(MELODY_RATE / lag);
-        }
     }
     if let Some(f) = ac_hz {
         if !(MELODY_FMIN_HZ <= f && f <= MELODY_FMAX_HZ * 1.25) {
             ac_hz = None;
         }
     }
-    // YIN pitch: first dip of cumulative-mean-normalised difference
-    // below threshold; pitch from the dip's local minimum.
-    let mut dn_vals: Vec<f64> = Vec::with_capacity(lags.len());
+    // YIN: CMND cumulative mean from lag 1; dip refined on r.
+    let mut dn_all = vec![1.0f64; lag_hi + 2];
     let mut run_sum = 0.0;
-    for (i, &tau) in lags.iter().enumerate() {
+    for tau in 1..=lag_hi {
         let e = prefix[l - tau];
         let ep = total_e - prefix[tau];
-        let mut d = e + ep - 2.0 * r[i];
+        let mut d = e + ep - 2.0 * r_all[tau];
         if d < 0.0 {
             d = 0.0;
         }
         run_sum += d;
-        let mean = run_sum / (i + 1) as f64;
-        dn_vals.push(if mean > 0.0 { d / mean } else { 1.0 });
+        let mean = run_sum / tau as f64;
+        dn_all[tau] = if mean > 0.0 { d / mean } else { 1.0 };
     }
     let mut yin_hz: Option<f64> = None;
-    for i in 0..dn_vals.len() {
-        if dn_vals[i] < MELODY_YIN_THRESHOLD {
-            let mut j = i;
-            while j + 1 < dn_vals.len() && dn_vals[j + 1] < dn_vals[j] {
+    for &tau in &lags {
+        if dn_all[tau] < MELODY_YIN_THRESHOLD {
+            let mut j = tau;
+            while j + 1 <= lag_hi && dn_all[j + 1] < dn_all[j] {
                 j += 1;
             }
-            let lag = if j > 0 && j < dn_vals.len() - 1 {
-                lags[j] as f64 + parabolic_peak(dn_vals[j - 1], dn_vals[j], dn_vals[j + 1])
+            let lag = if j > lag_lo && j < lag_hi {
+                j as f64 + parabolic_peak(r_all[j - 1], r_all[j], r_all[j + 1])
             } else {
-                lags[j] as f64
+                j as f64
             };
             if lag > 0.0 {
                 let f = MELODY_RATE / lag;
@@ -334,6 +336,60 @@ pub fn pitch_window(samples: &[f64], rms_db: f64) -> (Option<f64>, Option<f64>) 
     (yin_hz, ac_hz)
 }
 
+/// Top-2 lattice candidates (score, hz) for one centred 4096 frame.
+/// Port of melody.py `_lattice_candidates`.
+pub fn lattice_candidates(frame_samples: &[f64]) -> Vec<(f64, f64)> {
+    assert_eq!(frame_samples.len(), MELODY_LATTICE_FRAME);
+    let window: Vec<f64> = (0..MELODY_LATTICE_FRAME)
+        .map(|i| 0.5 - 0.5 * (2.0 * std::f64::consts::PI * i as f64
+            / (MELODY_LATTICE_FRAME - 1) as f64).cos())
+        .collect();
+    let peaks = crate::step4::mono_peaks(frame_samples, &[0], &window)
+        .into_iter().next().unwrap_or_default();
+    let mut scored: Vec<(f64, f64)> = peaks.iter()
+        .filter(|&&(f, _, _)| (MELODY_LATTICE_FMIN_HZ..=MELODY_LATTICE_FMAX_HZ).contains(&f))
+        .map(|&(f, _, _)| (crate::step4::lattice_score(&peaks, f), f))
+        .collect();
+    // Python sorted(..., reverse=True) on (score, f0) tuples.
+    scored.sort_by(|a, b| b.partial_cmp(a).unwrap());
+    let mut selected: Vec<(f64, f64)> = Vec::new();
+    for (score, f0) in scored {
+        if score <= 0.0 {
+            continue;
+        }
+        let mut skip = false;
+        for &(sel_score, sel_f0) in &selected {
+            if (f0 / sel_f0).log2().abs() < 0.08 {
+                skip = true;
+                break;
+            }
+            let harmonic_dist = (f0 / (2.0 * sel_f0)).log2().abs()
+                .min((f0 / (3.0 * sel_f0)).log2().abs());
+            if harmonic_dist < 0.03 && score >= 0.5 * sel_score {
+                skip = true;
+                break;
+            }
+        }
+        if !skip {
+            selected.push((score, f0));
+        }
+        if selected.len() == 2 {
+            break;
+        }
+    }
+    selected
+}
+
+pub fn contested(candidates: &[(f64, f64)]) -> bool {
+    if candidates.len() < 2 {
+        return false;
+    }
+    let (s1, f1) = candidates[0];
+    let (s2, f2) = candidates[1];
+    s1 > 0.0 && s2 >= MELODY_CONTESTED_RATIO * s1
+        && (1200.0 * (f2 / f1).log2()).abs() > MELODY_CONTESTED_CENTS
+}
+
 fn melody_states() -> Vec<f64> {
     let mut states = Vec::new();
     let mut v = MELODY_STATE_MIN;
@@ -344,8 +400,6 @@ fn melody_states() -> Vec<f64> {
     states
 }
 
-/// Min-plus convolution with an L1 kernel, O(n), with argmin
-/// (first minimum on ties, as Python's strict `<` updates).
 fn distance_transform_min(d: &[f64], lam: f64) -> (Vec<f64>, Vec<usize>) {
     let n = d.len();
     let mut out = d.to_vec();
@@ -365,19 +419,34 @@ fn distance_transform_min(d: &[f64], lam: f64) -> (Vec<f64>, Vec<usize>) {
     (out, arg)
 }
 
-/// Viterbi melody tracker; port of melody.py `_track_melody`.
-/// Returns (pitch_hz per frame, source per frame yin/ac/interp).
+/// Viterbi line-following tracker; port of melody.py `_track_melody`.
+/// Returns (pitch_hz, source yin/ac/interp, contested) per frame.
 pub fn track_melody(
     yin_hz: &[Option<f64>],
     ac_hz: &[Option<f64>],
-) -> (Vec<f64>, Vec<&'static str>) {
+    candidates: &[Vec<(f64, f64)>],
+) -> (Vec<f64>, Vec<&'static str>, Vec<bool>) {
     let states = melody_states();
     let n_states = states.len();
     let n = yin_hz.len();
     if n == 0 {
-        return (Vec::new(), Vec::new());
+        return (Vec::new(), Vec::new(), Vec::new());
     }
     let obs_cost = |t: usize| -> Vec<f64> {
+        let cand: &[(f64, f64)] = if t < candidates.len() { &candidates[t] } else { &[] };
+        if !cand.is_empty() {
+            let max_score = cand.iter().map(|c| c.0).fold(f64::NEG_INFINITY, f64::max);
+            let terms: Vec<(f64, f64)> = cand.iter().map(|&(score, f)| {
+                (MELODY_CANDIDATE_SCORE_W * (1.0 - score / max_score),
+                 12.0 * (f / 440.0).log2())
+            }).collect();
+            return states.iter().map(|s| {
+                terms.iter().map(|&(penalty, target)| {
+                    penalty + MELODY_CANDIDATE_DIST_W
+                        * (s - target).powi(2).min(MELODY_OBS_CAP)
+                }).fold(f64::INFINITY, f64::min)
+            }).collect();
+        }
         let (target, w) = if let Some(y) = yin_hz[t] {
             (12.0 * (y / 440.0).log2(), MELODY_W_YIN)
         } else if let Some(a) = ac_hz[t] {
@@ -385,10 +454,7 @@ pub fn track_melody(
         } else {
             return vec![0.0; n_states];
         };
-        states
-            .iter()
-            .map(|s| w * (s - target).powi(2).min(MELODY_OBS_CAP))
-            .collect()
+        states.iter().map(|s| w * (s - target).powi(2).min(MELODY_OBS_CAP)).collect()
     };
     let mut delta = obs_cost(0);
     let mut back: Vec<Vec<usize>> = Vec::new();
@@ -409,34 +475,33 @@ pub fn track_melody(
     for t in (1..n).rev() {
         path[t - 1] = back[t - 1][path[t]];
     }
-    let pitch_hz: Vec<f64> = path
-        .iter()
-        .map(|&p| 440.0 * 2.0f64.powf(states[p] / 12.0))
-        .collect();
-    let source: Vec<&'static str> = (0..n)
-        .map(|t| {
-            if yin_hz[t].is_some() {
-                "yin"
-            } else if ac_hz[t].is_some() {
-                "ac"
-            } else {
-                "interp"
-            }
-        })
-        .collect();
-    (pitch_hz, source)
+    let pitch_hz: Vec<f64> = path.iter()
+        .map(|&p| 440.0 * 2.0f64.powf(states[p] / 12.0)).collect();
+    let source: Vec<&'static str> = (0..n).map(|t| {
+        if yin_hz[t].is_some() { "yin" }
+        else if ac_hz[t].is_some() { "ac" }
+        else { "interp" }
+    }).collect();
+    let contested_flags: Vec<bool> = (0..n).map(|t| {
+        if t < candidates.len() { contested(&candidates[t]) } else { false }
+    }).collect();
+    (pitch_hz, source, contested_flags)
 }
 
-/// Per-window pitch framing exactly as audio_perception.py: 0.1 s
-/// analysis frame, 0.05 s hop; four frames inside each 0.25 s window,
-/// the fifth (starting at 0.20 s) deferred via `pending` into the
-/// next window; the final pending half-frame is never flushed.
-/// Frame RMS is from the frame's own samples (silence check).
+/// Streaming melody observations; port of melody.py MelodyFramer.
+/// Centre-aligned lattice frames queued until context arrives;
+/// finish() flushes with zero padding. Rolling 12000-sample tail.
 #[derive(Default)]
 pub struct MelodyFramer {
     pending: Option<Vec<f64>>,
     yin: Vec<Option<f64>>,
     ac: Vec<Option<f64>>,
+    candidates: Vec<Vec<(f64, f64)>>,
+    buffer: Vec<f64>,
+    buffer_base: i64,
+    received: i64,
+    window_start: i64,
+    queue: Vec<(i64, bool)>,
 }
 
 impl MelodyFramer {
@@ -444,42 +509,79 @@ impl MelodyFramer {
         Self::default()
     }
 
-    fn pitch_frame(&mut self, seg: &[f64]) {
+    fn pitch_frame(&mut self, seg: &[f64], start: i64) {
         let seg_sq: f64 = seg.iter().map(|x| x * x).sum();
-        let seg_rms = if seg.is_empty() {
-            0.0
-        } else {
-            (seg_sq / seg.len() as f64).sqrt()
-        };
+        let seg_rms = if seg.is_empty() { 0.0 } else { (seg_sq / seg.len() as f64).sqrt() };
         let seg_db = 20.0 * seg_rms.max(1e-7).log10();
         let (yin, ac) = pitch_window(seg, seg_db);
         self.yin.push(yin);
         self.ac.push(ac);
+        self.queue.push((start, seg_db <= MELODY_SILENCE_DB));
+    }
+
+    fn drain(&mut self, flush: bool) {
+        let hop = (SAMPLE_RATE as f64 * MELODY_FRAME_SEC) as i64; // 800
+        let half = (MELODY_LATTICE_FRAME / 2) as i64;
+        while !self.queue.is_empty() {
+            let (start, silent) = self.queue[0];
+            let lattice_start = start + hop - half;
+            let lattice_end = lattice_start + MELODY_LATTICE_FRAME as i64;
+            if !flush && lattice_end > self.received {
+                break;
+            }
+            self.queue.remove(0);
+            if silent {
+                self.candidates.push(Vec::new());
+                continue;
+            }
+            let frame: Vec<f64> = (lattice_start..lattice_end).map(|idx| {
+                let pos = idx - self.buffer_base;
+                if pos >= 0 && (pos as usize) < self.buffer.len() {
+                    self.buffer[pos as usize]
+                } else {
+                    0.0
+                }
+            }).collect();
+            self.candidates.push(lattice_candidates(&frame));
+        }
     }
 
     pub fn push_window(&mut self, samples: &[f64]) {
         let frame_len = (SAMPLE_RATE as f64 * 0.1) as usize; // 1600
         let hop = (SAMPLE_RATE as f64 * MELODY_FRAME_SEC) as usize; // 800
+        self.buffer.extend_from_slice(samples);
+        self.received += samples.len() as i64;
         if let Some(pending) = self.pending.take() {
             let take = hop.min(samples.len());
             let mut seg = pending;
             seg.extend_from_slice(&samples[..take]);
-            self.pitch_frame(&seg);
+            let start = self.window_start - hop as i64;
+            self.pitch_frame(&seg, start);
         }
         if samples.len() >= frame_len {
             let mut start = 0usize;
             while start + frame_len <= samples.len() {
                 let seg: Vec<f64> = samples[start..start + frame_len].to_vec();
-                self.pitch_frame(&seg);
+                let abs_start = self.window_start + start as i64;
+                self.pitch_frame(&seg, abs_start);
                 start += hop;
             }
         }
         let keep_from = samples.len().saturating_sub(hop);
         self.pending = Some(samples[keep_from..].to_vec());
+        self.window_start += samples.len() as i64;
+        self.drain(false);
+        const KEEP: usize = 12000;
+        if self.buffer.len() > KEEP {
+            let drop = self.buffer.len() - KEEP;
+            self.buffer.drain(..drop);
+            self.buffer_base += drop as i64;
+        }
     }
 
-    pub fn finish(self) -> (Vec<f64>, Vec<&'static str>) {
-        track_melody(&self.yin, &self.ac)
+    pub fn finish(mut self) -> (Vec<f64>, Vec<&'static str>, Vec<bool>) {
+        self.drain(true);
+        track_melody(&self.yin, &self.ac, &self.candidates)
     }
 }
 
@@ -1275,9 +1377,8 @@ mod tests {
             .log10();
         let (yin, ac) = pitch_window(&seg, rms_db);
         let yin = yin.expect("YIN pitch for 440 Hz sine");
-        // Raw YIN reads 444.74 Hz here in BOTH the Python oracle and
-        // this port (short-lag dip interpolation); the tracked grid
-        // pitch below is exactly 440. Bound: 1 semitone.
+        // Stage A r-parabolic refinement: raw YIN reads ~440.2 Hz
+        // (was 444.74 with dn-parabolic). Bound: 1 semitone.
         assert!((12.0 * (yin / 440.0).log2()).abs() < 1.0, "yin={yin}");
         assert!(ac.is_some());
         // Full framer over 1 s (4 windows): 5*4-1 = 19 frames, all yin,
@@ -1289,10 +1390,11 @@ mod tests {
         for chunk in samples.chunks(4000) {
             framer.push_window(chunk);
         }
-        let (pitch, source) = framer.finish();
+        let (pitch, source, contested) = framer.finish();
         assert_eq!(pitch.len(), 19);
         assert!(source.iter().all(|s| *s == "yin"), "{source:?}");
         assert!(pitch.iter().all(|p| (p - 440.0).abs() < 0.01), "{pitch:?}");
+        assert!(contested.iter().all(|c| !c), "{contested:?}");
     }
 
     #[test]
@@ -1303,9 +1405,53 @@ mod tests {
         for _ in 0..4 {
             framer.push_window(&vec![0.0; 4000]);
         }
-        let (pitch, source) = framer.finish();
+        let (pitch, source, contested) = framer.finish();
         assert_eq!(pitch.len(), 19);
         assert!(source.iter().all(|s| *s == "interp"), "{source:?}");
+        assert!(contested.iter().all(|c| !c));
+    }
+
+    #[test]
+    fn melody_lattice_gates() {
+        // Fixes job 3 gates: single/two-voice median cents < 10,
+        // alt-dominance switches <= 6 (target 0), 55 Hz sine not
+        // 800, single-voice contested false.
+        fn voice(f0: f64, t: f64, gain: f64) -> f64 {
+            gain * (1..9).map(|k| (2.0 * std::f64::consts::PI * f0 * k as f64 * t).sin() / k as f64).sum::<f64>()
+        }
+        fn run<F: Fn(f64) -> f64>(dur: f64, f: F) -> (Vec<f64>, Vec<bool>) {
+            let samples: Vec<f64> = (0..(dur * 16000.0) as usize)
+                .map(|i| f(i as f64 / 16000.0)).collect();
+            let mut framer = MelodyFramer::new();
+            for chunk in samples.chunks(4000) { framer.push_window(chunk); }
+            let (pitch, _source, contested) = framer.finish();
+            (pitch, contested)
+        }
+        fn median_cents(pitch: &[f64], trues: &[f64]) -> f64 {
+            let mut cents: Vec<f64> = pitch.iter().map(|p| {
+                trues.iter().map(|t| (1200.0 * (p / t).log2()).abs())
+                    .fold(f64::INFINITY, f64::min)
+            }).collect();
+            cents.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            cents[cents.len() / 2]
+        }
+        let (pitch, contested) = run(6.0, |t| voice(220.0, t, 0.3));
+        assert!(median_cents(&pitch, &[220.0]) < 10.0);
+        assert!(contested.iter().all(|c| !c));
+        let (pitch, contested) = run(6.0, |t| voice(220.0, t, 0.3) + voice(330.0, t, 0.3));
+        assert!(median_cents(&pitch, &[220.0, 330.0]) < 10.0);
+        assert!(contested.iter().all(|c| *c));
+        let (pitch, _) = run(6.0, |t| 0.5 * (2.0 * std::f64::consts::PI * 55.0 * t).sin());
+        assert!(pitch.iter().all(|p| (p - 55.0).abs() < 1.0), "{pitch:?}");
+        let (pitch, _) = run(12.0, |t| {
+            let a = 0.15 + 0.3 * (0.5 + 0.5 * (2.0 * std::f64::consts::PI * t).sin());
+            let b = 0.15 + 0.3 * (0.5 - 0.5 * (2.0 * std::f64::consts::PI * t).sin());
+            voice(220.0, t, a) + voice(330.0, t, b)
+        });
+        let switches = pitch.windows(2)
+            .filter(|w| (1200.0 * (w[1] / w[0]).log2()).abs() > 200.0).count();
+        assert!(switches <= 6, "switches={switches}");
+        assert!(median_cents(&pitch, &[220.0, 330.0]) < 10.0);
     }
 
     #[test]
