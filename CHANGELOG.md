@@ -195,3 +195,4 @@
 
 - Android APK: native shell over Rust core (arm64+armv7), offline one-flow app, debug-signed installable (owner direction).
 - ML introduction step 1: safetensors-compatible .ttml export (description tensors + compact quantized construction partials), open spec docs/ml-format.md, spec-only independent decoder proof, Rust ml-export mode with exact tensor parity (v0.29.0).
+- v0.28.1.0 fixes job 1 (fixes on v0.28 foundation, applied on current main after v0.29.0; history/tags not rewritten): proof-state metadata (audit M3) — naming labels carry tuned-on-known, confidence uncalibrated, per-tensor provenance in JSON + .ttml, Python/Rust parity, spec updated; blind naming protocol finalised docs/blind-naming-protocol.md awaiting owner approve/amend/leave + unseen clips (M1, not run). Owner law: answers before CORA/ML learns.

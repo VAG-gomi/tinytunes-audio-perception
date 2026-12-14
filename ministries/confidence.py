@@ -19,6 +19,7 @@ evidence-strength, not probability.
 from __future__ import annotations
 
 from ministries.discards import MEASURED_CEILING_HZ, discard_bounds
+from ministries.proof_state import CONFIDENCE_PROOF_STATE
 
 # Documented discard weights (evidence-strength, uncalibrated):
 # bandwidth factor floors at 0.55 when p95 -> 0, reaching 1.0
@@ -129,6 +130,6 @@ def build_confidence(result: dict) -> dict:
     }
     return {
         name: {"confidence": round(value, 2), "level": _level(value),
-               "basis": basis}
+               "basis": basis, "proof_state": CONFIDENCE_PROOF_STATE}
         for name, (value, basis) in fields.items()
     }

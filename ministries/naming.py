@@ -19,6 +19,8 @@ from pathlib import Path
 
 from ministries.decoder import decode_audio
 from ministries.discards import encoder_shaped_note
+from ministries.proof_state import (NAMING_PROOF_DETAIL,
+                                     NAMING_PROOF_STATE)
 from ministries.split import _fft
 
 NAMING_SR = 44100
@@ -181,6 +183,8 @@ def name_from_features(f: dict) -> dict:
         "evidence_label": "OBSERVED",
         "unknown": unknown,
         "unknown_label": "UNKNOWN",
+        "proof_state": NAMING_PROOF_STATE,
+        "proof_detail": NAMING_PROOF_DETAIL,
         "features": f,
     }
 
@@ -209,6 +213,7 @@ def naming_timeline(samples: list[float],
             "evidence_label": "OBSERVED",
             "unknown": named["unknown"],
             "unknown_label": "UNKNOWN",
+            "proof_state": NAMING_PROOF_STATE,
         })
     segments = []
     for win in windows:

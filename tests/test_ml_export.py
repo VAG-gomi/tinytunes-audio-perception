@@ -33,3 +33,20 @@ class MlExportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProofStateTests(unittest.TestCase):
+    def test_proof_state_metadata(self):
+        sr = 44100
+        left = [0.4 * math.sin(2 * math.pi * 220 * i / sr) for i in range(sr)]
+        analysis = {"naming": {"timeline": {"windows": [{"name": "tonal"}]}},
+                    "confidence": {"picture": {"confidence": 0.6}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = str(Path(tmp) / "x-ml.ttml")
+            result = ml_export_file(analysis, left, left, out)
+            meta, _ = read_safetensors(out)
+            self.assertEqual(meta["label_proof_state"], "tuned-on-known")
+            self.assertEqual(meta["confidence_calibration"], "uncalibrated")
+            self.assertIn("naming_label_ids", meta["tensor_proof_states_json"])
+            self.assertEqual(result["proof_state"]["label_proof_state"],
+                             "tuned-on-known")

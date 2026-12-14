@@ -19,6 +19,7 @@ import struct
 from pathlib import Path
 
 from ministries.partials import _band_ids
+from ministries.proof_state import proof_state_metadata
 from ministries.split import _fft
 
 SR = 44100
@@ -184,6 +185,7 @@ def ml_tensors(analysis: dict, left, right):
         "rebuild is construction/enhancement, not waveform identity",
         "judgement": "owner ear is the final bar",
     }
+    metadata.update(proof_state_metadata())
     return tensors, metadata
 
 
@@ -200,6 +202,7 @@ def ml_export_file(analysis: dict, left, right, out_path: str) -> dict:
         "tensors": {k: {"dtype": v[0], "shape": v[1]}
                     for k, v in tensors.items()},
         "quantization_discards": metadata["quantization_discards"],
+        "proof_state": proof_state_metadata(),
     }
 
 

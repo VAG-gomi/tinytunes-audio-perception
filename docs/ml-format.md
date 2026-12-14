@@ -61,3 +61,17 @@ Quantization discards: 8-bit log amplitude, 8-bit phase,
 top-32 peaks/frame/channel, 48 residual bands. Rebuild is
 construction/enhancement, not waveform identity. Owner ear
 is the final bar.
+
+## Proof state (v0.28.1.0, audit M3)
+
+Every label/name/confidence carries proof state so ML
+consumers cannot trust unproven labels as ground truth.
+Metadata keys: `label_proof_state` (naming: `tuned-on-known`,
+texture-only, blind test owed), `label_proof_detail`,
+`confidence_calibration` (`uncalibrated` documented constants,
+not measured probability), `confidence_proof_detail`,
+`tensor_proof_states_json` (per-tensor: measured /
+tuned-on-known / uncalibrated / blind-tested),
+`proof_state_law`. A strict consumer must refuse or downweight
+labels whose proof state is not `blind-tested`. JSON naming
+and confidence fields carry the same `proof_state`.
