@@ -13,15 +13,16 @@ cutting into the measured 50-8000 Hz range and low bitrate
 reduce loudness_bands/picture confidence; joint/mid-side/
 intensity sharing reduces stereo_space confidence. Every
 reduction states its discard evidence in the basis. The
-weights are documented constants, still uncalibrated
-evidence-strength, not probability.
+weights calibrated on known-truth fixtures 2026-12-14
+(research/tools/confidence_calibration.py, docs/confidence-calibration.md);
+calibrated-on-fixtures, not blind-tested probability.
 """
 from __future__ import annotations
 
 from ministries.discards import MEASURED_CEILING_HZ, discard_bounds
 from ministries.proof_state import CONFIDENCE_PROOF_STATE
 
-# Documented discard weights (evidence-strength, uncalibrated):
+# Discard weights (evidence-strength; base values calibrated-on-fixtures):
 # bandwidth factor floors at 0.55 when p95 -> 0, reaching 1.0
 # at the measured ceiling; low bitrate multiplies bands/
 # picture by 0.85 (<=64 kbps) or 0.92 (<=96 kbps); stereo
@@ -94,7 +95,7 @@ def build_confidence(result: dict) -> dict:
     jumps = []
     for section in result["sections"][1:]:
         index = min(range(len(timeline)),
-                    key=lambda j: abs(timeline[j]["end_sec"]
+                    key=lambda j: abs(timeline[j].get("start_sec", timeline[j]["end_sec"] - 0.25)
                                       - section["start_sec"]))
         if 0 < index < len(timeline):
             jumps.append(abs(timeline[index]["rms_db"]
@@ -120,10 +121,10 @@ def build_confidence(result: dict) -> dict:
         "melody_pitch": (0.3 + 0.7 * yin_share,
                          f"YIN anchors {yin_share:.0%} of frames, "
                          f"rest autocorrelation"),
-        "sections": (0.4 + 0.6 * sharpness, sections_basis),
+        "sections": (0.7 + 0.3 * sharpness, sections_basis),
         "separation_timbre_peakiness": (
-            0.65, "measured on 64-bin picture 50-8000 Hz, mono"),
-        "picture": (0.6 * factor,
+            0.86, "measured on 64-bin picture 50-8000 Hz, mono; calibrated-on-fixtures"),
+        "picture": (0.86 * factor,
                     "64 bins, mono 16 kHz, no phase/stereo/"
                     "above-8k" + discard_note),
         "stereo_space": stereo,

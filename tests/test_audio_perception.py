@@ -1083,5 +1083,42 @@ class AudioPerceptionTests(unittest.TestCase):
             self.assertEqual(payload["result"]["schema_version"], "tinytunes.audio-perception/v1")
 
 
+    def test_tempo_sweep_fast_and_sections_story(self):
+        # v0.28.1.0 job 2 bars: sweep 60-240 within 2 BPM or null;
+        # sections carry loudness basis + naming story.
+        from ministries.rhythm import _detect_onsets as detect
+        for bpm in range(60, 241, 20):
+            rms = [0.001] * 640; t = 0.5
+            while t < 19.5:
+                i = int(round(t / 0.03125)); rms[i] = 0.5; rms[i + 1] = 0.1
+                t += 60 / bpm
+            sub = [tuple(rms[i:i + 8]) for i in range(0, 640, 8)]
+            starts = [i * 0.25 for i in range(len(sub))]
+            beats, _ = detect(sub, starts)
+            fast, _ = detect(sub, starts, min_gap_sec=0.20)
+            tempo, _w = _estimate_tempo(beats, 20.0, fast)
+            self.assertTrue(tempo is None or abs(tempo - bpm) <= 2,
+                            f"{bpm} -> {tempo}")
+        from ministries.structure import join_naming_story
+        sections = [{"start_sec": 0.0, "end_sec": 10.0, "label": "quiet"}]
+        join_naming_story(sections, {"timeline": {"segments": [
+            {"start_sec": 0.0, "end_sec": 10.0,
+             "name": "tonal ensemble with rhythmic layer",
+             "name_label": "INFERRED"}]}})
+        self.assertEqual(sections[0]["section_basis"], "loudness")
+        self.assertIn("musical structure UNKNOWN", sections[0]["story"])
+        self.assertTrue(sections[0]["naming_story"])
+        from ministries.naming import name_from_features
+        named = name_from_features({
+            "crest": 1.4, "partial_frac": 0.43, "pitch_confidence": 0.0,
+            "residual_frac": 0.57, "onset_rate_per_sec": 0.0,
+            "env_cv": 0.02, "pitch_median_hz": None,
+            "bands": {"bass": 0.01}, "centroid_hz": 11022,
+            "flatness": 0.85})
+        self.assertIn("confidence", named)
+        self.assertEqual(named["confidence"]["proof_state"],
+                         "calibrated-on-fixtures")
+
+
 if __name__ == "__main__":
     unittest.main()

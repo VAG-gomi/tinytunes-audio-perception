@@ -68,10 +68,10 @@ Every label/name/confidence carries proof state so ML
 consumers cannot trust unproven labels as ground truth.
 Metadata keys: `label_proof_state` (naming: `tuned-on-known`,
 texture-only, blind test owed), `label_proof_detail`,
-`confidence_calibration` (`uncalibrated` documented constants,
+`confidence_calibration` (`calibrated-on-fixtures` synthetic known-truth,
 not measured probability), `confidence_proof_detail`,
 `tensor_proof_states_json` (per-tensor: measured /
-tuned-on-known / uncalibrated / blind-tested),
+tuned-on-known / calibrated-on-fixtures / blind-tested),
 `proof_state_law`. A strict consumer must refuse or downweight
 labels whose proof state is not `blind-tested`. JSON naming
 and confidence fields carry the same `proof_state`.

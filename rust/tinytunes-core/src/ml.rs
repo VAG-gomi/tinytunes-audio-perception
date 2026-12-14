@@ -171,9 +171,9 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
         ("judgement", "owner ear is the final bar".into()),
         ("label_proof_state", "tuned-on-known".into()),
         ("label_proof_detail", "texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN".into()),
-        ("confidence_calibration", "uncalibrated".into()),
-        ("confidence_proof_detail", "documented evidence-strength constants, not measured probability; calibration owed (audit M2)".into()),
-        ("tensor_proof_states_json", "{\"confidence\": \"uncalibrated\", \"fingerprint_harmonics\": \"measured\", \"melody_pitch_hz\": \"measured\", \"naming_label_ids\": \"tuned-on-known\", \"partial_amp_q\": \"measured\", \"partial_bin\": \"measured\", \"partial_phase_q\": \"measured\", \"picture_db\": \"measured\", \"picture_frequencies_hz\": \"measured\", \"residual_band_q\": \"measured\", \"stereo\": \"measured\", \"timeline\": \"measured\"}".into()),
+        ("confidence_calibration", "calibrated-on-fixtures".into()),
+        ("confidence_proof_detail", "calibrated on known-truth synthetic fixtures 2026-12-14 (docs/confidence-calibration.md); not blind-tested probability".into()),
+        ("tensor_proof_states_json", "{\"confidence\": \"calibrated-on-fixtures\", \"fingerprint_harmonics\": \"measured\", \"melody_pitch_hz\": \"measured\", \"naming_label_ids\": \"tuned-on-known\", \"partial_amp_q\": \"measured\", \"partial_bin\": \"measured\", \"partial_phase_q\": \"measured\", \"picture_db\": \"measured\", \"picture_frequencies_hz\": \"measured\", \"residual_band_q\": \"measured\", \"stereo\": \"measured\", \"timeline\": \"measured\"}".into()),
         ("proof_state_law", "unproven labels must not be trusted as ground truth by ML consumers".into()),
     ];
     let mut header = String::from("{\"__metadata__\":{");

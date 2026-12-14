@@ -12,17 +12,17 @@ blind-tested (reserved: only after blind protocol passes).
 from __future__ import annotations
 
 PROOF_STATES = ("measured", "tuned-on-known", "uncalibrated",
-                "blind-tested")
+                "calibrated-on-fixtures", "blind-tested")
 
 NAMING_PROOF_STATE = "tuned-on-known"
 NAMING_PROOF_DETAIL = ("texture-only names; rules tuned on known "
                        "kinds/songs; blind naming test owed "
                        "(docs/blind-naming-protocol.md); identity/"
                        "words UNKNOWN")
-CONFIDENCE_PROOF_STATE = "uncalibrated"
-CONFIDENCE_PROOF_DETAIL = ("documented evidence-strength constants, "
-                           "not measured probability; calibration "
-                           "owed (audit M2)")
+CONFIDENCE_PROOF_STATE = "calibrated-on-fixtures"
+CONFIDENCE_PROOF_DETAIL = ("calibrated on known-truth synthetic fixtures "
+                           "2026-12-14 (docs/confidence-calibration.md); "
+                           "not blind-tested probability")
 MEASURED_PROOF_DETAIL = "direct measurement from decoded samples"
 
 # Per-tensor provenance for .ttml export.

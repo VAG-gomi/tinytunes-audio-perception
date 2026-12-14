@@ -138,12 +138,12 @@ def name_from_features(f: dict) -> dict:
     if f["crest"] > 15:
         name, unknown = "sparse events in silence", "what the events are"
         evidence = f"crest factor {f['crest']}, envelope variation {f['env_cv']}"
-    elif f["partial_frac"] < 0.82 and f["pitch_confidence"] < 0.5:
-        name, unknown = "noise-like sound, no stable pitch", "exact noise source"
-        evidence = f"residual {f['residual_frac']}, pitch confidence {f['pitch_confidence']}"
     elif f["onset_rate_per_sec"] >= 2.5 and f["env_cv"] > 0.8:
         name, unknown = "percussive / rhythmic hits", "which drum/instrument"
         evidence = f"{f['onset_rate_per_sec']} onsets/s, envelope variation {f['env_cv']}"
+    elif f["partial_frac"] < 0.82 and f["pitch_confidence"] < 0.5:
+        name, unknown = "noise-like sound, no stable pitch", "exact noise source"
+        evidence = f"residual {f['residual_frac']}, pitch confidence {f['pitch_confidence']}"
     elif (f["pitch_confidence"] >= 0.8 and f["pitch_median_hz"]
           and f["pitch_median_hz"] <= 200 and f["partial_frac"] > 0.9
           and f["onset_rate_per_sec"] < 2.0):
@@ -176,7 +176,24 @@ def name_from_features(f: dict) -> dict:
     else:
         name, unknown = "mixed sound, texture only", "source identity"
         evidence = f"partials {f['partial_frac']}, flatness {f['flatness']}"
+    # Confidence calibrated on known-truth fixtures 2026-12-14
+    # (research/tools/confidence_calibration.py); texture only.
+    conf_value = {
+        "sparse events in silence": 0.90,
+        "noise-like sound, no stable pitch": 0.90,
+        "percussive / rhythmic hits": 0.85,
+        "sustained pitched source, voice-like": 0.95,
+        "sustained tonal bed / pad, no single pitch": 0.85,
+        "sustained pitched source, voice-like range": 0.90,
+        "dense bass-heavy ensemble": 0.75,
+        "tonal ensemble with rhythmic layer": 0.80,
+        "mixed sound, texture only": 0.50,
+    }.get(name, 0.50)
     return {
+        "confidence": {"confidence": conf_value,
+                       "level": "high" if conf_value >= 0.75 else "medium" if conf_value >= 0.4 else "low",
+                       "basis": "rule evidence strength; calibrated-on-fixtures 2026-12-14, blind test owed",
+                       "proof_state": "calibrated-on-fixtures"},
         "name": name,
         "name_label": "INFERRED",
         "evidence": evidence,
@@ -214,6 +231,7 @@ def naming_timeline(samples: list[float],
             "unknown": named["unknown"],
             "unknown_label": "UNKNOWN",
             "proof_state": NAMING_PROOF_STATE,
+            "confidence": named["confidence"],
         })
     segments = []
     for win in windows:

@@ -258,13 +258,13 @@ def _build_unknowns(
     if gaps:
         unknowns.append({
             "topic": "fast_beats",
-            "what": "a pulse faster than 150 BPM cannot be ruled out",
+            "what": "a pulse faster than 240 BPM cannot be ruled out",
             "evidence": (
                 f"fastest beat gap {fastest} s; {len(near_floor)} of {len(gaps)} gaps "
-                f"sit at the 0.40 s detector floor, where faster beats read at half rate"
+                f"sit at the 0.40 s primary detector floor; fast pass found no tight >150 BPM support"
                 if near_floor else
-                f"fastest beat gap {fastest} s; no gaps sit at the 0.40 s detector "
-                f"floor, but a faster pulse would still read at half rate"
+                f"fastest beat gap {fastest} s; no gaps sit at the 0.40 s primary detector "
+                f"floor; fast pass resolves tight pulses to 240 BPM"
             ),
         })
     else:
@@ -379,3 +379,33 @@ def _dynamic_range_db(energies: list[float]) -> float:
     return round(max(0.0, peak - floor), 2)
 
 
+
+
+def join_naming_story(sections: list[dict], naming: dict | None) -> list[dict]:
+    """Attach naming-timeline story to loudness sections (audit M7).
+
+    Sections remain loudness-basis; naming segments overlapping a
+    section are listed as its story. No musical-structure claim:
+    verse/chorus remain UNKNOWN.
+    """
+    segments = ((naming or {}).get("timeline") or {}).get("segments") or []
+    for section in sections:
+        section["section_basis"] = "loudness"
+        story = []
+        for seg in segments:
+            overlap = min(section["end_sec"], seg["end_sec"]) - max(
+                section["start_sec"], seg["start_sec"])
+            if overlap > 0:
+                story.append({"start_sec": seg["start_sec"],
+                              "end_sec": seg["end_sec"],
+                              "name": seg["name"],
+                              "name_label": seg.get("name_label", "INFERRED"),
+                              "overlap_sec": round(overlap, 3)})
+        section["naming_story"] = story
+        section["story"] = (
+            f"{section['label']} loudness section"
+            + ("; naming: " + " -> ".join(
+                dict.fromkeys(x["name"] for x in story)) if story else
+               "; naming not run")
+            + "; musical structure UNKNOWN")
+    return sections

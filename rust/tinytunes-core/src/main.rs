@@ -426,7 +426,8 @@ fn main() {
             frames[index].onset = true;
         }
     }
-    let (tempo_bpm, tempo_window) = estimate_tempo(&beats, duration);
+    let (fast_beats, _) = detect_onsets_gap(&sub_energies, &starts, ONSET_FAST_MIN_GAP_SEC);
+    let (tempo_bpm, tempo_window) = estimate_tempo_fast(&beats, duration, Some(&fast_beats));
     let spans = build_sections(&energies);
     let sections: Vec<(f64, f64, &'static str)> = spans
         .iter()
@@ -487,7 +488,7 @@ fn main() {
     );
     let sections_json = sections.iter()
         .map(|(a, b, label)| format!(
-            "{{\"start_sec\":{},\"end_sec\":{},\"label\":\"{}\"}}", a, b, label))
+            "{{\"start_sec\":{},\"end_sec\":{},\"label\":\"{}\",\"section_basis\":\"loudness\",\"naming_story\":[],\"story\":\"{} loudness section; naming not run; musical structure UNKNOWN\"}}", a, b, label, label))
         .collect::<Vec<_>>().join(",");
     let arc_json = arc.iter().map(|p| format!(
         "{{\"index\":{},\"start_sec\":{},\"end_sec\":{},\"duration_sec\":{},\"label\":\"{}\",\"mean_rms_db\":{},\"peak_rms_db\":{},\"bands\":{{\"bass\":{},\"mid\":{},\"treble\":{}}},\"onset_count\":{},\"onsets_per_minute\":{},\"change_db\":{},\"bass_change\":{}}}",

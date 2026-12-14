@@ -499,6 +499,8 @@ pub const TEMPO_AGREE_BPM: i64 = 10;
 pub const ONSET_SLICE_BASELINE: usize = 32;
 pub const ONSET_MIN_RISE_DB: f64 = 2.5;
 pub const ONSET_MIN_GAP_SEC: f64 = 0.40;
+pub const ONSET_FAST_MIN_GAP_SEC: f64 = 0.20; // sweep 2026-12-14
+pub const FAST_TEMPO_MIN_SUPPORT: f64 = 0.75;
 pub const ONSET_SHARP_RISE_DB: f64 = 2.5;
 pub const ONSET_SHARP_SLICES: usize = 4;
 pub const ONSET_DECAY_START_SLICES: usize = 8;
@@ -527,6 +529,9 @@ fn py_round(x: f64) -> i64 {
 /// and window start seconds. Returns (beat times, window indices
 /// holding an onset, ascending). Port of rhythm.py `_detect_onsets`.
 pub fn detect_onsets(sub_energies: &[[f64; 8]], starts: &[f64]) -> (Vec<f64>, Vec<usize>) {
+    detect_onsets_gap(sub_energies, starts, ONSET_MIN_GAP_SEC)
+}
+pub fn detect_onsets_gap(sub_energies: &[[f64; 8]], starts: &[f64], min_gap_sec: f64) -> (Vec<f64>, Vec<usize>) {
     let mut times: Vec<f64> = Vec::new();
     let mut decibels: Vec<f64> = Vec::new();
     for (window_index, sub_rms) in sub_energies.iter().enumerate() {
@@ -567,7 +572,7 @@ pub fn detect_onsets(sub_energies: &[[f64; 8]], starts: &[f64]) -> (Vec<f64>, Ve
                 while first > 0 && decibels[first - 1] >= peak_db - 6.02 {
                     first -= 1;
                 }
-                if times[first] - last_beat >= ONSET_MIN_GAP_SEC {
+                if times[first] - last_beat >= min_gap_sec {
                     beats.push(times[first]);
                     last_beat = times[first];
                 }
@@ -588,7 +593,7 @@ fn fold_tempo(mut tempo: i64) -> i64 {
     while tempo < 40 {
         tempo *= 2;
     }
-    while tempo > 220 {
+    while tempo > 240 {
         tempo = py_round(tempo as f64 / 2.0);
     }
     tempo
@@ -599,7 +604,7 @@ fn window_tempo(beats: &[f64], start: f64, end: f64) -> Option<(i64, usize, f64)
     let gaps: Vec<f64> = beats
         .windows(2)
         .map(|pair| (pair[0], pair[1]))
-        .filter(|&(a, b)| start <= a && b < end && (0.27..=1.5).contains(&(b - a)))
+        .filter(|&(a, b)| start <= a && b < end && (0.20..=1.5).contains(&(b - a)))
         .map(|(a, b)| b - a)
         .collect();
     if gaps.len() < TEMPO_MIN_GAPS {
@@ -616,9 +621,11 @@ fn window_tempo(beats: &[f64], start: f64, end: f64) -> Option<(i64, usize, f64)
         return None;
     }
     let med = median(&gaps);
-    let within = gaps.iter().filter(|g| (*g - med).abs() <= 0.10 * med).count();
+    let within = gaps.iter().filter(|g| (*g - med).abs() <= 0.15 * med).count();
+    let inliers: Vec<f64> = gaps.iter().cloned().filter(|g| (*g - med).abs() <= 0.15 * med).collect();
+    let mean_gap = if inliers.is_empty() || (within as f64 / gaps.len() as f64) < 0.75 { med } else { inliers.iter().sum::<f64>() / inliers.len() as f64 };
     Some((
-        fold_tempo(py_round(60.0 / med)),
+        fold_tempo(py_round(60.0 / mean_gap)),
         gaps.len(),
         within as f64 / gaps.len() as f64,
     ))
@@ -627,7 +634,7 @@ fn window_tempo(beats: &[f64], start: f64, end: f64) -> Option<(i64, usize, f64)
 /// Estimate tempo from 60 s windows, or (None, None) when unknown.
 /// Port of rhythm.py `_estimate_tempo`; returns (tempo_bpm, best
 /// supporting window (start, end) seconds).
-pub fn estimate_tempo(beat_times: &[f64], duration: f64) -> (Option<i64>, Option<(f64, f64)>) {
+pub fn estimate_tempo_support(beat_times: &[f64], duration: f64) -> (Option<i64>, Option<(f64, f64)>, f64) {
     let mut windows: Vec<(f64, f64)> = Vec::new();
     if duration <= TEMPO_WINDOW_SEC {
         windows.push((0.0, duration));
@@ -651,13 +658,13 @@ pub fn estimate_tempo(beat_times: &[f64], duration: f64) -> (Option<i64>, Option
         }
     }
     if supporting.is_empty() {
-        return (None, None);
+        return (None, None, 0.0);
     }
     let tempos: Vec<f64> = supporting.iter().map(|s| s.0 as f64).collect();
     let max_t = supporting.iter().map(|s| s.0).max().unwrap();
     let min_t = supporting.iter().map(|s| s.0).min().unwrap();
     if max_t - min_t > TEMPO_AGREE_BPM {
-        return (None, None);
+        return (None, None, 0.0);
     }
     // Best = max by (support fraction, gap count), first on ties.
     let mut best = &supporting[0];
@@ -666,7 +673,7 @@ pub fn estimate_tempo(beat_times: &[f64], duration: f64) -> (Option<i64>, Option
             best = s;
         }
     }
-    (Some(py_round(median(&tempos))), Some((best.3, best.4)))
+    (Some(py_round(median(&tempos))), Some((best.3, best.4)), best.2)
 }
 
 
@@ -1134,15 +1141,15 @@ pub fn build_unknowns(
         let fastest = gaps.iter().cloned().fold(f64::INFINITY, f64::min);
         unknowns.push(Unknown {
             topic: "fast_beats",
-            what: "a pulse faster than 150 BPM cannot be ruled out".into(),
+            what: "a pulse faster than 240 BPM cannot be ruled out".into(),
             evidence: if !near_floor.is_empty() {
                 format!(
-                    "fastest beat gap {} s; {} of {} gaps sit at the 0.40 s detector floor, where faster beats read at half rate",
+                    "fastest beat gap {} s; {} of {} gaps sit at the 0.40 s primary detector floor; fast pass found no tight >150 BPM support",
                     py_float(fastest), near_floor.len(), gaps.len()
                 )
             } else {
                 format!(
-                    "fastest beat gap {} s; no gaps sit at the 0.40 s detector floor, but a faster pulse would still read at half rate",
+                    "fastest beat gap {} s; no gaps sit at the 0.40 s primary detector floor; fast pass resolves tight pulses to 240 BPM",
                     py_float(fastest)
                 )
             },
@@ -1382,3 +1389,19 @@ mod tests {
     }
 }
 pub mod ml;
+
+pub fn estimate_tempo(beat_times: &[f64], duration: f64) -> (Option<i64>, Option<(f64, f64)>) {
+    estimate_tempo_fast(beat_times, duration, None)
+}
+pub fn estimate_tempo_fast(beat_times: &[f64], duration: f64, fast: Option<&[f64]>) -> (Option<i64>, Option<(f64, f64)>) {
+    let (tempo, window, _) = estimate_tempo_support(beat_times, duration);
+    if let Some(fast_beats) = fast {
+        let (f_tempo, f_window, f_support) = estimate_tempo_support(fast_beats, duration);
+        if let Some(ft) = f_tempo {
+            if ft > 150 && f_support >= FAST_TEMPO_MIN_SUPPORT {
+                return (f_tempo, f_window);
+            }
+        }
+    }
+    (tempo, window)
+}

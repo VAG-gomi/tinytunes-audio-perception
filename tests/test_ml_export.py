@@ -46,7 +46,7 @@ class ProofStateTests(unittest.TestCase):
             result = ml_export_file(analysis, left, left, out)
             meta, _ = read_safetensors(out)
             self.assertEqual(meta["label_proof_state"], "tuned-on-known")
-            self.assertEqual(meta["confidence_calibration"], "uncalibrated")
+            self.assertEqual(meta["confidence_calibration"], "calibrated-on-fixtures")
             self.assertIn("naming_label_ids", meta["tensor_proof_states_json"])
             self.assertEqual(result["proof_state"]["label_proof_state"],
                              "tuned-on-known")

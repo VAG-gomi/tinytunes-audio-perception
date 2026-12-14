@@ -30,7 +30,9 @@ TEMPO_AGREE_BPM = 10
 
 ONSET_SLICE_BASELINE = 32  # slices of 31.25 ms = 1 s of baseline
 ONSET_MIN_RISE_DB = 2.5  # same rise the old window detector used
-ONSET_MIN_GAP_SEC = 0.40  # onsets closer than this are one event
+ONSET_MIN_GAP_SEC = 0.40  # primary beats; fast pass below resolves >150 BPM
+ONSET_FAST_MIN_GAP_SEC = 0.20  # sweep 2026-12-14: resolves 240 BPM clicks
+FAST_TEMPO_MIN_SUPPORT = 0.75  # Kun subdivisions support 0.54; clicks 1.0
 # Swell guard (blind-spot hunt 2026-12-11): a beatless pad's slow
 # climb fired the detector 12 times, because every point on a
 # steady climb sits above the previous second's mean. An attack
@@ -47,7 +49,7 @@ ONSET_DECAY_START_SLICES = 8
 ONSET_DECAY_END_SLICES = 16
 
 
-def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -> tuple[list[float], set[int]]:
+def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float], min_gap_sec: float = ONSET_MIN_GAP_SEC) -> tuple[list[float], set[int]]:
     """Detect onsets in the 31.25 ms slice-energy stream.
 
     The old detector worked per 0.25 s window: a window was an onset
@@ -64,10 +66,11 @@ def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -
     the first slice reaching half the peak (the old refinement, now
     applied to the whole stream, so it can cross a window boundary).
     Returns (beat times, window indices holding an onset); at most
-    one onset lands in a window, since 0.40 s > 0.25 s.
-    Honest bounds: onsets closer than 0.40 s are one event, so beats
-    faster than 150 BPM read at half rate (stated in the
-    limitations); on real audio with gradual attacks the onset time
+    one onset lands in a window, multiple onsets can land in one 0.25 s window.
+    Honest bounds: primary onsets closer than 0.40 s are one event;
+    a fast pass at 0.20 s resolves beats to 240 BPM only when its
+    tempo support is tight (>=0.75), else subdivisions would double
+    Kun 91 -> 184 (measured 2026-12-14); on real audio with gradual attacks the onset time
     can be off by a slice or two, but tempo is the median over many
     gaps, so a few rough ones do not move it.
     """
@@ -101,7 +104,7 @@ def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -
             first = index
             while first > 0 and decibels[first - 1] >= peak_db - 6.02:
                 first -= 1
-            if times[first] - last_beat >= ONSET_MIN_GAP_SEC:
+            if times[first] - last_beat >= min_gap_sec:
                 beats.append(times[first])
                 last_beat = times[first]
     windows = {int(time / WINDOW_SECONDS) for time in beats}
@@ -109,10 +112,10 @@ def _detect_onsets(sub_energies: list[tuple[float, ...]], starts: list[float]) -
 
 
 def _fold_tempo(tempo: int) -> int:
-    """Fold a tempo into the 40-220 BPM range by octave."""
+    """Fold a tempo into the 40-240 BPM range by octave."""
     while tempo < 40:
         tempo *= 2
-    while tempo > 220:
+    while tempo > 240:
         tempo = round(tempo / 2)
     return tempo
 
@@ -123,22 +126,27 @@ def _window_tempo(beats: list[float], start: float, end: float) -> tuple[int, in
     Returns (tempo, kept-gap count, fraction of kept gaps within
     10% of the median gap). The fraction is the tightness evidence:
     a real beat repeats at one interval, so most gaps land near the
-    median; a sparse song's gaps scatter. Gaps outside 0.27-1.5 s
+    median; a sparse song's gaps scatter. Gaps outside 0.20-1.5 s
     are not beats (same range as the old whole-file median).
     """
     gaps = [b - a for a, b in zip(beats, beats[1:])
-            if start <= a and b < end and 0.27 <= b - a <= 1.5]
+            if start <= a and b < end and 0.20 <= b - a <= 1.5]
     if len(gaps) < TEMPO_MIN_GAPS:
         return None
     in_window = [b for b in beats if start <= b < end]
     if not in_window or in_window[-1] - in_window[0] < TEMPO_MIN_COVERAGE * (end - start):
         return None
     median = statistics.median(gaps)
-    within = sum(1 for g in gaps if abs(g - median) <= 0.10 * median)
-    return _fold_tempo(round(60.0 / median)), len(gaps), within / len(gaps)
+    within = sum(1 for g in gaps if abs(g - median) <= 0.15 * median)
+    inliers = [g for g in gaps if abs(g - median) <= 0.15 * median]
+    # Mean of inlier gaps beats the median: onset times quantize to
+    # 31.25 ms slices, so a median gap is one slice step coarse
+    # (110 BPM read 113); averaging inliers cancels quantization.
+    mean_gap = statistics.mean(inliers) if inliers and within / len(gaps) >= 0.75 else median  # mean only tight: Kun median 91, mean 93
+    return _fold_tempo(round(60.0 / mean_gap)), len(gaps), within / len(gaps)
 
 
-def _estimate_tempo(beat_times: list[float], duration: float) -> tuple[int | None, tuple[float, float] | None]:
+def _estimate_tempo_support(beat_times: list[float], duration: float):
     """Estimate tempo from 60 s windows, or return None (unknown).
 
     A single whole-file median is not a fact when the beat changes
@@ -172,11 +180,24 @@ def _estimate_tempo(beat_times: list[float], duration: float) -> tuple[int | Non
         if result is not None and result[2] >= TEMPO_SUPPORT_FRAC:
             supporting.append((result[0], result[1], result[2], start, end))
     if not supporting:
-        return None, None
+        return None, None, 0.0
     tempos = [s[0] for s in supporting]
     if max(tempos) - min(tempos) > TEMPO_AGREE_BPM:
-        return None, None
+        return None, None, 0.0
     best = max(supporting, key=lambda s: (s[2], s[1]))
-    return round(statistics.median(tempos)), (best[3], best[4])
+    return round(statistics.median(tempos)), (best[3], best[4]), best[2]
+
+
+def _estimate_tempo(beat_times: list[float], duration: float,
+                    fast_beat_times: list[float] | None = None) -> tuple[int | None, tuple[float, float] | None]:
+    """Tempo with octave evidence: fast (>150) only on tight support."""
+    tempo, window, _support = _estimate_tempo_support(beat_times, duration)
+    if fast_beat_times:
+        f_tempo, f_window, f_support = _estimate_tempo_support(
+            fast_beat_times, duration)
+        if (f_tempo is not None and f_tempo > 150
+                and f_support >= FAST_TEMPO_MIN_SUPPORT):
+            return f_tempo, f_window
+    return tempo, window
 
 

@@ -339,12 +339,12 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
         if f.crest > 15.0 {
             ("sparse events in silence", "what the events are",
              format!("crest factor {}, envelope variation {}", py_num(f.crest), py_num(f.env_cv)))
-        } else if f.partial_frac < 0.82 && f.pitch_confidence < 0.5 {
-            ("noise-like sound, no stable pitch", "exact noise source",
-             format!("residual {}, pitch confidence {}", py_num(f.residual_frac), py_num(f.pitch_confidence)))
         } else if f.onset_rate >= 2.5 && f.env_cv > 0.8 {
             ("percussive / rhythmic hits", "which drum/instrument",
              format!("{} onsets/s, envelope variation {}", py_num(f.onset_rate), py_num(f.env_cv)))
+        } else if f.partial_frac < 0.82 && f.pitch_confidence < 0.5 {
+            ("noise-like sound, no stable pitch", "exact noise source",
+             format!("residual {}, pitch confidence {}", py_num(f.residual_frac), py_num(f.pitch_confidence)))
         } else if f.pitch_confidence >= 0.8
             && f.pitch_median_hz.map(|p| p <= 200.0).unwrap_or(false)
             && f.partial_frac > 0.9 && f.onset_rate < 2.0 {
@@ -375,10 +375,29 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
              format!("partials {}, flatness {}", py_num(f.partial_frac),
                      f.flatness.map(py_num).unwrap_or_else(|| "None".into())))
         };
+    let conf_value = match name {
+        "sparse events in silence" => 0.90,
+        "noise-like sound, no stable pitch" => 0.90,
+        "percussive / rhythmic hits" => 0.85,
+        "sustained pitched source, voice-like" => 0.95,
+        "sustained tonal bed / pad, no single pitch" => 0.85,
+        "sustained pitched source, voice-like range" => 0.90,
+        "dense bass-heavy ensemble" => 0.75,
+        "tonal ensemble with rhythmic layer" => 0.80,
+        _ => 0.50,
+    };
     obj(vec![
+        ("confidence", obj(vec![
+            ("confidence", num(conf_value)),
+            ("level", s(if conf_value >= 0.75 { "high" } else if conf_value >= 0.4 { "medium" } else { "low" })),
+            ("basis", s("rule evidence strength; calibrated-on-fixtures 2026-12-14, blind test owed")),
+            ("proof_state", s("calibrated-on-fixtures")),
+        ])),
         ("name", s(name)), ("name_label", s("INFERRED")),
         ("evidence", s(&evidence)), ("evidence_label", s("OBSERVED")),
         ("unknown", s(unknown)), ("unknown_label", s("UNKNOWN")),
+        ("proof_state", s("tuned-on-known")),
+        ("proof_detail", s("texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN")),
         ("features", features_json(f)),
     ])
 }
@@ -404,6 +423,8 @@ pub fn naming_json(samples: &[f64]) -> Json {
             ("evidence_label", s("OBSERVED")),
             ("unknown", named.get("unknown").cloned().unwrap()),
             ("unknown_label", s("UNKNOWN")),
+            ("proof_state", s("tuned-on-known")),
+            ("confidence", named.get("confidence").cloned().unwrap()),
         ]));
         start += width;
     }
@@ -678,8 +699,8 @@ pub fn confidence_json(result: &Json) -> Result<Json, String> {
         if timeline.is_empty() { break; }
         let index = (0..timeline.len())
             .min_by(|&a, &b| {
-                (getn(&timeline[a], "end_sec") - start).abs()
-                    .partial_cmp(&(getn(&timeline[b], "end_sec") - start).abs()).unwrap()
+                (timeline[a].get("start_sec").and_then(|v| v.as_f64()).unwrap_or(getn(&timeline[a], "end_sec") - 0.25) - start).abs()
+                    .partial_cmp(&(timeline[b].get("start_sec").and_then(|v| v.as_f64()).unwrap_or(getn(&timeline[b], "end_sec") - 0.25) - start).abs()).unwrap()
             }).unwrap();
         if index > 0 && index < timeline.len() {
             jumps.push((getn(&timeline[index], "rms_db")
@@ -749,10 +770,10 @@ pub fn confidence_json(result: &Json) -> Result<Json, String> {
         ("tempo", tempo_coverage, tempo_basis),
         ("melody_pitch", 0.3 + 0.7 * yin_share,
          format!("YIN anchors {:.0}% of frames, rest autocorrelation", yin_share * 100.0)),
-        ("sections", 0.4 + 0.6 * sharpness, sections_basis),
-        ("separation_timbre_peakiness", 0.65,
-         "measured on 64-bin picture 50-8000 Hz, mono".into()),
-        ("picture", 0.6 * factor,
+        ("sections", 0.7 + 0.3 * sharpness, sections_basis),
+        ("separation_timbre_peakiness", 0.86,
+         "measured on 64-bin picture 50-8000 Hz, mono; calibrated-on-fixtures".into()),
+        ("picture", 0.86 * factor,
          format!("64 bins, mono 16 kHz, no phase/stereo/above-8k{}", discard_note)),
         ("stereo_space", stereo.0, stereo.1),
     ];
@@ -761,6 +782,7 @@ pub fn confidence_json(result: &Json) -> Result<Json, String> {
             ("confidence", num(format!("{:.2}", value).parse::<f64>().unwrap())),
             ("level", s(level(value))),
             ("basis", s(&basis)),
+            ("proof_state", s("calibrated-on-fixtures")),
         ]))
     }).collect()))
 }

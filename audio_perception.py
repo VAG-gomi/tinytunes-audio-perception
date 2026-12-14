@@ -33,8 +33,8 @@ from ministries.picture import (
 from ministries.bands import _BandFilters, _biquad_coefficients
 from ministries.texture import _separation, _timbre
 from ministries.melody import MELODY_FRAME_SEC, _distance_transform_min, _pitch_window, _track_melody
-from ministries.rhythm import _detect_onsets, _estimate_tempo
-from ministries.structure import _build_arc, _build_sections, _build_unknowns, _dynamic_range_db, _self_check
+from ministries.rhythm import ONSET_FAST_MIN_GAP_SEC, _detect_onsets, _estimate_tempo
+from ministries.structure import _build_arc, _build_sections, _build_unknowns, _dynamic_range_db, _self_check, join_naming_story
 from ministries.peakiness import (
     PEAKINESS_SUBPOINTS,
     _peakiness_coefficients,
@@ -276,7 +276,11 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
         if 0 <= index < len(frames):
             frames[index]["onset"] = True
 
-    tempo, tempo_window = _estimate_tempo(beat_times, decoded_seconds)
+    fast_beat_times, _ = _detect_onsets(
+        sub_energies, [frame["start_sec"] for frame in frames],
+        min_gap_sec=ONSET_FAST_MIN_GAP_SEC)
+    tempo, tempo_window = _estimate_tempo(
+        beat_times, decoded_seconds, fast_beat_times)
 
     section_spans = _build_sections(energies)
     sections: list[dict[str, Any]] = []
@@ -287,6 +291,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "start_sec": frames[start]["start_sec"],
             "end_sec": frames[end - 1]["end_sec"],
             "label": label,
+            "section_basis": "loudness",
+            "naming_story": [],
+            "story": f"{label} loudness section; naming not run; musical structure UNKNOWN",
         })
     arc = _build_arc(frames, section_spans)
 
@@ -385,7 +392,7 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "Signal-level analysis only; it does not identify lyrics, people, genres, or emotions.",
             "Sections mark sustained loudness changes (at least 3 dB for at least 2 s), not musical structure.",
             "Dynamic range is peak loudness minus the 5th percentile of sounding windows (above -60 dB); near-silence does not set the floor, so digital silence cannot inflate it.",
-            "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; onsets closer than 0.40 s are treated as one event, so beats faster than 150 BPM read at half rate. Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
+            "Tempo is reported only when 60-second windows agree on one tight, repeated beat; otherwise it is null (unknown), never a blend of different feels. Onsets are detected in 31.25 ms slices; primary onsets closer than 0.40 s are one event; a fast pass resolves 150-240 BPM only on tight support (>=0.75), sweep 60-240 BPM within 2 BPM or honest null (2026-12-14). Onset values are estimates and can be wrong for sparse or highly syncopated audio.",
             "The picture measures 64 log-spaced frequency bins (50-8000 Hz) in each 0.25 s window, in dB relative to full scale; it is the tool's picture of the situation, not an image file. A 0.25 s window cannot separate tones closer than about 4 Hz, so 64 is the finest count whose lowest bins still add distinct information.",
             "The arc lists one part per section with its measured loudness, band balance, onset rate, and change from the previous part; it names no musical structure — the labels and numbers are the tool's own.",
             "The melody is one tracked pitch per 50 ms frame, from a Viterbi tracker over YIN anchors and autocorrelation coverage (stdlib-only, decimated to 4 kHz). It follows the dominant pitch and can switch sources in polyphonic music; the per-frame source says whether a pitch is anchored (yin), filled (ac), or interpolated (interp). It is a melody, not a transcription: it names no notes, instruments, or words.",
@@ -492,6 +499,9 @@ def main() -> int:
     if args.naming:
         result["naming"] = naming_audio_file(
             args.audio_path, args.max_seconds)
+        join_naming_story(result["sections"], result["naming"])
+        if "confidence" in result["naming"]:
+            result["confidence"]["naming"] = result["naming"]["confidence"]
     if args.lattice_prefix:
         result["lattice"] = lattice_audio_file(
             args.audio_path, args.lattice_prefix, args.max_seconds)
