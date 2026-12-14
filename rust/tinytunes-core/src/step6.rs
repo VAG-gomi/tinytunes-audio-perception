@@ -1063,6 +1063,427 @@ pub fn apply_listening_limiter(chan: &[Vec<f64>], volume: f64) -> Vec<Vec<f64>> 
     }).collect()
 }
 
+// ---------------- evidence channels (job 4) ----------------
+// Port of ministries/evidence.py templates (no melody input
+// in this binary contract; CLI/API pass melody, bound named
+// in docs/evidence-channels.md). Scores are evidence
+// strengths, proof_state tuned-on-known, identity UNKNOWN.
+fn clamp01(x: f64) -> f64 { x.max(0.0).min(1.0) }
+struct EvMeasure {
+    fp: Json, nf: NamingFeatures, duration: f64,
+    harmonics: Vec<f64>, harmonics10: Vec<f64>, blend: bool,
+    pitch: Option<f64>, centroid: Option<f64>, pitch_suspect: bool,
+    silent: bool, dc: bool, ultrasonic: bool, above_core: bool,
+    too_short: bool, audible: f64, texture_audible: f64,
+    pitched_gate: f64, harm_energy: f64, odd_share: f64,
+    brightness: f64, saw_fit: f64, mono: f64,
+}
+fn ev_measure(samples: &[f64]) -> EvMeasure {
+    let fp = fingerprint_json(samples);
+    let nf = naming_features(samples);
+    let duration = samples.len() as f64 / SR44;
+    let raw_h: Vec<f64> = fp.get("harmonics_rel")
+        .and_then(|v| v.as_arr()).map(|a| a.iter()
+            .filter_map(|v| v.as_f64()).collect()).unwrap_or_default();
+    let mut capped: Vec<f64> = raw_h.iter().map(|h| h.min(2.0)).collect();
+    let mut capped10: Vec<f64> = raw_h.iter().map(|h| h.min(10.0)).collect();
+    while capped.len() < 10 { capped.push(0.0); }
+    while capped10.len() < 10 { capped10.push(0.0); }
+    let blend = !raw_h.is_empty()
+        && raw_h[1..].iter().cloned().fold(0.0, f64::max) > 10.0;
+    let pitch = fp.get("pitch_hz").and_then(|v| v.as_f64());
+    let centroid = nf.centroid_hz;
+    let pitch_suspect = pitch.map(|p| centroid.map(|c| c < 0.5 * p)
+        .unwrap_or(false)).unwrap_or(false);
+    let silent = nf.peak_db <= -60.0
+        || (nf.rms_db <= -60.0 && nf.crest <= 15.0);
+    let dc = nf.dc_share >= 0.99 && nf.dc_offset.abs() >= 1e-3;
+    let ultrasonic = nf.ultrasonic_share >= 0.9;
+    let above_core = nf.above_core_share >= 0.5
+        || centroid.map(|c| c >= 8000.0).unwrap_or(false);
+    let too_short = duration < 4096.0 / SR44;
+    let audible = if silent || dc || ultrasonic || too_short { 0.0 }
+        else if above_core { 0.3 } else { 1.0 };
+    let texture_audible = if silent || dc || too_short { 0.0 } else { 1.0 };
+    let mut pitched_gate = 0.0;
+    if pitch.is_some() && !pitch_suspect {
+        pitched_gate = clamp01((nf.pitch_confidence - 0.3) / 0.5)
+            * clamp01((nf.partial_frac - 0.7) / 0.25);
+        if blend { pitched_gate *= 0.25; }
+    } else if pitch.is_some() && pitch_suspect {
+        pitched_gate = 0.4 * clamp01((nf.pitch_confidence - 0.3) / 0.5);
+    }
+    let harm_energy: f64 = capped[1..].iter().map(|h| h * h).sum();
+    let odd_ex: f64 = [2usize, 4, 6, 8].iter().map(|&i| capped[i] * capped[i]).sum();
+    let even_ex: f64 = [1usize, 3, 5, 7, 9].iter().map(|&i| capped[i] * capped[i]).sum();
+    let odd_share = if odd_ex + even_ex > 1e-9 {
+        odd_ex / (odd_ex + even_ex) } else { 0.0 };
+    let brightness = fp.get("brightness_h5plus")
+        .and_then(|v| v.as_f64()).unwrap_or(0.0).min(4.0);
+    let saw_err = (2..=10usize)
+        .map(|k| (capped[k - 1] - 1.0 / k as f64).abs()).sum::<f64>()
+        / (2..=10usize).map(|k| 1.0 / k as f64).sum::<f64>();
+    let saw_fit = clamp01(1.0 - saw_err);
+    let mono = (0..7).filter(|&i| capped[i + 1] <= capped[i] + 0.02)
+        .count() as f64 / 7.0;
+    EvMeasure { fp, nf, duration, harmonics: capped,
+        harmonics10: capped10, blend, pitch, centroid,
+        pitch_suspect, silent, dc, ultrasonic, above_core,
+        too_short, audible, texture_audible, pitched_gate,
+        harm_energy, odd_share, brightness, saw_fit, mono }
+}
+fn ev_gate_note(m: &EvMeasure) -> Option<String> {
+    if m.silent {
+        Some(format!("silence / below the -60 dBFS audibility gate (peak {} dBFS, RMS {} dBFS): no family or voice evidence can sound",
+            py_num(m.nf.peak_db), py_num(m.nf.rms_db)))
+    } else if m.dc {
+        Some(format!("DC offset carries {:.1}% of the power: offset, not sound",
+            m.nf.dc_share * 100.0))
+    } else if m.too_short {
+        Some(format!("duration {:.3} s is under one naming frame: texture not established",
+            m.duration))
+    } else if m.ultrasonic {
+        Some(format!("{:.1}% of power above 16 kHz: ultrasonic content, pitch there is alias evidence, not a family or a voice",
+            m.nf.ultrasonic_share * 100.0))
+    } else if m.above_core {
+        Some(format!("{:.1}% of power above the 8 kHz core Nyquist: scores scaled down, pitch evidence there is alias-prone",
+            m.nf.above_core_share * 100.0))
+    } else { None }
+}
+fn ev_mixture(m: &EvMeasure, margin: Option<f64>) -> (bool, String) {
+    let mut reasons: Vec<String> = Vec::new();
+    if m.blend {
+        reasons.push("a harmonic exceeds 10x the tracked fundamental, so the tracked pitch is not one true fundamental (chord/mixture blend fingerprint)".into());
+    }
+    if let Some(mg) = margin {
+        if mg < 0.12 {
+            reasons.push(format!("top two family scores are within {:.2}: the evidence does not separate one family", mg));
+        }
+    }
+    if m.nf.partial_frac > 0.9 && m.nf.pitch_confidence < 0.5 && !m.silent {
+        reasons.push(format!("tonal partials carry {:.0}% of power but no single pitch tracks confidently (confidence {}): more than one pitched source, or chorus/detune, is likely",
+            m.nf.partial_frac * 100.0, py_num(m.nf.pitch_confidence)));
+    }
+    if reasons.is_empty() {
+        (false, "no blend measured in these channels, but a mixture can still hide here: scores describe the whole sound, not a separated source.".into())
+    } else {
+        (true, format!("mixture blend suspected: {}. Family/voice scores describe the blend, not a separated source.",
+            reasons.join("; ")))
+    }
+}
+const EV_PROOF_DETAIL: &str = "family/voice evidence templates tuned on known synthetic fixtures (docs/evidence-channels.md); blind test on real recordings owed; exact identity and words UNKNOWN";
+fn ev_instrument(m: &EvMeasure) -> Json {
+    let nf = &m.nf;
+    let h = &m.harmonics;
+    let gate = m.pitched_gate * m.audible;
+    let sustained = clamp01(1.0 - nf.env_cv / 0.8)
+        * clamp01(1.0 - nf.onset_rate / 4.0);
+    let pure = gate * (0.7 * (-6.0 * m.harm_energy).exp()
+        + 0.3 * clamp01((nf.partial_frac - 0.8) / 0.18));
+    let reed = gate * (0.45 * m.odd_share + 0.35 * clamp01(h[2] / 0.35)
+        + 0.2 * (1.0 - clamp01(h[1] / 0.4)));
+    let brass = gate * (0.6 + 0.4 * m.mono) * (
+        0.4 * clamp01(m.brightness / 0.8) + 0.3 * clamp01(h[1] / 0.8)
+        + 0.3 * clamp01(mean(&h[3..8]) / 0.5));
+    let string = gate * (0.55 * m.saw_fit
+        + 0.25 * clamp01(h[1] / 0.5) * (1.0 - clamp01((h[1] - 0.6) / 0.4))
+        + 0.2 * clamp01(m.brightness / 0.15)
+            * (1.0 - clamp01((m.brightness - 0.4) / 0.6)));
+    let mut percussive = m.texture_audible * (
+        0.3 * clamp01(nf.onset_rate / 3.0)
+        + 0.35 * clamp01(nf.env_cv / 1.5)
+        + 0.35 * clamp01((nf.crest - 2.0) / 8.0));
+    if nf.env_cv < 0.3 && nf.crest < 2.5 { percussive *= 0.5; }
+    let mut noise = m.texture_audible * (
+        0.4 * clamp01(nf.flatness.unwrap_or(0.0) / 0.6)
+        + 0.35 * clamp01(nf.residual_frac / 0.5)
+        + 0.25 * (1.0 - nf.pitch_confidence));
+    noise *= 1.0 - 0.5 * clamp01(nf.env_cv / 1.5);
+    let blend_or_unpitched = if m.blend { 1.0 }
+        else { 1.0 - clamp01((nf.pitch_confidence - 0.3) / 0.5) };
+    let partial_factor = clamp01((nf.partial_frac - 0.8) / 0.18);
+    let tonal_audible = if m.ultrasonic { 0.0 } else { m.texture_audible };
+    let pad = tonal_audible * (0.2 * partial_factor
+        + 0.5 * blend_or_unpitched * partial_factor
+        + 0.15 * sustained * partial_factor
+        + 0.1 * clamp01(nf.mid / 0.8) * partial_factor);
+    let centroid = m.centroid.unwrap_or(0.0);
+    let bass = tonal_audible * (if centroid > 0.0 {
+            clamp01((300.0 / centroid).log2() / 1.8) } else { 0.0 })
+        * clamp01(nf.bass / 0.8)
+        * clamp01((nf.partial_frac - 0.6) / 0.35);
+    let mut pitch_txt = match m.pitch {
+        Some(p) => format!("pitch {} Hz (confidence {})",
+            py_int(p), py_num(nf.pitch_confidence)),
+        None => "no stable pitch".into(),
+    };
+    if m.pitch_suspect {
+        pitch_txt += &format!(", but centroid {} Hz sits far below it: pitch tracker alias, harmonic profile discounted",
+            py_int(centroid));
+    }
+    let harm_txt = if m.pitch.is_some() {
+        format!("harmonics H1-H10 rel. {}",
+            h.iter().map(|v| format!("{:.2}", v)).collect::<Vec<_>>().join("/"))
+    } else { "no harmonic profile".into() };
+    let entries: Vec<(&str, f64, Vec<String>)> = vec![
+        ("pure-tone/flute-like", pure, vec![harm_txt.clone(),
+            format!("harmonic energy beyond H1 is {:.3}; partials carry {:.1}% of power",
+                m.harm_energy, nf.partial_frac * 100.0), pitch_txt.clone()]),
+        ("reed-like odd-harmonic", reed, vec![
+            format!("odd harmonics carry {:.0}% of the H2-H10 energy; H3/H1 {:.2}, H2/H1 {:.2}",
+                m.odd_share * 100.0, h[2], h[1]), harm_txt.clone()]),
+        ("brass-like bright harmonic", brass, vec![
+            format!("brightness (H5+ power rel. H1) {:.2}; H2/H1 {:.2}; mean H4-H8 {:.2}; decay monotonicity {:.0}%",
+                m.brightness, h[1], mean(&h[3..8]), m.mono * 100.0),
+            format!("centroid {} Hz, {}", py_int(centroid), pitch_txt.clone())]),
+        ("string-like saw harmonic", string, vec![
+            format!("1/k saw-profile fit {:.2}; H2/H1 {:.2} (saw expects 0.50); brightness {:.2}",
+                m.saw_fit, h[1], m.brightness), harm_txt.clone()]),
+        ("percussive", percussive, vec![
+            format!("{} onsets/s, envelope variation {}, crest {}",
+                py_num(nf.onset_rate), py_num(nf.env_cv), py_num(nf.crest))]),
+        ("noise", noise, vec![
+            format!("spectral flatness {}, residual {:.1}% of power, pitch confidence {}",
+                nf.flatness.map(py_num).unwrap_or_else(|| "None".into()),
+                nf.residual_frac * 100.0, py_num(nf.pitch_confidence))]),
+        ("pad/bed", pad, vec![
+            format!("partials {:.1}%, pitch confidence {}, envelope variation {}, mid-band share {:.0}%{}",
+                nf.partial_frac * 100.0, py_num(nf.pitch_confidence),
+                py_num(nf.env_cv), nf.mid * 100.0,
+                if m.blend { "; blend fingerprint (harmonic > 2x H1)" } else { "" })]),
+        ("bass-heavy", bass, vec![
+            format!("centroid {} Hz, bass-band share {:.0}%, partials {:.1}%",
+                py_int(centroid), nf.bass * 100.0, nf.partial_frac * 100.0)]),
+    ];
+    let mut families: Vec<Json> = entries.into_iter().map(|(name, score, ev)| {
+        obj(vec![("family", s(name)),
+            ("score", num(round_dp(clamp01(score), 3))),
+            ("evidence", Json::Arr(ev.iter().map(|e| s(e)).collect())),
+            ("evidence_label", s("OBSERVED")),
+            ("score_label", s("INFERRED"))])
+    }).collect();
+    families.sort_by(|a, b| b.get("score").and_then(|v| v.as_f64())
+        .unwrap_or(0.0).partial_cmp(
+            &a.get("score").and_then(|v| v.as_f64()).unwrap_or(0.0)).unwrap());
+    let top_score = families[0].get("score").and_then(|v| v.as_f64()).unwrap_or(0.0);
+    let second = families[1].get("score").and_then(|v| v.as_f64()).unwrap_or(0.0);
+    let top_family = families[0].get("family").cloned().unwrap_or(Json::Null);
+    let margin = round_dp(top_score - second, 3);
+    let (suspected, warning) = ev_mixture(m,
+        if top_score >= 0.2 { Some(margin) } else { None });
+    let mut out: Vec<(String, Json)> = vec![
+        ("families".into(), Json::Arr(families)),
+        ("top_family".into(), if top_score >= 0.2 { top_family } else { Json::Null }),
+        ("top_score".into(), num(top_score)),
+        ("margin".into(), num(margin)),
+        ("pitch_hz".into(), opt_num(m.pitch)),
+        ("pitch_suspect".into(), Json::Bool(m.pitch_suspect)),
+        ("blend_fingerprint".into(), Json::Bool(m.blend)),
+        ("mixture_suspected".into(), Json::Bool(suspected)),
+        ("mixture_blend_warning".into(), s(&warning)),
+    ];
+    if let Some(note) = ev_gate_note(m) {
+        out.push(("gate".into(), s(&note)));
+    }
+    out.extend([
+        ("identity".into(), s("UNKNOWN")),
+        ("identity_label".into(), s("UNKNOWN")),
+        ("unknown".into(), s("exact instrument identity; which sources are present in a mixture; acoustic vs electronic")),
+        ("unknown_label".into(), s("UNKNOWN")),
+        ("proof_state".into(), s("tuned-on-known")),
+        ("proof_detail".into(), s(EV_PROOF_DETAIL)),
+        ("fingerprint".into(), m.fp.clone()),
+        ("naming_features".into(), features_json(nf)),
+        ("method".into(), s("evidence ministry: transparent family templates on fingerprint() harmonics + naming_features() texture; scores are evidence strengths, not identity or probability")),
+    ]);
+    Json::Obj(out)
+}
+fn ev_voice(m: &EvMeasure) -> Json {
+    let nf = &m.nf;
+    let mut evidence: Vec<String> = Vec::new();
+    let mut contested: Vec<String> = Vec::new();
+    let note = ev_gate_note(m);
+    if let Some(note) = &note {
+        if m.audible == 0.0 {
+            return obj(vec![
+                ("presence_score", num(0.0)), ("label", s("absent")),
+                ("thresholds", obj(vec![("present_at_least", num(0.55)),
+                    ("absent_at_most", num(0.35))])),
+                ("evidence", Json::Arr(vec![s(note)])),
+                ("contested_evidence", Json::Arr(vec![
+                    s("content under the gate is UNKNOWN, not proven voiceless")])),
+                ("identity", s("UNKNOWN")), ("words", s("UNKNOWN")),
+                ("unknown_label", s("UNKNOWN")),
+                ("proof_state", s("tuned-on-known")),
+                ("proof_detail", s(EV_PROOF_DETAIL)),
+                ("method", s("evidence ministry: audibility gate first")),
+            ]);
+        }
+    }
+    let range_factor = |pitch: Option<f64>| -> f64 {
+        match pitch {
+            Some(p) if (70.0..=400.0).contains(&p) => 1.0,
+            Some(p) if (50.0..70.0).contains(&p)
+                || (400.0 < p && p <= 600.0) => 0.5,
+            _ => 0.0,
+        }
+    };
+    let mut pitch_term = 0.0;
+    if m.pitch.is_some() && !m.pitch_suspect && !m.blend {
+        let p = m.pitch.unwrap();
+        pitch_term = nf.pitch_confidence * range_factor(m.pitch);
+        evidence.push(format!("pitch {} Hz at confidence {} ({} the 70-400 Hz voice range used here)",
+            py_int(p), py_num(nf.pitch_confidence),
+            if range_factor(m.pitch) == 1.0 { "inside" }
+            else { "at the edge of/outside" }));
+    } else if m.blend {
+        contested.push("blend fingerprint: the tracked pitch is a chord/mixture artefact, not one voice's pitch".into());
+    } else if m.pitch_suspect {
+        contested.push(format!("pitch {} Hz is an alias artefact (centroid {} Hz far below it)",
+            py_int(m.pitch.unwrap_or(0.0)), py_int(m.centroid.unwrap_or(0.0))));
+    } else {
+        evidence.push("no stable pitch: a sustained voice would usually track".into());
+    }
+    let mut formant_term = 0.0;
+    if m.pitch.is_some() && !m.blend && !m.pitch_suspect {
+        let h10 = &m.harmonics10;
+        let mut best = 0.0f64;
+        let mut best_info: Option<(usize, f64, f64, f64)> = None;
+        for i in 2..10usize {
+            let mut neigh = vec![h10[i - 1]];
+            if i < 9 { neigh.push(h10[i + 1]); }
+            let ratio = h10[i] / (mean(&neigh) + 1e-9);
+            let mut peakiness = clamp01((ratio - 1.0) / 2.0)
+                * clamp01(h10[i] / 0.4);
+            let freq = (i + 1) as f64 * m.pitch.unwrap();
+            if !(300.0..=3500.0).contains(&freq) { peakiness *= 0.3; }
+            if peakiness > best {
+                best = peakiness;
+                best_info = Some((i + 1, freq, h10[i], ratio));
+            }
+        }
+        let envelope_rise = clamp01(
+            (h10[2..].iter().cloned().fold(0.0, f64::max)
+                / h10[0].max(h10[1]).max(1e-9) - 1.0) / 2.0);
+        formant_term = best.max(envelope_rise);
+        if let Some((k, freq, amp, ratio)) = best_info {
+            if formant_term > 0.2 {
+                evidence.push(format!("formant-like peak at H{} (~{} Hz, {:.2} rel. H1, {:.1}x its neighbours); fingerprint formant peak {} Hz",
+                    k, py_int(freq), amp, ratio,
+                    m.fp.get("formant_peak_hz").and_then(|v| v.as_f64())
+                        .map(py_int).unwrap_or_else(|| "None".into())));
+                if m.odd_share > 0.7 {
+                    contested.push(format!("odd harmonics carry {:.0}% of H2-H10 energy: a reed-like source explains the same peaks without a voice",
+                        m.odd_share * 100.0));
+                }
+            } else {
+                evidence.push("no formant-like harmonic peak above its neighbours (smooth harmonic decay)".into());
+            }
+        } else {
+            evidence.push("no formant-like harmonic peak above its neighbours (smooth harmonic decay)".into());
+        }
+    }
+    let movement = m.fp.get("pitch_movement_cents_std")
+        .and_then(|v| v.as_f64());
+    let mut movement_term = 0.0;
+    if let Some(mv) = movement {
+        if m.pitch.is_some() && !m.blend {
+            movement_term = if mv <= 120.0 { clamp01(mv / 20.0) }
+                else { (1.0 - (mv - 120.0) / 300.0).max(0.3) };
+            evidence.push(if movement_term > 0.2 {
+                format!("pitch movement {:.0} cents std (vibrato/phrase contour evidence)", mv)
+            } else {
+                format!("pitch movement only {:.0} cents std: frozen pitch, steady-source-like", mv)
+            });
+            if movement_term <= 0.2 {
+                contested.push("no vibrato or phrase movement measured: a steady instrument explains this pitch as well".into());
+            }
+        }
+    }
+    let env_term = clamp01(nf.env_cv / 0.35)
+        * (1.0 - clamp01((nf.env_cv - 1.2) / 1.5))
+        * clamp01(nf.onset_rate / 0.5);
+    evidence.push(if env_term > 0.3 {
+        format!("envelope variation {}, {} onsets/s (syllable-rate modulation evidence)",
+            py_num(nf.env_cv), py_num(nf.onset_rate))
+    } else {
+        format!("envelope variation {}: steady or percussive envelope, not syllabic",
+            py_num(nf.env_cv))
+    });
+    let breath_term = clamp01((nf.residual_frac - 0.015) / 0.06)
+        * (1.0 - clamp01((nf.residual_frac - 0.3) / 0.3));
+    if breath_term > 0.3 {
+        evidence.push(format!("residual {:.1}% of power: breath/noise component beside the partials",
+            nf.residual_frac * 100.0));
+    }
+    let richness_term = clamp01(m.brightness / 0.5);
+    if m.brightness > 0.4 && m.mono > 0.8 {
+        contested.push(format!("brightness {:.2} with smooth monotonic decay: a brass-like source explains the harmonic richness without a voice",
+            m.brightness));
+    }
+    let mut score = (0.15 * pitch_term + 0.25 * formant_term
+        + 0.20 * movement_term + 0.15 * env_term
+        + 0.15 * breath_term + 0.10 * richness_term) * m.audible;
+    if pitch_term == 0.0 {
+        score = score.min(0.2);
+        if nf.partial_frac > 0.9
+            && (0.025..=0.3).contains(&nf.residual_frac)
+            && (0.1..=0.6).contains(&nf.env_cv)
+            && (0.5..=2.0).contains(&nf.onset_rate) {
+            score = score.max(0.4);
+            contested.push(format!("tonal mixture with breath-like residual ({:.1}%) and syllable-rate envelope but no tracked pitch: a buried voice is neither established nor excluded",
+                nf.residual_frac * 100.0));
+        }
+    }
+    let score = round_dp(clamp01(score), 3);
+    let label = if score >= 0.55 { "present" }
+        else if score <= 0.35 { "absent" } else { "unknown" };
+    if contested.is_empty() {
+        contested.push("no strong counter-evidence in these channels; identity and words remain UNKNOWN regardless".into());
+    }
+    let (suspected, warning) = ev_mixture(m, None);
+    let mut out: Vec<(String, Json)> = vec![
+        ("presence_score".into(), num(score)),
+        ("label".into(), s(label)),
+        ("thresholds".into(), obj(vec![
+            ("present_at_least", num(0.55)),
+            ("absent_at_most", num(0.35)),
+            ("between", s("unknown"))])),
+        ("evidence".into(), Json::Arr(evidence.iter().map(|e| s(e)).collect())),
+        ("contested_evidence".into(),
+            Json::Arr(contested.iter().map(|e| s(e)).collect())),
+        ("mixture_suspected".into(), Json::Bool(suspected)),
+        ("mixture_blend_warning".into(), s(&warning)),
+    ];
+    if let Some(note) = note {
+        out.push(("gate".into(), s(&note)));
+    }
+    out.extend([
+        ("identity".into(), s("UNKNOWN")),
+        ("words".into(), s("UNKNOWN")),
+        ("unknown".into(), s("who is singing/speaking, and what words")),
+        ("unknown_label".into(), s("UNKNOWN")),
+        ("proof_state".into(), s("tuned-on-known")),
+        ("proof_detail".into(), s(EV_PROOF_DETAIL)),
+        ("pitch_hz".into(), opt_num(m.pitch)),
+        ("formant_peak_hz".into(),
+            m.fp.get("formant_peak_hz").cloned().unwrap_or(Json::Null)),
+        ("method".into(), s("evidence ministry: voice-range pitch + formant peakiness + pitch movement + syllabic envelope + breath residual + harmonic richness, weighted transparently (0.15/0.25/0.20/0.15/0.15/0.10) on fingerprint() + naming_features()")),
+    ]);
+    Json::Obj(out)
+}
+pub fn evidence_json(samples: &[f64]) -> Json {
+    let m = ev_measure(samples);
+    obj(vec![
+        ("instrument_evidence", ev_instrument(&m)),
+        ("voice_presence", ev_voice(&m)),
+        ("duration_sec", num(round_dp(m.duration, 3))),
+        ("proof_state", s("tuned-on-known")),
+        ("proof_detail", s(EV_PROOF_DETAIL)),
+        ("method", s("evidence ministry: instrument-family and voice-presence evidence channels on fingerprint() + naming_features()")),
+    ])
+}
+
 #[cfg(test)]
 mod tests6 {
     use super::*;
@@ -1155,5 +1576,21 @@ mod tests6 {
         let chan = vec![vec![2.0; 4410]];
         let out = apply_listening_limiter(&chan, 1.01);
         assert!(out[0].iter().all(|v| v.abs() <= 0.9500001));
+    }
+
+    #[test]
+    fn evidence_sine_pure_tone_voice_absent() {
+        let samples: Vec<f64> = (0..44100 * 2)
+            .map(|i| 0.5 * (2.0 * std::f64::consts::PI * 220.0 * i as f64 / SR44).sin())
+            .collect();
+        let ev = evidence_json(&samples);
+        let inst = ev.get("instrument_evidence").unwrap();
+        assert_eq!(inst.get("top_family").and_then(|v| v.as_str()),
+                   Some("pure-tone/flute-like"));
+        assert_eq!(inst.get("proof_state").and_then(|v| v.as_str()),
+                   Some("tuned-on-known"));
+        let voice = ev.get("voice_presence").unwrap();
+        assert_eq!(voice.get("label").and_then(|v| v.as_str()),
+                   Some("absent"));
     }
 }

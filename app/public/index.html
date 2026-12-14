@@ -11,6 +11,7 @@
   button { font-size: 1.05rem; padding: .6rem 1.4rem; border-radius: 8px; cursor: pointer; }
   .stage { margin: .25rem 0; }
   .done { color: #18794e; } .running { color: #b26a00; } .failed { color: #c00; }
+  .bound { color: #7a5c00; }
   pre { background: #f4f4f4; padding: 1rem; overflow: auto; border-radius: 8px; }
   .choice { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
   .choice a { border: 1px solid #888; border-radius: 10px; padding: 1rem; text-decoration: none; color: inherit; }
@@ -36,7 +37,7 @@ leaves this machine.</p>
 <div id="results" hidden>
   <h2>What TinyTunes heard</h2>
   <div id="hearing"></div>
-  <h2>Would you want the full file, or constructed audio made by TinyTunes?</h2>
+  <h2>Would you want the full file, constructed audio made by TinyTunes, or the ML file?</h2>
   <div class="choice">
     <div>
       <strong>Full file</strong><br>
@@ -48,6 +49,11 @@ leaves this machine.</p>
       <strong>Constructed audio</strong><br>
       <a id="dlConstructed" href="#">NPC rebuilt WAV</a><br>
       <a id="dlProof" href="#">proof report</a>
+    </div>
+    <div>
+      <strong>ML file</strong><br>
+      <a id="dlMl" href="#">.ttml ML tensors</a><br>
+      <span id="mlInfo"></span>
     </div>
   </div>
   <details><summary>Confidence, unknowns, discards (honest limits)</summary>
@@ -71,6 +77,45 @@ drop.addEventListener('drop', (e) => {
   e.preventDefault(); drop.classList.remove('over');
   pick(e.dataTransfer.files[0]);
 });
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, (c) =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+// Evidence channels are ranked scores with identity UNKNOWN; render
+// whatever shape the core measured without inventing a reading.
+function evidenceText(v) {
+  if (v == null) return '';
+  const item = (x) => {
+    if (x == null || typeof x !== 'object') return escapeHtml(x);
+    const label = x.family ?? x.name ?? x.label ?? x.instrument ?? x.channel ?? '';
+    const score = x.score ?? x.evidence ?? x.value ?? x.presence;
+    return escapeHtml(label) + (score != null ? ': ' + escapeHtml(score) : '');
+  };
+  if (Array.isArray(v)) return v.slice(0, 6).map(item).join(', ');
+  if (typeof v === 'object') {
+    if (v.presence_score != null) {
+      return escapeHtml(v.label ?? 'unknown') +
+        ' (presence score ' + escapeHtml(v.presence_score) + ')' +
+        (v.proof_state ? ' (proof: ' + escapeHtml(v.proof_state) + ')' : '');
+    }
+    for (const key of ['ranked', 'scores', 'families', 'candidates', 'top', 'channels']) {
+      if (Array.isArray(v[key])) {
+        let text = v[key].slice(0, 6).map(item).join(', ');
+        if (v.proof_state) text += ' (proof: ' + escapeHtml(v.proof_state) + ')';
+        if (v.unknown) text += '; unknown: ' + escapeHtml(v.unknown);
+        return text;
+      }
+    }
+    const numeric = Object.entries(v)
+      .filter(([, x]) => typeof x === 'number')
+      .sort((a, b) => b[1] - a[1]).slice(0, 6)
+      .map(([k, x]) => escapeHtml(k) + ': ' + escapeHtml(x));
+    if (numeric.length) return numeric.join(', ');
+    const named = [v.name, v.label, v.level, v.state].filter(Boolean);
+    if (named.length) return named.map(escapeHtml).join(' ');
+  }
+  return escapeHtml(v);
+}
 runBtn.addEventListener('click', async () => {
   runBtn.disabled = true;
   document.getElementById('results').hidden = true;
@@ -83,7 +128,8 @@ runBtn.addEventListener('click', async () => {
     const job = await (await fetch('/api/jobs/' + id)).json();
     document.getElementById('stages').innerHTML = job.stages.map(s =>
       '<div class="stage ' + s.state + '">' +
-      (s.state === 'done' ? '✓' : s.state === 'failed' ? '✗' : '…') +
+      (s.state === 'done' ? '✓' : s.state === 'failed' ? '✗' :
+       s.state === 'bound' ? '⚠' : '…') +
       ' ' + s.name + (s.detail ? ' — ' + s.detail : '') + '</div>').join('');
     if (job.state === 'failed') {
       clearInterval(timer);
@@ -98,6 +144,12 @@ runBtn.addEventListener('click', async () => {
       document.getElementById('dlEye').href = dl('eye');
       document.getElementById('dlConstructed').href = dl('constructed');
       document.getElementById('dlProof').href = dl('proof');
+      document.getElementById('dlMl').href = dl('ml');
+      const ml = job.ml_export || {};
+      document.getElementById('mlInfo').textContent = ml.file_bytes
+        ? ml.file_bytes + ' bytes' +
+          (ml.kb_per_sec ? ' · ' + ml.kb_per_sec + ' KB/s' : '')
+        : '';
       const s = job.summary || {}, n = job.naming || {}, f = job.fingerprint || {};
       document.getElementById('hearing').innerHTML =
         '<p>Tempo: ' + (s.estimated_tempo_bpm ?? 'unknown (honest)') +
@@ -110,10 +162,21 @@ runBtn.addEventListener('click', async () => {
         '<p>Fingerprint pitch: ' + (f.pitch_hz ?? 'unknown') +
         ' Hz · formant peak: ' + (f.formant_peak_hz ?? 'unknown') + ' Hz</p>' +
         '<p>Sections: ' + (job.sections || []).map(x =>
-          x.label + ' ' + x.start_sec + '–' + x.end_sec + 's').join(', ') + '</p>';
+          x.label + ' ' + x.start_sec + '–' + x.end_sec + 's').join(', ') + '</p>' +
+        (job.instrument_evidence != null
+          ? '<p>Instrument evidence (ranked, identity UNKNOWN): ' +
+            evidenceText(job.instrument_evidence) + '</p>' : '') +
+        (job.voice_presence != null
+          ? '<p>Voice presence: ' + evidenceText(job.voice_presence) + '</p>' : '') +
+        (job.evidence_bound
+          ? '<p>Evidence bound: ' + escapeHtml(job.evidence_bound) + '</p>' : '');
       document.getElementById('honest').textContent = JSON.stringify(
         { confidence: job.confidence, unknowns: job.unknowns,
-          discards: job.discards }, null, 2);
+          discards: job.discards,
+          instrument_evidence: job.instrument_evidence,
+          voice_presence: job.voice_presence,
+          evidence_bound: job.evidence_bound,
+          ml_export: job.ml_export }, null, 2);
       document.getElementById('results').hidden = false;
       runBtn.disabled = false;
     }

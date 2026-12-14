@@ -2,8 +2,12 @@
 """App gate: end-to-end through HTTP API vs Rust CLI numbers.
 
 Generates a tone WAV, starts the app server, posts the file,
-polls ministries to done, checks summary/naming/choice and
-all downloads, and that app naming equals CLI naming exactly.
+polls ministries to done, checks summary/naming/choice (full
+file / constructed audio / ML file) and all downloads including
+the ML .ttml, and that app naming equals CLI naming exactly.
+The evidence stage is honest either way: done with evidence
+fields present, or bound with evidence_bound recorded — never
+silently absent and never invented scores.
 """
 import json
 import math
@@ -54,12 +58,43 @@ def main() -> int:
                 break
             time.sleep(0.5)
         assert job["state"] == "done", job.get("error")
-        assert job["choice"].startswith("full file or constructed"), job
-        assert all(s["state"] == "done" for s in job["stages"]), job["stages"]
-        for kind in ["analysis", "ttp", "eye", "constructed", "proof"]:
+        assert job["choice"].startswith("full file"), job["choice"]
+        assert "constructed audio" in job["choice"], job["choice"]
+        assert "ML file" in job["choice"], job["choice"]
+        for stage in job["stages"]:
+            if "evidence" in stage["name"]:
+                assert stage["state"] in ("done", "bound"), stage
+            else:
+                assert stage["state"] == "done", stage
+        evidence_stage = next(
+            s for s in job["stages"] if "evidence" in s["name"])
+        if evidence_stage["state"] == "done":
+            assert ("instrument_evidence" in job
+                    or "voice_presence" in job
+                    or "evidence" in job), job.keys()
+        else:
+            assert job.get("evidence_bound"), job.keys()
+            assert "instrument_evidence" not in job, job.keys()
+        downloads = {}
+        for kind in ["analysis", "ttp", "eye", "constructed", "proof", "ml"]:
             data = urllib.request.urlopen(
                 f"http://127.0.0.1:{PORT}/api/jobs/{job_id}/download?kind={kind}").read()
             assert len(data) > 100, (kind, len(data))
+            downloads[kind] = data
+        # ML download is the .ttml the ml_export stage reported,
+        # safetensors-shaped: 8-byte LE header length + JSON header.
+        assert job["ml_export"]["file_bytes"] == len(downloads["ml"]), job["ml_export"]
+        header_len = int.from_bytes(downloads["ml"][:8], "little")
+        header = json.loads(downloads["ml"][8:8 + header_len])
+        assert isinstance(header, dict) and header, header
+        analysis = json.loads(downloads["analysis"])
+        assert analysis["ml_export"]["file_bytes"] == len(downloads["ml"])
+        if evidence_stage["state"] == "done":
+            assert ("instrument_evidence" in analysis
+                    or "voice_presence" in analysis
+                    or "evidence" in analysis), analysis.keys()
+        else:
+            assert analysis.get("evidence_bound"), analysis.keys()
         subprocess.run([str(BIN), "decode", str(wav_path),
                         str(tmp / "mono44.f32"), "44100", "1"],
                        check=True, capture_output=True)
@@ -67,7 +102,9 @@ def main() -> int:
             [str(BIN), "naming", str(tmp / "mono44.f32")],
             check=True, capture_output=True, text=True).stdout)
         assert job["naming"] == cli, "app naming != CLI naming"
-        print(f"app gate PASS: {len(job['stages'])} ministries done, "
+        print(f"app gate PASS: {len(job['stages'])} stages "
+              f"(evidence {evidence_stage['state']}), "
+              f"ml {len(downloads['ml'])} bytes, "
               f"summary={job['summary']}, naming matches CLI exactly")
         return 0
     finally:

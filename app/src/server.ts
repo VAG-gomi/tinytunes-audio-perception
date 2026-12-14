@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // TinyTunes software app (owner idea, 2026-12-13): terminal
 // one-by-one is pain; the software places everything itself,
-// then asks: full file, or constructed audio made by TinyTunes?
+// then asks: full file, constructed audio made by TinyTunes,
+// or the ML file (.ttml) for ML/AI-level work?
 //
 // Local only, no cloud, no accounts, no upload anywhere: the
 // file stays on this machine. Node stdlib only, zero deps.
@@ -90,6 +91,29 @@ async function pipeline(job: Job, inputPath: string): Promise<void> {
       run(["fingerprint", join(dir, "mono44.f32")])) as Record<string, unknown>;
     const stereo = await stage("stereo ministry", () =>
       run(["stereo", join(dir, "stereo44.f32")])) as Record<string, unknown>;
+    // Evidence ministry (instrument evidence + voice presence):
+    // attempted honestly; if the core has no "evidence" mode yet
+    // (or it refuses), the job continues and the result carries
+    // evidence_bound instead of invented scores.
+    let evidence: Record<string, unknown> | undefined;
+    let evidenceBound: string | undefined;
+    {
+      const s: Stage = {
+        name: "evidence ministry (instrument evidence + voice presence)",
+        state: "running",
+      };
+      job.stages.push(s);
+      try {
+        evidence = await run(["evidence", join(dir, "mono44.f32")]);
+        s.state = "done";
+      } catch (e) {
+        s.state = "bound";
+        s.detail = String((e as Error).message ?? e);
+        evidenceBound =
+          "evidence ministry unavailable in this core build: " + s.detail +
+          "; instrument_evidence/voice_presence UNKNOWN, not measured";
+      }
+    }
 
     const windows = analysis.windows as Record<string, any>[];
     const duration = windows.length * 0.25;
@@ -141,6 +165,25 @@ async function pipeline(job: Job, inputPath: string): Promise<void> {
       naming, fingerprint, stereo,
       discards: dec16.discards ?? [],
     };
+    if (evidence) {
+      // Pass through whatever the core measured; split the two
+      // channels when present, keep any other shape whole.
+      if (evidence.instrument_evidence !== undefined) {
+        result.instrument_evidence = evidence.instrument_evidence;
+      }
+      if (evidence.voice_presence !== undefined) {
+        result.voice_presence = evidence.voice_presence;
+      }
+      if (evidence.instrument_evidence === undefined &&
+          evidence.voice_presence === undefined) {
+        result.evidence = evidence;
+      }
+      if (evidence.evidence_bound !== undefined) {
+        result.evidence_bound = evidence.evidence_bound;
+      }
+    } else if (evidenceBound) {
+      result.evidence_bound = evidenceBound;
+    }
     const resultPath = join(dir, "result.json");
     writeFileSync(resultPath, JSON.stringify(result));
     const confidence = await stage("confidence ministry", () =>
@@ -149,6 +192,13 @@ async function pipeline(job: Job, inputPath: string): Promise<void> {
     writeFileSync(resultPath, JSON.stringify(result));
     const eye = await stage("eye ministry", () =>
       run(["eye", resultPath, join(dir, "out")])) as Record<string, unknown>;
+    // ML ministry: rust ml-export <stereo44.f32> <analysis.json>
+    // <prefix> writes <prefix>-ml.ttml (here out-ml.ttml).
+    const ml = await stage("ML ministry (.ttml tensors + construction partials)", () =>
+      run(["ml-export", join(dir, "stereo44.f32"), resultPath,
+           join(dir, "out")])) as Record<string, unknown>;
+    result.ml_export = ml;
+    writeFileSync(resultPath, JSON.stringify(result));
     const ttp = await stage("partials ministry (.ttp information)", () =>
       run(["ttp-encode", join(dir, "stereo44.f32"), join(dir, "out")])) as Record<string, unknown>;
     const npc = await stage("NPC verifier (constructed audio from information alone)", () =>
@@ -168,6 +218,7 @@ const downloads: Record<string, [string, string]> = {
   ttp: ["out-partials.ttp", "application/octet-stream"],
   eye: ["out-eye.html", "text/html"],
   constructed: ["out-npc-rebuilt.wav", "audio/wav"],
+  ml: ["out-ml.ttml", "application/octet-stream"],
   proof: ["out-npc-proof.md", "text/markdown"],
   proof_json: ["out-npc-proof.json", "application/json"],
 };
@@ -230,8 +281,13 @@ const server = createServer((req, res) => {
         : undefined,
       confidence: result?.confidence, unknowns: result?.unknowns,
       discards: result?.discards, sections: result?.sections,
+      instrument_evidence: result?.instrument_evidence,
+      voice_presence: result?.voice_presence,
+      evidence: result?.evidence,
+      evidence_bound: result?.evidence_bound,
+      ml_export: result?.ml_export,
       choice: job.state === "done"
-        ? "full file or constructed audio made by TinyTunes?"
+        ? "full file, constructed audio made by TinyTunes, or ML file (.ttml)?"
         : undefined,
     }));
     return;

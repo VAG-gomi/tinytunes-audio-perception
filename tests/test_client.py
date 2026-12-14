@@ -36,7 +36,9 @@ class ClientTests(unittest.TestCase):
         self.thread.start()
         self.client = AudioPerceptionClient(
             f"http://127.0.0.1:{self.server.server_port}",
-            timeout=5,
+            # Default-full parity (naming+stereo+fingerprint+evidence)
+            # takes seconds even on a 1 s fixture; 5 s timed out.
+            timeout=60,
             retries=1,
             backoff_seconds=0,
         )
@@ -63,6 +65,55 @@ class ClientTests(unittest.TestCase):
                 {"audio_path": str(self.make_fixture(directory)), "max_seconds": 1},
             )
             self.assertEqual(result["schema_version"], "tinytunes.audio-perception/v1")
+
+    def test_options_and_ml_export_pass_through(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = self.make_fixture(directory)
+            # Defaults are CLI parity: naming present.
+            analysis = self.client.analyze(fixture, max_seconds=1)
+            self.assertIn("name", analysis.naming)
+            self.assertTrue(
+                analysis.instrument_evidence is not None
+                or analysis.voice_presence is not None
+                or analysis.data.get("evidence_bound"))
+            # Explicit off switches reach the server.
+            lean = self.client.analyze(
+                fixture, max_seconds=1, naming=False, stereo=False,
+                fingerprint=False, evidence=False)
+            self.assertEqual(lean.naming, {})
+            self.assertNotIn("stereo", lean.data)
+            # options dict + ml prefix.
+            prefix = str(Path(directory) / "client-out")
+            exported = self.client.analyze(
+                fixture, max_seconds=1,
+                options={"naming": False, "stereo": False,
+                         "fingerprint": False, "evidence": False},
+                ml_export_prefix=prefix)
+            self.assertTrue(
+                exported.ml_export["ml_file"].endswith("client-out-ml.ttml"))
+            self.assertTrue(Path(exported.ml_export["ml_file"]).is_file())
+            # Tool dispatch carries options too.
+            result = self.client.dispatch_tool_call("analyze_audio", {
+                "audio_path": str(fixture), "max_seconds": 1,
+                "options": {"naming": False, "stereo": False,
+                            "fingerprint": False, "evidence": False}})
+            self.assertNotIn("naming", result)
+
+    def test_tool_schema_lists_options(self):
+        properties = ANALYZE_AUDIO_TOOL_SCHEMA["function"]["parameters"]["properties"]
+        self.assertIn("options", properties)
+        self.assertIn("ml_export_prefix", properties)
+        self.assertEqual(
+            set(properties["options"]["properties"]),
+            {"naming", "stereo", "fingerprint", "evidence", "ml_export"})
+
+    def test_invalid_options_fail_before_network(self):
+        with self.assertRaises(ValueError):
+            self.client.analyze("/tmp/example.wav", options={"lyrics": True})
+        with self.assertRaises(ValueError):
+            self.client.analyze("/tmp/example.wav", naming="yes")
+        with self.assertRaises(ValueError):
+            self.client.analyze("/tmp/example.wav", ml_export_prefix="  ")
 
     def test_http_error_is_structured(self):
         with self.assertRaises(AudioPerceptionHTTPError) as raised:

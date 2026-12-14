@@ -221,16 +221,17 @@ fn step6_mode(args: &[String]) -> bool {
     use tinytunes_core::step6::*;
     let mode = match args.get(1).map(|s| s.as_str()) {
         Some(m @ ("naming" | "stereo" | "fingerprint" | "confidence"
-                  | "eye" | "npc" | "listening" | "ml-export")) => m,
+                  | "eye" | "npc" | "listening" | "ml-export" | "evidence")) => m,
         _ => return false,
     };
     let fail = |e: String| -> ! {
         refuse(&e, "ValueError", args.get(2).map(|s| s.as_str()))
     };
     match mode {
-        "naming" | "fingerprint" => {
+        "naming" | "fingerprint" | "evidence" => {
             let samples = read_f32(&args[2]);
             let j = if mode == "naming" { naming_json(&samples) }
+                    else if mode == "evidence" { evidence_json(&samples) }
                     else { fingerprint_json(&samples) };
             println!("{}", j.to_string_compact());
         }
@@ -389,7 +390,7 @@ fn real_main() {
              | "ttp-decode" | "decode" | "eye" | "npc"
              | "listening") => 4,
         Some("ml-export") => 5,
-        Some("naming" | "stereo" | "fingerprint"
+        Some("naming" | "stereo" | "fingerprint" | "evidence"
              | "confidence") => 3,
         _ => 0,
     };

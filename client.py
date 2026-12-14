@@ -52,6 +52,35 @@ class AudioAnalysis:
     def sections(self) -> list[Mapping[str, Any]]:
         return list(self.data.get("sections", []))
 
+    @property
+    def naming(self) -> Mapping[str, Any]:
+        return self.data.get("naming", {})
+
+    @property
+    def stereo(self) -> Mapping[str, Any]:
+        return self.data.get("stereo", {})
+
+    @property
+    def fingerprint(self) -> Mapping[str, Any]:
+        return self.data.get("fingerprint", {})
+
+    @property
+    def instrument_evidence(self) -> Any:
+        """Evidence channel, or None when not run / bound (see data)."""
+        return self.data.get("instrument_evidence")
+
+    @property
+    def voice_presence(self) -> Any:
+        return self.data.get("voice_presence")
+
+    @property
+    def ml_export(self) -> Mapping[str, Any]:
+        return self.data.get("ml_export", {})
+
+    @property
+    def confidence(self) -> Mapping[str, Any]:
+        return self.data.get("confidence", {})
+
     def to_dict(self) -> dict[str, Any]:
         return dict(self.data)
 
@@ -65,10 +94,25 @@ class AudioAnalysis:
             f"{section.get('label', 'unknown')} {section.get('start_sec', 0)}-{section.get('end_sec', 0)}s"
             for section in self.sections[:max_sections]
         ) or "none detected"
+        naming_text = ""
+        if self.naming.get("name"):
+            naming_text = (
+                f" Naming (texture, evidence-labelled): {self.naming['name']}; "
+                f"unknown: {self.naming.get('unknown', 'not stated')}."
+            )
+        evidence_text = ""
+        if self.instrument_evidence is not None or self.voice_presence is not None:
+            evidence_text = (
+                " Instrument-evidence and voice-presence channels are "
+                "present in the result (ranked evidence, identity UNKNOWN)."
+            )
+        elif self.data.get("evidence_bound"):
+            evidence_text = f" Evidence bound: {self.data['evidence_bound']}."
         return (
             f"Signal observations: duration {duration}s; average RMS {average_db} dB; "
             f"estimated tempo {tempo} BPM; onset cues {onset_count}; "
-            f"energy sections: {section_text}. "
+            f"energy sections: {section_text}."
+            f"{naming_text}{evidence_text} "
             "These are bounded signal features, not lyrics, identity, emotion, or semantic meaning."
         )
 
@@ -84,6 +128,19 @@ ANALYZE_AUDIO_TOOL_SCHEMA: dict[str, Any] = {
             "properties": {
                 "audio_path": {"type": "string", "description": "Absolute or local path readable by the API process."},
                 "max_seconds": {"type": "number", "minimum": 1, "description": "Optional limit in seconds from the start; omit to analyse the full file."},
+                "options": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "description": "Ministry options. naming/stereo/fingerprint/evidence default true (CLI parity); ml_export defaults false because it writes a .ttml file.",
+                    "properties": {
+                        "naming": {"type": "boolean"},
+                        "stereo": {"type": "boolean"},
+                        "fingerprint": {"type": "boolean"},
+                        "evidence": {"type": "boolean", "description": "instrument_evidence + voice_presence channels, or an honest evidence_bound when unavailable."},
+                        "ml_export": {"type": "boolean"},
+                    },
+                },
+                "ml_export_prefix": {"type": "string", "description": "Local path prefix for PREFIX-ml.ttml; supplying it enables ml_export. Omit with ml_export true to write a temp-dir file named in the result."},
             },
             "required": ["audio_path"],
         },
@@ -154,7 +211,31 @@ class AudioPerceptionClient:
     def capabilities(self) -> dict[str, Any]:
         return self._unwrap(self._request("GET", "/v1/capabilities"))
 
-    def analyze(self, audio_path: str | Path, max_seconds: float | None = None) -> AudioAnalysis:
+    #: Ministry options the API accepts; None means "server default"
+    #: (naming/stereo/fingerprint/evidence on, ml_export off).
+    OPTION_NAMES = ("naming", "stereo", "fingerprint", "evidence", "ml_export")
+
+    def analyze(
+        self,
+        audio_path: str | Path,
+        max_seconds: float | None = None,
+        *,
+        naming: bool | None = None,
+        stereo: bool | None = None,
+        fingerprint: bool | None = None,
+        evidence: bool | None = None,
+        ml_export: bool | None = None,
+        ml_export_prefix: str | Path | None = None,
+        options: Mapping[str, bool] | None = None,
+    ) -> AudioAnalysis:
+        """Analyze with CLI-parity options (see OPTION_NAMES).
+
+        Bound: default-full runs naming/stereo/fingerprint/evidence
+        ministries server-side, each re-decoding the file, so it is
+        much slower than core-only. For long files raise ``timeout``
+        on the client (and consider ``retries=0`` so a timeout does
+        not re-run the whole analysis), or turn ministries off.
+        """
         path = str(audio_path)
         if not path.strip():
             raise ValueError("audio_path must be a non-empty path")
@@ -163,14 +244,48 @@ class AudioPerceptionClient:
             if max_seconds < 1:
                 raise ValueError("max_seconds must be at least 1")
             payload["max_seconds"] = max_seconds
+        merged: dict[str, bool] = {}
+        if options is not None:
+            unknown = sorted(set(options) - set(self.OPTION_NAMES))
+            if unknown:
+                raise ValueError(
+                    f"unknown option(s): {', '.join(unknown)}; "
+                    f"known options: {', '.join(self.OPTION_NAMES)}")
+            merged.update(options)
+        for name, value in (("naming", naming), ("stereo", stereo),
+                            ("fingerprint", fingerprint),
+                            ("evidence", evidence), ("ml_export", ml_export)):
+            if value is not None:  # explicit kwarg wins over options dict
+                merged[name] = value
+        for name, value in merged.items():
+            if not isinstance(value, bool):
+                raise ValueError(f"option {name!r} must be a boolean")
+        if merged:
+            payload["options"] = merged
+        if ml_export_prefix is not None:
+            prefix = str(ml_export_prefix)
+            if not prefix.strip():
+                raise ValueError("ml_export_prefix must be a non-empty path")
+            payload["ml_export_prefix"] = prefix
         return AudioAnalysis(self._unwrap(self._request("POST", "/v1/analyze", payload)))
 
-    def analyze_file(self, audio_path: str | Path, max_seconds: float | None = None) -> AudioAnalysis:
+    def analyze_file(self, audio_path: str | Path, max_seconds: float | None = None,
+                     **options: Any) -> AudioAnalysis:
         """Alias emphasizing that the API reads a local file rather than uploading bytes."""
-        return self.analyze(audio_path, max_seconds)
+        return self.analyze(audio_path, max_seconds, **options)
 
     def dispatch_tool_call(self, name: str, arguments: Mapping[str, Any]) -> dict[str, Any]:
         """Dispatch an OpenAI-style function-tool call and return JSON-safe data."""
         if name != "analyze_audio":
             raise ValueError(f"Unknown audio perception tool: {name}")
-        return self.analyze(arguments["audio_path"], arguments.get("max_seconds")).to_dict()
+        kwargs: dict[str, Any] = {}
+        if arguments.get("options") is not None:
+            kwargs["options"] = arguments["options"]
+        for option in self.OPTION_NAMES:  # top-level flags also accepted
+            if option in arguments:
+                kwargs[option] = arguments[option]
+        if arguments.get("ml_export_prefix") is not None:
+            kwargs["ml_export_prefix"] = arguments["ml_export_prefix"]
+        return self.analyze(
+            arguments["audio_path"], arguments.get("max_seconds"), **kwargs
+        ).to_dict()

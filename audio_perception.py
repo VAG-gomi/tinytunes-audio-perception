@@ -52,6 +52,7 @@ from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
 from ministries.eye import write_eye_page
 from ministries.ml_export import ml_export_audio_file
+from ministries.evidence import evidence_audio_file
 from ministries.decoder import (
     DECODER_FFMPEG, SanitizeStats, aac_fallback_report,
     is_owned_aac, is_owned_flac, is_owned_mp3, is_owned_wav,
@@ -483,6 +484,12 @@ def main() -> int:
     parser.add_argument("--naming", action="store_true",
                         help="Also name what is sounding (naming ministry), "
                              "evidence-labelled, texture only")
+    parser.add_argument("--evidence", action="store_true",
+                        help="Also provide instrument-evidence + "
+                             "voice-presence channels (evidence "
+                             "ministry): family scores ranked, "
+                             "proof_state tuned-on-known, identity "
+                             "UNKNOWN")
     parser.add_argument("--ml-export-prefix", default=None,
                         help="Also export ML tensors + compact construction "
                              "partials to PREFIX-ml.ttml (ML ministry, "
@@ -546,6 +553,12 @@ def _dispatch(args, parser) -> int:
     if args.lattice_prefix:
         result["lattice"] = lattice_audio_file(
             args.audio_path, args.lattice_prefix, args.max_seconds)
+    if args.evidence:
+        evidence = evidence_audio_file(
+            args.audio_path, args.max_seconds,
+            melody=result.get("melody"))
+        result["instrument_evidence"] = evidence["instrument_evidence"]
+        result["voice_presence"] = evidence["voice_presence"]
     if args.ml_export_prefix:
         result["ml_export"] = ml_export_audio_file(
             result, args.audio_path, args.ml_export_prefix, args.max_seconds)
