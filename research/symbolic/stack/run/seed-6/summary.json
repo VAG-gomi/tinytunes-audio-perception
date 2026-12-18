@@ -1,0 +1,42 @@
+{
+ "calibration_bins": [
+  {
+   "bin": [
+    0,
+    0.2
+   ],
+   "match_rate": 0.1702,
+   "mean_conf": 0.127,
+   "n": 47
+  },
+  {
+   "bin": [
+    0.2,
+    0.4
+   ],
+   "match_rate": 0.2941,
+   "mean_conf": 0.2088,
+   "n": 17
+  }
+ ],
+ "cap_violations": 0,
+ "confidence_gap": 0.0183,
+ "ece": 0.0544,
+ "forbidden_n": 32,
+ "forbidden_ok": 7,
+ "high_conf_misses": 0,
+ "identity_claims": 0,
+ "legal_n": 36,
+ "legal_ok": 6,
+ "margin": -2,
+ "mean_match_confidence": 0.1633,
+ "mean_miss_confidence": 0.145,
+ "misses_ge_090": 0,
+ "n": 64,
+ "predictions_sha256": "738331535fd825bf55988c89ee81c14f4cd0d0287fddba61ed78ccfeb33f63c9",
+ "recon_ok": 47,
+ "seed": 6,
+ "stack_correct": 13,
+ "unknown": 9,
+ "weighted_correct": 15
+}

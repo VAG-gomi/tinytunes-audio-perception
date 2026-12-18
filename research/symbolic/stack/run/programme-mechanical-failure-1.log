@@ -1,0 +1,46 @@
+FREEZE {'code_sha256': '4b94f2ca084bced1c3f19573a88dd643a5c5e08ecaa7823f470ce37dd286a508', 'manifest_sha256': '8179ba0a3db9b215a7ce421d1770bdc106572b7e80ff0fcdf258b63b766e11b3', 'seeds': [3, 6, 9, 36, 39, 33, 69, 63, 66, 93, 96, 99, 1], 'frozen_before_first_draw': True, 'time_utc': '2026-12-16T07:58:40Z'}
+comparator restored+verified
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 212, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/stack/programme.py", line 279, in process_audio
+    va[k],raws[k]=atoms(a)
+                  ^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/stack/programme.py", line 79, in atoms
+    env=np.sqrt(np.mean(x[:n*w].reshape(n,w)**2,axis=1)+1e-18); env_db=20*np.log10(env+1e-12)
+                        ^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot reshape array of size 1 into shape (1,441)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/stack/programme.py", line 530, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/stack/programme.py", line 405, in main
+    sweep_cases=run_cases(jobs); dump(sweep_cases,sweep_path)
+                ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/stack/programme.py", line 303, in run_cases
+    return list(ex.map(process_audio,jobs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+ValueError: cannot reshape array of size 1 into shape (1,441)
