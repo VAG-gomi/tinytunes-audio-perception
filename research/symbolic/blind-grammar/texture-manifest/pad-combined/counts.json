@@ -1,0 +1,228 @@
+{
+ "bounds": [
+  "per-clip duration 2-30 s NOT ESTABLISHED (no duration field); counts are metadata upper bound",
+  "session/pack disjointness, fingerprint, privacy-content and actual texture NOT ESTABLISHED metadata-only",
+  "pad first in cross-strata order: pad not reduced by cross-claiming; later strata recount at pool freeze",
+  "Wikimedia Commons excluded from pool sources (0 eligible among returned pages in pad-probe; namespace differs)",
+  "Freesound-direct/Openverse not retried (provider blocks)"
+ ],
+ "burned_exclusion": {
+  "freesound_ids": 115,
+  "uploaders": 75
+ },
+ "combined_union": {
+  "capped_selectable_le5_per_uploader": 66,
+  "clips": 70,
+  "eligible_ids_sha256": "8940ce4bb4b496d72d246756fccdb6464516ebfc30c5cc7bf34002ddcfa04261",
+  "licences": {
+   "CC-BY": 28,
+   "CC0": 42
+  },
+  "max_uploader_share": 0.114,
+  "meets_41_selectable_16_uploaders": true,
+  "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+  "sources": {
+   "BSD10k": 4,
+   "BSD35k-CS": 46,
+   "FSD50K": 20
+  },
+  "uploaders": 37
+ },
+ "date": "2026-12-17",
+ "families": {
+  "choir": {
+   "per_source": {
+    "BSD10k": {
+     "candidates": 4,
+     "counts_reconciled": true,
+     "eligible": 3,
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 1
+     }
+    },
+    "BSD35k-CS": {
+     "candidates": 2,
+     "counts_reconciled": true,
+     "eligible": 2,
+     "excluded_by_reason": {}
+    },
+    "FSD50K": {
+     "candidates": 14,
+     "counts_reconciled": true,
+     "eligible": 9,
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 5
+     }
+    }
+   },
+   "union": {
+    "capped_selectable_le5_per_uploader": 9,
+    "clips": 12,
+    "eligible_ids_sha256": "0633b8fb99d80ca4fc978122d9418bdde534968b0edd54797204ea0b3d056552",
+    "licences": {
+     "CC-BY": 9,
+     "CC0": 3
+    },
+    "max_uploader_share": 0.667,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "sources": {
+     "BSD10k": 1,
+     "BSD35k-CS": 2,
+     "FSD50K": 9
+    },
+    "uploaders": 4
+   }
+  },
+  "organ": {
+   "per_source": {
+    "BSD10k": {
+     "candidates": 4,
+     "counts_reconciled": true,
+     "eligible": 2,
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 1,
+      "licence": 1
+     }
+    },
+    "BSD35k-CS": {
+     "candidates": 3,
+     "counts_reconciled": true,
+     "eligible": 3,
+     "excluded_by_reason": {}
+    },
+    "FSD50K": {
+     "candidates": 41,
+     "counts_reconciled": true,
+     "eligible": 10,
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 29,
+      "licence": 2
+     }
+    }
+   },
+   "union": {
+    "capped_selectable_le5_per_uploader": 15,
+    "clips": 15,
+    "eligible_ids_sha256": "98273843b343db2e11f8f28d7d9a01928f92c0ce1046b229de4903f348026b1c",
+    "licences": {
+     "CC-BY": 8,
+     "CC0": 7
+    },
+    "max_uploader_share": 0.2,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "sources": {
+     "BSD10k": 2,
+     "BSD35k-CS": 3,
+     "FSD50K": 10
+    },
+    "uploaders": 11
+   }
+  },
+  "synth_pad": {
+   "per_source": {
+    "BSD10k": {
+     "candidates": 61,
+     "counts_reconciled": true,
+     "eligible": 3,
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 55,
+      "licence": 3
+     }
+    },
+    "BSD35k-CS": {
+     "candidates": 70,
+     "counts_reconciled": true,
+     "eligible": 41,
+     "excluded_by_reason": {
+      "ai-generated": 2,
+      "exclusion/privacy-keyword": 20,
+      "licence": 4,
+      "one-shot": 3
+     }
+    },
+    "FSD50K": {
+     "candidates": 12,
+     "counts_reconciled": true,
+     "eligible": 9,
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 1,
+      "licence": 2
+     }
+    }
+   },
+   "union": {
+    "capped_selectable_le5_per_uploader": 48,
+    "clips": 51,
+    "eligible_ids_sha256": "4bce6f60e067de893fa026056c567b0f229ebabf32a2730dbbae634c97b10115",
+    "licences": {
+     "CC-BY": 19,
+     "CC0": 32
+    },
+    "max_uploader_share": 0.157,
+    "meets_41_selectable_16_uploaders": true,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+    "sources": {
+     "BSD10k": 1,
+     "BSD35k-CS": 41,
+     "FSD50K": 9
+    },
+    "uploaders": 24
+   }
+  }
+ },
+ "family_definitions": {
+  "choir": {
+   "family_tags": [
+    "choir",
+    "choral"
+   ],
+   "sustained_tags": [
+    "chord",
+    "chords",
+    "drone",
+    "drones",
+    "humming",
+    "sustain",
+    "sustained"
+   ]
+  },
+  "organ": {
+   "family_tags": [
+    "organ"
+   ],
+   "sustained_tags": [
+    "chord",
+    "chords",
+    "drone",
+    "drones",
+    "sustain",
+    "sustained"
+   ]
+  },
+  "synth_pad": {
+   "family_tags": [
+    "pad",
+    "synth-pad",
+    "synthpad"
+   ],
+   "sustained_tags": [
+    "chord",
+    "chords",
+    "drone",
+    "drones",
+    "sustain",
+    "sustained"
+   ]
+  }
+ },
+ "minima": {
+  "selectable_clips": 41,
+  "uploaders": 16
+ },
+ "owner_ruling": "pad combined sustained chord family; exclude AI-generated, one-shot, single-note; ambient alone is not sustained-chord evidence",
+ "schema": "tinytunes-pad-combined-sustained-chord-recount-v1",
+ "scope": "metadata only; no audio download, seed, draw, training, candidate run, account creation",
+ "verdict": "combined sustained-chord pad clears 41 selectable / 16 uploaders at metadata upper bound"
+}

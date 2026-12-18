@@ -1,0 +1,15 @@
+{'fixture': 'fit-pan', 'correct': True, 'median': {'balance': 0.5, 'correlation': 1.0, 'width_side_share': 0.2}, 'truth': {'balance': 0.5, 'correlation': 1.0, 'width_side_share': 0.2}, 'sounding_share': 1.0, 'evidence_factor': 1.0, 'stated_before_fit': 0.65}
+{'fixture': 'fit-indep-tones', 'correct': True, 'median': {'balance': -0.0, 'correlation': 0.0, 'width_side_share': 0.5}, 'truth': {'balance': 0.0, 'correlation': 0.0, 'width_side_share': 0.5}, 'sounding_share': 1.0, 'evidence_factor': 1.0, 'stated_before_fit': 0.65}
+{'fixture': 'fit-midside', 'correct': True, 'median': {'balance': 0.0, 'correlation': 0.6, 'width_side_share': 0.2}, 'truth': {'balance': 0.0, 'correlation': 0.6, 'width_side_share': 0.19999999999999998}, 'sounding_share': 1.0, 'evidence_factor': 1.0, 'stated_before_fit': 0.65}
+{'fixture': 'fit-indep-noise', 'correct': True, 'median': {'balance': -0.273, 'correlation': -0.006, 'width_side_share': 0.502}, 'truth': {'balance': -0.27272727272727265, 'correlation': 0.0, 'width_side_share': 0.5}, 'sounding_share': 1.0, 'evidence_factor': 1.0, 'stated_before_fit': 0.65}
+{'fixture': 'fit-half-silent-pan', 'correct': True, 'median': {'balance': 0.6, 'correlation': 1.0, 'width_side_share': 0.265}, 'truth': {'balance': 0.6000000000000001, 'correlation': 1.0, 'width_side_share': 0.26470588235294124}, 'sounding_share': 0.5, 'evidence_factor': 0.9249999999999999, 'stated_before_fit': 0.6}
+{'fixture': 'fit-quiet-pan', 'correct': True, 'median': {'balance': 0.602, 'correlation': 1.0, 'width_side_share': 0.266}, 'truth': {'balance': 0.6, 'correlation': 1.0, 'width_side_share': 0.2647058823529412}, 'sounding_share': 1.0, 'evidence_factor': 1.0, 'stated_before_fit': 0.65}
+{'fixture': 'fit-pan-chord', 'correct': True, 'median': {'balance': 0.5, 'correlation': 1.0, 'width_side_share': 0.2}, 'truth': {'balance': 0.5000000000000001, 'correlation': 1.0, 'width_side_share': 0.20000000000000004}, 'sounding_share': 1.0, 'evidence_factor': 1.0, 'stated_before_fit': 0.65}
+{'fixture': 'fit-balance-flip', 'correct': False, 'median': {'balance': 0.0, 'correlation': 0.471, 'width_side_share': 0.265}, 'truth': {'balance': 0.0, 'correlation': 0.9411764705882353, 'width_side_share': 0.2647058823529411}, 'sounding_share': 1.0, 'evidence_factor': 1.0, 'stated_before_fit': 0.65}
+{
+  "n_fit": 8,
+  "measured_fit": 0.875,
+  "mean_evidence_factor_fit": 0.990625,
+  "raw_cap": 0.8832807570977919,
+  "fitted_cap": 0.88
+}

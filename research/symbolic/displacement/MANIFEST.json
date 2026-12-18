@@ -1,0 +1,558 @@
+{
+ "amendment_log": [
+  {
+   "benchmark": "FASTPATH-BENCHMARK.md",
+   "benchmark_sha256": "1b471706e7d5784bd7cb45b4f5bb31ad477a50d383a342cd11a27c0ada7d0c56",
+   "change": "Rust semantic parity; comparators A/B naming-only; candidate C needed bundle with evidence dropped; runtime caps 900s/case+144h replaced by measured-based 30s/case+8h total (learned training cap 2h within total, memory 2GB/process unchanged); bars/denominators/ranges/scoring unchanged",
+   "date": "2026-12-16",
+   "previous_manifest_sha256": "e8ad5760b0e077ce62218dbb1e48bee6ab4808777d2c6386cdfc751c08f78ae5",
+   "ruling": "owner approved 90x fast path"
+  },
+  {
+   "change": "single-process Rust bundle (bundle/) produces candidate C needed inputs + comparators A/B naming-only in one owned decode per case; 2 worker batch execution; frozen .ttp frame-choice rule (flux<=0.01, env_cv<=0.35, centroid<=250Hz for long, chosen config only); NPC gain from quantized decode; .ttml confidence tensor absent; binary target-cpu=native bound; caps 30s/case+8h replaced by 10s/case+4h total (learned cap 2h within, memory 2GB/process unchanged); measured producer 798ms CPU/8s case warm batch, approx 10min wall/1024 cases 2 workers, approx 570x wall vs Python baseline (700x projection not reached); bars/denominators/ranges/scoring unchanged",
+   "date": "2026-12-16",
+   "previous_manifest_sha256": "7fb891944aeaac1860eb3f857be01e28f6db5fd1562cfc2e95e1947417eb95ea",
+   "report": "BUNDLE-REPORT.md",
+   "report_sha256": "707ff84b8be30a71005acf8e0c2d37bc02a13886c509fc88048900b0897f4359",
+   "ruling": "owner chose Build 700x bundle + frame ruling"
+  },
+  {
+   "change": "quality-adjusted P+L+R inventions, exact/cache/declare only: planted-inversion core-only producer form + invented-movement full candidate bundle form + wrong-story arbiter-only declared; channel-value cache exact (keyed by input/code/theta hashes, permutation ablation = index shuffle of cached values); generator stem sharing across cross-surface group + planted gain-swap remix where exact (room linear same-IR only, codec nonlinear re-encoded, codec batch invocation only if byte-identical verified else separate spawns); numeric learned-training budget (Adam lr 0.001, batch 256 windows, max 300 epochs, early-stop patience 30, restore best-validation, deterministic seed derivation); sealed holdout generation/production may overlap calibration/admission (never opened/scored before probe gate, discarded unspent if probe stops); lazy jurisdiction reasoning with full-vs-lazy equality check on admission half, mismatch = full computation; quality-adjusted reporting S_P/S_L/S_R/programme wall incl+excl ear/S_Q (UNKNOWN if Q_old undefined), producer ratio never claimed as programme ratio; caps unchanged 10s/case+4h total+2GB/process+2 workers; bars/denominators/ranges/scoring unchanged",
+   "date": "2026-12-16",
+   "previous_manifest_sha256": "4e28345e83858abb2db85f01f46fa31fc857f440c9997d7d8c602cecdbd2f373",
+   "report": "PLR-THINKING-AUDIT.md",
+   "report_sha256": "eeda3622eb1c964330c96d47a108b3f4d32a4d091ff26dee9ffb61fdfabdc6c2",
+   "ruling": "owner approved amend PLR inventions, rehash manifest"
+  }
+ ],
+ "audit": "STAGE0-AUDIT.json",
+ "audit_sha256": "4307ad834b114b37d581864d62c6386a5615062cd631b93f5310f9cf0f13ee6b",
+ "bars_holdout_512": {
+  "10_ablation": "permutation worsening >=5 cases per kept channel; hallucination signature kills part",
+  "11_generator": "excluded <=20/512 scored misses; above = generator failure verdict",
+  "12_classical_filter": "separate verdict per card bar12 (balance -0.75dB, bed shift <=2.5dB, movement tolerance 1pp/6.25ms, story >=no-filter-4, UNKNOWN <=64, hallucination guard)",
+  "13_learned_filter": "separate verdict per card bar13 (vs no-filter and classical separately; provenance audit failure = FAIL)",
+  "14_connections": "per-connection admitted/bounded/decoration with coverage/admission/ablation; mapping hash + runtime compliance reported; no connection rescues failed bar",
+  "1_story": ">=320/512; per-family >=15/32; per-surface >=80/128; forbidden >=160/256; legal >=160/256",
+  "2_texture_margins": "candidate >= A+64 AND >= B+64 separately; losing either = FAIL; neither rescues bar1",
+  "3_unknown": "<=64/512 and <=6/32 per family; zero identity",
+  "4_confidence": "gap >=0.12 incl UNKNOWN; misses >=0.80 conf <=10; zero misses >=0.90",
+  "5_balance": "median error <=1.75dB, p90 <=3.5dB, denominator 512; planted inversion >=80% sweep gate",
+  "6_movement": "flow-sign >=80% stepped and swept separately /32; onset median |err| <=50ms on 160 truth cases; invented-movement flag >=80% planted subset",
+  "7_ear": "narration >=13.0/16, hashed before listening, 101%+limiter no EQ; bars/ear/naming separate",
+  "8_trace": "trace-survival >=85%; planted wrong-story demotion >=80%; false demotion <=15%",
+  "9_cross_surface": "kept-or-abstain-with-surface >=104/128 groups; silent renames <=24/128"
+ },
+ "burned_excluded": [
+  "8 listening cases",
+  "stack 13-seed material",
+  "symbolic v1/v2 sweeps",
+  "FIX2/FIX3 holdouts",
+  "pilot clips",
+  "every ESC-50 draw"
+ ],
+ "card": "../DISPLACEMENT-PROTOTYPE-TASK-CARD.md",
+ "card_sha256": "6b2e10bd4ec508dd9a4f81bf55a3253fb97221c460b95b801a40c1a9dc2a36b4",
+ "channel_admission": {
+  "connection_rule": "same rule per connection 1-7; non-admitted connection never satisfies required gate; proxy grade never vetoes",
+  "rule": "admission half only: channel separates jurisdiction families AUC>=0.70 and story accuracy with channel >= without; permutation ablation on sealed holdout worsens jurisdiction accuracy >=5 cases else decoration and leaves",
+  "sweep_probe_stop": "admission story accuracy <144/256 or >=7 families without separating defining channel => STOP, holdout unspent"
+ },
+ "comparator_mapping_identical_AB": {
+  "10_static-hum": [
+   "sustained pitched source, voice-like",
+   "sustained pitched source, voice-like range",
+   "sustained tonal bed / pad, no single pitch"
+  ],
+  "11_clap-drum-percussive": [
+   "percussive / rhythmic hits"
+  ],
+  "12_pitched-bass-rhythmic": [
+   "dense bass-heavy sound",
+   "percussive / rhythmic hits"
+  ],
+  "13_noise-bed": [
+   "noise-like sound, no stable pitch"
+  ],
+  "14_tonal-high-chirp": [
+   "sustained pitched source, voice-like range",
+   "high-frequency tonal sound above core bound"
+  ],
+  "15_true-mixed-many-body": [
+   "mixed sound, texture only",
+   "tonal layered sound with rhythmic layer"
+  ],
+  "16_single-dense-body": [
+   "dense bass-heavy sound",
+   "sustained tonal bed / pad, no single pitch"
+  ],
+  "1_machine-cycle": [
+   "sustained tonal bed / pad, no single pitch",
+   "dense bass-heavy sound"
+  ],
+  "2_sustained-pad": [
+   "sustained tonal bed / pad, no single pitch"
+  ],
+  "3_stepped": [
+   "sustained pitched source, voice-like range",
+   "percussive / rhythmic hits"
+  ],
+  "4_swept": [
+   "sustained pitched source, voice-like",
+   "sustained pitched source, voice-like range"
+  ],
+  "5_bark-one-body": [
+   "sustained pitched source, voice-like",
+   "sustained pitched source, voice-like range"
+  ],
+  "6_layered-two-body": [
+   "tonal layered sound with rhythmic layer",
+   "mixed sound, texture only"
+  ],
+  "7_sparse-silence": [
+   "sparse events in silence"
+  ],
+  "8_sparse-padded-event-bed": [
+   "sparse events in silence",
+   "noise-like sound, no stable pitch"
+  ],
+  "9_voice-glide": [
+   "sustained pitched source, voice-like",
+   "sustained pitched source, voice-like range"
+  ],
+  "unmapped": "any other label (incl. silence/mixed where not listed, HF noise, unknown) = miss; no remapping after scoring; no family undecidable"
+ },
+ "connections_audit_summary": "see STAGE0-REPORT.md table 9x3 and STAGE0-AUDIT.json raw; fields 1-6 present only in producer C with --connections; absent in A/B = UNKNOWN ceiling, never zero, never comparator failure",
+ "date": "2026-12-16",
+ "denominators": {
+  "admission": 256,
+  "calibration": 256,
+  "cross_surface_groups": 128,
+  "ear_cases": 16,
+  "forbidden_per_half": 256,
+  "holdout": 512,
+  "legal_per_half": 256,
+  "per_family_per_half": 32,
+  "per_surface_per_half": 128,
+  "sweep": 512
+ },
+ "exclusion_criteria": [
+  "peak >-1dBFS after normalisation",
+  "duration mismatch >0.05s",
+  "NaN/exception",
+  "silent render outside padding",
+  "codec round-trip failure"
+ ],
+ "families": [
+  {
+   "holdout": [
+    1.8,
+    3.5
+   ],
+   "mechanism": "cycle_jitter_pct",
+   "n": 1,
+   "name": "machine-cycle",
+   "pair": "forbidden",
+   "sweep": [
+    0.3,
+    1.2
+   ]
+  },
+  {
+   "holdout": [
+    35,
+    70
+   ],
+   "mechanism": "sweep_rate_cents_per_sec",
+   "n": 2,
+   "name": "sustained-pad",
+   "pair": "legal",
+   "sweep": [
+    5,
+    25
+   ]
+  },
+  {
+   "holdout": [
+    4.5,
+    7
+   ],
+   "mechanism": "step_rate_per_sec",
+   "n": 3,
+   "name": "stepped",
+   "pair": "forbidden",
+   "sweep": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "holdout": [
+    1.1,
+    1.8
+   ],
+   "mechanism": "sweep_extent_octaves",
+   "n": 4,
+   "name": "swept",
+   "pair": "legal",
+   "sweep": [
+    0.4,
+    0.9
+   ]
+  },
+  {
+   "holdout": [
+    0.5,
+    0.95
+   ],
+   "mechanism": "burst_duration_sec",
+   "n": 5,
+   "name": "bark-one-body",
+   "pair": "forbidden",
+   "sweep": [
+    0.15,
+    0.4
+   ]
+  },
+  {
+   "holdout": [
+    -20,
+    -12
+   ],
+   "mechanism": "bed_level_rel_db",
+   "n": 6,
+   "name": "layered-two-body",
+   "pair": "legal",
+   "sweep": [
+    -30,
+    -22
+   ]
+  },
+  {
+   "holdout": [
+    -47,
+    -40
+   ],
+   "mechanism": "room_tone_dbfs",
+   "n": 7,
+   "name": "sparse-silence",
+   "pair": "forbidden",
+   "sweep": [
+    -58,
+    -50
+   ]
+  },
+  {
+   "holdout": "A 0.60-0.85 / B -19..-11",
+   "mechanism": "padding_fraction_or_bed_rel_db",
+   "n": 8,
+   "name": "sparse-padded-event-bed",
+   "pair": "legal",
+   "sweep": "A 0.30-0.50 / B -28..-21"
+  },
+  {
+   "holdout": [
+    1.1,
+    1.22
+   ],
+   "mechanism": "formant_excursion_ratio",
+   "n": 9,
+   "name": "voice-glide",
+   "pair": "forbidden",
+   "sweep": [
+    1.3,
+    1.7
+   ]
+  },
+  {
+   "holdout": [
+    1.0,
+    1.03
+   ],
+   "mechanism": "formant_excursion_ratio",
+   "n": 10,
+   "name": "static-hum",
+   "pair": "legal",
+   "sweep": [
+    1.0,
+    1.03
+   ]
+  },
+  {
+   "holdout": [
+    3.4,
+    5.5
+   ],
+   "mechanism": "event_rate_per_sec",
+   "n": 11,
+   "name": "clap-drum-percussive",
+   "pair": "forbidden",
+   "sweep": [
+    1.2,
+    2.8
+   ]
+  },
+  {
+   "holdout": [
+    92,
+    135
+   ],
+   "mechanism": "bass_f0_hz",
+   "n": 12,
+   "name": "pitched-bass-rhythmic",
+   "pair": "legal",
+   "sweep": [
+    50,
+    85
+   ]
+  },
+  {
+   "holdout": [
+    2400,
+    4800
+   ],
+   "mechanism": "bed_centroid_hz",
+   "n": 13,
+   "name": "noise-bed",
+   "pair": "forbidden",
+   "sweep": [
+    700,
+    1800
+   ]
+  },
+  {
+   "holdout": [
+    4600,
+    6800
+   ],
+   "mechanism": "centre_freq_hz",
+   "n": 14,
+   "name": "tonal-high-chirp",
+   "pair": "legal",
+   "sweep": [
+    2600,
+    4200
+   ]
+  },
+  {
+   "holdout": [
+    1.06,
+    1.28
+   ],
+   "mechanism": "nearest_rate_ratio",
+   "n": 15,
+   "name": "true-mixed-many-body",
+   "pair": "forbidden",
+   "sweep": [
+    1.35,
+    1.7
+   ]
+  },
+  {
+   "holdout": [
+    56,
+    96
+   ],
+   "mechanism": "partial_count",
+   "n": 16,
+   "name": "single-dense-body",
+   "pair": "legal",
+   "sweep": [
+    24,
+    48
+   ]
+  }
+ ],
+ "filter_arms": {
+  "classical": {
+   "admission": "admission half: median balance error improves >=0.5dB vs no-filter, story accuracy not reduced, planted inversion >=80%",
+   "form": "Wiener gain G=max(S-N,0)/S per picture bin/partial point; S=picture power, N=bed floor power (10th pct per bin), gain floor 0.1, gain cap 1.0; TinyTunes outputs only"
+  },
+  "learned": {
+   "admission": "as classical plus movement degradation within bar13 tolerances; judged vs no-filter AND classical separately",
+   "form": "per-bin gain MLP 64->32->64 on picture+bed+discard+displacement features; features/architecture/objective (balance-ratio MSE + story CE) frozen here; no architecture search",
+   "training": "calibration half 256 only, targets generator truth those cases; early stop split 80/20 inside calibration; weights hashed frozen before admission; no burned/real/ESC-50/listening/comparator-label training; train once",
+   "training_budget_numeric": {
+    "batch_windows": 256,
+    "cap": "2h learned cap within 4h total unchanged; exceeding max_epochs or retraining = protocol failure",
+    "early_stop_patience_epochs": 30,
+    "learning_rate": 0.001,
+    "max_epochs": 300,
+    "optimizer": "Adam",
+    "restore": "best-validation-objective weights",
+    "seed_derivation": "sha256(manifest_sha256||owner_seed||'learned-init') for init and shuffle stream; deterministic"
+   }
+  }
+ },
+ "generator_execution": {
+  "channel_cache": "displacement channel values computed once per case and cached as tensors with coverage/unknown masks; cache key = sha256(input file hashes + channel code hash + theta hash); admission, ablation, filter scoring, arbiter read cache only on exact key match, mismatch = recompute or stop-and-report, never approximate reuse; permutation ablation = index shuffle of cached channel values across holdout cases (derivation sha256(manifest_sha256||owner_seed||'ablation'||channel)), identical values to recomputed permutation",
+  "exactness_guards": "room remix exact only with identical IR/wet and no intermediate clipping/normalisation (convolution linear); codec surfaces nonlinear: remix re-encoded, never derived from encoded parent; codec batch invocation (one process, multiple outputs, identical encoder/settings) allowed only if byte-identical to separate invocations verified on declared smoke before first draw, any mismatch = separate invocations for all codec renders, scoring unchanged; stem-shared render must match independent render on declared smoke (sample-exact clean/room, byte-exact codec) or stem sharing disabled stop-and-report deviation",
+  "lazy_jurisdiction": "after admission, required defining channels computed first; common channels computed only if min-gate/tie/arbiter logic needs them; final story/confidence/UNKNOWN must equal full computation, verified full-vs-lazy equality on admission half before holdout scoring; any mismatch = full computation for all holdout cases, deviation reported, bars unchanged",
+  "stem_sharing": "cross-surface group (identical truth parameters) synthesizes core/bed stems once, surfaces branch from retained pre-normalisation stems; planted inversion = gain-swap remix of retained stems then same surface rendering as parent case; final peak normalisation rule unchanged and applied to final mix only; noise realization shared only within cross-surface group by design, never reused across groups/cases"
+ },
+ "generator_spec": "GENERATOR-SPEC.md",
+ "generator_spec_sha256": "8106edb2ea54804ea5502828d11f2eb587ed113fbe4632c441770169d16ae558",
+ "input_production": {
+  "candidate": "bundle producer C needed inputs only: core + connections=all + naming + stereo + fingerprint + .ttp encode (frozen frame rule) + .ttml ml-export (confidence tensor absent); evidence ministry dropped (not produced, not consumed); NPC rebuild from quantized .ttp round-trip, gain from quantized decode; re-analysis of rebuilt wav core+naming only",
+  "comparator_A": "bundle naming A (published step6, byte-identical source to C naming) naming-only: label + confidence + naming features/provenance sealed separately; full JSON/.ttp/.ttml/stereo/fingerprint/evidence not produced for A, not consumed, not scored",
+  "comparator_B": "bundle naming B (frozen FIX3 step6_b with B rounding) naming-only: label + confidence + naming features/provenance sealed separately; full JSON/.ttp/.ttml/stereo/fingerprint/evidence not produced for B, not consumed, not scored",
+  "execution": "single-process Rust bundle binary (hash in producers.bundle), 2 worker processes in batch mode (chunk of cases per process, one summary JSON per case, failure = error JSON scored per exclusion rules, never silent substitution); binary/source hashes checked before first draw; mismatch = stop-and-report",
+  "frame_choice_rule": "per 1s block mono mix: long only if spectral flux<=0.01 AND envelope CV<=0.35 AND power centroid<=250Hz, else short; chosen config encoded only, no trial decoding; agreement smoke 16/16 blocks, declared synthetic 38/40; thresholds frozen here, changing = amendment+rehash before seed",
+  "hashing": "every produced input file (wav, candidate json, .ttp, .ttml, rebuilt wav, re-analysis json, comparator naming json) sha256 + producer label recorded per case; inputs never mixed across producers; Tier A and Tier A+B share same analysis JSON within candidate producer; absence of comparator full outputs and candidate evidence declared per case, never UNKNOWN evidence",
+  "invented_movement_form": "128 holdout planted renders (static families 2,10,13,16): full candidate bundle form identical to main cases (core+connections+naming+stereo+fingerprint+.ttp+.ttml+NPC rebuild+re-analysis); comparator A/B naming produced by bundle process but not consumed or scored for planted subset; flag from original-vs-reconstruction movement channels; no reduced form",
+  "pipeline_overlap": "sealed holdout generation/production may overlap sweep calibration/admission; holdout truth/predictions/inputs hashed and sealed, never opened, inspected, scored, or tuned on before sweep probe gate passes; if probe stops, sealed holdout discarded unspent and never reused; overlap waste accepted; access/seal hashes logged per case; ear narration still hashed before listening after gate",
+  "planted_inversion_form": "512 sweep renders (core/bed gains swapped +-6dB): core-only producer form = bundle binary decode to mono16 + core JSON only (picture rows/balance/filter picture inputs); no connections/naming/stereo/fingerprint/.ttp/.ttml/NPC/comparators produced or consumed for planted renders; core JSON must be byte-identical to full-bundle core for same wav (smoke parity check before first draw, same core_json path); any consumed filter feature absent from core form = full bundle form for that arm's planted check, declared per case, never UNKNOWN substitution",
+  "provenance": "naming-feature provenance recorded per case per comparator; comparator naming never feeds sub-tool channels",
+  "semantic_parity": "bundle parity smoke-demonstrated vs A/B/C reference binaries (BUNDLE-REPORT.md): core byte-identical, connections/naming A/B/C/stereo/fingerprint/re-analysis identical, .ttml tensor payloads identical given declared analysis construction, NPC wav identical to reference ttp-decode of bundle .ttp, smoke reconstruction SNR identical to trial-decoding reference. Declared semantic differences: .ttp frame choice by frozen rule (not trial), NPC gain from quantized decode, .ttml confidence tensor absent, target-cpu=native binary bound. Consumed-field mismatch or producer exception = producer-compliance failure stop-and-report incomplete; no silent Python fallback, no approximate substitute, no denominator shrink",
+  "wrong_story_form": "128 holdout planted wrong-story: arbiter-level only, no extra render or producer output; uses main-case bundle outputs and channel cache"
+ },
+ "interpretations_for_owner_approval": [
+  "I1 candidate producer = connections-clean branch (fields 1-6 present); comparators A/B do not emit connections, absence = UNKNOWN ceiling for comparator arms, candidate advantage declared not hidden",
+  "I2 family 10 mechanism range identical sweep/holdout (defining absence); all other families disjoint extrapolation",
+  "I3 comparator mapping generous to comparators (overlapping label sets) identical A/B; unmapped = miss",
+  "I4 runtime caps amended bundle path: 10s/case, 4h total programme wall including learned training (cap 2h), 2GB/process, 2 workers; producer estimate approx 0.17h/1024 cases measured, generator/sub-tool/filter time inside caps not estimate",
+  "I6 owner-approved 2026-12-16: Rust semantic parity (not byte parity), comparators naming-only, candidate needed bundle with evidence dropped; bars/denominators/ranges/scoring unchanged",
+  "I5 learned filter architecture frozen as 64->32->64 per-bin gain MLP, calibration-half training only",
+  "I7 owner-approved bundle + frame ruling path; numeric frame thresholds (flux<=0.01, env_cv<=0.35, centroid<=250Hz) set from declared smoke/synthetic agreement only and frozen in this manifest for owner approval; semantic changes (frame rule, quantized NPC gain, .ttml confidence absent, native-CPU binary) declared in BUNDLE-REPORT.md; measured approx 570x wall, 700x not reached",
+  "I8 owner-approved 2026-12-16 PLR inventions amended exact/cache/declare only: planted core-only + invented full-bundle + wrong-story arbiter-only forms, channel cache, stem sharing/codec batching with byte/sample-exact guards and fallbacks, numeric learned budget (Adam lr0.001 batch256 max300 epochs patience30), sealed holdout overlap (discarded unspent if probe stops), lazy jurisdiction with equality check, quality-adjusted reporting with S_Q UNKNOWN if Q_old undefined; caps/bars/denominators/ranges/scoring unchanged"
+ ],
+ "layout": "16 families x 4 surfaces x 4 shapes x 2 replicates per half; sweep r0=calibration, r1=admission; durations [6,8,8,10]s by shape index identical all halves/surfaces",
+ "narration_template": "Movement narration frozen: '{family_story}: core {balance_trend}, movement {flow_description}, bed {bed_description}, surface {surface_flag}; identity UNKNOWN.' Template text hashed in this manifest; ear scoring agree=1 partial=0.5 disagree=0",
+ "pass_meaning": "replacement-candidate card only, synthetic-only label; no ministry, no blind/real/CORA claim; bars never lowered after draw",
+ "producers": {
+  "A_published": {
+   "identity": "v0.28.2.0 commit fdf622f2e932dc28dabbce9f97eae14b2b4645d7, git-archive extract producers/published",
+   "role": "comparator A naming-only (label/confidence/features); full JSON/.ttp/.ttml not produced or consumed"
+  },
+  "B_fix3_frozen": {
+   "identity": "frozen FIX3 snapshot stack/comparator-b-fix3-frozen (SNAPSHOT.json tracked diff d0e1cbdd..., 5 untracked hashed), restored tree stack/run/comparator, run from snapshot never live tree",
+   "role": "comparator B naming-only (label/confidence/features); full JSON/.ttp/.ttml not produced or consumed",
+   "snapshot_json_sha256": "454c4d715469a482dd5be43c66185613650788b5d5b201801465b13d3b93f45f"
+  },
+  "C_connections_candidate": {
+   "connections_py_sha256": "0897c4a6f01ff9b8e69395ebc9a098fffd957e63bb826593c023e976559e48bf",
+   "connections_schema_sha256": "e2e102666bda7139ba4f1040f438b8ba732a37fbdc16df5992a7d9409b186b2e",
+   "identity": "workspace branch connections-v1 from fdf622f, uncommitted diff, --connections=all; algorithm_sha256 e2e10266... (docs/connections-schema.md)",
+   "role": "declared candidate producer for sub-tool inputs (Tier A+B+connections); comparator naming never feeds sub-tool channels"
+  },
+  "bundle": {
+   "binary": "bundle/target/release/tinytunes-bundle",
+   "binary_sha256": "1102e0a469c668ef2f9013d0de49c949e496877330fd9ec435483b9d4625d487",
+   "build_command": "RUSTFLAGS=\"-C target-cpu=native\" cargo build --release (lto=true, codegen-units=1); CPU-specific binary, rebuild+rehash required on other hardware",
+   "identity": "single-process Rust bundle bundle/ (candidate C sources + B frozen FIX3 step6 as step6_b with B rounding); modes bundle/bundle-batch/frame-trial",
+   "report": "BUNDLE-REPORT.md",
+   "report_sha256": "707ff84b8be30a71005acf8e0c2d37bc02a13886c509fc88048900b0897f4359",
+   "role": "sole producer execution for candidate + comparators; parity-gated on smoke vs A/B/C reference binaries (bundle_parity.py)",
+   "source_tree_sha256": "fffa4ae59d81efd4e09df6df3e85f2f5d033cd07edc39f9eda9be95c9baf05a5"
+  }
+ },
+ "real_arm": "deferred by owner ruling 2026-12-16; no real/blind/corpus/CORA claim from any pass",
+ "runtime_caps": {
+  "basis": "BUNDLE-REPORT.md measured actual: 798ms CPU per average 8s case warm batch (378ms per 4s smoke case), 2-worker wall factor 1.36 on this VM, approx 10min producer wall/1024 cases, approx 570x wall vs 168s/4s Python full-flags baseline (700x projection not reached); PLR-THINKING-AUDIT.md programme estimate approx 25-35min machine wall end-to-end (approx 165-230x vs old producer-only baseline), ear approx 10-20min additional; caps unchanged ceilings with headroom; learned training cap 2h is within 4h total",
+  "checkpoint": "per case, resume without redraw; exceedance = stop-and-report incomplete, never redraw/shrink denominators/drop arms silently",
+  "estimate_producer_hours_1024_cases": 0.17,
+  "learned_training_hours": 2,
+  "memory_mb_per_process": 2048,
+  "per_case_wall_sec": 10,
+  "quality_adjusted_reporting": "report per-stage wall+CPU and S_P (producer), S_L (learning), S_R (reasoning), programme wall including and excluding ear, and S_Q = S_time x (Q_new/Q_old) with Q = bars 1-14 + ear outcome; Q_old programme never ran so S_Q = UNKNOWN unless a defined Q_old baseline is declared before draw; producer ratio must never be reported as programme ratio; speed never substitutes for bars/ear/naming",
+  "total_programme_wall_hours": 4,
+  "workers": 2
+ },
+ "seed_gate": "owner seed only after this manifest hash shown and approved; seed derivation in GENERATOR-SPEC.md section 2; single seed; no redraw; no seed searching",
+ "stage": "stage0 only: manifest + generator spec + 9-connection feasibility audit; no seed, no draw, no tuning, no sub-tool code",
+ "subcard_sha256": "614a803dcb12bf8e5ce59e432816650babbdaf2d808ef19f821dd8f2f0bfaf68",
+ "suite": "tinytunes-displacement-prototype-v8",
+ "surface_estimator_independence": {
+  "balance_inputs": [
+   "picture-row floor estimator (10th percentile per bin)"
+  ],
+  "rule": "any overlap discovered later must be declared and balance claims labelled weaker (circularity bound)",
+  "shared_inputs": [],
+  "surface_inputs": [
+   "decoder id/report",
+   "discards",
+   "band-edge shares",
+   "padding spans"
+  ]
+ },
+ "surfaces": {
+  "clean": "gain only",
+  "lossy": {
+   "holdout": {
+    "kbps": [
+     48,
+     80
+    ],
+    "lowpass_khz": [
+     9,
+     12
+    ]
+   },
+   "sweep": {
+    "kbps": [
+     96,
+     128
+    ],
+    "lowpass_khz": [
+     14,
+     16
+    ]
+   }
+  },
+  "padded-codec": {
+   "holdout": {
+    "kbps": [
+     64,
+     96
+    ],
+    "padding_fraction": [
+     0.32,
+     0.5
+    ]
+   },
+   "sweep": {
+    "kbps": [
+     128,
+     192
+    ],
+    "padding_fraction": [
+     0.1,
+     0.25
+    ]
+   }
+  },
+  "room": {
+   "holdout": {
+    "rt60_sec": [
+     0.7,
+     1.1
+    ],
+    "wet_db": [
+     -13,
+     -8
+    ]
+   },
+   "sweep": {
+    "rt60_sec": [
+     0.25,
+     0.55
+    ],
+    "wet_db": [
+     -20,
+     -14
+    ]
+   }
+  }
+ },
+ "synthetic_only": true,
+ "theta_frozen": {
+  "balance_active_bin_above_floor_db": 6,
+  "confidence_platt": "fitted calibration half only, frozen before admission scoring",
+  "connection_required_gate_min_case_coverage": 0.8,
+  "note": "theta values frozen here, not ranges to search; changing any = manifest amendment + rehash before seed, or new programme after seed",
+  "required_channel_min_window_coverage": 0.5,
+  "theta_phase_coherence_min": 0.6,
+  "tie_margin_gated_score": 0.05
+ },
+ "version": 4
+}

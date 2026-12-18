@@ -1,0 +1,690 @@
+{
+ "burned_exclusion": {
+  "esc_known_uploaders": [
+   "AlaskaRobotics",
+   "Electron John",
+   "cmusounddesign",
+   "spaceemotion",
+   "thedogryan420",
+   "toiletrolltube"
+  ],
+  "freesound_ids": 115,
+  "uploaders": 75
+ },
+ "combined_three_families_union": {
+  "capped_selectable_le5_per_uploader": 90,
+  "clips": 111,
+  "eligible_ids_sha256": "2cc1934a00265544812d8155d4207f25a7be7923fd642c19b32264336c903517",
+  "licences": {
+   "CC-BY": 33,
+   "CC0": 78
+  },
+  "max_uploader_share": 0.171,
+  "meets_41_selectable_16_uploaders": true,
+  "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+  "uploaders": 47
+ },
+ "date": "2026-12-17",
+ "exclusion_keywords": "single-note, multisample, melody/melodic, lead, bass, drum(s), piano, practice, shout(ing), clap(ping), children/child, speech, imitation/impersonation, cartoon, echo, reverb, ringtone, privacy patterns; searched in title+tags+description",
+ "families": {
+  "choir": {
+   "per_source": {
+    "BSD10k": {
+     "candidates_tag_evidence": 4,
+     "capped_selectable_le5_per_uploader": 3,
+     "classes_or_labels_top": {
+      "fx-ex": 1,
+      "m-m": 1,
+      "m-si": 1
+     },
+     "clips": 3,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "b71da00b00f60e5f7eac30943758dff520f343841d80a3072a78db1ff68c2074",
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 1
+     },
+     "licences": {
+      "CC-BY": 3
+     },
+     "max_uploader_share": 0.667,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 2
+    },
+    "BSD35k-CS": {
+     "candidates_tag_evidence": 2,
+     "capped_selectable_le5_per_uploader": 2,
+     "classes_or_labels_top": {
+      "fx-ex": 1,
+      "ss-s": 1
+     },
+     "clips": 2,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "2e18fb48c6c6314c085214cfa7b0c2ccb3b8c9475702c9de9a558806a7d8fcbc",
+     "excluded_by_reason": {},
+     "licences": {
+      "CC0": 2
+     },
+     "max_uploader_share": 1.0,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 1
+    },
+    "FSD50K": {
+     "candidates_tag_evidence": 14,
+     "capped_selectable_le5_per_uploader": 6,
+     "classes_or_labels_top": {
+      "Human_voice,Music,Musical_instrument,Singing": 9
+     },
+     "clips": 9,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "8a5fa55155d5ae9d7911e414b7b4d774ef8176501312d691eff599d2436f6392",
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 5
+     },
+     "licences": {
+      "CC-BY": 8,
+      "CC0": 1
+     },
+     "max_uploader_share": 0.889,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 2
+    }
+   },
+   "sensitivity_text_wide_evidence_union": {
+    "capped_selectable_le5_per_uploader": 12,
+    "clips": 15,
+    "eligible_ids_sha256": "f9283d00c9176c966dd07f93da87855949ddf1b21e47c9df6bbf1e5bd7ce32ed",
+    "licences": {
+     "CC-BY": 10,
+     "CC0": 5
+    },
+    "max_uploader_share": 0.533,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "uploaders": 6
+   },
+   "union_freesound_namespace_deduped_by_id": {
+    "by_source_of_first_occurrence": {
+     "BSD10k": 1,
+     "BSD35k-CS": 2,
+     "FSD50K": 9
+    },
+    "capped_selectable_le5_per_uploader": 9,
+    "clips": 12,
+    "duration_status": "NOT ESTABLISHED per clip (<=30 s dataset crop; >=2 s unknown); counts are upper bound",
+    "eligible_ids_sha256": "0633b8fb99d80ca4fc978122d9418bdde534968b0edd54797204ea0b3d056552",
+    "licences": {
+     "CC-BY": 9,
+     "CC0": 3
+    },
+    "max_uploader_share": 0.667,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "uploaders": 4
+   },
+   "wikimedia_commons_returned_pages_only": {
+    "candidates_text_evidence": 1,
+    "capped_selectable_le5_per_uploader": 0,
+    "clips": 0,
+    "eligible_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excluded_by_reason": {
+     "licence": 1
+    },
+    "licences": {},
+    "max_uploader_share": null,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "status": "query-bound NOT ESTABLISHED for Commons as a whole",
+    "unique_pages_returned": 6,
+    "uploaders": 0
+   }
+  },
+  "organ": {
+   "per_source": {
+    "BSD10k": {
+     "candidates_tag_evidence": 4,
+     "capped_selectable_le5_per_uploader": 2,
+     "classes_or_labels_top": {
+      "m-si": 2
+     },
+     "clips": 2,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "8262303e11aca6256c50d93ce409aa5d9340015ab29d647dea5cb8d7582c2ca6",
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 1,
+      "licence": 1
+     },
+     "licences": {
+      "CC-BY": 1,
+      "CC0": 1
+     },
+     "max_uploader_share": 0.5,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 2
+    },
+    "BSD35k-CS": {
+     "candidates_tag_evidence": 3,
+     "capped_selectable_le5_per_uploader": 3,
+     "classes_or_labels_top": {
+      "m-si": 2,
+      "ss-s": 1
+     },
+     "clips": 3,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "1da555be0b23692b0891118d112117c27d14fd7802d119bb9aaeaee122551b8a",
+     "excluded_by_reason": {},
+     "licences": {
+      "CC-BY": 1,
+      "CC0": 2
+     },
+     "max_uploader_share": 0.333,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 3
+    },
+    "FSD50K": {
+     "candidates_tag_evidence": 41,
+     "capped_selectable_le5_per_uploader": 10,
+     "classes_or_labels_top": {
+      "Accordion,Music,Musical_instrument": 2,
+      "Brass_instrument,Keyboard_(musical),Music,Musical_instrument,Organ,Trumpet": 1,
+      "Keyboard_(musical),Music,Musical_instrument,Organ": 7
+     },
+     "clips": 10,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "7269ccc1995810d2fa9821e06b873b55f9edc59ca8774c6275a7082be87ad009",
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 29,
+      "licence": 2
+     },
+     "licences": {
+      "CC-BY": 6,
+      "CC0": 4
+     },
+     "max_uploader_share": 0.2,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 7
+    }
+   },
+   "sensitivity_text_wide_evidence_union": {
+    "capped_selectable_le5_per_uploader": 27,
+    "clips": 27,
+    "eligible_ids_sha256": "d76eb05a43155e8793d08f0729f3ef71cb85481bc437fe89000b5253e6a63bb5",
+    "licences": {
+     "CC-BY": 12,
+     "CC0": 15
+    },
+    "max_uploader_share": 0.185,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "uploaders": 17
+   },
+   "union_freesound_namespace_deduped_by_id": {
+    "by_source_of_first_occurrence": {
+     "BSD10k": 2,
+     "BSD35k-CS": 3,
+     "FSD50K": 10
+    },
+    "capped_selectable_le5_per_uploader": 15,
+    "clips": 15,
+    "duration_status": "NOT ESTABLISHED per clip (<=30 s dataset crop; >=2 s unknown); counts are upper bound",
+    "eligible_ids_sha256": "98273843b343db2e11f8f28d7d9a01928f92c0ce1046b229de4903f348026b1c",
+    "licences": {
+     "CC-BY": 8,
+     "CC0": 7
+    },
+    "max_uploader_share": 0.2,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "uploaders": 11
+   },
+   "wikimedia_commons_returned_pages_only": {
+    "candidates_text_evidence": 0,
+    "capped_selectable_le5_per_uploader": 0,
+    "clips": 0,
+    "eligible_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excluded_by_reason": {},
+    "licences": {},
+    "max_uploader_share": null,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "status": "query-bound NOT ESTABLISHED for Commons as a whole",
+    "unique_pages_returned": 0,
+    "uploaders": 0
+   }
+  },
+  "synth_pad": {
+   "per_source": {
+    "BSD10k": {
+     "candidates_tag_evidence": 94,
+     "capped_selectable_le5_per_uploader": 4,
+     "classes_or_labels_top": {
+      "fx-el": 1,
+      "m-m": 1,
+      "m-si": 2
+     },
+     "clips": 4,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "24703b79c0dcc6700e75ac52d0c577ffc9ecdfdfc86a998c6227553b31b2c5a9",
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 81,
+      "licence": 9
+     },
+     "licences": {
+      "CC-BY": 3,
+      "CC0": 1
+     },
+     "max_uploader_share": 0.5,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 3
+    },
+    "BSD35k-CS": {
+     "candidates_tag_evidence": 152,
+     "capped_selectable_le5_per_uploader": 59,
+     "classes_or_labels_top": {
+      "fx-el": 8,
+      "fx-ex": 4,
+      "fx-other": 3,
+      "is-e": 29,
+      "m-m": 6,
+      "m-other": 6,
+      "m-si": 3,
+      "ss-s": 14
+     },
+     "clips": 75,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "604a7997a4559d85a4da5ff5800ed5ae3105c44ffa25fb39e792b7cd85975be4",
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 71,
+      "licence": 6
+     },
+     "licences": {
+      "CC-BY": 13,
+      "CC0": 62
+     },
+     "max_uploader_share": 0.253,
+     "meets_41_selectable_16_uploaders": true,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+     "uploaders": 29
+    },
+    "FSD50K": {
+     "candidates_tag_evidence": 19,
+     "capped_selectable_le5_per_uploader": 12,
+     "classes_or_labels_top": {
+      "Bell,Chime,Keyboard_(musical),Music,Musical_instrument,Piano": 1,
+      "Engine,Mechanical_fan,Mechanisms": 1,
+      "Human_voice,Music,Musical_instrument,Singing": 8,
+      "Music,Musical_instrument": 6
+     },
+     "clips": 16,
+     "counts_reconciled": true,
+     "eligible_ids_sha256": "074883afab021c9a8bba265dca2e404d64884fa9c292245bb04b69af60f16bb8",
+     "excluded_by_reason": {
+      "exclusion/privacy-keyword": 1,
+      "licence": 2
+     },
+     "licences": {
+      "CC-BY": 10,
+      "CC0": 6
+     },
+     "max_uploader_share": 0.5,
+     "meets_41_selectable_16_uploaders": false,
+     "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+     "uploaders": 4
+    }
+   },
+   "sensitivity_text_wide_evidence_union": {
+    "capped_selectable_le5_per_uploader": 92,
+    "clips": 125,
+    "eligible_ids_sha256": "7cd006b3823846b84d9b7da723c8412fa1b52f210718aa0cc21a0832518a14a5",
+    "licences": {
+     "CC-BY": 46,
+     "CC0": 79
+    },
+    "max_uploader_share": 0.152,
+    "meets_41_selectable_16_uploaders": true,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+    "uploaders": 44
+   },
+   "union_freesound_namespace_deduped_by_id": {
+    "by_source_of_first_occurrence": {
+     "BSD10k": 1,
+     "BSD35k-CS": 75,
+     "FSD50K": 16
+    },
+    "capped_selectable_le5_per_uploader": 72,
+    "clips": 92,
+    "duration_status": "NOT ESTABLISHED per clip (<=30 s dataset crop; >=2 s unknown); counts are upper bound",
+    "eligible_ids_sha256": "473e2a1cbfab392350829c43c4edcad10fc3b3cf9d9a50487d0369af7aca6260",
+    "licences": {
+     "CC-BY": 24,
+     "CC0": 68
+    },
+    "max_uploader_share": 0.207,
+    "meets_41_selectable_16_uploaders": true,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+    "uploaders": 34
+   },
+   "wikimedia_commons_returned_pages_only": {
+    "candidates_text_evidence": 0,
+    "capped_selectable_le5_per_uploader": 0,
+    "clips": 0,
+    "eligible_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excluded_by_reason": {},
+    "licences": {},
+    "max_uploader_share": null,
+    "meets_41_selectable_16_uploaders": false,
+    "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+    "status": "query-bound NOT ESTABLISHED for Commons as a whole",
+    "unique_pages_returned": 44,
+    "uploaders": 0
+   }
+  }
+ },
+ "family_definitions_primary": {
+  "choir": {
+   "family_tag_tokens": [
+    "choir",
+    "choral"
+   ],
+   "sustained_tag_tokens": [
+    "chord",
+    "chords",
+    "drone",
+    "drones",
+    "humming",
+    "sustain",
+    "sustained"
+   ]
+  },
+  "organ": {
+   "family_tag_tokens": [
+    "organ"
+   ],
+   "sustained_tag_tokens": [
+    "chord",
+    "chords",
+    "drone",
+    "drones",
+    "sustain",
+    "sustained"
+   ]
+  },
+  "synth_pad": {
+   "family_tag_tokens": [
+    "pad",
+    "synth-pad",
+    "synthpad"
+   ],
+   "sustained_tag_tokens": [
+    "ambient",
+    "chord",
+    "chords",
+    "drone",
+    "drones",
+    "sustain",
+    "sustained"
+   ]
+  }
+ },
+ "manifest_organ_label_route_recount_amended_screens": {
+  "candidates": 81,
+  "capped_selectable_le5_per_uploader": 30,
+  "clips": 40,
+  "eligible_ids_sha256": "0bc1cb27f5e7ad61c7041c3b86dd8fdfabfbc1f4543dcb0615f9006124e3e3eb",
+  "excluded_by_reason": {
+   "global-imitation/echo/reverb/cartoon/ringtone": 21,
+   "licence": 20
+  },
+  "licences": {
+   "CC-BY": 22,
+   "CC0": 18
+  },
+  "max_uploader_share": 0.375,
+  "meets_41_selectable_16_uploaders": false,
+  "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+  "rule": "FSD50K Tier-A Organ label subset + sustained keyword in title/tags/description + not single-note + manifest global exclusions + licence/burned (amended manifest definition; pre-amendment count was 31/10/capped21 under the old modifier screen)",
+  "uploaders": 14
+ },
+ "manifest_sha256": "b5f7a8b251d6433143d77a0116d84043c107d7b430be9455a4e13ddf73f18b99",
+ "minima": {
+  "rule": ">=41 selectable (A20+B20+calibration1, <=5/uploader/set, uploader-disjoint partition) and >=16 uploaders, or STOP NOT ESTABLISHED; no synthetic filling, piano forbidden as pad",
+  "selectable_clips": 41,
+  "uploaders": 16
+ },
+ "providers": {
+  "BSD10k_Zenodo_17233905": {
+   "clips": 10309,
+   "metadata_zip_md5": "7569ecaae70e0ec5eb05c1b59196eef3",
+   "metadata_zip_sha256": "650564ffa412d56759885558b999e994afda6242f40538d83adfbdce5f4fdc91",
+   "note": "10,309 expert-labelled Freesound clips, cropped <=30 s; metadata.zip only fetched (1.8 MB), audio NOT fetched; title/tags only, no description field; no per-clip duration field"
+  },
+  "BSD35k-CS_Zenodo_19187100": {
+   "clips": 33829,
+   "metadata_zip_md5": "9876254ce2ed845691a9a76efe13fe5a",
+   "metadata_zip_sha256": "b595129c00e65f098bee06aaf442ed454cb30430fadd28461bcdd6628b235a51",
+   "note": "33,829 Freesound clips uploaded 2025-04-01..2026-01-27, cropped <=30 s; metadata.zip only fetched (4.4 MB), audio.zip NOT fetched; no per-clip duration field"
+  },
+  "FSD50K_local": {
+   "clips": 51197,
+   "duration": "no per-clip field; dataset range 0.3-30 s; 2 s lower bound NOT ESTABLISHED per clip",
+   "ground_truth_zip_sha256": "db2396260a7b1fb06feb6ccac71685794fc89917d71c3a8d64a1de85c2cc0ebf",
+   "metadata_zip_sha256": "9a738e032546f9a2c6e3d04566928d04a65fb79b422cc9d78bb781723537bd19"
+  },
+  "Freesound_direct": "NOT retried (403 in prior session; provider block = hard stop)",
+  "Openverse": "NOT retried (429 in prior sessions; provider block = hard stop)",
+  "WikimediaCommons_API": {
+   "note": "15 sequential Action API search queries, all HTTP 200, gsrlimit=100; duration+licence+uploader known per returned page; search recall is query-bound, so Commons totals are NOT ESTABLISHED (returned-page counts only, never quoted as Commons-wide zero); Commons usernames are a different namespace from Freesound burned uploaders, identity equivalence UNKNOWN, so burned-uploader exclusion not applied by name coincidence",
+   "queries": [
+    {
+     "family": "synth_pad",
+     "file": "synth_pad-0.json",
+     "http": 200,
+     "pages": 42,
+     "query": "filetype:audio \"synth pad\"",
+     "sha256": "f137812bfff4facc71359b5eb8b72879808a0f0344b70512ae17095d962681a7"
+    },
+    {
+     "family": "synth_pad",
+     "file": "synth_pad-1.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio pad chord sustained synth",
+     "sha256": "7d49c9812d992faf490b82021dcee694e01ac6c5568c334eb4517954c347fe02"
+    },
+    {
+     "family": "synth_pad",
+     "file": "synth_pad-2.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio \"pad chord\" ambient",
+     "sha256": "f4fbc50f0094365f51d65c178b4764a7f6b003fe6df2ef2ff7bf6df0d4a7c001"
+    },
+    {
+     "family": "organ",
+     "file": "organ-0.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio organ chord sustained",
+     "sha256": "b2e29df88e6f2657186ccb7564ab725ec2fbafd814b26de79ac38471fd40aaa8"
+    },
+    {
+     "family": "organ",
+     "file": "organ-1.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio \"organ drone\"",
+     "sha256": "4d57b1bddefd8f6b60dd2cd7f90e18a8d634d62e9e9138c0b5d3b8f1e0c3d2fa"
+    },
+    {
+     "family": "organ",
+     "file": "organ-2.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio organ \"held chord\"",
+     "sha256": "eafa5749d94d56b685b03ed16f027a83bd90a0e4bd95596bde63ec2690363dc9"
+    },
+    {
+     "family": "choir",
+     "file": "choir-0.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio choir chord sustained",
+     "sha256": "cf8684c8e55aedbc3507e13b376b273ff45ed9d0a8d26cb96b6fb65ab9ee77e4"
+    },
+    {
+     "family": "choir",
+     "file": "choir-1.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio \"choir drone\"",
+     "sha256": "0ce6f7b7087c9072432c465ebf01e7e7d42a2a7647cc0e1796598d23b8d00808"
+    },
+    {
+     "family": "choir",
+     "file": "choir-2.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio choral humming chord",
+     "sha256": "12e3c843c8dc56e6f8caa7796337a6c19f2c8438d44204483c7d00584b135a33"
+    },
+    {
+     "family": "synth_pad",
+     "file": "synth_pad-3.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio pad ambient synth",
+     "sha256": "ae38003a71f5aad4be39201a386dbbe402a0910477db93522d682128aae271e9"
+    },
+    {
+     "family": "synth_pad",
+     "file": "synth_pad-4.json",
+     "http": 200,
+     "pages": 2,
+     "query": "filetype:audio synth pad chord",
+     "sha256": "38a6daa6edff39692bad0c63f389a3c84ca7c72bd3d2b822180b0f87b53704ed"
+    },
+    {
+     "family": "organ",
+     "file": "organ-3.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio organ chord",
+     "sha256": "efc7931834f63b37e2fba4c5f36d8485a7acf684102b1b411009b0a772826d7a"
+    },
+    {
+     "family": "organ",
+     "file": "organ-4.json",
+     "http": 200,
+     "pages": 0,
+     "query": "filetype:audio organ sustained",
+     "sha256": "1c382e3334f0bed267a10694f01a48a40015bfd389c11f57264c79ba1f73e182"
+    },
+    {
+     "family": "choir",
+     "file": "choir-3.json",
+     "http": 200,
+     "pages": 4,
+     "query": "filetype:audio choir chord",
+     "sha256": "29257f99d6ec69b267ce9d148777491998df5d04708ec33e9698eb57bedc047a"
+    },
+    {
+     "family": "choir",
+     "file": "choir-4.json",
+     "http": 200,
+     "pages": 2,
+     "query": "filetype:audio choir sustained",
+     "sha256": "116240d6ccfb375a0e22f81d18706bc362b5156615393ff5a37ab5e9aa6dd43b"
+    }
+   ]
+  }
+ },
+ "schema": "tinytunes-pad-metadata-probe-v1",
+ "scope": "metadata only; no audio download, seed, draw, training, candidate run, account creation",
+ "sensitivities": {
+  "synth_bsd_class_music_synth_soundscape_only_no_is_e": {
+   "capped_selectable_le5_per_uploader": 41,
+   "clips": 45,
+   "eligible_ids_sha256": "6abb8a7461c35914101d9f3cbc16c83c0c7e0d8f68d7e23a1db0e59440356097",
+   "licences": {
+    "CC-BY": 19,
+    "CC0": 26
+   },
+   "max_uploader_share": 0.178,
+   "meets_41_selectable_16_uploaders": true,
+   "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+   "uploaders": 22
+  },
+  "synth_combined_strict_no_ambient_only_plus_mapping_kw": {
+   "capped_selectable_le5_per_uploader": 41,
+   "clips": 44,
+   "eligible_ids_sha256": "880663a5cc5488f447dfd15c1b52df08cf50db9eb410c43f1b3b048329ab2423",
+   "licences": {
+    "CC-BY": 19,
+    "CC0": 25
+   },
+   "max_uploader_share": 0.182,
+   "meets_41_selectable_16_uploaders": true,
+   "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+   "uploaders": 20
+  },
+  "synth_excl_one_shot_and_ai_generated": {
+   "capped_selectable_le5_per_uploader": 67,
+   "clips": 73,
+   "eligible_ids_sha256": "b79c7a1fe83c9d4fd3db1970f484cf41bb4d799d6f5c708a5e127a3d3600a0f6",
+   "licences": {
+    "CC-BY": 22,
+    "CC0": 51
+   },
+   "max_uploader_share": 0.11,
+   "meets_41_selectable_16_uploaders": true,
+   "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+   "uploaders": 33
+  },
+  "synth_excl_strict_mapping_keywords": {
+   "capped_selectable_le5_per_uploader": 55,
+   "clips": 59,
+   "eligible_ids_sha256": "6e032398d70af34e485563c06052ff8e3373e117a91fe8cff6a3520b5ac79a94",
+   "licences": {
+    "CC-BY": 20,
+    "CC0": 39
+   },
+   "max_uploader_share": 0.136,
+   "meets_41_selectable_16_uploaders": true,
+   "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+   "uploaders": 25
+  },
+  "synth_no_ambient_only_evidence": {
+   "capped_selectable_le5_per_uploader": 53,
+   "clips": 56,
+   "eligible_ids_sha256": "498b1d1f6f8a08b70c15106ccb19aa2a4a7756fab2639ac48f6a25b2a0996e86",
+   "licences": {
+    "CC-BY": 21,
+    "CC0": 35
+   },
+   "max_uploader_share": 0.143,
+   "meets_41_selectable_16_uploaders": true,
+   "partition_A20_B20_cal1_uploader_disjoint_le5": true,
+   "uploaders": 26
+  },
+  "synth_requires_synth_or_electronic_text_evidence": {
+   "capped_selectable_le5_per_uploader": 30,
+   "clips": 41,
+   "eligible_ids_sha256": "7fe14e451987c2d4fda806ed36d0199cf6b05cc5b803785b7d1651a39c17cb6b",
+   "licences": {
+    "CC-BY": 4,
+    "CC0": 37
+   },
+   "max_uploader_share": 0.341,
+   "meets_41_selectable_16_uploaders": false,
+   "partition_A20_B20_cal1_uploader_disjoint_le5": false,
+   "uploaders": 14
+  }
+ },
+ "verdict": "synth_pad tag family clears 41 selectable/16 uploaders at metadata upper bound in the deduped Freesound-namespace union and under strict sensitivity, but per-clip duration >=2 s, session/pack disjointness, fingerprint and privacy-content screens are NOT ESTABLISHED metadata-only, so pool minima are NOT ESTABLISHED yet; organ and choir families remain below minima (STOP) in every source probed; Commons returned-page eligible count is 0 with Commons-wide total NOT ESTABLISHED (query-bound). No seed/draw/acquisition authorized by this probe."
+}

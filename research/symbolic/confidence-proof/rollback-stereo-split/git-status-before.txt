@@ -1,0 +1,38 @@
+ M CHANGELOG.md
+ M README.md
+ M STATUS.md
+ M android/app/src/main/assets/index.html
+ M android/app/src/main/java/com/tinytunes/app/Server.java
+ M api_server.py
+ M app/gate_app.py
+ M app/public/index.html
+ M app/src/server.ts
+ M audio_perception.py
+ M client.py
+ M docs/confidence-calibration.md
+ M docs/ml-format.md
+ M ministries/confidence.py
+ M ministries/eye.py
+ M ministries/ml_export.py
+ M ministries/naming.py
+ M ministries/proof_state.py
+ M ministries/rhythm.py
+ M research/README.md
+ M research/tools/confidence_calibration.py
+ M research/tools/ml_spec_decoder.py
+ M rust/tinytunes-core/src/eye_template.html
+ M rust/tinytunes-core/src/lib.rs
+ M rust/tinytunes-core/src/main.rs
+ M rust/tinytunes-core/src/ml.rs
+ M rust/tinytunes-core/src/step6.rs
+ M tests/test_api_server.py
+ M tests/test_audio_perception.py
+ M tests/test_client.py
+ M tests/test_discards.py
+ M tests/test_ml_export.py
+ M ts/src/cli.ts
+?? docs/connections-schema.md
+?? ministries/connections.py
+?? rust/tinytunes-core/src/connections.rs
+?? tests/test_confidence_consumers.py
+?? tests/test_connections.py
