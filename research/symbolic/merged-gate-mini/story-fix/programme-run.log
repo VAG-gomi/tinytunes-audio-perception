@@ -1,0 +1,131 @@
+[freeze] code frozen before draw hunt_ok= True
+[produce] story-train: 1280 (1280 new) 1074s
+[shadow] story-train: 1280 636s
+[produce] story-cal-predicate_A: 128 (128 new) 98s
+[shadow] story-cal-predicate_A: 128 66s
+[produce] story-cal-predicate_B: 128 (128 new) 110s
+[shadow] story-cal-predicate_B: 128 65s
+[produce] story-cal-combiner: 128 (128 new) 110s
+[shadow] story-cal-combiner: 128 58s
+[produce] story-cal-confidence: 128 (128 new) 113s
+[shadow] story-cal-confidence: 128 56s
+[produce] story-cal-conformal: 128 (128 new) 116s
+[shadow] story-cal-conformal: 128 64s
+[floor] frozen before B 3f4ce7b4c608
+[self-check] teacher 125/128 budget {'pre_truth_struck': 0, 'pre_empty': 0, 'per_family_truth_struck': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0, '16': 0}, 'per_surface_truth_struck': {'clean': 0, 'room': 0, 'padded-codec': 0, 'lossy': 0}, 'wrong_strikes_pre': 111, 'mean_allowed_pre': 15.1328125, 'triggers': [], 'disabled': [], 'post_truth_struck': 0, 'post_empty': 0, 'partial': False, 'pass_': True} auc_med 0.912 floor_fail=False
+[self-check] ensemble-proxy 128/128 arch=mlp
+[produce] story-admission1: 128 (128 new) 106s
+[shadow] story-admission1: 128 65s
+[produce] story-admission2: 128 (128 new) 187s
+[shadow] story-admission2: 128 78s
+/usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/lib/python3/dist-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 458, in main
+    run_story(prod,report,hunt_ok)
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 328, in run_story
+    rep['admission']={name:detail_extra(r) for name,r in adm_rows.items()}
+                           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 142, in detail_extra
+    d=rows_detail(rows)
+      ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 595, in rows_detail
+    gap = float(np.mean([r['confidence'] for r in correct]) -
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/core/fromnumeric.py", line 3504, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/core/_methods.py", line 118, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'NoneType'
+
+{
+ "overall": "STOP exception",
+ "wall_sec": 4712.4
+}
+[repair] mechanical code repair, resume checkpoint
+[produce] story-train: 1280 checkpoint
+[produce] story-cal-predicate_A: 128 checkpoint
+[produce] story-cal-predicate_B: 128 checkpoint
+[produce] story-cal-combiner: 128 checkpoint
+[produce] story-cal-confidence: 128 checkpoint
+[produce] story-cal-conformal: 128 checkpoint
+[floor] frozen before B 3f4ce7b4c608
+[self-check] teacher 125/128 budget {'pre_truth_struck': 0, 'pre_empty': 0, 'per_family_truth_struck': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0, '16': 0}, 'per_surface_truth_struck': {'clean': 0, 'room': 0, 'padded-codec': 0, 'lossy': 0}, 'wrong_strikes_pre': 111, 'mean_allowed_pre': 15.1328125, 'triggers': [], 'disabled': [], 'post_truth_struck': 0, 'post_empty': 0, 'partial': False, 'pass_': True} auc_med 0.912 floor_fail=False
+[self-check] ensemble-proxy 128/128 arch=mlp
+[produce] story-admission1: 128 checkpoint
+[produce] story-admission2: 128 checkpoint
+/usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/lib/python3/dist-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 468, in main
+    run_story(prod,report,hunt_ok)
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 334, in run_story
+    rep['admission']={name:detail_extra(r) for name,r in adm_rows.items()}
+                           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 146, in detail_extra
+    d=rows_detail(rows)
+      ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 630, in rows_detail
+    if any(r['prediction_set'] and len(r['prediction_set']) == 1
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 630, in <genexpr>
+    if any(r['prediction_set'] and len(r['prediction_set']) == 1
+           ~^^^^^^^^^^^^^^^^^^
+KeyError: 'prediction_set'
+
+{
+ "overall": "STOP exception",
+ "wall_sec": 365.4
+}
+[repair] mechanical code repair, resume checkpoint
+[produce] story-train: 1280 checkpoint
+[produce] story-cal-predicate_A: 128 checkpoint
+[produce] story-cal-predicate_B: 128 checkpoint
+[produce] story-cal-combiner: 128 checkpoint
+[produce] story-cal-confidence: 128 checkpoint
+[produce] story-cal-conformal: 128 checkpoint
+[floor] frozen before B 3f4ce7b4c608
+[self-check] teacher 125/128 budget {'pre_truth_struck': 0, 'pre_empty': 0, 'per_family_truth_struck': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0, '16': 0}, 'per_surface_truth_struck': {'clean': 0, 'room': 0, 'padded-codec': 0, 'lossy': 0}, 'wrong_strikes_pre': 111, 'mean_allowed_pre': 15.1328125, 'triggers': [], 'disabled': [], 'post_truth_struck': 0, 'post_empty': 0, 'partial': False, 'pass_': True} auc_med 0.912 floor_fail=False
+[self-check] ensemble-proxy 128/128 arch=mlp
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 468, in main
+    run_story(prod,report,hunt_ok)
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 307, in run_story
+    rep['confidence_probe_select64']=detail_extra(probe_rows)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/story-fix/programme.py", line 145, in detail_extra
+    rows=[dict(prediction_set=None,struck_floor=[],allowed=list(range(1,17)),specialist_claims=None,mixture=False,probs=None,excluded=False,truth_struck=False,empty_allowed=False,**r,confidence=(r.get('confidence') if r.get('confidence') is not None else 0.0)) for r in rows]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'allowed'
+
+{
+ "overall": "STOP exception",
+ "wall_sec": 295.4
+}
+[repair] mechanical code repair, resume checkpoint
+[produce] story-train: 1280 checkpoint
+[produce] story-cal-predicate_A: 128 checkpoint
+[produce] story-cal-predicate_B: 128 checkpoint
+[produce] story-cal-combiner: 128 checkpoint
+[produce] story-cal-confidence: 128 checkpoint
+[produce] story-cal-conformal: 128 checkpoint
+[floor] frozen before B 3f4ce7b4c608
+[self-check] teacher 125/128 budget {'pre_truth_struck': 0, 'pre_empty': 0, 'per_family_truth_struck': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0, '16': 0}, 'per_surface_truth_struck': {'clean': 0, 'room': 0, 'padded-codec': 0, 'lossy': 0}, 'wrong_strikes_pre': 111, 'mean_allowed_pre': 15.1328125, 'triggers': [], 'disabled': [], 'post_truth_struck': 0, 'post_empty': 0, 'partial': False, 'pass_': True} auc_med 0.912 floor_fail=False
+[self-check] ensemble-proxy 128/128 arch=mlp
+[produce] story-admission1: 128 checkpoint
+[produce] story-admission2: 128 checkpoint
+/usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/lib/python3/dist-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[admission] cand 198/256 ens 205 locks {'story_half1>=96': True, 'bark_half1>=5/8': False, 'bass_half1>=5/8': False, 'padded_half1>=20/32': True, 'story_half2>=96': True, 'bark_half2>=5/8': False, 'bass_half2>=5/8': False, 'padded_half2>=20/32': True, 'balance_mono>=0.80': True, 'alpha_feasible': True, 'ensemble_direction': True, 'tradeoff_numeric': False, 'tradeoff_brier': False, 'cap_mass<=0.25': False, 'hunt_fix_regression': True, 'inseparable<7': True} floor_fail=False
+{
+ "overall": "STOP at admission locks; holdout unspent",
+ "wall_sec": 321.5
+}

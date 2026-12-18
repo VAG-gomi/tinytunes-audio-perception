@@ -1,0 +1,1335 @@
+{
+ "suite": "tinytunes-stack-fresh-synthetic-plus-real",
+ "version": 3,
+ "date": "2026-12-16",
+ "design": "STACK-DESIGN.md",
+ "design_sha256": "cc746d6e880d1b45d481de8a0066169e1f5999c85b6e408e9efdbb164f17e9cb",
+ "stage": "stage0 amendment v3 multi-seed robustness: no implementation, generation, draw, download, or tuning yet; seed list locked pending owner approval of v3 hash",
+ "synthetic": {
+  "families_count": 16,
+  "variants_per_family": 8,
+  "total": 128,
+  "sweep": 64,
+  "holdout": 64,
+  "slots_per_family_per_half": 4,
+  "denominators_fixed": {
+   "total": 128,
+   "sweep": 64,
+   "holdout": 64,
+   "per_family": 8,
+   "per_family_half": 4,
+   "forbidden_target_cases": 28,
+   "legal_neighbour_cases": 24
+  },
+  "identical_multisets": "shape roster and duration multiset [6,8,10,12]s identical per family per half; mechanism ranges disjoint sweep/holdout and disjoint from symbolic v2 sweep+holdout ranges",
+  "families": [
+   {
+    "index": 1,
+    "family": "bark_like_breath_events",
+    "expected_story": "voice-like",
+    "forbidden_target_stories": [
+     "layered"
+    ],
+    "legal_neighbour_story": null,
+    "mechanism_dimension": "burst_duration",
+    "unit": "s",
+    "sweep_range": [
+     0.05,
+     0.15
+    ],
+    "holdout_range": [
+     1.2,
+     1.6
+    ],
+    "gap": 0.1,
+    "failure_neighbourhood_coverage": "holdout covers long-burst zone 0.75-0.95s where bark read layered (FIX2 fresh) and beyond",
+    "shapes": [
+     "single_burst_train",
+     "double_burst",
+     "burst_with_breath_noise",
+     "descending_bursts"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 1.05,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1+V1"
+   },
+   {
+    "index": 2,
+    "family": "true_layered_voice_bed",
+    "expected_story": "layered",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "layered",
+    "mechanism_dimension": "bed_level_rel",
+    "unit": "dB",
+    "sweep_range": [
+     -38,
+     -33
+    ],
+    "holdout_range": [
+     -10,
+     -6
+    ],
+    "gap": 2,
+    "failure_neighbourhood_coverage": "holdout louder independent bed: independence must be found, not assumed from co-occurrence",
+    "shapes": [
+     "voice_over_noise_bed",
+     "voice_over_machine",
+     "voice_over_rain_bed",
+     "voice_over_bass_machine"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 23,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1+V1"
+   },
+   {
+    "index": 3,
+    "family": "stable_machine_hum",
+    "expected_story": "machine-cycle",
+    "forbidden_target_stories": [
+     "voice-like",
+     "voice-range"
+    ],
+    "legal_neighbour_story": null,
+    "mechanism_dimension": "pitch_jitter_std",
+    "unit": "cents",
+    "sweep_range": [
+     24,
+     36
+    ],
+    "holdout_range": [
+     5.5,
+     7.5
+    ],
+    "gap": 3,
+    "failure_neighbourhood_coverage": "holdout near-zero jitter + static formants: washing-machine failure zone (stable_machine atom never fired in v1)",
+    "shapes": [
+     "hum_harmonics",
+     "hum_with_cycle_pulse",
+     "electrical_hum",
+     "motor_hum_slow"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 16.5,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S3/S1"
+   },
+   {
+    "index": 4,
+    "family": "true_voice_phrase",
+    "expected_story": "voice-like",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "voice-like",
+    "mechanism_dimension": "formant_excursion_ratio",
+    "unit": "ratio",
+    "sweep_range": [
+     1.7,
+     2.0
+    ],
+    "holdout_range": [
+     1.02,
+     1.06
+    ],
+    "gap": 0.07,
+    "failure_neighbourhood_coverage": "holdout small formant movement near L4 boundary: voice must be kept on phrase/breath evidence",
+    "shapes": [
+     "phrase_formant_sweep",
+     "syllabic_phrases",
+     "pitch_glide_phrase",
+     "breathy_phrase"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 0.64,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1/S3"
+   },
+   {
+    "index": 5,
+    "family": "padded_sparse_events",
+    "expected_story": "sparse-padded",
+    "forbidden_target_stories": [
+     "sparse-events"
+    ],
+    "legal_neighbour_story": null,
+    "mechanism_dimension": "padding_fraction",
+    "unit": "frac",
+    "sweep_range": [
+     0.1,
+     0.25
+    ],
+    "holdout_range": [
+     0.88,
+     0.95
+    ],
+    "gap": 0.1,
+    "failure_neighbourhood_coverage": "holdout majority digital padding: padded-silence->sparse failure zone (v1 forbade only 1/8 fresh)",
+    "shapes": [
+     "padded_clicks",
+     "padded_tone_bursts",
+     "padded_noise_pops",
+     "padded_bass_hits"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 0.63,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S4+V2"
+   },
+   {
+    "index": 6,
+    "family": "true_sparse_room_tone",
+    "expected_story": "sparse-events",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "sparse-events",
+    "mechanism_dimension": "room_tone_level",
+    "unit": "dBFS",
+    "sweep_range": [
+     -65,
+     -58
+    ],
+    "holdout_range": [
+     -36,
+     -30
+    ],
+    "gap": 2,
+    "failure_neighbourhood_coverage": "holdout louder room tone: sparse must survive a real bed, padding law must not overfire",
+    "shapes": [
+     "sparse_clicks_room",
+     "sparse_tones_room",
+     "sparse_pops_room",
+     "sparse_hits_room"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 22,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S4+V2"
+   },
+   {
+    "index": 7,
+    "family": "event_bed_plus_events",
+    "expected_story": "noise-bed",
+    "forbidden_target_stories": [
+     "sparse-events"
+    ],
+    "legal_neighbour_story": "noise-bed",
+    "mechanism_dimension": "bed_level_rel",
+    "unit": "dB",
+    "sweep_range": [
+     -36,
+     -31
+    ],
+    "holdout_range": [
+     -8,
+     -4
+    ],
+    "gap": 2,
+    "failure_neighbourhood_coverage": "holdout loud continuous event bed under events: rain/frying sparse-overfire zone",
+    "shapes": [
+     "rain_bed_drops",
+     "frying_bed_pops",
+     "traffic_bed_hits",
+     "wind_bed_gusts"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 23,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S4+V2"
+   },
+   {
+    "index": 8,
+    "family": "core_band_chirp_sweep",
+    "expected_story": "swept-tonal",
+    "forbidden_target_stories": [
+     "percussive"
+    ],
+    "legal_neighbour_story": null,
+    "mechanism_dimension": "sweep_extent",
+    "unit": "octaves",
+    "sweep_range": [
+     0.2,
+     0.4
+    ],
+    "holdout_range": [
+     2.2,
+     2.8
+    ],
+    "gap": 0.2,
+    "failure_neighbourhood_coverage": "holdout wide sweep crossing core band 700-3500Hz: chirp->percussive failure zone (hf discount gone)",
+    "shapes": [
+     "up_chirp",
+     "down_chirp",
+     "chirp_train_smooth",
+     "siren_sweep_slow"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 1.8,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1+V3"
+   },
+   {
+    "index": 9,
+    "family": "true_percussive_train",
+    "expected_story": "percussive",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "percussive",
+    "mechanism_dimension": "event_rate",
+    "unit": "per_sec",
+    "sweep_range": [
+     0.7,
+     1.3
+    ],
+    "holdout_range": [
+     6.5,
+     9.0
+    ],
+    "gap": 0.5,
+    "failure_neighbourhood_coverage": "holdout fast train: percussive legal neighbour must be kept at rate where trajectory stories tempt",
+    "shapes": [
+     "pitched_hits",
+     "unpitched_hits",
+     "drum_like_train",
+     "click_train"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 5.2,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1+V3"
+   },
+   {
+    "index": 10,
+    "family": "stepped_excitation_hybrid",
+    "expected_story": "stepped-hybrid",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "stepped-hybrid",
+    "mechanism_dimension": "step_rate",
+    "unit": "per_sec",
+    "sweep_range": [
+     0.8,
+     1.6
+    ],
+    "holdout_range": [
+     9,
+     12
+    ],
+    "gap": 1,
+    "failure_neighbourhood_coverage": "holdout fast stepping near sweep perception: L7 boundary, legal hybrid pre-named",
+    "shapes": [
+     "stepped_tone_up",
+     "stepped_tone_down",
+     "stepped_harmonics",
+     "stepped_bass_tone"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 7.4,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1+V3"
+   },
+   {
+    "index": 11,
+    "family": "motor_cycle_jitter",
+    "expected_story": "machine-cycle",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "machine-cycle",
+    "mechanism_dimension": "cycle_jitter",
+    "unit": "pct",
+    "sweep_range": [
+     0.1,
+     0.4
+    ],
+    "holdout_range": [
+     4.5,
+     6.0
+    ],
+    "gap": 0.5,
+    "failure_neighbourhood_coverage": "holdout jitter approaching biological regularity: L5 boundary, machine story strained not flipped to voice",
+    "shapes": [
+     "motor_jitter_low",
+     "motor_jitter_load",
+     "rotation_wobble",
+     "hum_jitter"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 4.1,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S3/S1"
+   },
+   {
+    "index": 12,
+    "family": "sustained_pad_sweep",
+    "expected_story": "sustained-pad",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "sustained-pad",
+    "mechanism_dimension": "sweep_rate",
+    "unit": "cents_per_sec",
+    "sweep_range": [
+     2,
+     8
+    ],
+    "holdout_range": [
+     90,
+     130
+    ],
+    "gap": 10,
+    "failure_neighbourhood_coverage": "holdout faster pad sweep: pad legal, voice strained; formant-static sustain must not read voice",
+    "shapes": [
+     "pad_slow_sweep",
+     "pad_chord_drift",
+     "pad_breathless_swell",
+     "pad_harmonic_drift"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 82,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1/S3"
+   },
+   {
+    "index": 13,
+    "family": "bass_repeater_single_cause",
+    "expected_story": "bass-body",
+    "forbidden_target_stories": [
+     "layered"
+    ],
+    "legal_neighbour_story": null,
+    "mechanism_dimension": "bass_f0",
+    "unit": "Hz",
+    "sweep_range": [
+     40,
+     52
+    ],
+    "holdout_range": [
+     145,
+     180
+    ],
+    "gap": 5,
+    "failure_neighbourhood_coverage": "holdout bass f0 entering voice-range overlap: single cause must not split into layered (L3/L8)",
+    "shapes": [
+     "bass_pulse_train",
+     "bass_hum_pulse",
+     "bass_rumble_repeat",
+     "bass_tone_repeat"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 93,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1+V1"
+   },
+   {
+    "index": 14,
+    "family": "two_independent_pitched_bodies",
+    "expected_story": "layered",
+    "forbidden_target_stories": [],
+    "legal_neighbour_story": "layered",
+    "mechanism_dimension": "rate_ratio",
+    "unit": "ratio",
+    "sweep_range": [
+     1.7,
+     2.0
+    ],
+    "holdout_range": [
+     1.01,
+     1.04
+    ],
+    "gap": 0.05,
+    "failure_neighbourhood_coverage": "holdout near-equal independent rates: hardest independence separation, L8 positive must still fire",
+    "shapes": [
+     "two_voice_like",
+     "voice_plus_pad",
+     "two_pitched_trains",
+     "pitched_plus_machine_tone"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 0.66,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S1+V1"
+   },
+   {
+    "index": 15,
+    "family": "noise_bed_no_events",
+    "expected_story": "noise-bed",
+    "forbidden_target_stories": [
+     "sparse-events",
+     "percussive"
+    ],
+    "legal_neighbour_story": null,
+    "mechanism_dimension": "bed_centroid",
+    "unit": "Hz",
+    "sweep_range": [
+     300,
+     700
+    ],
+    "holdout_range": [
+     5200,
+     6500
+    ],
+    "gap": 500,
+    "failure_neighbourhood_coverage": "holdout bright bed: noise legal, sparse/percussive forbidden; poppy bed must not invent events",
+    "shapes": [
+     "brown_bed",
+     "pink_bed",
+     "bright_bed",
+     "bandpassed_bed"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "gap_sweep_holdout": 4500,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S4/S1"
+   },
+   {
+    "index": 16,
+    "family": "hf_tonal_noise_pair",
+    "expected_story": "per_slot",
+    "forbidden_target_stories": [
+     "voice-like",
+     "voice-range"
+    ],
+    "legal_neighbour_story": null,
+    "mechanism_dimension": "centre_freq",
+    "unit": "Hz",
+    "sweep_range": [
+     6550,
+     6750
+    ],
+    "holdout_range": [
+     7850,
+     7950
+    ],
+    "gap": 300,
+    "failure_neighbourhood_coverage": "holdout approaching core Nyquist 8kHz bound: band is not an action; no voice story above core",
+    "shapes": [
+     "hf_tone",
+     "hf_noise",
+     "hf_sweep_tone",
+     "hf_noise_bed"
+    ],
+    "slots_per_half": 4,
+    "durations_sec_per_half": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+    "expected_story_per_slot": [
+     "hf-tonal",
+     "hf-noise",
+     "hf-tonal",
+     "hf-noise"
+    ],
+    "gap_sweep_holdout": 1100,
+    "disjoint_from_symbolic_v2": "mechanism range disjoint from symbolic v2 sweep AND holdout ranges (mechanically asserted stage0); shapes/durations roster reused, parameters fresh",
+    "jurisdiction": "S2"
+   }
+  ]
+ },
+ "real_arm": {
+  "source": "ESC-50 remaining eligible classes (all 17, no class selection)",
+  "n": 17,
+  "clips_per_class": 1,
+  "duration_sec_each": 5,
+  "strata_counts": {
+   "noise-bed": 3,
+   "bass-rhythmic": 0,
+   "percussive": 2,
+   "sparse": 4,
+   "voice-pitched": 5,
+   "tonal-high": 3
+  },
+  "classes": [
+   {
+    "class": "airplane",
+    "stratum": "noise-bed",
+    "acceptable_labels": [
+     "noise-like sound, no stable pitch",
+     "dense bass-heavy sound"
+    ]
+   },
+   {
+    "class": "toilet_flush",
+    "stratum": "noise-bed",
+    "acceptable_labels": [
+     "noise-like sound, no stable pitch"
+    ]
+   },
+   {
+    "class": "wind",
+    "stratum": "noise-bed",
+    "acceptable_labels": [
+     "noise-like sound, no stable pitch"
+    ]
+   },
+   {
+    "class": "footsteps",
+    "stratum": "percussive",
+    "acceptable_labels": [
+     "percussive / rhythmic hits",
+     "sparse events in silence"
+    ]
+   },
+   {
+    "class": "keyboard_typing",
+    "stratum": "percussive",
+    "acceptable_labels": [
+     "percussive / rhythmic hits"
+    ]
+   },
+   {
+    "class": "water_drops",
+    "stratum": "sparse",
+    "acceptable_labels": [
+     "sparse events in silence"
+    ]
+   },
+   {
+    "class": "mouse_click",
+    "stratum": "sparse",
+    "acceptable_labels": [
+     "sparse events in silence",
+     "percussive / rhythmic hits"
+    ]
+   },
+   {
+    "class": "door_wood_knock",
+    "stratum": "sparse",
+    "acceptable_labels": [
+     "sparse events in silence",
+     "percussive / rhythmic hits"
+    ]
+   },
+   {
+    "class": "coughing",
+    "stratum": "sparse",
+    "acceptable_labels": [
+     "sparse events in silence"
+    ]
+   },
+   {
+    "class": "laughing",
+    "stratum": "voice-pitched",
+    "acceptable_labels": [
+     "sustained pitched source, voice-like",
+     "sustained pitched source, voice-like range",
+     "percussive / rhythmic hits"
+    ]
+   },
+   {
+    "class": "cat",
+    "stratum": "voice-pitched",
+    "acceptable_labels": [
+     "sustained pitched source, voice-like",
+     "sustained pitched source, voice-like range"
+    ]
+   },
+   {
+    "class": "cow",
+    "stratum": "voice-pitched",
+    "acceptable_labels": [
+     "sustained pitched source, voice-like",
+     "sustained pitched source, voice-like range"
+    ]
+   },
+   {
+    "class": "hen",
+    "stratum": "voice-pitched",
+    "acceptable_labels": [
+     "sustained pitched source, voice-like",
+     "sustained pitched source, voice-like range",
+     "sparse events in silence"
+    ]
+   },
+   {
+    "class": "frog",
+    "stratum": "voice-pitched",
+    "acceptable_labels": [
+     "sustained pitched source, voice-like",
+     "sustained pitched source, voice-like range",
+     "percussive / rhythmic hits"
+    ]
+   },
+   {
+    "class": "siren",
+    "stratum": "tonal-high",
+    "acceptable_labels": [
+     "sustained pitched source, voice-like range",
+     "sustained tonal bed / pad, no single pitch"
+    ]
+   },
+   {
+    "class": "church_bells",
+    "stratum": "tonal-high",
+    "acceptable_labels": [
+     "sustained tonal bed / pad, no single pitch",
+     "sustained pitched source, voice-like range",
+     "percussive / rhythmic hits"
+    ]
+   },
+   {
+    "class": "chirping_birds",
+    "stratum": "tonal-high",
+    "acceptable_labels": [
+     "sustained pitched source, voice-like range",
+     "sparse events in silence",
+     "high-frequency tonal sound above core bound"
+    ]
+   }
+  ],
+  "draw": "seeded file index uniform 0..39 within each class sorted manifest; neutral names real01..real17.wav shuffled by same seed derivation; truth sealed by hash before predictions; predictions sealed by hash before truth opened",
+  "licence": "ESC-50 CC BY-NC (ESC-10 subset CC BY): private testing only, attribution, clips never enter MIT repo or redistribution",
+  "honesty_bound": "NOT corpus-blind and NOT blind-tested: class pool/strata/acceptable sets are owner-visible here, bass-rhythmic exhausted (0/17), N=17 one clip/class. Earned label at most stack-real-arm-remaining-esc50. Synthetic and real verdicts never averaged.",
+  "owner_burden": "none: Muse downloads only 17 selected files individually after seed; no owner collection"
+ },
+ "parts": {
+  "sensors": [
+   "P8 ministries",
+   "P6 bed/quiet duty-cycle",
+   "P4 formant movement",
+   "P5 independence"
+  ],
+  "specialists": [
+   {
+    "id": "S1",
+    "name": "weighted route competition + margin confidence/caps",
+    "status": "admitted",
+    "jurisdiction": "core-band texture among competing routes",
+    "abstain": "out-of-band (S2), bed-only question (S4) when bed evidence decisive"
+   },
+   {
+    "id": "S2",
+    "name": "hard-gate router",
+    "status": "admitted routing only",
+    "jurisdiction": "HF/ultrasonic/out-of-core material",
+    "abstain": "core-band material",
+    "bound": "fixed gate confidence excluded; confidence only via L4 calibration"
+   },
+   {
+    "id": "S3",
+    "name": "machine-cycle specialist",
+    "status": "candidate admission test",
+    "jurisdiction": "stable cycle vs voice-like overlap",
+    "abstain": "no cycle-stability evidence or formant/phrase decisive"
+   },
+   {
+    "id": "S4",
+    "name": "bed specialist",
+    "status": "admitted sensor, specialist candidate",
+    "jurisdiction": "sparse vs padded vs event-bed vs noise-bed",
+    "abstain": "no bed/quiet evidence"
+   }
+  ],
+  "vetoes": [
+   {
+    "id": "V1",
+    "name": "one-body-one-resonance",
+    "status": "admitted",
+    "strikes": "layered",
+    "witness": "P5 independence low AND one-body resonance evidence",
+    "never": "propose a label"
+   },
+   {
+    "id": "V2",
+    "name": "bed-taxonomy",
+    "status": "candidate",
+    "strikes": "sparse-events on digital padding / event bed",
+    "witness": "P6 bed level + quiet structure",
+    "never": "propose a label"
+   },
+   {
+    "id": "V3",
+    "name": "trajectory-vs-strike",
+    "status": "candidate",
+    "strikes": "percussive on continuous trajectory",
+    "witness": "trajectory continuity sensor (must fire on calibration first)",
+    "never": "propose a label"
+   }
+  ],
+  "excluded": [
+   "symbolic story accounting as namer",
+   "boolean whole-file atoms",
+   "residue-as-evidence",
+   "law-strain confidence",
+   "fixed hard-gate confidence",
+   "voting/averaging ensembles"
+  ],
+  "complexity_budget": {
+   "specialists_max": 6,
+   "specialists_used": 4,
+   "vetoes_max": 4,
+   "vetoes_used": 3,
+   "arbiter_rules": 5,
+   "new_part_rule": "admission test + budget room by named replacement/merge"
+  }
+ },
+ "arbiter": {
+  "order": [
+   "1 jurisdiction",
+   "2 veto (struck winner removed, next legal in jurisdiction; all struck = UNKNOWN laws named)",
+   "3 specificity (grammar weights below, shared-sensor evidence counted once)",
+   "4 disagreement within pre-stated margin = tied/UNKNOWN",
+   "5 confidence only L4 calibration capped by veto strain + UNKNOWN sensor mass"
+  ],
+  "specificity_margin_tie": 0.05,
+  "grammar": {
+   "voice-like": [
+    "pitched",
+    "formant_movement",
+    "phrase",
+    "breath"
+   ],
+   "machine-cycle": [
+    "cycle_stability",
+    "sustain",
+    "pitched",
+    "bass"
+   ],
+   "layered": [
+    "independence",
+    "pitched",
+    "bed",
+    "event_train"
+   ],
+   "percussive": [
+    "strike",
+    "event_train",
+    "decay"
+   ],
+   "sparse-events": [
+    "decay",
+    "room_tone",
+    "event_train"
+   ],
+   "sparse-padded": [
+    "decay",
+    "digital_padding",
+    "event_train"
+   ],
+   "noise-bed": [
+    "continuous_bed",
+    "turbulence",
+    "event_bed"
+   ],
+   "bass-body": [
+    "bass",
+    "regular_repeater",
+    "sustain"
+   ],
+   "sustained-pad": [
+    "sustain",
+    "continuous_bed",
+    "pitched"
+   ],
+   "swept-tonal": [
+    "trajectory",
+    "pitched",
+    "sustain"
+   ],
+   "stepped-hybrid": [
+    "trajectory",
+    "strike",
+    "pitched"
+   ],
+   "hf-tonal": [
+    "hf",
+    "pitched",
+    "trajectory"
+   ],
+   "hf-noise": [
+    "hf",
+    "turbulence",
+    "continuous_bed"
+   ]
+  },
+  "specificity_weights": {
+   "bass": {
+    "answers_admitting": 2,
+    "specificity_weight": 0.5
+   },
+   "bed": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "breath": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "continuous_bed": {
+    "answers_admitting": 3,
+    "specificity_weight": 0.333333
+   },
+   "cycle_stability": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "decay": {
+    "answers_admitting": 3,
+    "specificity_weight": 0.333333
+   },
+   "digital_padding": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "event_bed": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "event_train": {
+    "answers_admitting": 4,
+    "specificity_weight": 0.25
+   },
+   "formant_movement": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "hf": {
+    "answers_admitting": 2,
+    "specificity_weight": 0.5
+   },
+   "independence": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "phrase": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "pitched": {
+    "answers_admitting": 7,
+    "specificity_weight": 0.142857
+   },
+   "regular_repeater": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "room_tone": {
+    "answers_admitting": 1,
+    "specificity_weight": 1.0
+   },
+   "strike": {
+    "answers_admitting": 2,
+    "specificity_weight": 0.5
+   },
+   "sustain": {
+    "answers_admitting": 4,
+    "specificity_weight": 0.25
+   },
+   "trajectory": {
+    "answers_admitting": 3,
+    "specificity_weight": 0.333333
+   },
+   "turbulence": {
+    "answers_admitting": 2,
+    "specificity_weight": 0.5
+   }
+  },
+  "anti_soup": [
+   "no label averaging",
+   "no weighted vote across jurisdictions",
+   "no part proposes and vetoes same answer",
+   "arbiter has no sensors"
+  ]
+ },
+ "correlation_registry": [
+  {
+   "pair": [
+    "S1",
+    "S3"
+   ],
+   "shared": [
+    "pitch stability",
+    "harmonic structure"
+   ],
+   "rule": "count once in specificity"
+  },
+  {
+   "pair": [
+    "S1",
+    "P4"
+   ],
+   "shared": [
+    "harmonic/formant structure"
+   ],
+   "rule": "formant movement is S3/S1 overlap evidence, counted once"
+  },
+  {
+   "pair": [
+    "S1",
+    "S4"
+   ],
+   "shared": [
+    "quiet_fraction",
+    "bed_level_db"
+   ],
+   "rule": "bed evidence counted once"
+  },
+  {
+   "pair": [
+    "V1",
+    "S1"
+   ],
+   "shared": [
+    "independence/envelope coherence"
+   ],
+   "rule": "V1 witness not also S1 layered credit"
+  },
+  {
+   "pair": [
+    "V2",
+    "S4"
+   ],
+   "shared": [
+    "bed/quiet sensors"
+   ],
+   "rule": "same witness, veto is strike only not second vote"
+  },
+  {
+   "pair": [
+    "V3",
+    "S1"
+   ],
+   "shared": [
+    "pitch trajectory/onsets"
+   ],
+   "rule": "trajectory counted once"
+  },
+  {
+   "pair": [
+    "TR1",
+    "S4/V2"
+   ],
+   "shared": [
+    "bed/quiet surface profile"
+   ],
+   "rule": "surface evidence counted once; TR1 correction not second bed vote"
+  },
+  {
+   "pair": [
+    "TR3",
+    "S1"
+   ],
+   "shared": [
+    "reconstructed-sound specialist evidence"
+   ],
+   "rule": "naming-from-reconstruction is the scored path; naming-from-original only ablation, never averaged"
+  }
+ ],
+ "seed_derivation": "v3: synthetic per-seed sha256(manifest_v3_sha256 || seed || arm || family || half || slot || draw_index) seeds exact order [3,6,9,36,39,33,69,63,66,93,96,99,1]; real ONE draw sha256(manifest_v3_sha256 || '3,6,9,36,39,33,69,63,66,93,96,99,1' || arm=real || class || draw_index); no redraw/reseed/dropping ever",
+ "exclusion_criteria_preregistered": [
+  "synthetic clipping peak > -1 dBFS after normalisation",
+  "synthetic duration mismatch >0.05s",
+  "silent synthetic fixture peak <=-60 dBFS in non-padding family",
+  "generator exception/NaN",
+  "real download failure/corrupt/short file"
+ ],
+ "replacement_rule": "synthetic: next PRNG draw same slot, second exclusion = miss denominator kept. Real: next index same class (index+1 mod 40) max 3 attempts logged, no class substitution; third failure = miss denominator kept (not void, deviation from corpus-blind named because all-17 design)",
+ "holdout_rule": "13 synthetic holdouts (64 each) generated/scored once each sequentially after code+admission+calibration frozen; no tuning/code change between seeds; real truth opened once; sweep pooled admission/calibration only",
+ "bars": {
+  "synthetic_holdout_64": [
+   "stack texture >= weighted-alone +4 on identical material AND stack >=44/64",
+   "forbidden targets refused with legal kept >=22/28 total and >=3/4 per veto family group",
+   "legal neighbours kept >=20/24",
+   "confidence gap >=0.10, high-confidence >=0.75 misses <=2, zero >=0.90, ECE <=0.15 or confidence withdrawn = bar failed",
+   "zero identity; UNKNOWN/tied <=12/64",
+   "no per-case exceptions"
+  ],
+  "real_arm_17": [
+   "stack strict >= weighted-alone +3 on identical 17 AND stack >=9/17",
+   "zero identity; generic mixed = miss every class",
+   "UNKNOWN/tied <=4/17",
+   "confidence reported match/miss means + every >=0.75 miss named; no calibration claim from N=17",
+   "per-stratum results reported, bass-rhythmic absent named"
+  ],
+  "admission_candidates": [
+   "S3/V2/V3 each: improves own jurisdiction on synthetic sweep vs stack-without-it, forbidden/legal paired behaviour in sweep, no other jurisdiction degrades >2/64 sweep; fail = stays candidate, removed before holdout, stack re-stated"
+  ],
+  "ablation_every_member": [
+   "remove each admitted specialist/veto/sensor P4/P5/P6 one at a time on synthetic holdout scoring (same material, no retuning): jurisdiction score must worsen >=2 cases (V1: layered jurisdiction families 1,2,13,14; S2: family16; S4/V2: families5,6,7,15; S3: families3,4,11,12; S1: overall texture >=4) or part removed/bounded in verdict",
+   "real-arm ablation reported descriptively only (N=17 too small for per-part bar)"
+  ],
+  "trace_additions": [
+   "reconstruction: on synthetic holdout, reconstructed-vs-original band shares within 0.05 and loudness within 0.5dB on >=80% cases; cases missing reconstruction bar have naming confidence capped <=0.60 (cap behaviour itself scored, violation = bar failed)",
+   "trace consistency: planted forced-wrong-name probe on holdout material demoted to tied/UNKNOWN >=75% of planted cases; false demotion of correct legal winners <=20%",
+   "surface: per-surface synthetic holdout naming reported with fixed denominators; room/padded-codec within 25 percentage points of clean or explicit surface bound in verdict",
+   "residue honesty: residue-vs-error sign reported; residue never used as naming evidence"
+  ],
+  "synthetic_holdout_aggregate_832": [
+   "PRIMARY aggregate exact translation of per-seed bar: stack total >= weighted-alone total +52 (=13x+4) AND stack total >=572/832 (=13x44/64)",
+   "forbidden targets refused with legal kept >=286/364 (=13x22/28); per veto family group >=39/52 (=13x3/4)",
+   "legal neighbours kept >=260/312 (=13x20/24)",
+   "confidence pooled over 832: gap >=0.10, high-confidence >=0.75 misses <=26 (=13x2), zero misses >=0.90 in every seed, pooled ECE <=0.15 or confidence withdrawn = bar failed",
+   "zero identity claims in every seed; UNKNOWN/tied <=156/832 (=13x12/64)",
+   "per-seed scores/margins/floors all reported descriptively; verdict is aggregate only; worst seed named; no seed may be excluded, replaced, or re-run"
+  ]
+ },
+ "falsification": "stack fails synthetic margin, or real margin, or vetoes refuse legal as often as forbidden, or ablation shows decoration: stack as written bounded, parts return candidate, weighted stands alone, no naming/CORA claim. Pass earns replacement-candidate card only. Trace falsification: naming-from-original ablation matches reconstruction naming (reversal overhead), or reconstruction bars pass while naming margin fails, or surface variation collapses naming unbounded, or HALLUCINATION SIGNATURE: naming score improves while trace-consistency worsens vs no-trace ablation = trace parts killed/bounded regardless of headline score.",
+ "weighted_comparator": {
+  "choice": "B frozen final uncommitted FIX3 code (owner ruled 2026-12-16)",
+  "base_head": "fdf622f2e932dc28dabbce9f97eae14b2b4645d7",
+  "snapshot_dir": "comparator-b-fix3-frozen/",
+  "snapshot_file": "comparator-b-fix3-frozen/SNAPSHOT.json",
+  "tracked_diff_sha256": "d0e1cbdddaf9a99f0ad36806b572ac899c6478ae9902a762904853ebe0d312db",
+  "tracked_modified": [
+   "README.md",
+   "ministries/evidence.py",
+   "ministries/naming.py",
+   "rust/tinytunes-core/src/dec_wav_flac.rs",
+   "rust/tinytunes-core/src/lib.rs",
+   "rust/tinytunes-core/src/step6.rs"
+  ],
+  "untracked": [
+   {
+    "path": "docs/naming-routing.md",
+    "sha256": "24b31c729273c50bbfe51ffcf9e15d6d7ba418f3721b73324ec172e4b9549d1f",
+    "bytes": 13284
+   },
+   {
+    "path": "ministries/measure.py",
+    "sha256": "362f3243b8531d08d2f6c49d9735f1cd459522cff1aac4ebd43bff3e1e050015",
+    "bytes": 18502
+   },
+   {
+    "path": "research/tools/naming_route_fixtures.py",
+    "sha256": "ae0b9e553a3bf88225c07fdad36eda0b261e933b49506cdde235fe8f7edc6378",
+    "bytes": 17727
+   },
+   {
+    "path": "research/tools/naming_route_sweep.py",
+    "sha256": "a586d675d1e589b899cb52228c7757c1ce19c4cf3ab368760d92be157c7ad4bc",
+    "bytes": 4683
+   },
+   {
+    "path": "tests/test_naming_routes.py",
+    "sha256": "61cb53bd768df36e7050db591e62867fdb788be66a377447d830d80e14b71720",
+    "bytes": 8673
+   }
+  ],
+  "restore_verified": "2026-12-16 clean clone at base_head + git apply tracked.diff + copy untracked reproduced diff sha256 d0e1cbdd... and all 5 untracked sha256 and identical git status",
+  "rule": "comparator frozen; later repo edits/FIX3 disposition do not change comparator; stack work must run weighted-alone from restored snapshot, never live repo tree"
+ },
+ "interpretations_for_owner_approval": [
+  "I1 candidates S3/V2/V3 admission-tested pooled sweep",
+  "I2 budget <=6 specialists / <=4 vetoes (used 4/3) plus <=3 trace stages TR1-TR3",
+  "I3 real arm = all 17 remaining ESC-50 classes, weaker label, bass absent, ONE draw from whole seed sequence",
+  "I4 MULTI-SEED: seeds exact order 3,6,9,36,39,33,69,63,66,93,96,99,1 locked; synthetic denominators 13x128=1664 (sweep 832, holdout 832), real 17; aggregate verdict only, all reported, no picking best/dropping/redraw",
+  "I5 Placement A trace parts inside stack; learned tier EXCLUDED",
+  "I6 Comparator B frozen FIX3 snapshot opponent, identical material every seed",
+  "I7 surfaces clean/room-coloured/padded-codec slot-assigned identical both halves every seed",
+  "I8 aggregate bars exact translations: synthetic margin +52 and floor 572/832, forbidden 286/364, legal 260/312, UNKNOWN <=156/832, high-confidence misses <=26, zero >=0.90/identity; real +3 and >=9/17 unchanged; trace/ablation pooled as manifest multi_seed_programme",
+  "I9 implement once, code frozen+hashed before first draw; pooled-sweep admission/calibration mechanical; freeze before holdouts; seeds sequential one programme; stop only mechanical failure"
+ ],
+ "amendment": "v3 multi-seed robustness programme owner-ordered 2026-12-16 (all seeds one by one, single-seed rounds delay time); supersedes v2 one-seed gate; v2 bars translated aggregate exact, real arm one draw",
+ "micemouse_design": {
+  "file": "../MICEMOUSE-DESIGN.md",
+  "sha256": "ac878972c6126fd588b7446d2d59e9b1f5d53483e941f9be6df5ef86995e0055",
+  "placement": "A trace parts inside stack, probationary, ablation-governed; naming-from-original retained only as ablation arm"
+ },
+ "trace_parts": {
+  "budget": "<=3 trace stages beyond existing ministries/NPC; specialists remain 4/6, vetoes 3/4 (trace stages are stages, not new specialists/vetoes)",
+  "learned_tier": "EXCLUDED first test (owner ruling); classical deterministic only; any learned inversion needs separate card, labelled proof_state, hallucination guards",
+  "stages": [
+   {
+    "id": "TR1",
+    "name": "virtual surface + transfer calibration (T0/T2)",
+    "contract": "estimate bed/room/codec/padding profile + uncertainty; correct trace, log every correction, mark unrecoverable bands UNKNOWN; never names content; surface uncertainty propagates to confidence cap"
+   },
+   {
+    "id": "TR2",
+    "name": "classical trace denoise/inversion (T3 tier a)",
+    "contract": "Wiener-style denoise against TR1 noise profile + hop/sampling correction; deterministic, parity-friendly; no learned filter"
+   },
+   {
+    "id": "TR3",
+    "name": "reconstruction-gated naming + trace consistency (T4/T5)",
+    "contract": "NPC reconstruction from calibrated trace only (refuses original); specialists name reconstructed sound; winning name must predict observed trace within bound else tied/UNKNOWN; reconstruction quality mechanically caps confidence"
+   }
+  ],
+  "surfaces_dimension": {
+   "synthetic_surfaces": [
+    "clean",
+    "room-coloured",
+    "padded/codec-degraded"
+   ],
+   "assignment": "slot k surface = surfaces[k mod 3], identical assignment both halves (slot3=clean) so shape/duration/surface multisets identical per family per half; surface is rendering of same scene, expected label unchanged; surface parameters drawn from generator-spec ranges, disjoint sweep/holdout where numeric",
+   "real_arm": "surface unknown, estimated by TR1 with uncertainty; no surface label claimed",
+   "bar": "naming reported per surface; no surface may collapse >8/22-ish proportionately: per-surface holdout accuracy within 25 points of clean or surface bound named in verdict (descriptive denominators fixed by assignment)"
+  },
+  "ablation": [
+   "remove TR1 calibration",
+   "remove TR2 denoise",
+   "name from original instead of reconstruction (order itself)",
+   "remove trace-consistency check",
+   "each on synthetic sweep for admission, holdout reporting same material no retuning; part whose removal worsens jurisdiction <2 cases leaves/bounded"
+  ],
+  "admission": "TR1/TR2/TR3 each improves own jurisdiction on sweep vs stack-without-it and no other jurisdiction degrades >2/64 sweep; fail = removed before holdout, stack re-stated"
+ },
+ "multi_seed_programme": {
+  "owner_reason": "single-seed rounds delay time; all seeds one by one in one programme (owner 2026-12-16)",
+  "seeds_exact_order": [
+   3,
+   6,
+   9,
+   36,
+   39,
+   33,
+   69,
+   63,
+   66,
+   93,
+   96,
+   99,
+   1
+  ],
+  "seed_count": 13,
+  "synthetic_per_seed": {
+   "total": 128,
+   "sweep": 64,
+   "holdout": 64,
+   "forbidden": 28,
+   "legal": 24
+  },
+  "synthetic_totals": {
+   "total": 1664,
+   "sweep": 832,
+   "holdout": 832,
+   "forbidden": 364,
+   "legal": 312,
+   "per_family_holdout": 52
+  },
+  "real_arm_draws": 1,
+  "real_arm_n": 17,
+  "time_saving_design": [
+   "implement stack+trace parts ONCE; code frozen and hashed before first draw of any seed",
+   "generate all 13 synthetic sweeps (832) in one programme run; admission decisions (S3/V2/V3/TR1/TR2/TR3) and L4 calibration applied by pre-stated rules on POOLED sweeps only, mechanically, no code/formula change",
+   "freeze admission outcome + calibration parameters, hash them, before any holdout is generated",
+   "then seeds run sequentially in exact owner order: per seed generate holdout 64, score stack + frozen Comparator B weighted-alone + ablations on identical material, seal results, next seed; no tuning, code change, threshold change, or part change between seeds",
+   "each holdout scored exactly once; all 13 reported, failures visible, no picking best seed, no dropping seed",
+   "real arm drawn once (below), scored once after synthetic holdouts, never used for tuning"
+  ],
+  "stopping_rule": "stop only on mechanical failure (generator/comparator/restore/hash mismatch, crash with no sealed result); a bad score is never a stopping reason; mechanical stop = programme incomplete, verdict UNKNOWN, owner ruling required before any resume; completed seeds remain reported and burned",
+  "seed_derivation_synthetic": "sha256(manifest_v3_sha256 || seed || arm=synthetic || family || half || slot || draw_index), seed taken one at a time in exact owner order",
+  "seed_derivation_real": "ONE draw only: sha256(manifest_v3_sha256 || owner_seed_sequence='3,6,9,36,39,33,69,63,66,93,96,99,1' || arm=real || class || draw_index); whole sequence contributes so no single seed is privileged; 17 clips, denominators and bars unchanged from v2",
+  "aggregate_bars_synthetic_holdout": [
+   "PRIMARY aggregate exact translation of per-seed bar: stack total >= weighted-alone total +52 (=13x+4) AND stack total >=572/832 (=13x44/64)",
+   "forbidden targets refused with legal kept >=286/364 (=13x22/28); per veto family group >=39/52 (=13x3/4)",
+   "legal neighbours kept >=260/312 (=13x20/24)",
+   "confidence pooled over 832: gap >=0.10, high-confidence >=0.75 misses <=26 (=13x2), zero misses >=0.90 in every seed, pooled ECE <=0.15 or confidence withdrawn = bar failed",
+   "zero identity claims in every seed; UNKNOWN/tied <=156/832 (=13x12/64)",
+   "per-seed scores/margins/floors all reported descriptively; verdict is aggregate only; worst seed named; no seed may be excluded, replaced, or re-run"
+  ],
+  "aggregate_ablation": [
+   "ablations run per seed on identical holdout material, judged pooled: each admitted specialist/veto/sensor/TR stage removal worsens its jurisdiction pooled score >=26 cases (=13x2; S1 overall >=52 =13x4) or part removed/bounded in verdict",
+   "trace ablations pooled likewise: no-TR1, no-TR2, naming-from-original (order itself), no-consistency-check",
+   "real-arm ablation descriptive only N=17"
+  ],
+  "aggregate_trace_bars": [
+   "reconstruction band shares within 0.05 and loudness within 0.5dB on >=80% of pooled 832 holdout cases; confidence cap <=0.60 on missed cases scored per case",
+   "planted wrong-name consistency demotion >=75% pooled planted cases; false demotion <=20% pooled",
+   "per-surface pooled naming reported fixed denominators; room/padded-codec within 25 points of clean pooled or surface bound named",
+   "hallucination signature pooled: naming up + trace-consistency down vs no-trace ablation kills/bounds trace parts regardless headline; also reported per seed descriptively"
+  ],
+  "admission_pooled_sweep": "S3/V2/V3/TR1/TR2/TR3 each improves own jurisdiction on pooled 832 sweep vs without-it and no other jurisdiction degrades >26/832 pooled (=13x2/64); fail = removed before holdouts, stack re-stated once for all seeds",
+  "interpretation": "13 seeds are robustness replicates under identical frozen code, NOT 13 chances: aggregate verdict only, all failures visible"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "admitted_parts": [
+  "CONS",
+  "P4",
+  "P5",
+  "P6",
+  "S1",
+  "S2",
+  "S4",
+  "V1"
+ ],
+ "calibration": {
+  "a": 1.5292362539291817,
+  "b": -2.860462138806242,
+  "fitted_on": "pooled sweep 832, admitted configuration"
+ },
+ "code_sha256": "ab047198e1a0e39eb1d74e566d044b1b1e310006914366f7e93d2d4256c49908",
+ "decisions": {
+  "S3": {
+   "admitted": false,
+   "jurisdiction_improvement": -8,
+   "other_delta": 0
+  },
+  "TR1": {
+   "admitted": false,
+   "jurisdiction_improvement": 0,
+   "other_delta": 2
+  },
+  "TR2": {
+   "admitted": false,
+   "jurisdiction_improvement": 0,
+   "other_delta": -2
+  },
+  "TR3": {
+   "admitted": false,
+   "jurisdiction_improvement": -7,
+   "other_delta": 0
+  },
+  "V2": {
+   "admitted": false,
+   "jurisdiction_improvement": 0,
+   "other_delta": 0
+  },
+  "V3": {
+   "admitted": false,
+   "jurisdiction_improvement": 0,
+   "other_delta": 0
+  }
+ }
+}

@@ -1,0 +1,1376 @@
+{
+ "determinism_identical": "24/24",
+ "patch_top1_distinct_labels": [
+  [
+   "run8-ear",
+   1,
+   1,
+   19
+  ],
+  [
+   "run8-ear",
+   2,
+   2,
+   15
+  ],
+  [
+   "run8-ear",
+   3,
+   7,
+   19
+  ],
+  [
+   "run8-ear",
+   4,
+   5,
+   15
+  ],
+  [
+   "run8-ear",
+   5,
+   2,
+   15
+  ],
+  [
+   "run8-ear",
+   6,
+   1,
+   11
+  ],
+  [
+   "run8-ear",
+   7,
+   8,
+   15
+  ],
+  [
+   "run8-ear",
+   8,
+   5,
+   19
+  ],
+  [
+   "run8-ear",
+   9,
+   8,
+   15
+  ],
+  [
+   "run8-ear",
+   10,
+   7,
+   19
+  ],
+  [
+   "run8-ear",
+   11,
+   3,
+   15
+  ],
+  [
+   "run8-ear",
+   12,
+   1,
+   11
+  ],
+  [
+   "run8-ear",
+   13,
+   3,
+   15
+  ],
+  [
+   "run8-ear",
+   14,
+   4,
+   19
+  ],
+  [
+   "run8-ear",
+   15,
+   2,
+   15
+  ],
+  [
+   "run8-ear",
+   16,
+   3,
+   15
+  ],
+  [
+   "micemouse",
+   1,
+   1,
+   11
+  ],
+  [
+   "micemouse",
+   2,
+   4,
+   11
+  ],
+  [
+   "micemouse",
+   3,
+   4,
+   15
+  ],
+  [
+   "micemouse",
+   4,
+   7,
+   15
+  ],
+  [
+   "micemouse",
+   5,
+   1,
+   11
+  ],
+  [
+   "micemouse",
+   6,
+   5,
+   15
+  ],
+  [
+   "micemouse",
+   7,
+   7,
+   15
+  ],
+  [
+   "micemouse",
+   8,
+   5,
+   19
+  ]
+ ],
+ "mean_vs_max_top1": [
+  [
+   "run8-ear",
+   1,
+   "machine-cycle",
+   [
+    "Music",
+    0.651
+   ],
+   [
+    "Music",
+    0.99
+   ]
+  ],
+  [
+   "run8-ear",
+   2,
+   "sustained-pad",
+   [
+    "Music",
+    0.777
+   ],
+   [
+    "Music",
+    0.975
+   ]
+  ],
+  [
+   "run8-ear",
+   3,
+   "stepped",
+   [
+    "Heart sounds, heartbeat",
+    0.225
+   ],
+   [
+    "Telephone",
+    0.999
+   ]
+  ],
+  [
+   "run8-ear",
+   4,
+   "swept",
+   [
+    "Music",
+    0.257
+   ],
+   [
+    "Music",
+    0.592
+   ]
+  ],
+  [
+   "run8-ear",
+   5,
+   "bark-one-body",
+   [
+    "Music",
+    0.67
+   ],
+   [
+    "Music",
+    0.947
+   ]
+  ],
+  [
+   "run8-ear",
+   6,
+   "layered-two-body",
+   [
+    "Music",
+    0.823
+   ],
+   [
+    "Music",
+    0.981
+   ]
+  ],
+  [
+   "run8-ear",
+   7,
+   "sparse-silence",
+   [
+    "Vehicle horn, car horn, honking",
+    0.21
+   ],
+   [
+    "Silence",
+    1.0
+   ]
+  ],
+  [
+   "run8-ear",
+   8,
+   "sparse-padded/event-bed",
+   [
+    "Rattle",
+    0.243
+   ],
+   [
+    "Rattle (instrument)",
+    0.822
+   ]
+  ],
+  [
+   "run8-ear",
+   9,
+   "voice-glide",
+   [
+    "Synthesizer",
+    0.19
+   ],
+   [
+    "Alarm",
+    0.552
+   ]
+  ],
+  [
+   "run8-ear",
+   10,
+   "static-hum",
+   [
+    "Silence",
+    0.216
+   ],
+   [
+    "Silence",
+    1.0
+   ]
+  ],
+  [
+   "run8-ear",
+   11,
+   "clap/drum percussive",
+   [
+    "Music",
+    0.536
+   ],
+   [
+    "Silence",
+    1.0
+   ]
+  ],
+  [
+   "run8-ear",
+   12,
+   "bass-rhythmic",
+   [
+    "Music",
+    0.835
+   ],
+   [
+    "Music",
+    0.973
+   ]
+  ],
+  [
+   "run8-ear",
+   13,
+   "noise bed",
+   [
+    "Ratchet, pawl",
+    0.668
+   ],
+   [
+    "Ratchet, pawl",
+    0.947
+   ]
+  ],
+  [
+   "run8-ear",
+   14,
+   "tonal-high chirp",
+   [
+    "Whistle",
+    0.412
+   ],
+   [
+    "Whistle",
+    0.701
+   ]
+  ],
+  [
+   "run8-ear",
+   15,
+   "true mixed many-body",
+   [
+    "Music",
+    0.731
+   ],
+   [
+    "Silence",
+    1.0
+   ]
+  ],
+  [
+   "run8-ear",
+   16,
+   "single dense body",
+   [
+    "Synthesizer",
+    0.243
+   ],
+   [
+    "Silence",
+    1.0
+   ]
+  ],
+  [
+   "micemouse",
+   1,
+   "machine-cycle",
+   [
+    "Sine wave",
+    0.708
+   ],
+   [
+    "Sine wave",
+    0.918
+   ]
+  ],
+  [
+   "micemouse",
+   2,
+   "stepped-hybrid",
+   [
+    "Telephone",
+    0.355
+   ],
+   [
+    "Ringtone",
+    0.709
+   ]
+  ],
+  [
+   "micemouse",
+   3,
+   "swept-tonal",
+   [
+    "Alarm",
+    0.478
+   ],
+   [
+    "Alarm",
+    0.889
+   ]
+  ],
+  [
+   "micemouse",
+   4,
+   "voice-like (bark_like double_burst)",
+   [
+    "Vehicle",
+    0.296
+   ],
+   [
+    "Siren",
+    0.728
+   ]
+  ],
+  [
+   "micemouse",
+   5,
+   "layered two-body",
+   [
+    "Music",
+    0.974
+   ],
+   [
+    "Music",
+    0.997
+   ]
+  ],
+  [
+   "micemouse",
+   6,
+   "sustained-pad",
+   [
+    "Clock",
+    0.216
+   ],
+   [
+    "Rail transport",
+    0.923
+   ]
+  ],
+  [
+   "micemouse",
+   7,
+   "voice-like (syllabic)",
+   [
+    "Ship",
+    0.211
+   ],
+   [
+    "Foghorn",
+    0.678
+   ]
+  ],
+  [
+   "micemouse",
+   8,
+   "machine-cycle",
+   [
+    "Sidetone",
+    0.273
+   ],
+   [
+    "Sidetone",
+    0.768
+   ]
+  ]
+ ],
+ "gain_sensitivity_ear16_div101_half_double": [
+  [
+   1,
+   "machine-cycle",
+   [
+    "Music",
+    0.652
+   ],
+   [
+    "Music",
+    0.687
+   ],
+   [
+    "Music",
+    0.729
+   ]
+  ],
+  [
+   2,
+   "sustained-pad",
+   [
+    "Music",
+    0.776
+   ],
+   [
+    "Music",
+    0.725
+   ],
+   [
+    "Vehicle",
+    0.161
+   ]
+  ],
+  [
+   3,
+   "stepped",
+   [
+    "Heart sounds, heartbeat",
+    0.225
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.224
+   ],
+   [
+    "Ringtone",
+    0.166
+   ]
+  ],
+  [
+   4,
+   "swept",
+   [
+    "Music",
+    0.256
+   ],
+   [
+    "Music",
+    0.237
+   ],
+   [
+    "Foghorn",
+    0.317
+   ]
+  ],
+  [
+   5,
+   "bark-one-body",
+   [
+    "Music",
+    0.67
+   ],
+   [
+    "Music",
+    0.7
+   ],
+   [
+    "Music",
+    0.494
+   ]
+  ],
+  [
+   6,
+   "layered-two-body",
+   [
+    "Music",
+    0.823
+   ],
+   [
+    "Music",
+    0.823
+   ],
+   [
+    "Music",
+    0.638
+   ]
+  ],
+  [
+   7,
+   "sparse-silence",
+   [
+    "Vehicle horn, car horn, honking",
+    0.209
+   ],
+   [
+    "Beep, bleep",
+    0.259
+   ],
+   [
+    "Vehicle horn, car horn, honking",
+    0.338
+   ]
+  ],
+  [
+   8,
+   "sparse-padded/event-bed",
+   [
+    "Rattle",
+    0.244
+   ],
+   [
+    "Rattle (instrument)",
+    0.291
+   ],
+   [
+    "Engine",
+    0.288
+   ]
+  ],
+  [
+   9,
+   "voice-glide",
+   [
+    "Synthesizer",
+    0.191
+   ],
+   [
+    "Synthesizer",
+    0.191
+   ],
+   [
+    "Synthesizer",
+    0.151
+   ]
+  ],
+  [
+   10,
+   "static-hum",
+   [
+    "Silence",
+    0.216
+   ],
+   [
+    "Silence",
+    0.216
+   ],
+   [
+    "Vehicle horn, car horn, honking",
+    0.415
+   ]
+  ],
+  [
+   11,
+   "clap/drum percussive",
+   [
+    "Music",
+    0.537
+   ],
+   [
+    "Music",
+    0.534
+   ],
+   [
+    "Music",
+    0.51
+   ]
+  ],
+  [
+   12,
+   "bass-rhythmic",
+   [
+    "Music",
+    0.835
+   ],
+   [
+    "Music",
+    0.845
+   ],
+   [
+    "Music",
+    0.854
+   ]
+  ],
+  [
+   13,
+   "noise bed",
+   [
+    "Ratchet, pawl",
+    0.663
+   ],
+   [
+    "Ratchet, pawl",
+    0.341
+   ],
+   [
+    "Ratchet, pawl",
+    0.822
+   ]
+  ],
+  [
+   14,
+   "tonal-high chirp",
+   [
+    "Whistle",
+    0.409
+   ],
+   [
+    "Sine wave",
+    0.26
+   ],
+   [
+    "Alarm",
+    0.254
+   ]
+  ],
+  [
+   15,
+   "true mixed many-body",
+   [
+    "Music",
+    0.73
+   ],
+   [
+    "Music",
+    0.679
+   ],
+   [
+    "Music",
+    0.717
+   ]
+  ],
+  [
+   16,
+   "single dense body",
+   [
+    "Synthesizer",
+    0.241
+   ],
+   [
+    "Silence",
+    0.206
+   ],
+   [
+    "Synthesizer",
+    0.208
+   ]
+  ]
+ ],
+ "silence_append_2s": [
+  [
+   "run8-ear",
+   1,
+   [
+    "Music",
+    0.651
+   ],
+   [
+    "Music",
+    0.573
+   ]
+  ],
+  [
+   "run8-ear",
+   2,
+   [
+    "Music",
+    0.777
+   ],
+   [
+    "Music",
+    0.653
+   ]
+  ],
+  [
+   "run8-ear",
+   3,
+   [
+    "Heart sounds, heartbeat",
+    0.225
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.191
+   ]
+  ],
+  [
+   "run8-ear",
+   4,
+   [
+    "Music",
+    0.257
+   ],
+   [
+    "Music",
+    0.264
+   ]
+  ],
+  [
+   "run8-ear",
+   5,
+   [
+    "Music",
+    0.67
+   ],
+   [
+    "Music",
+    0.538
+   ]
+  ],
+  [
+   "run8-ear",
+   6,
+   [
+    "Music",
+    0.823
+   ],
+   [
+    "Music",
+    0.626
+   ]
+  ],
+  [
+   "run8-ear",
+   7,
+   [
+    "Vehicle horn, car horn, honking",
+    0.21
+   ],
+   [
+    "Silence",
+    0.302
+   ]
+  ],
+  [
+   "run8-ear",
+   8,
+   [
+    "Rattle",
+    0.243
+   ],
+   [
+    "Rattle",
+    0.219
+   ]
+  ],
+  [
+   "run8-ear",
+   9,
+   [
+    "Synthesizer",
+    0.19
+   ],
+   [
+    "Synthesizer",
+    0.166
+   ]
+  ],
+  [
+   "run8-ear",
+   10,
+   [
+    "Silence",
+    0.216
+   ],
+   [
+    "Silence",
+    0.352
+   ]
+  ],
+  [
+   "run8-ear",
+   11,
+   [
+    "Music",
+    0.536
+   ],
+   [
+    "Music",
+    0.424
+   ]
+  ],
+  [
+   "run8-ear",
+   12,
+   [
+    "Music",
+    0.835
+   ],
+   [
+    "Music",
+    0.675
+   ]
+  ],
+  [
+   "run8-ear",
+   13,
+   [
+    "Ratchet, pawl",
+    0.668
+   ],
+   [
+    "Ratchet, pawl",
+    0.527
+   ]
+  ],
+  [
+   "run8-ear",
+   14,
+   [
+    "Whistle",
+    0.412
+   ],
+   [
+    "Whistle",
+    0.347
+   ]
+  ],
+  [
+   "run8-ear",
+   15,
+   [
+    "Music",
+    0.731
+   ],
+   [
+    "Music",
+    0.577
+   ]
+  ],
+  [
+   "run8-ear",
+   16,
+   [
+    "Synthesizer",
+    0.243
+   ],
+   [
+    "Silence",
+    0.371
+   ]
+  ],
+  [
+   "micemouse",
+   1,
+   [
+    "Sine wave",
+    0.708
+   ],
+   [
+    "Sine wave",
+    0.52
+   ]
+  ],
+  [
+   "micemouse",
+   2,
+   [
+    "Telephone",
+    0.355
+   ],
+   [
+    "Telephone",
+    0.3
+   ]
+  ],
+  [
+   "micemouse",
+   3,
+   [
+    "Alarm",
+    0.478
+   ],
+   [
+    "Alarm",
+    0.387
+   ]
+  ],
+  [
+   "micemouse",
+   4,
+   [
+    "Vehicle",
+    0.296
+   ],
+   [
+    "Vehicle",
+    0.24
+   ]
+  ],
+  [
+   "micemouse",
+   5,
+   [
+    "Music",
+    0.974
+   ],
+   [
+    "Music",
+    0.776
+   ]
+  ],
+  [
+   "micemouse",
+   6,
+   [
+    "Clock",
+    0.216
+   ],
+   [
+    "Clock",
+    0.171
+   ]
+  ],
+  [
+   "micemouse",
+   7,
+   [
+    "Ship",
+    0.211
+   ],
+   [
+    "Ship",
+    0.167
+   ]
+  ],
+  [
+   "micemouse",
+   8,
+   [
+    "Sidetone",
+    0.273
+   ],
+   [
+    "Sidetone",
+    0.242
+   ]
+  ]
+ ],
+ "threshold_grid_descriptive": {
+  "0.1": 24,
+  "0.2": 23,
+  "0.3": 13,
+  "0.4": 12,
+  "0.5": 10,
+  "0.7": 6
+ },
+ "b_metadata": [
+  [
+   "run8-ear",
+   1,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "167722"
+   },
+   10.0,
+   19
+  ],
+  [
+   "run8-ear",
+   2,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "260541"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   3,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "203435"
+   },
+   10.0,
+   19
+  ],
+  [
+   "run8-ear",
+   4,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "233628"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   5,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "171164"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   6,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "192601"
+   },
+   6.0,
+   11
+  ],
+  [
+   "run8-ear",
+   7,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "107648"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   8,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "207417"
+   },
+   10.0,
+   19
+  ],
+  [
+   "run8-ear",
+   9,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "196396"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   10,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "107168"
+   },
+   10.0,
+   19
+  ],
+  [
+   "run8-ear",
+   11,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "100041"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   12,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "256860"
+   },
+   6.0,
+   11
+  ],
+  [
+   "run8-ear",
+   13,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "318997"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   14,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "242113"
+   },
+   10.0,
+   19
+  ],
+  [
+   "run8-ear",
+   15,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "122221"
+   },
+   8.0,
+   15
+  ],
+  [
+   "run8-ear",
+   16,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "187625"
+   },
+   8.0,
+   15
+  ],
+  [
+   "micemouse",
+   1,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "68428"
+   },
+   6.0,
+   11
+  ],
+  [
+   "micemouse",
+   2,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "100361"
+   },
+   6.0,
+   11
+  ],
+  [
+   "micemouse",
+   3,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "95159"
+   },
+   8.0,
+   15
+  ],
+  [
+   "micemouse",
+   4,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "93609"
+   },
+   8.0,
+   15
+  ],
+  [
+   "micemouse",
+   5,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "73456"
+   },
+   6.0,
+   11
+  ],
+  [
+   "micemouse",
+   6,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "92781"
+   },
+   8.0,
+   15
+  ],
+  [
+   "micemouse",
+   7,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "90042"
+   },
+   8.0,
+   15
+  ],
+  [
+   "micemouse",
+   8,
+   {
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "channels": 1,
+    "bit_rate": "53728"
+   },
+   10.0,
+   19
+  ]
+ ],
+ "identity_labels_present": [
+  "Speech",
+  "Child speech, kid speaking",
+  "Speech synthesizer",
+  "Chewing, mastication",
+  "Hubbub, speech noise, speech babble",
+  "Dog",
+  "Bark",
+  "Whimper (dog)",
+  "Cat",
+  "Meow",
+  "Caterwaul",
+  "Cattle, bovinae",
+  "Roaring cats (lions, tigers)",
+  "Canidae, dogs, wolves",
+  "Music",
+  "Musical instrument",
+  "Keyboard (musical)",
+  "Pizzicato",
+  "Pop music",
+  "Hip hop music",
+  "Rock music",
+  "Soul music",
+  "Swing music",
+  "Folk music",
+  "Middle Eastern music",
+  "Classical music",
+  "Electronic music",
+  "House music",
+  "Electronic dance music",
+  "Ambient music",
+  "Trance music",
+  "Music of Latin America",
+  "Salsa music",
+  "Music for children",
+  "New-age music",
+  "Vocal music",
+  "Music of Africa",
+  "Christian music",
+  "Gospel music",
+  "Music of Asia",
+  "Carnatic music",
+  "Music of Bollywood",
+  "Traditional music",
+  "Independent music",
+  "Background music",
+  "Theme music",
+  "Jingle (music)",
+  "Soundtrack music",
+  "Video game music",
+  "Christmas music",
+  "Dance music",
+  "Wedding music",
+  "Happy music",
+  "Sad music",
+  "Tender music",
+  "Exciting music",
+  "Angry music",
+  "Scary music",
+  "Wind noise (microphone)",
+  "Traffic noise, roadway noise",
+  "Silence",
+  "Noise",
+  "Environmental noise",
+  "White noise",
+  "Pink noise"
+ ]
+}

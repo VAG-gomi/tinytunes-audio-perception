@@ -1,0 +1,43 @@
+{
+ "comparator": "B frozen final uncommitted FIX3 code",
+ "base_head": "fdf622f2e932dc28dabbce9f97eae14b2b4645d7",
+ "tracked_diff_file": "tracked.diff",
+ "tracked_diff_sha256": "d0e1cbdddaf9a99f0ad36806b572ac899c6478ae9902a762904853ebe0d312db",
+ "tracked_modified": [
+  "README.md",
+  "ministries/evidence.py",
+  "ministries/naming.py",
+  "rust/tinytunes-core/src/dec_wav_flac.rs",
+  "rust/tinytunes-core/src/lib.rs",
+  "rust/tinytunes-core/src/step6.rs"
+ ],
+ "untracked": [
+  {
+   "path": "docs/naming-routing.md",
+   "sha256": "24b31c729273c50bbfe51ffcf9e15d6d7ba418f3721b73324ec172e4b9549d1f",
+   "bytes": 13284
+  },
+  {
+   "path": "ministries/measure.py",
+   "sha256": "362f3243b8531d08d2f6c49d9735f1cd459522cff1aac4ebd43bff3e1e050015",
+   "bytes": 18502
+  },
+  {
+   "path": "research/tools/naming_route_fixtures.py",
+   "sha256": "ae0b9e553a3bf88225c07fdad36eda0b261e933b49506cdde235fe8f7edc6378",
+   "bytes": 17727
+  },
+  {
+   "path": "research/tools/naming_route_sweep.py",
+   "sha256": "a586d675d1e589b899cb52228c7757c1ce19c4cf3ab368760d92be157c7ad4bc",
+   "bytes": 4683
+  },
+  {
+   "path": "tests/test_naming_routes.py",
+   "sha256": "61cb53bd768df36e7050db591e62867fdb788be66a377447d830d80e14b71720",
+   "bytes": 8673
+  }
+ ],
+ "restore": "checkout base_head in clean tree, git apply tracked.diff, copy untracked/* preserving paths; then git diff sha256 and untracked sha256 must match this file",
+ "frozen_date": "2026-12-16"
+}
