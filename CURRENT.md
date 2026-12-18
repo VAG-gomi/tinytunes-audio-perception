@@ -102,3 +102,18 @@ tool itself runs from clone. Research scripts may reference local
 3. `research/GLOSSARY.md` — terms and D-namespace collisions.
 4. `research/symbolic/UNKNOWNS-REGISTRY.md` — U01–U55 open items.
 5. `research/BACKUP-2026-12-18-STATUS.md` — what this branch holds.
+
+## CI status (2026-12-18)
+
+`tests` workflow on this branch head (`7e23569`, snapshot part
+8/8): **success** (run #74). Runs #67–#73 (snapshot parts 1–7/8)
+failed because each intermediate snapshot push triggered CI on an
+incomplete tree before the remaining parts landed; they are not
+test failures of the final tree. Local full suite
+(`python3 -m unittest discover -s tests`) also passes.
+Known cosmetic annotation: Node.js 20 deprecation for
+`actions/checkout@v4` / `actions/setup-python@v5` (forced onto
+Node 24). Fix prepared (checkout@v5, setup-python@v6,
+cancel-in-progress per ref) but the Muse GitHub App lacks
+`workflows` write permission (403), so the workflow file change
+needs the owner or an App permission grant.
