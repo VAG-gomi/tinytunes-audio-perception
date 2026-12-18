@@ -1,0 +1,84 @@
+{
+ "excluded": [
+  "12696",
+  "151813",
+  "268126",
+  "328712",
+  "329974",
+  "368089",
+  "369676",
+  "376999",
+  "410367",
+  "51871",
+  "806086"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "pairs": 91348,
+   "within_pairs": 53628,
+   "vs_burned_pairs": 37720,
+   "verified": 1,
+   "suspect": 5,
+   "distinct": 91342,
+   "collisions": 6,
+   "quarantined_drawn": [
+    "12696",
+    "151813",
+    "268126",
+    "328712",
+    "329974",
+    "368089",
+    "369676",
+    "376999",
+    "410367",
+    "51871",
+    "806086"
+   ],
+   "hub_degree_max": 1,
+   "guard_recomputed": 730,
+   "pool_minima_before": {
+    "sustained_tonal_bed_pad": {
+     "clips": 63,
+     "uploaders": 33,
+     "cap2_selectable": 45
+    },
+    "sparse_events": {
+     "clips": 96,
+     "uploaders": 96,
+     "cap2_selectable": 96
+    },
+    "dense_bass_heavy": {
+     "clips": 96,
+     "uploaders": 96,
+     "cap2_selectable": 96
+    },
+    "noise_like_no_stable_pitch": {
+     "clips": 96,
+     "uploaders": 96,
+     "cap2_selectable": 96
+    },
+    "high_frequency_above_core": {
+     "clips": 96,
+     "uploaders": 96,
+     "cap2_selectable": 96
+    },
+    "tonal_layered_rhythmic": {
+     "clips": 96,
+     "uploaders": 96,
+     "cap2_selectable": 96
+    },
+    "sustained_pitched_voice_like": {
+     "clips": 85,
+     "uploaders": 72,
+     "cap2_selectable": 85
+    },
+    "percussive_rhythmic_hits": {
+     "clips": 96,
+     "uploaders": 96,
+     "cap2_selectable": 96
+    }
+   }
+  }
+ ]
+}

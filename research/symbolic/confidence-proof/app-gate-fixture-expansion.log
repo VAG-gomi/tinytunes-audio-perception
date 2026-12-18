@@ -1,0 +1,1 @@
+app gate PASS: 13 stages (evidence done), ml 165506 bytes, summary={'average_rms_db': -8.73, 'peak_rms_db': -8.73, 'dynamic_range_db': 0, 'estimated_tempo_bpm': None, 'tempo_window_sec': None, 'tempo_support_fraction': None, 'onset_count': 1}, naming matches CLI exactly

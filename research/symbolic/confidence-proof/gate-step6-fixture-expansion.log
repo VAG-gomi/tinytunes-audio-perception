@@ -1,0 +1,24 @@
+PASS tone naming py='sustained pitched source, voice-like range' rs='sustained pitched source, voice-like range' ev='pitch 220 Hz conf 0.954, partials 0.988'
+PASS tone fingerprint pitch py=220 rs=220.0
+PASS tone stereo windows=2
+  speed tone: python 8.29s rust 0.28s = 30.0x
+PASS noise naming py='high-frequency noise-like sound above core bound' rs='high-frequency noise-like sound above core bound' ev='63.8% of power above 8000 Hz, centroid 11034 Hz, partials 0.428: naming hears 44.1 kHz, the core hears mono 16 kHz, so core pitch/level there is alias/discarded residue, not voice evidence'
+PASS noise fingerprint pitch py=None rs=None
+PASS noise stereo windows=2
+  speed noise: python 6.90s rust 0.23s = 29.8x
+PASS clicks naming py='sparse events in silence' rs='sparse events in silence' ev='quiet fraction 0.98 of 10 ms frames below -50 dBFS, bed level -140.0 dBFS, crest factor 148.49, envelope variation 7.0'
+PASS clicks fingerprint pitch py=None rs=None
+PASS clicks stereo windows=2
+  speed clicks: python 4.86s rust 0.16s = 30.0x
+PASS kun15 naming py='tonal layered sound with rhythmic layer' rs='tonal layered sound with rhythmic layer' ev='partials 0.932, onsets 1.67/s, centroid 651 Hz'
+PASS kun15 fingerprint pitch py=209 rs=209.0
+PASS kun15 stereo windows=3
+  speed kun15: python 20.96s rust 0.64s = 32.7x
+PASS confidence exact 
+PASS eye sections/numbers py 10671B rs 9476B
+PASS npc refuses audio {"ok":false,"refusal":true,"error":"NPC refuses original audio by design: give m
+PASS npc json rebuild SNR 999.0 dB len 32000/32000
+PASS npc ttp rebuild SNR 999.0 dB len 529200/529200
+PASS listening wav SNR 999.0 dB len 529200/529200 rust 0.03s
+PASS listening mp3 bound {'engine': 'rust', 'decoder': 'ffmpeg', 'fallback_reason': 'listening render to MP3 needs FFmpeg; re
+GATE PASS

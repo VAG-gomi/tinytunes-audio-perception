@@ -1,0 +1,207 @@
+{
+ "bars_predeclared": {
+  "distinct_verified_max": 0,
+  "excerpt_verified_min": 8
+ },
+ "distinct": [
+  {
+   "chord": 0,
+   "coverage": 0.2785625,
+   "envelope": 0.14955463868387261,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -69258,
+   "root": 110.0,
+   "spec_centered": 0.043006945767272715,
+   "verdict": "distinct",
+   "wave": 0.6141788533090765,
+   "weighted": 0.0
+  },
+  {
+   "chord": 1,
+   "coverage": 0.38417708333333334,
+   "envelope": 0.4644123790736644,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -59119,
+   "root": 130.81,
+   "spec_centered": 0.21420846627671716,
+   "verdict": "distinct",
+   "wave": 0.5405640372003208,
+   "weighted": 0.0
+  },
+  {
+   "chord": 2,
+   "coverage": 0.301,
+   "envelope": 0.3661747291355688,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -67104,
+   "root": 98.0,
+   "spec_centered": 0.18304348732579723,
+   "verdict": "distinct",
+   "wave": 0.6371387089450438,
+   "weighted": 0.0
+  },
+  {
+   "chord": 3,
+   "coverage": 0.21065625,
+   "envelope": -0.20839501217007392,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -75777,
+   "root": 146.83,
+   "spec_centered": 0.10038342038472516,
+   "verdict": "distinct",
+   "wave": 0.5965518332617333,
+   "weighted": 0.0
+  },
+  {
+   "chord": 4,
+   "coverage": 0.23741666666666666,
+   "envelope": -0.10505334005220082,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -73208,
+   "root": 87.31,
+   "spec_centered": 0.18401126426620912,
+   "verdict": "distinct",
+   "wave": 0.5657410278920704,
+   "weighted": 0.0
+  },
+  {
+   "chord": 5,
+   "coverage": 0.2160625,
+   "envelope": -0.08703798762669464,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -75258,
+   "root": 164.81,
+   "spec_centered": -0.07572904605813452,
+   "verdict": "distinct",
+   "wave": 0.5973995087951098,
+   "weighted": 0.0
+  },
+  {
+   "chord": 6,
+   "coverage": 0.3714375,
+   "envelope": 0.43239054604072386,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -60342,
+   "root": 123.47,
+   "spec_centered": 0.14981914673832092,
+   "verdict": "distinct",
+   "wave": 0.5889810371961013,
+   "weighted": 0.0
+  },
+  {
+   "chord": 7,
+   "coverage": 0.19844791666666667,
+   "envelope": -0.06784299180403616,
+   "kind": "distinct_same_chord_rerender",
+   "offset_samples": -76949,
+   "root": 103.83,
+   "spec_centered": 0.18634446618652178,
+   "verdict": "distinct",
+   "wave": 0.5816010883247603,
+   "weighted": 0.0
+  }
+ ],
+ "distinct_suspect": 0,
+ "distinct_verified": 0,
+ "distinct_wave_ge_040": 8,
+ "excerpt_verified": 0,
+ "pass": false,
+ "positives": [
+  {
+   "chord": 0,
+   "coverage": 1.0,
+   "envelope": 0.8790958236097384,
+   "kind": "excerpt_positive",
+   "offset_samples": -9742,
+   "root": 110.0,
+   "spec_centered": 0.1860103127578639,
+   "verdict": "distinct",
+   "wave": 0.9321076156654733,
+   "weighted": 0.0
+  },
+  {
+   "chord": 1,
+   "coverage": 1.0,
+   "envelope": 0.9938578051273617,
+   "kind": "excerpt_positive",
+   "offset_samples": -14400,
+   "root": 130.81,
+   "spec_centered": 0.09859591639891854,
+   "verdict": "distinct",
+   "wave": 1.0,
+   "weighted": 0.0
+  },
+  {
+   "chord": 2,
+   "coverage": 1.0,
+   "envelope": 0.059834120673883065,
+   "kind": "excerpt_positive",
+   "offset_samples": -517,
+   "root": 98.0,
+   "spec_centered": 0.39715707286457136,
+   "verdict": "suspect",
+   "wave": 0.8706839103223736,
+   "weighted": 0.0
+  },
+  {
+   "chord": 3,
+   "coverage": 1.0,
+   "envelope": 0.99771999520026,
+   "kind": "excerpt_positive",
+   "offset_samples": -14400,
+   "root": 146.83,
+   "spec_centered": 0.18501131023569162,
+   "verdict": "distinct",
+   "wave": 0.9999999999999998,
+   "weighted": 0.0
+  },
+  {
+   "chord": 4,
+   "coverage": 1.0,
+   "envelope": 0.8407034647905965,
+   "kind": "excerpt_positive",
+   "offset_samples": -8531,
+   "root": 87.31,
+   "spec_centered": 0.33150858799200267,
+   "verdict": "suspect",
+   "wave": 0.9350780651694052,
+   "weighted": 0.0
+  },
+  {
+   "chord": 5,
+   "coverage": 0.9410714285714286,
+   "envelope": 0.8079202510848934,
+   "kind": "excerpt_positive",
+   "offset_samples": -32760,
+   "root": 164.81,
+   "spec_centered": 0.3330743626592779,
+   "verdict": "suspect",
+   "wave": 0.8901481908740322,
+   "weighted": 0.0
+  },
+  {
+   "chord": 6,
+   "coverage": 1.0,
+   "envelope": 0.892615402194014,
+   "kind": "excerpt_positive",
+   "offset_samples": -10250,
+   "root": 123.47,
+   "spec_centered": 0.2431728586292352,
+   "verdict": "suspect",
+   "wave": 0.942852235420934,
+   "weighted": 0.0
+  },
+  {
+   "chord": 7,
+   "coverage": 1.0,
+   "envelope": 0.9978253248852711,
+   "kind": "excerpt_positive",
+   "offset_samples": -14400,
+   "root": 103.83,
+   "spec_centered": 0.1528695079177082,
+   "verdict": "distinct",
+   "wave": 1.0000000000000002,
+   "weighted": 0.0
+  }
+ ]
+}

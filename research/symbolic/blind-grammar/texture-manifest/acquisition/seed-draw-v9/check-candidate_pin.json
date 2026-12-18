@@ -1,0 +1,12 @@
+{
+ "pinned_files_sha256": {
+  "audio_perception.py": "c534c8eb4b0c3730fea15533c3e8d7fcebfabc27a4e3cf150334eec85ec51303",
+  "ministries/confidence.py": "fa019b50ca252269c3afd4277c40154e30eb7ced9c74c516f73f275cdc921eb7",
+  "ministries/decoder.py": "06e788ed85cc75473672b70b9bb9570dab7cb966c3571d2e46aad9d8a3aabf78",
+  "ministries/discards.py": "2a47c99db0146b532ac22eca0db05d9acace296ced82049ff60c66df4decb254",
+  "ministries/naming.py": "a5c37f966fe68c8cf9e3139143852a3ea4b4ef9a4d5687df95ab50fa8a493725",
+  "ministries/proof_state.py": "282558e4a1b7d611283a030a9aca275adb104a864b78c935f280e1f30ebf8557",
+  "ministries/split.py": "bb2032efcfc84b1a63ee4d6afd76b57f97b95d3900c1e7f60e54ca7ee12d1b07"
+ },
+ "verified": true
+}

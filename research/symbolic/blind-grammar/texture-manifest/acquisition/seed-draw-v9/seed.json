@@ -1,0 +1,9 @@
+{
+ "anonymized_list_hash": "4a30e6d9124543ed5517691ee292e1175b0fb8b1a69c95dd87788e1629e1ea92",
+ "manifest_sha256": "a613b5d10e2bc9412db435b08b7722a027e54801b35ddd0c30b4e11656677216",
+ "pool_entry_hash": "fbaf47dc8997a4f7655dce2cbd533edb37add8d9f409ab595e5dc93437a9fd8c",
+ "procedure": "secrets.token_bytes(16) -> draw.seed_from_entropy_bytes (32 hex, 128 bits), generated once, owner-shown in report",
+ "schema": "texture-seed-v9",
+ "seed": "ef137c215d1c3995ce86aa9f6721c788",
+ "seed_commitment": "0e5f2602af890acbaf63136ac33c3b0dc79307e84ff50ec57529dc3685a3efd4"
+}

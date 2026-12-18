@@ -1,0 +1,213 @@
+{
+ "clips_total": 51197,
+ "date": "2026-12-17",
+ "esc_ids_in_fsd50k": 6,
+ "esc_uploaders_excluded": [
+  "AlaskaRobotics",
+  "Electron John",
+  "cmusounddesign",
+  "spaceemotion",
+  "thedogryan420",
+  "toiletrolltube"
+ ],
+ "gate_G_d": "NOT ESTABLISHED at pool-freeze level: metadata minima met 8/8, but duration/session/fingerprint screens need pool audio acquisition, which was not authorized or performed in this stage; counts remain an upper bound, no shrink/synthetic substitution",
+ "screens_executed_metadata": [
+  "Tier-A mechanical (required label + family subset)",
+  "licence exact strings from manifest",
+  "burned id exclusion (real-bark+quarantine+ESC)",
+  "burned uploader exclusion (real-bark + ESC-known)",
+  "modifier keyword screen title/tags/description",
+  "privacy keyword screen + child-speech exclusion",
+  "cross-strata uploader exclusion (sorted strata order, as probe)"
+ ],
+ "screens_not_established": [
+  "duration 2-30s: no duration field in clips_info; needs audio acquisition (not authorized/performed)",
+  "recording/session disjoint: no session field; uploader proxy + fingerprint at audio stage",
+  "near-duplicate fingerprint vs burned/pool: needs pool audio; algorithm+controls in fingerprint-controls.json",
+  "privacy beyond keywords (names in speech content): cannot screen metadata-only"
+ ],
+ "strata": {
+  "bird_vocal": {
+   "admitted_ids_sha256": "e460543fd63b2fc3671422bd5c7e4d335a33fdc8a79bed04885b8ff899d7c334",
+   "capped_selectable_le5_per_uploader": 299,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-uploader": 36,
+    "licence": 96,
+    "modifier-keyword": 19
+   },
+   "licences": {
+    "CC-BY": 218,
+    "CC0": 170
+   },
+   "max_uploader_share": 0.09,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 388,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 539,
+   "uploaders": 189
+  },
+  "dog_bark": {
+   "admitted_ids_sha256": "f3b005b8585b1354aefdf2a6eb86064966d99ff176159b47c4d740819ad1ec7b",
+   "capped_selectable_le5_per_uploader": 64,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-id": 56,
+    "burned-uploader": 43,
+    "cross-strata-uploader": 22,
+    "licence": 271,
+    "modifier-keyword": 2,
+    "privacy/child": 1
+   },
+   "licences": {
+    "CC-BY": 23,
+    "CC0": 41
+   },
+   "max_uploader_share": 0.031,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 64,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 459,
+   "uploaders": 58
+  },
+  "drum_percussion": {
+   "admitted_ids_sha256": "5f20306aaf3ba6ecc54f8f5989aa1898af850e80602e2cf030802b34cb4b89dd",
+   "capped_selectable_le5_per_uploader": 235,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-uploader": 14,
+    "cross-strata-uploader": 5,
+    "licence": 93,
+    "modifier-keyword": 226,
+    "privacy/child": 2
+   },
+   "licences": {
+    "CC-BY": 629,
+    "CC0": 256
+   },
+   "max_uploader_share": 0.478,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 885,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 1225,
+   "uploaders": 107
+  },
+  "guitar_plucked": {
+   "admitted_ids_sha256": "fffb8f4ce397d45b46d950cfc98ae2cbfa4c23b56c4de82b253fbc12fd2b4ab8",
+   "capped_selectable_le5_per_uploader": 272,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-uploader": 114,
+    "cross-strata-uploader": 247,
+    "licence": 378,
+    "modifier-keyword": 590
+   },
+   "licences": {
+    "CC-BY": 254,
+    "CC0": 288
+   },
+   "max_uploader_share": 0.249,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 542,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 1871,
+   "uploaders": 146
+  },
+  "human_speech": {
+   "admitted_ids_sha256": "fef07270e509fc4ebfee68f7e5c846c237b58736811a1ab798a69cb9d83d839a",
+   "capped_selectable_le5_per_uploader": 261,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-uploader": 123,
+    "cross-strata-uploader": 279,
+    "licence": 255,
+    "modifier-keyword": 21,
+    "privacy/child": 174
+   },
+   "licences": {
+    "CC-BY": 339,
+    "CC0": 237
+   },
+   "max_uploader_share": 0.203,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 576,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 1428,
+   "uploaders": 129
+  },
+  "piano_tonal": {
+   "admitted_ids_sha256": "84447543fe7d91a27b1c67fbdea939da6bbbe63aa01d3b6de857bb265baad68d",
+   "capped_selectable_le5_per_uploader": 143,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-uploader": 19,
+    "cross-strata-uploader": 167,
+    "licence": 125,
+    "modifier-keyword": 144,
+    "privacy/child": 2
+   },
+   "licences": {
+    "CC-BY": 226,
+    "CC0": 143
+   },
+   "max_uploader_share": 0.171,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 369,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 826,
+   "uploaders": 63
+  },
+  "rain_water": {
+   "admitted_ids_sha256": "1ee0ede8db3e9d057afe75e3ac0d3296a5fd432adca3e03a0e706ee759c2f911",
+   "capped_selectable_le5_per_uploader": 250,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-uploader": 30,
+    "cross-strata-uploader": 99,
+    "licence": 62,
+    "modifier-keyword": 59
+   },
+   "licences": {
+    "CC-BY": 109,
+    "CC0": 150
+   },
+   "max_uploader_share": 0.031,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 259,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 509,
+   "uploaders": 177
+  },
+  "vehicle_engine": {
+   "admitted_ids_sha256": "c0f0e4d4c259015dd47ec0c4d9a9c273a00a521ea0e3fd33f4f33ae8d47682e5",
+   "capped_selectable_le5_per_uploader": 298,
+   "counts_reconciled": true,
+   "excluded_by_reason": {
+    "burned-uploader": 49,
+    "cross-strata-uploader": 69,
+    "licence": 97,
+    "modifier-keyword": 39,
+    "privacy/child": 1
+   },
+   "licences": {
+    "CC-BY": 126,
+    "CC0": 241
+   },
+   "max_uploader_share": 0.123,
+   "meets_metadata_minima": true,
+   "metadata_admitted": 367,
+   "min_pool": 40,
+   "min_uploaders": 16,
+   "tierA_candidates": 622,
+   "uploaders": 187
+  }
+ },
+ "strata_meeting_metadata_minima": 8
+}

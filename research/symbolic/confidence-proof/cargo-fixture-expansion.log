@@ -1,0 +1,63 @@
+   Compiling tinytunes-core v0.26.0 (/home/hatch/workspace/tinytunes-connections-clean/rust/tinytunes-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.03s
+     Running unittests src/lib.rs (rust/tinytunes-core/target/debug/build/tinytunes-core/dae2d8eab620c519/out/tinytunes_core-dae2d8eab620c519)
+
+running 43 tests
+test connections::tests::parse_canonical_and_error ... ok
+test connections::tests::empty_input_all_unknown ... ok
+test connections::tests::silence_unknown_never_zero ... ok
+test connections::tests::stereo_centred_low_energy_and_too_short ... ok
+test connections::tests::size_cap_whole_field_omission ... ok
+test connections::tests::validator_rejects_unmerged_spans ... ok
+test dec_wav_flac::tests::discard_unknowns_bounds ... ok
+test dec_wav_flac::tests::fallback_helper_records ... ok
+test dec_wav_flac::tests::flac_constant_frame_crc_verified ... ok
+test connections::tests::tail_and_duration_mismatch ... ok
+test dec_wav_flac::tests::not_owned_is_none_not_guessed ... ok
+test dec_wav_flac::tests::float_sanitize_and_antiphase_discards ... ok
+test dec_wav_flac::tests::wav_pcm16_stereo_exact ... ok
+test dec_wav_flac::tests::wav_pcm8_24_float32_scaling ... ok
+test step4::tests4::pyrandom_matches_cpython ... ok
+test connections::tests::two_independent_trains ... ok
+test connections::tests::all_fields_tone ... ok
+test step6::tests6::confidence_levels ... ok
+test dec_wav_flac::tests::resample_identity_and_downsample ... ok
+test step6::tests6::eye_contains_sections ... ok
+test step4::tests4::split_layers_sum_to_original ... ok
+test step6::tests6::limiter_bounds_peak ... ok
+test step6::tests6::evidence_sine_pure_tone_voice_absent ... ok
+test step6::tests6::naming_edge_shift_margin_law_parity ... ok
+test step6::tests6::naming_tone_voice_like_range ... ok
+test step6::tests6::naming_duty_cycle_sparse_vs_eventful_noise ... ok
+test step6::tests6::npc_refuses_audio ... ok
+test step6::tests6::stereo_confidence_classes_parity ... ok
+test tests::bass_tone_reads_bass ... ok
+test tests::glitch_g1_click_sweep_and_g7_start_onset ... ok
+test tests::glitch_g2_first_window_false_peak_section ... ok
+test step6::tests6::glitch_g3_12khz_not_voice_like ... ok
+test tests::impulse_and_dc_pitch_null ... ok
+test tests::onset_clicks_and_tempo_120 ... ok
+test tests::pitch_440hz_yin_and_tracked ... ok
+test tests::self_check_catches_seam_tail_and_too_short ... ok
+test tests::silence_bands_zero_picture_floor ... ok
+test tests::silence_pitch_null_none ... ok
+test tests::swell_guard_rejects_slow_climb ... ok
+test step4::tests4::ttp_round_trip ... ok
+test tests::texture_peakiness_structure_silence_and_tone ... ok
+test step6::tests6::naming_too_short_quiet_and_silence ... ok
+test tests::melody_lattice_gates ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.46s
+
+     Running unittests src/main.rs (rust/tinytunes-core/target/debug/build/tinytunes-core/825d8d43c0ef2bf0/out/tinytunes_core-825d8d43c0ef2bf0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tinytunes_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

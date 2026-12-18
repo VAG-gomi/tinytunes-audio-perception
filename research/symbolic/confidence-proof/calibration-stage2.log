@@ -1,0 +1,1427 @@
+tone110 -> sustained pitched source, voice-like {'confidence': 0.84, 'level': 'medium', 'basis': '[margin:voice-like] margin-aware rule evidence strength (pitch 110 Hz (bound 200), pitch confidence 0.909 over 0.8, partials 0.998 over 0.9, onsets 0.0/s under 2); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:voice-like', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.84, 'content_confidence_detail': {'confidence': 0.84, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+tone110 tempo None sections 1
+tone220 -> sustained pitched source, voice-like range {'confidence': 0.84, 'level': 'medium', 'basis': '[margin:voice-like-range] margin-aware rule evidence strength (pitch 220 Hz inside 70-500 bounds, pitch confidence 0.954 over 0.6, partials 0.987 over 0.9, onsets 0.0/s under 1); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:voice-like-range', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.84, 'content_confidence_detail': {'confidence': 0.84, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+tone220 tempo None sections 1
+tone440 -> sustained pitched source, voice-like range {'confidence': 0.75, 'level': 'medium', 'basis': '[margin:voice-like-range] margin-aware rule evidence strength (pitch 441 Hz inside 70-500 bounds, pitch confidence 0.977 over 0.6, partials 0.999 over 0.9, onsets 0.0/s under 1); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:voice-like-range', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.75, 'content_confidence_detail': {'confidence': 0.75, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+tone440 tempo None sections 1
+tone880 -> sustained pitched source, voice-like range {'confidence': 0.75, 'level': 'medium', 'basis': '[margin:voice-like-range] margin-aware rule evidence strength (pitch 441 Hz inside 70-500 bounds, pitch confidence 0.977 over 0.6, partials 0.996 over 0.9, onsets 0.0/s under 1); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:voice-like-range', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.75, 'content_confidence_detail': {'confidence': 0.75, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+tone880 tempo None sections 1
+noise -> high-frequency noise-like sound above core bound {'confidence': 0.74, 'level': 'medium', 'basis': '[margin:hf-core-bound] margin-aware rule evidence strength (core-bound route(s) fired: above-core share 63.6%, centroid 11022 Hz; partial fraction 0.43 at/under 0.88 tonal split); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:hf-core-bound', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.74, 'content_confidence_detail': {'confidence': 0.74, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+noise tempo None sections 1
+clicks90 -> sparse events in silence {'confidence': 0.81, 'level': 'medium', 'basis': '[margin:sparse-duty-cycle] margin-aware rule evidence strength (quiet fraction 0.967 margin over duty-cycle gate, onset rate 1.42/s, envelope variation 5.437); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:sparse-duty-cycle', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.81, 'content_confidence_detail': {'confidence': 0.81, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+clicks90 tempo 90 sections 1
+clicks120 -> sparse events in silence {'confidence': 0.78, 'level': 'medium', 'basis': '[margin:sparse-duty-cycle] margin-aware rule evidence strength (quiet fraction 0.963 margin over duty-cycle gate, onset rate 1.83/s, envelope variation 5.551); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:sparse-duty-cycle', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.78, 'content_confidence_detail': {'confidence': 0.78, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+clicks120 tempo 120 sections 1
+clicks180 -> sparse events in silence {'confidence': 0.72, 'level': 'medium', 'basis': '[margin:sparse-duty-cycle] margin-aware rule evidence strength (quiet fraction 0.936 margin over duty-cycle gate, onset rate 2.75/s, envelope variation 4.354); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:sparse-duty-cycle', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.72, 'content_confidence_detail': {'confidence': 0.72, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+clicks180 tempo 180 sections 1
+clicks220 -> noise-like sound, no stable pitch {'confidence': 0.85, 'level': 'high', 'basis': '[margin:noise-route] margin-aware rule evidence strength (noise route(s) fired: partial route (partials 0.221 under 0.82, pitch confidence 0.0 under 0.5)); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:noise-route', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.85, 'content_confidence_detail': {'confidence': 0.85, 'level': 'high', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+clicks220 tempo 220 sections 1
+step tempo None sections 2
+step-down tempo None sections 2
+constant tempo None sections 1
+chord -> tonal layered sound with rhythmic layer {'confidence': 0.8, 'level': 'medium', 'basis': '[margin:tonal-layered] margin-aware rule evidence strength (partials 0.991 over 0.88); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:tonal-layered', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.8, 'content_confidence_detail': {'confidence': 0.8, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+chord tempo None sections 1
+tone165 -> sustained pitched source, voice-like {'confidence': 0.76, 'level': 'medium', 'basis': '[margin:voice-like] margin-aware rule evidence strength (pitch 165 Hz (bound 200), pitch confidence 0.939 over 0.8, partials 0.994 over 0.9, onsets 0.0/s under 2); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:voice-like', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.76, 'content_confidence_detail': {'confidence': 0.76, 'level': 'medium', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+tone165 tempo None sections 1
+tone330 -> sustained pitched source, voice-like range {'confidence': 0.86, 'level': 'high', 'basis': '[margin:voice-like-range] margin-aware rule evidence strength (pitch 329 Hz inside 70-500 bounds, pitch confidence 0.97 over 0.6, partials 0.993 over 0.9, onsets 0.0/s under 1); own-threshold margin only, precedence/rival margin not scored; proof uncalibrated until stage-2 calibration expansion, blind test owed', 'basis_token': 'margin:voice-like-range', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed', 'content_confidence': 0.86, 'content_confidence_detail': {'confidence': 0.86, 'level': 'high', 'basis': '[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it', 'basis_token': 'content-named', 'proof_state': 'uncalibrated', 'proof_detail': 'margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed'}}
+tone330 tempo None sections 1
+clicks100 tempo 100 sections 1
+clicks140 tempo 140 sections 1
+clicks160 tempo 160 sections 1
+clicks200 tempo 200 sections 1
+step220-0.05-0.5 tempo None sections 2
+step440-0.5-0.05 tempo None sections 2
+step262-0.08-0.45 tempo None sections 2
+step523-0.45-0.08 tempo None sections 2
+step196-0.04-0.4 tempo None sections 2
+step349-0.4-0.04 tempo None sections 2
+tone440+noise0.1 tempo None sections 1
+tone440+noise0.3 tempo None sections 1
+silence absent-matrix {'tempo': None, 'melody_pitch': None, 'sections': None, 'separation_timbre_peakiness': None, 'stereo_space': None} present {'loudness_bands': 0.95, 'picture': 0.95}
+dc absent-matrix {'tempo': None, 'melody_pitch': None, 'sections': None, 'separation_timbre_peakiness': None, 'stereo_space': None} present {'loudness_bands': 0.95, 'picture': 0.95}
+too-short absent-matrix {'tempo': None, 'sections': None, 'stereo_space': None} present {}
+near-silent absent-matrix {'tempo': None, 'melody_pitch': None, 'sections': None, 'separation_timbre_peakiness': None, 'stereo_space': None} present {'loudness_bands': 0.95, 'picture': 0.95}
+
+field stated_mean measured n_present coverage within_0.15 disposition
+loudness_bands {'stated_mean': 0.95, 'measured': 1.0, 'n_evidence_present': 30, 'n_evidence_absent': 0, 'coverage': 1.0, 'within_0.15': True, 'disposition': 'calibrated-on-fixtures', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+melody_pitch {'stated_mean': 0.95, 'measured': 1.0, 'n_evidence_present': 9, 'n_evidence_absent': 3, 'coverage': 1.0, 'within_0.15': True, 'disposition': 'calibrated-on-fixtures', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+naming {'stated_mean': 0.792, 'measured': 0.917, 'n_evidence_present': 12, 'n_evidence_absent': 0, 'coverage': 1.0, 'within_0.15': True, 'disposition': 'calibrated-on-fixtures', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+picture {'stated_mean': 0.95, 'measured': 1.0, 'n_evidence_present': 12, 'n_evidence_absent': 0, 'coverage': 1.0, 'within_0.15': True, 'disposition': 'calibrated-on-fixtures', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+sections {'stated_mean': 0.9, 'measured': 1.0, 'n_evidence_present': 8, 'n_evidence_absent': 5, 'coverage': 1.0, 'within_0.15': True, 'disposition': 'calibrated-on-fixtures', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+separation_timbre_peakiness {'stated_mean': 0.86, 'measured': 1.0, 'n_evidence_present': 10, 'n_evidence_absent': 3, 'coverage': 1.0, 'within_0.15': True, 'disposition': 'calibrated-on-fixtures', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+stereo_space {'stated_mean': 0.581, 'measured': 1.0, 'n_evidence_present': 8, 'n_evidence_absent': 31, 'coverage': 1.0, 'within_0.15': False, 'disposition': 'uncalibrated', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+tempo {'stated_mean': 0.95, 'measured': 1.0, 'n_evidence_present': 8, 'n_evidence_absent': 4, 'coverage': 1.0, 'within_0.15': True, 'disposition': 'calibrated-on-fixtures', 'bound': 'regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only'}
+{
+  "table": {
+    "loudness_bands": {
+      "stated_mean": 0.95,
+      "measured": 1.0,
+      "n_evidence_present": 30,
+      "n_evidence_absent": 0,
+      "coverage": 1.0,
+      "within_0.15": true,
+      "disposition": "calibrated-on-fixtures",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    },
+    "melody_pitch": {
+      "stated_mean": 0.95,
+      "measured": 1.0,
+      "n_evidence_present": 9,
+      "n_evidence_absent": 3,
+      "coverage": 1.0,
+      "within_0.15": true,
+      "disposition": "calibrated-on-fixtures",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    },
+    "naming": {
+      "stated_mean": 0.792,
+      "measured": 0.917,
+      "n_evidence_present": 12,
+      "n_evidence_absent": 0,
+      "coverage": 1.0,
+      "within_0.15": true,
+      "disposition": "calibrated-on-fixtures",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    },
+    "picture": {
+      "stated_mean": 0.95,
+      "measured": 1.0,
+      "n_evidence_present": 12,
+      "n_evidence_absent": 0,
+      "coverage": 1.0,
+      "within_0.15": true,
+      "disposition": "calibrated-on-fixtures",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    },
+    "sections": {
+      "stated_mean": 0.9,
+      "measured": 1.0,
+      "n_evidence_present": 8,
+      "n_evidence_absent": 5,
+      "coverage": 1.0,
+      "within_0.15": true,
+      "disposition": "calibrated-on-fixtures",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    },
+    "separation_timbre_peakiness": {
+      "stated_mean": 0.86,
+      "measured": 1.0,
+      "n_evidence_present": 10,
+      "n_evidence_absent": 3,
+      "coverage": 1.0,
+      "within_0.15": true,
+      "disposition": "calibrated-on-fixtures",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    },
+    "stereo_space": {
+      "stated_mean": 0.581,
+      "measured": 1.0,
+      "n_evidence_present": 8,
+      "n_evidence_absent": 31,
+      "coverage": 1.0,
+      "within_0.15": false,
+      "disposition": "uncalibrated",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    },
+    "tempo": {
+      "stated_mean": 0.95,
+      "measured": 1.0,
+      "n_evidence_present": 8,
+      "n_evidence_absent": 4,
+      "coverage": 1.0,
+      "within_0.15": true,
+      "disposition": "calibrated-on-fixtures",
+      "bound": "regression: constants fitted and scored on overlapping fixtures unless split halves are scored separately; synthetic only"
+    }
+  },
+  "scatter": [
+    {
+      "field": "loudness_bands",
+      "fixture": "tone110",
+      "fixture_hash": "e74a0134a74e1d5a",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "tone220",
+      "fixture_hash": "b413b5087fbc2099",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "tone440",
+      "fixture_hash": "02208300a14949b3",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "tone880",
+      "fixture_hash": "8bfd5a77bd72ff06",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "noise",
+      "fixture_hash": "984b24485b78b5db",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks90",
+      "fixture_hash": "ea786136bbec61ea",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks120",
+      "fixture_hash": "53087627e164ccac",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks180",
+      "fixture_hash": "89e2a477654f0dbe",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks220",
+      "fixture_hash": "5cc020a5f3f1c389",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step",
+      "fixture_hash": "2267cc4328c0cd24",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step-down",
+      "fixture_hash": "d96c76dee69e6082",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "constant",
+      "fixture_hash": "5487fd2a644bb2fe",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "chord",
+      "fixture_hash": "88f1d36439f93753",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "tone165",
+      "fixture_hash": "3eb0fed6c3500870",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "tone330",
+      "fixture_hash": "44123c866a82a859",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks100",
+      "fixture_hash": "5b38f7c8d5bfb1c0",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks140",
+      "fixture_hash": "32c84dd5d844a2bf",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks160",
+      "fixture_hash": "e25d8e6889d66767",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "clicks200",
+      "fixture_hash": "04b992bdcf7b3a6b",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step220-0.05-0.5",
+      "fixture_hash": "60c0cb6ef9167929",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step440-0.5-0.05",
+      "fixture_hash": "c2628d3ac02f7c46",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step262-0.08-0.45",
+      "fixture_hash": "e1002f42ffc461db",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step523-0.45-0.08",
+      "fixture_hash": "fe9cf0c4202ee59f",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step196-0.04-0.4",
+      "fixture_hash": "6ea47e3d9b0c4772",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "step349-0.4-0.04",
+      "fixture_hash": "402726bc1e705673",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "tone440+noise0.1",
+      "fixture_hash": "f0538d493036b656",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "tone440+noise0.3",
+      "fixture_hash": "4db248b6fe8d86e4",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "silence",
+      "fixture_hash": "94f97c066bacb901",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "dc",
+      "fixture_hash": "03bc2e0bdfa17306",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "loudness_bands",
+      "fixture": "near-silent",
+      "fixture_hash": "60e3ae6aa1b3b858",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone110",
+      "fixture_hash": "e74a0134a74e1d5a",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone220",
+      "fixture_hash": "b413b5087fbc2099",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone440",
+      "fixture_hash": "02208300a14949b3",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone880",
+      "fixture_hash": "8bfd5a77bd72ff06",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "step",
+      "fixture_hash": "2267cc4328c0cd24",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone165",
+      "fixture_hash": "3eb0fed6c3500870",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone330",
+      "fixture_hash": "44123c866a82a859",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone440+noise0.1",
+      "fixture_hash": "f0538d493036b656",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "tone440+noise0.3",
+      "fixture_hash": "4db248b6fe8d86e4",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "silence",
+      "fixture_hash": "94f97c066bacb901",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "dc",
+      "fixture_hash": "03bc2e0bdfa17306",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "melody_pitch",
+      "fixture": "near-silent",
+      "fixture_hash": "60e3ae6aa1b3b858",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "naming",
+      "fixture": "tone110",
+      "fixture_hash": "e74a0134a74e1d5a",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.84,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "tone220",
+      "fixture_hash": "b413b5087fbc2099",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.84,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "tone440",
+      "fixture_hash": "02208300a14949b3",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.75,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "tone880",
+      "fixture_hash": "8bfd5a77bd72ff06",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.75,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "noise",
+      "fixture_hash": "984b24485b78b5db",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.74,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "clicks90",
+      "fixture_hash": "ea786136bbec61ea",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.81,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "clicks120",
+      "fixture_hash": "53087627e164ccac",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.78,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "clicks180",
+      "fixture_hash": "89e2a477654f0dbe",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.72,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "clicks220",
+      "fixture_hash": "5cc020a5f3f1c389",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.85,
+      "correct": false
+    },
+    {
+      "field": "naming",
+      "fixture": "chord",
+      "fixture_hash": "88f1d36439f93753",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.8,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "tone165",
+      "fixture_hash": "3eb0fed6c3500870",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.76,
+      "correct": true
+    },
+    {
+      "field": "naming",
+      "fixture": "tone330",
+      "fixture_hash": "44123c866a82a859",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone110",
+      "fixture_hash": "e74a0134a74e1d5a",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone220",
+      "fixture_hash": "b413b5087fbc2099",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone440",
+      "fixture_hash": "02208300a14949b3",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone880",
+      "fixture_hash": "8bfd5a77bd72ff06",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "step",
+      "fixture_hash": "2267cc4328c0cd24",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone165",
+      "fixture_hash": "3eb0fed6c3500870",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone330",
+      "fixture_hash": "44123c866a82a859",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone440+noise0.1",
+      "fixture_hash": "f0538d493036b656",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "tone440+noise0.3",
+      "fixture_hash": "4db248b6fe8d86e4",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "silence",
+      "fixture_hash": "94f97c066bacb901",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "dc",
+      "fixture_hash": "03bc2e0bdfa17306",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "picture",
+      "fixture": "near-silent",
+      "fixture_hash": "60e3ae6aa1b3b858",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step",
+      "fixture_hash": "2267cc4328c0cd24",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step-down",
+      "fixture_hash": "d96c76dee69e6082",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "constant",
+      "fixture_hash": "5487fd2a644bb2fe",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step220-0.05-0.5",
+      "fixture_hash": "60c0cb6ef9167929",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step440-0.5-0.05",
+      "fixture_hash": "c2628d3ac02f7c46",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step262-0.08-0.45",
+      "fixture_hash": "e1002f42ffc461db",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step523-0.45-0.08",
+      "fixture_hash": "fe9cf0c4202ee59f",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step196-0.04-0.4",
+      "fixture_hash": "6ea47e3d9b0c4772",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "step349-0.4-0.04",
+      "fixture_hash": "402726bc1e705673",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.9,
+      "correct": true
+    },
+    {
+      "field": "sections",
+      "fixture": "silence",
+      "fixture_hash": "94f97c066bacb901",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "sections",
+      "fixture": "dc",
+      "fixture_hash": "03bc2e0bdfa17306",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "sections",
+      "fixture": "too-short",
+      "fixture_hash": "c65cede9d797b615",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "sections",
+      "fixture": "near-silent",
+      "fixture_hash": "60e3ae6aa1b3b858",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone110",
+      "fixture_hash": "e74a0134a74e1d5a",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone220",
+      "fixture_hash": "b413b5087fbc2099",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone440",
+      "fixture_hash": "02208300a14949b3",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone880",
+      "fixture_hash": "8bfd5a77bd72ff06",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "noise",
+      "fixture_hash": "984b24485b78b5db",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "step",
+      "fixture_hash": "2267cc4328c0cd24",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone165",
+      "fixture_hash": "3eb0fed6c3500870",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone330",
+      "fixture_hash": "44123c866a82a859",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone440+noise0.1",
+      "fixture_hash": "f0538d493036b656",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "tone440+noise0.3",
+      "fixture_hash": "4db248b6fe8d86e4",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.86,
+      "correct": true
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "silence",
+      "fixture_hash": "94f97c066bacb901",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "dc",
+      "fixture_hash": "03bc2e0bdfa17306",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "separation_timbre_peakiness",
+      "fixture": "near-silent",
+      "fixture_hash": "60e3ae6aa1b3b858",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone110",
+      "fixture_hash": "e74a0134a74e1d5a",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone220",
+      "fixture_hash": "b413b5087fbc2099",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone440",
+      "fixture_hash": "02208300a14949b3",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone880",
+      "fixture_hash": "8bfd5a77bd72ff06",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "noise",
+      "fixture_hash": "984b24485b78b5db",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks90",
+      "fixture_hash": "ea786136bbec61ea",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks120",
+      "fixture_hash": "53087627e164ccac",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks180",
+      "fixture_hash": "89e2a477654f0dbe",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks220",
+      "fixture_hash": "5cc020a5f3f1c389",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step",
+      "fixture_hash": "2267cc4328c0cd24",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step-down",
+      "fixture_hash": "d96c76dee69e6082",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "constant",
+      "fixture_hash": "5487fd2a644bb2fe",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "chord",
+      "fixture_hash": "88f1d36439f93753",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone165",
+      "fixture_hash": "3eb0fed6c3500870",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone330",
+      "fixture_hash": "44123c866a82a859",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks100",
+      "fixture_hash": "5b38f7c8d5bfb1c0",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks140",
+      "fixture_hash": "32c84dd5d844a2bf",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks160",
+      "fixture_hash": "e25d8e6889d66767",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "clicks200",
+      "fixture_hash": "04b992bdcf7b3a6b",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step220-0.05-0.5",
+      "fixture_hash": "60c0cb6ef9167929",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step440-0.5-0.05",
+      "fixture_hash": "c2628d3ac02f7c46",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step262-0.08-0.45",
+      "fixture_hash": "e1002f42ffc461db",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step523-0.45-0.08",
+      "fixture_hash": "fe9cf0c4202ee59f",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step196-0.04-0.4",
+      "fixture_hash": "6ea47e3d9b0c4772",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "step349-0.4-0.04",
+      "fixture_hash": "402726bc1e705673",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone440+noise0.1",
+      "fixture_hash": "f0538d493036b656",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "tone440+noise0.3",
+      "fixture_hash": "4db248b6fe8d86e4",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "silence",
+      "fixture_hash": "94f97c066bacb901",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "dc",
+      "fixture_hash": "03bc2e0bdfa17306",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "too-short",
+      "fixture_hash": "c65cede9d797b615",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "near-silent",
+      "fixture_hash": "60e3ae6aa1b3b858",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-0",
+      "fixture_hash": "116a120d20f2a1fb",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.65,
+      "correct": true
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-1",
+      "fixture_hash": "96c4af463805b4bf",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.65,
+      "correct": true
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-2",
+      "fixture_hash": "00eb79bb6ed8ca50",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.49,
+      "correct": true
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-3",
+      "fixture_hash": "3f40637120d5bdfc",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.36,
+      "correct": true
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-4",
+      "fixture_hash": "d1bc5db628f20570",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.65,
+      "correct": true
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-5",
+      "fixture_hash": "9e2aa3a6fc23dbad",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.65,
+      "correct": true
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-6",
+      "fixture_hash": "4d2c8f5d886e3f38",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.65,
+      "correct": true
+    },
+    {
+      "field": "stereo_space",
+      "fixture": "fabricated-stereo-7",
+      "fixture_hash": "3cf9ffba43ad18cc",
+      "split": null,
+      "evidence_present": true,
+      "stated": 0.55,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks90",
+      "fixture_hash": "ea786136bbec61ea",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks120",
+      "fixture_hash": "53087627e164ccac",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks180",
+      "fixture_hash": "89e2a477654f0dbe",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks220",
+      "fixture_hash": "5cc020a5f3f1c389",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks100",
+      "fixture_hash": "5b38f7c8d5bfb1c0",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks140",
+      "fixture_hash": "32c84dd5d844a2bf",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks160",
+      "fixture_hash": "e25d8e6889d66767",
+      "split": "score",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "clicks200",
+      "fixture_hash": "04b992bdcf7b3a6b",
+      "split": "fit",
+      "evidence_present": true,
+      "stated": 0.95,
+      "correct": true
+    },
+    {
+      "field": "tempo",
+      "fixture": "silence",
+      "fixture_hash": "94f97c066bacb901",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "tempo",
+      "fixture": "dc",
+      "fixture_hash": "03bc2e0bdfa17306",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "tempo",
+      "fixture": "too-short",
+      "fixture_hash": "c65cede9d797b615",
+      "split": "score",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    },
+    {
+      "field": "tempo",
+      "fixture": "near-silent",
+      "fixture_hash": "60e3ae6aa1b3b858",
+      "split": "fit",
+      "evidence_present": false,
+      "stated": null,
+      "correct": false
+    }
+  ],
+  "absent_failures": []
+}

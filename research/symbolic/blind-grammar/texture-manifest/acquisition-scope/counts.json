@@ -1,0 +1,308 @@
+{
+ "bounds": [
+  "actual download bytes NOT ESTABLISHED metadata-only",
+  "counts upper bound before duration/session/fingerprint/privacy/texture audio screens",
+  "ALL-passing scope is thousands of clips: acquisition authorization must state byte cap + route, or owner re-cards a deterministic pool cap under amended hash"
+ ],
+ "date": "2026-12-17",
+ "duplicate_clip_ids_across_strata_quarantined": 0,
+ "planning_bytes_per_clip": {
+  "decoded_30s_mono16k16": 960000,
+  "download_cap_30s_44100_stereo16": 5292000
+ },
+ "route": "FSD50K per-file via HF mirror of Zenodo FSD50K; BSD pad per-Freesound-ID only, never whole 35.1GB audio.zip, direct block STOP; HEAD/size-check each file, cumulative authorized byte cap STOP",
+ "schema": "tinytunes-texture-acquisition-scope-v5",
+ "scope": "metadata only; ALL-passing acquisition upper bound under v5 frozen screens; no audio/seed/draw/training",
+ "screen_reasons": {
+  "dense_bass_heavy": {
+   "candidates": 622,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 49,
+    "excluded keyword: echo*": 1,
+    "excluded keyword: loop*": 34,
+    "excluded keyword: reverb*": 5,
+    "excluded keyword: synth*": 2,
+    "licence not exact CC0/CC-BY": 97,
+    "pass": 434
+   },
+   "unique_candidates": 622
+  },
+  "high_frequency_above_core": {
+   "candidates": 705,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-id": 1,
+    "burned-uploader": 53,
+    "excluded keyword: echo*": 10,
+    "excluded keyword: imitat*": 1,
+    "excluded keyword: loop*": 9,
+    "excluded keyword: reverb*": 2,
+    "excluded keyword: ringtone*": 3,
+    "excluded keyword: synth*": 6,
+    "licence not exact CC0/CC-BY": 126,
+    "pass": 494
+   },
+   "unique_candidates": 705
+  },
+  "noise_like_no_stable_pitch": {
+   "candidates": 971,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 80,
+    "excluded keyword: echo*": 4,
+    "excluded keyword: layered": 2,
+    "excluded keyword: loop*": 93,
+    "excluded keyword: reverb*": 3,
+    "excluded keyword: synth*": 7,
+    "licence not exact CC0/CC-BY": 118,
+    "pass": 663,
+    "privacy pattern": 1
+   },
+   "unique_candidates": 971
+  },
+  "percussive_rhythmic_hits": {
+   "candidates": 1972,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-id": 9,
+    "burned-uploader": 127,
+    "excluded keyword: cartoon*": 2,
+    "excluded keyword: echo*": 25,
+    "excluded keyword: layered": 35,
+    "excluded keyword: loop*": 146,
+    "excluded keyword: reverb*": 50,
+    "excluded keyword: synth*": 32,
+    "licence not exact CC0/CC-BY": 194,
+    "pass": 1349,
+    "privacy pattern": 3
+   },
+   "unique_candidates": 1972
+  },
+  "sparse_events": {
+   "candidates": 789,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-id": 63,
+    "burned-uploader": 144,
+    "excluded keyword: echo*": 4,
+    "excluded keyword: loop*": 1,
+    "excluded keyword: reverb*": 6,
+    "licence not exact CC0/CC-BY": 301,
+    "pass": 269,
+    "privacy pattern": 1
+   },
+   "unique_candidates": 789
+  },
+  "sustained_pitched_voice_like": {
+   "candidates": 1428,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 123,
+    "child-speech label": 76,
+    "excluded keyword: baby": 8,
+    "excluded keyword: cartoon*": 28,
+    "excluded keyword: child*": 96,
+    "excluded keyword: echo*": 3,
+    "excluded keyword: imitat*": 1,
+    "excluded keyword: impersonat*": 1,
+    "excluded keyword: loop*": 3,
+    "excluded keyword: my name is": 2,
+    "excluded keyword: reverb*": 1,
+    "excluded keyword: synth*": 9,
+    "licence not exact CC0/CC-BY": 255,
+    "pass": 822
+   },
+   "unique_candidates": 1428
+  },
+  "sustained_tonal_bed_pad": {
+   "candidates": 201,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "duplicate-same-stratum-source-dedupe": 5,
+    "excluded keyword: ai-generated": 4,
+    "excluded keyword: bass": 8,
+    "excluded keyword: drum*": 4,
+    "excluded keyword: echo*": 3,
+    "excluded keyword: lead": 1,
+    "excluded keyword: melodic": 4,
+    "excluded keyword: multisample": 59,
+    "excluded keyword: one-shot": 3,
+    "excluded keyword: piano": 2,
+    "excluded keyword: reverb*": 28,
+    "excluded keyword: shout*": 1,
+    "excluded keyword: stab*": 1,
+    "licence not exact CC0/CC-BY": 11,
+    "pass": 67
+   },
+   "unique_candidates": 196
+  },
+  "tonal_layered_rhythmic": {
+   "candidates": 1871,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 114,
+    "excluded keyword: cartoon*": 8,
+    "excluded keyword: echo*": 9,
+    "excluded keyword: reverb*": 40,
+    "excluded keyword: synth*": 101,
+    "licence not exact CC0/CC-BY": 378,
+    "pass": 1221
+   },
+   "unique_candidates": 1871
+  }
+ },
+ "screens": "pool_freeze.screen_metadata v5 (Tier-A, burned 115/75, licence exact 9, stemmed globals, voice child/privacy, pad gaps); duration/session/fingerprint/privacy-content/texture NOT ESTABLISHED",
+ "strata": {
+  "dense_bass_heavy": {
+   "capped2_selectable": 283,
+   "capped5_selectable": 345,
+   "clips": 416,
+   "eligible_ids_sha256": "8d5e8e062476af935e8057cb39192678514b5dcd69fd7b1ad907a4e4eca49793",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 158,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 258
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 399360000,
+   "planning_download_cap_bytes": 2201472000,
+   "sources": {
+    "FSD50K": 416
+   },
+   "uploaders": 212
+  },
+  "high_frequency_above_core": {
+   "capped2_selectable": 212,
+   "capped5_selectable": 249,
+   "clips": 257,
+   "eligible_ids_sha256": "cf9e4f23c0ef70b1927eb1c7817224a8f3dfe7165e8317358e782b8cff0d45f0",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 107,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 150
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 246720000,
+   "planning_download_cap_bytes": 1360044000,
+   "sources": {
+    "FSD50K": 257
+   },
+   "uploaders": 171
+  },
+  "noise_like_no_stable_pitch": {
+   "capped2_selectable": 438,
+   "capped5_selectable": 514,
+   "clips": 563,
+   "eligible_ids_sha256": "e1cf3ee9c6c8cab40bb15ceccd369aca9465911e9a2e577bbaddc6662dfb52cc",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 229,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 334
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 540480000,
+   "planning_download_cap_bytes": 2979396000,
+   "sources": {
+    "FSD50K": 563
+   },
+   "uploaders": 351
+  },
+  "percussive_rhythmic_hits": {
+   "capped2_selectable": 377,
+   "capped5_selectable": 474,
+   "clips": 680,
+   "eligible_ids_sha256": "2fcf1c1a5f9915114d8cdb84fd1151cf387d88cf5c42dab4fc8a76b59c2fc7a4",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 203,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 477
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 652800000,
+   "planning_download_cap_bytes": 3598560000,
+   "sources": {
+    "FSD50K": 680
+   },
+   "uploaders": 300
+  },
+  "sparse_events": {
+   "capped2_selectable": 234,
+   "capped5_selectable": 260,
+   "clips": 268,
+   "eligible_ids_sha256": "bc9c2042c6e24df5c9582e2064c4f84e143d093ca163634745f45e99cdfdf9c0",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 118,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 150
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 257280000,
+   "planning_download_cap_bytes": 1418256000,
+   "sources": {
+    "FSD50K": 268
+   },
+   "uploaders": 193
+  },
+  "sustained_pitched_voice_like": {
+   "capped2_selectable": 146,
+   "capped5_selectable": 208,
+   "clips": 333,
+   "eligible_ids_sha256": "a8397a455d4236076b9b7a038031a35bdc31bd560d5aec5b9122cb3d1b0e6253",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 159,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 174
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 319680000,
+   "planning_download_cap_bytes": 1762236000,
+   "sources": {
+    "FSD50K": 333
+   },
+   "uploaders": 112
+  },
+  "sustained_tonal_bed_pad": {
+   "capped2_selectable": 49,
+   "capped5_selectable": 63,
+   "clips": 67,
+   "eligible_ids_sha256": "2c6e5dd50ec38c860a53a5b155b23a575cff3b48231b5fcb3fe33e9094bc8616",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 14,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 40,
+    "https://creativecommons.org/licenses/by/4.0/": 13
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 64320000,
+   "planning_download_cap_bytes": 354564000,
+   "sources": {
+    "BSD10k": 4,
+    "BSD35k-CS": 44,
+    "FSD50K": 19
+   },
+   "uploaders": 35
+  },
+  "tonal_layered_rhythmic": {
+   "capped2_selectable": 255,
+   "capped5_selectable": 375,
+   "clips": 952,
+   "eligible_ids_sha256": "4d64a134cfce3b345d0a29898d8ecebe2655be3edb99549ab6d95d12d75bf428",
+   "licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 588,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 364
+   },
+   "meets_v5_minima_41cap2_21uploaders": true,
+   "partition_A20_B20_cal1_cap2": true,
+   "planning_decoded_bytes": 913920000,
+   "planning_download_cap_bytes": 5037984000,
+   "sources": {
+    "FSD50K": 952
+   },
+   "uploaders": 182
+  }
+ },
+ "total_clips": 3536,
+ "total_planning_decoded_bytes": 3394560000,
+ "total_planning_download_cap_bytes": 18712512000
+}

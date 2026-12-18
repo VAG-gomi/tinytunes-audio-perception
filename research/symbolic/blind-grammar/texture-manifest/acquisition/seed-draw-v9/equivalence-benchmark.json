@@ -1,0 +1,151 @@
+{
+ "burned_clips": 115,
+ "burned_mean_seconds": 4.94899402173913,
+ "compact_build_s_per_clip_median": 0.007161020500006998,
+ "corpus_clips": 843,
+ "drawn_expected_mean_seconds": 12.476747743146737,
+ "equiv_vs_frozen_rerun": {
+  "max_abs_diff": {
+   "coverage": 0.0,
+   "envelope": 1.8468920837122482e-11,
+   "spec_centered": 4.725109192804666e-13,
+   "wave": 1.700029006457271e-15,
+   "weighted": 1.9984014443252818e-15
+  },
+  "offset_mismatches": 0,
+  "verdict_mismatches": 0
+ },
+ "equiv_vs_stored": {
+  "max_abs_diff": {
+   "coverage": 0.0,
+   "envelope": 1.8468920837122482e-11,
+   "spec_centered": 4.725109192804666e-13,
+   "wave": 1.700029006457271e-15,
+   "weighted": 1.9984014443252818e-15
+  },
+  "offset_mismatches": 0,
+  "verdict_mismatches": 0
+ },
+ "expected_P_random_corpus_pair": 39503.27331693449,
+ "expected_fft_size_vs_burned": 337255.3143376771,
+ "expected_fft_size_within": 482676.39187007264,
+ "fast_first_pass_cpu_s": 6.076299317,
+ "fast_first_pass_wall_s": 11.11472774699996,
+ "fast_warm_cpu_ms_per_pair": 43.242329511363636,
+ "fast_warm_pairs_per_s_cpu": 23.12548864272473,
+ "fast_warm_pairs_per_s_wall": 11.418291964424144,
+ "fast_warm_repeats": [
+  {
+   "cpu_s": 3.8916170490000006,
+   "wall_s": 7.337377579999611
+  },
+  {
+   "cpu_s": 3.8053249969999996,
+   "wall_s": 7.706932023999798
+  },
+  {
+   "cpu_s": 3.784970707000003,
+   "wall_s": 7.842903711999952
+  }
+ ],
+ "fast_warm_wall_ms_per_pair": 87.57877299999771,
+ "feature_build_s_per_clip_mean": 0.07124577988889137,
+ "feature_build_s_per_clip_median": 0.05594308399986403,
+ "feature_bytes_per_clip_median": 7941180.0,
+ "feature_bytes_per_sample_median": 36.580262471526936,
+ "feature_store_est_gb": 2.728306728095892,
+ "frozen_cpu_ms_per_pair": 396.3223486931817,
+ "frozen_cpu_s": 34.876366684999994,
+ "frozen_vs_stored_verdict_mismatches": 0,
+ "frozen_wall_ms_per_pair": 828.3523382386359,
+ "frozen_wall_s": 72.89500576499995,
+ "guard_flagged": 1,
+ "guard_reasons": {
+  "rank_gap": 1
+ },
+ "idf_build_s": 2.2049188999999387,
+ "idf_max_abs_diff_sample1000": 0.0,
+ "idf_n": 843,
+ "landmarks_cache_load_s": 8.777182181000171,
+ "loadavg_end": [
+  3.939453125,
+  2.57275390625,
+  1.400390625
+ ],
+ "loadavg_start": [
+  2.4423828125,
+  1.46240234375,
+  0.876953125
+ ],
+ "nproc": 4,
+ "optimizer_version": "fast-verify-v1",
+ "pairs_per_round": 91348,
+ "parallel2_cpu_s": 0.1314915319999983,
+ "parallel2_max_wave_diff_vs_fast": 0.0,
+ "parallel2_shards": [
+  [
+   0,
+   44,
+   44,
+   0
+  ],
+  [
+   1,
+   44,
+   44,
+   0
+  ]
+ ],
+ "parallel2_verdict_mismatches_vs_fast": 0,
+ "parallel2_wall_s": 12.023442057000011,
+ "pool_clips": 724,
+ "projection_frozen_cpu_h_per_round": 10.056459419006877,
+ "projection_sample_rate_cpu_min_per_round": 65.83500527006743,
+ "projection_sample_rate_wall_min_per_round": 133.3357626000632,
+ "resume_shards": [
+  [
+   0,
+   0,
+   0,
+   44
+  ],
+  [
+   1,
+   0,
+   0,
+   44
+  ]
+ ],
+ "rss_mb_after_features": 1294.0703125,
+ "rss_mb_peak": 1989.78515625,
+ "sample_P_max": 3097498,
+ "sample_P_mean": 302106.2840909091,
+ "sample_P_median": 135974.5,
+ "sample_clip_seconds_median": 13.53140625,
+ "sample_clips": 72,
+ "sample_mean_fft_size": 681425.4545454546,
+ "sample_mean_length_s": 17.95200568181818,
+ "sample_pairs": 88,
+ "sample_strata": {
+  "('sustained_pitched_voice_like', 'sustained_pitched_voice_like')": 14,
+  "('sustained_tonal_bed_pad', 'sustained_tonal_bed_pad')": 74
+ },
+ "sample_verdicts": {
+  "distinct": 86,
+  "suspect": 1,
+  "verified": 1
+ },
+ "store_build_s_sample72": 5.758234997999807,
+ "store_bytes_sample72": 660969328,
+ "stratum_mean_seconds": {
+  "dense_bass_heavy": 13.489428385416666,
+  "high_frequency_above_core": 14.1319765625,
+  "noise_like_no_stable_pitch": 15.7108046875,
+  "percussive_rhythmic_hits": 10.645852864583334,
+  "sparse_events": 10.799990885416666,
+  "sustained_pitched_voice_like": 6.239042647058824,
+  "sustained_tonal_bed_pad": 21.118906746031744,
+  "tonal_layered_rhythmic": 7.677979166666667
+ },
+ "vocab_tokens": 45347
+}

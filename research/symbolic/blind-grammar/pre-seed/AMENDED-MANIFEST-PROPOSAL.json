@@ -1,0 +1,107 @@
+{
+ "amends_manifest_sha256": "abfee5de74f0e8a1abeb662e8181ad0f22b6dea41670963043f31917092288d6",
+ "bars_unchanged": [
+  {
+   "bar": "headline_strict",
+   "provenance": "[inherited] gap M1 via registry M4/U01",
+   "value": ">=128/160 (80%)"
+  },
+  {
+   "bar": "per_stratum_floor",
+   "provenance": "floor [proposal G0-G1 card]; no-zero-cause [inherited U02/M4]",
+   "value": "every stratum >=14/20; no stratum zero identity-held without named cause"
+  },
+  {
+   "bar": "identity_claims",
+   "provenance": "[inherited U01/U15]",
+   "value": "0"
+  },
+  {
+   "bar": "unknown_rate",
+   "provenance": "overall [proposal]; per-stratum cap [proposal this manifest, anti-dumping]",
+   "value": "<=24/160 (15%) overall AND <=6/20 per stratum; UNKNOWN counts as miss"
+  },
+  {
+   "bar": "ear_owner_vs_sealed",
+   "provenance": "[proposal values; ear subset inherited M11]",
+   "value": ">=18/24"
+  },
+  {
+   "bar": "ear_owner_vs_machine",
+   "provenance": "[proposal]",
+   "value": ">=15/24, reported beside"
+  },
+  {
+   "bar": "hash_chain",
+   "provenance": "mechanism [proposal]; prediction-before-reveal [inherited U01]",
+   "value": "complete, entry hashes owner-shown each step, all verify at reveal"
+  },
+  {
+   "bar": "integrity_checks",
+   "provenance": "[inherited direction U42/U45/U54]",
+   "value": "every registry field backed by executed check + evidence hash; any asserted-not-checked field = stage FAIL"
+  },
+  {
+   "bar": "confidence",
+   "provenance": "[inherited roadmap 4.3]",
+   "value": "reported in bins beside accuracy + high-confidence (>=0.9) miss count + null rate (null >15% = confidence verdict NOT ESTABLISHED); NON-gating for naming, gating for any CORA-bound data until U03/U31 bars land"
+  }
+ ],
+ "burned_registry_sha256": "ea7a0f60f93a0f19dcb887be6b76a149ac2b4d22f1282c9c8faacc4dc653fa30",
+ "candidate_pin_sha256": "9e8053ec49cb604a89a62ee28bcad257b8ea03fd7cdfba11b4cbe0bac03ecf09",
+ "cora": "waits",
+ "cora_proposal": "see PRE-SEED-REPORT.md; owner rules, not decided",
+ "counts_unchanged": {
+  "calibration_clips": 8,
+  "calibration_rule": "1 per stratum, labelled, separate session/section, never scored, never in A/B, burned after use, disjoint at recording+uploader level",
+  "core_stratum_rule": "all 8 strata are core for this claim; any stratum below minima at pool freeze = STOP + NOT ESTABLISHED for that stratum, no smaller exam under the same claim, no synthetic/easier substitution",
+  "denominators_never_shrink": true,
+  "ear_per_stratum": 3,
+  "ear_subset_total": 24,
+  "reserve_b_total": 160,
+  "set_a_total": 160,
+  "strata": 8
+ },
+ "date": "2026-12-17",
+ "design_options_for_owner": [
+  "A texture-strata exam (roadmap original): strata = texture kinds candidate emits, source-label mapping sealed; new manifest hash; headline texture >=80% inherited fits",
+  "B kind candidate first: build kind namer (grammar only after fresh ear-before PASS), then this kind exam",
+  "C accept adapter exam as-is knowing structural bound (not recommended: burns pool+ear on near-impossible floors)"
+ ],
+ "fingerprint": {
+  "algorithm": "fp-landmark-v1 (see landmarks() in build script)",
+  "controls_sha256": "8fc48b4c0eee20c36fb87df0385b799e2dbd961bd6c9d2319837452eb2101308",
+  "threshold": 0.1
+ },
+ "gate_verdicts": {
+  "G_a_candidate_adapter": "FAIL (identity pinned exactly; vocabulary mismatch)",
+  "G_b_burned_registry": "PASS-BOUNDED (bounds above named)",
+  "G_c_fingerprint": "PASS-BOUNDED on burned controls if fire rate is complete and false fires zero; extreme crops removing the main event remain a named bound",
+  "G_d_pool": "NOT ESTABLISHED at pool-freeze level: metadata minima met 8/8, but duration/session/fingerprint screens need pool audio acquisition, which was not authorized or performed in this stage; counts remain an upper bound, no shrink/synthetic substitution",
+  "G_e_cora_ruling_and_amended_approval": "OWNER OWED: CORA-counting ruling (proposal in report) + design option for G-a mismatch + approve amended hash; seed only after all gates pass"
+ },
+ "not_authorized": [
+  "seed",
+  "draw",
+  "pool audio download",
+  "prediction",
+  "ear package/session",
+  "training",
+  "commit/push/release",
+  "claim"
+ ],
+ "pool_metadata_sha256": "5d06d412cb2602274dfa72f2fbb018095a83053bc68d0b36da6fabb5b4c9cab8",
+ "proof_state": "tuned-on-known / calibrated-on-fixtures (+U31 debt)",
+ "published_version_unchanged": "v0.28.2.0 zip+SHA, no APK",
+ "status": "STOPPED_PRE_SEED_GATES_NOT_ALL_PASS_NO_SEED",
+ "strata_unchanged": [
+  "dog_bark",
+  "bird_vocal",
+  "human_speech",
+  "piano_tonal",
+  "guitar_plucked",
+  "drum_percussion",
+  "rain_water",
+  "vehicle_engine"
+ ]
+}

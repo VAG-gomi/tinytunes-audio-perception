@@ -1,0 +1,55 @@
+tone110 -> sustained pitched source, voice-like 0.84 correct True
+tone440 -> sustained pitched source, voice-like range 0.75 correct True
+noise -> high-frequency noise-like sound above core bound 0.74 correct True
+clicks120 -> sparse events in silence 0.78 correct True
+clicks220 -> noise-like sound, no stable pitch 0.85 correct False
+chord -> tonal layered sound with rhythmic layer 0.8 correct True
+tone330 -> sustained pitched source, voice-like range 0.86 correct True
+xfit-tone147 -> sustained pitched source, voice-like 0.79 correct True
+xfit-tone247 -> sustained pitched source, voice-like range 0.87 correct True
+xfit-tone370 -> sustained pitched source, voice-like range 0.82 correct True
+xfit-tone494 -> sustained pitched source, voice-like range 0.7 correct True
+xfit-clicks85 -> sparse events in silence 0.81 correct True
+xfit-clicks115 -> sparse events in silence 0.77 correct True
+xfit-clicks150 -> sparse events in silence 0.75 correct True
+xfit-clicks190 -> sparse events in silence 0.7 correct True
+xfit-noise41 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-noise42 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-rain-0 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-rain-3 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-rain-6 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-rain-9 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-frying-0 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-frying-3 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-frying-6 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-frying-9 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-drum-0 -> percussive / rhythmic hits 0.85 correct True
+xfit-kind-drum-3 -> percussive / rhythmic hits 0.76 correct True
+xfit-kind-drum-6 -> percussive / rhythmic hits 0.71 correct True
+xfit-kind-drum-9 -> percussive / rhythmic hits 0.7 correct True
+xfit-kind-scratch-0 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-scratch-3 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-scratch-6 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-scratch-9 -> high-frequency noise-like sound above core bound 0.74 correct True
+xfit-kind-sparse-0 -> sparse events in silence 0.77 correct True
+xfit-kind-sparse-3 -> sparse events in silence 0.78 correct True
+xfit-kind-sparse-6 -> sparse events in silence 0.81 correct True
+xfit-kind-sparse-9 -> sparse events in silence 0.84 correct True
+xfit-kind-fan-0 -> noise-like sound, no stable pitch 0.79 correct True
+xfit-kind-fan-3 -> noise-like sound, no stable pitch 0.77 correct True
+xfit-kind-fan-6 -> noise-like sound, no stable pitch 0.77 correct True
+xfit-kind-fan-9 -> noise-like sound, no stable pitch 0.77 correct True
+xfit-kind-rumble-0 -> dense bass-heavy sound 0.75 correct True
+xfit-kind-rumble-3 -> dense bass-heavy sound 0.75 correct True
+xfit-kind-rumble-6 -> dense bass-heavy sound 0.75 correct True
+xfit-kind-rumble-9 -> dense bass-heavy sound 0.75 correct True
+
+fit rows n=45 measured=0.9778 target stated >= 0.8778
+delta=0.00 fit stated mean=0.7669 diff=-0.2109 satisfies=False
+delta=0.01 fit stated mean=0.7767 diff=-0.2011 satisfies=False
+delta=0.02 fit stated mean=0.7867 diff=-0.1911 satisfies=False
+delta=0.03 fit stated mean=0.7962 diff=-0.1816 satisfies=False
+delta=0.04 fit stated mean=0.8060 diff=-0.1718 satisfies=False
+delta=0.05 fit stated mean=0.8160 diff=-0.1618 satisfies=False
+no delta satisfies; cap binds, delta=0.05 per plan
+CHOSEN DELTA = 0.05

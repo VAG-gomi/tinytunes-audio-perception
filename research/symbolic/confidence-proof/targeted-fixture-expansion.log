@@ -1,0 +1,35 @@
+test_calibrated_requires_n_coverage_and_bar (tests.test_confidence_consumers.CalibrationAlgebraTests.test_calibrated_requires_n_coverage_and_bar) ... ok
+test_class_groups_and_absent_failure_blocks_field (tests.test_confidence_consumers.CalibrationAlgebraTests.test_class_groups_and_absent_failure_blocks_field) ... ok
+test_disposition_from_score_half_only_no_pool_rescue (tests.test_confidence_consumers.CalibrationAlgebraTests.test_disposition_from_score_half_only_no_pool_rescue) ... ok
+test_naming_min_score_n_is_eight (tests.test_confidence_consumers.CalibrationAlgebraTests.test_naming_min_score_n_is_eight) ... ok
+test_numeric_on_absent_is_failure_excluded_from_mean (tests.test_confidence_consumers.CalibrationAlgebraTests.test_numeric_on_absent_is_failure_excluded_from_mean) ... ok
+test_score_n_floor_fit_rows_do_not_count (tests.test_confidence_consumers.CalibrationAlgebraTests.test_score_n_floor_fit_rows_do_not_count) ... ok
+test_split_missing_parks (tests.test_confidence_consumers.CalibrationAlgebraTests.test_split_missing_parks) ... ok
+test_unknown_on_present_scores_zero_and_coverage (tests.test_confidence_consumers.CalibrationAlgebraTests.test_unknown_on_present_scores_zero_and_coverage) ... ok
+test_unscorable_rows_park_and_never_count_correct (tests.test_confidence_consumers.CalibrationAlgebraTests.test_unscorable_rows_park_and_never_count_correct) ... ok
+test_client_unknown_and_historical (tests.test_confidence_consumers.EyeClientTests.test_client_unknown_and_historical) ... ok
+test_eye_historical_v1_labelled (tests.test_confidence_consumers.EyeClientTests.test_eye_historical_v1_labelled) ... ok
+test_eye_renders_unknown_not_null_or_nan (tests.test_confidence_consumers.EyeClientTests.test_eye_renders_unknown_not_null_or_nan) ... ok
+test_export_file_round_trip (tests.test_confidence_consumers.MlMaskTests.test_export_file_round_trip) ... ok
+test_fixed8_mask_iff_null_measured_zero_distinct (tests.test_confidence_consumers.MlMaskTests.test_fixed8_mask_iff_null_measured_zero_distinct) ... ok
+test_historical_v1_export_mask_unknown (tests.test_confidence_consumers.MlMaskTests.test_historical_v1_export_mask_unknown) ... ok
+test_naming_not_run_masked_and_distinguished (tests.test_confidence_consumers.MlMaskTests.test_naming_not_run_masked_and_distinguished) ... ok
+test_nan_and_out_of_range_refused_not_zeroed (tests.test_confidence_consumers.MlMaskTests.test_nan_and_out_of_range_refused_not_zeroed) ... ok
+test_old_ttml_without_mask_reads_historical (tests.test_confidence_consumers.MlMaskTests.test_old_ttml_without_mask_reads_historical) ... ok
+test_proof_details_estimated_not_measured (tests.test_confidence_consumers.MlMaskTests.test_proof_details_estimated_not_measured) ... ok
+test_edge_shift_bounds_and_margin_law (tests.test_confidence_consumers.NamingEdgeShiftTests.test_edge_shift_bounds_and_margin_law) ... ok
+test_app_android_tempo_support_and_naming_join (tests.test_confidence_consumers.StaticDoorContractTests.test_app_android_tempo_support_and_naming_join) ... ok
+test_html_unknown_rendering (tests.test_confidence_consumers.StaticDoorContractTests.test_html_unknown_rendering) ... ok
+test_schema_v2_doors (tests.test_confidence_consumers.StaticDoorContractTests.test_schema_v2_doors) ... ok
+test_ts_null_safe_types_and_tempo_support (tests.test_confidence_consumers.StaticDoorContractTests.test_ts_null_safe_types_and_tempo_support) ... ok
+test_aac_branches (tests.test_stereo_confidence.StereoConfidenceTests.test_aac_branches) ... ok
+test_absent_stereo_unknown (tests.test_stereo_confidence.StereoConfidenceTests.test_absent_stereo_unknown) ... ok
+test_lossless_cap_and_basis (tests.test_stereo_confidence.StereoConfidenceTests.test_lossless_cap_and_basis) ... ok
+test_no_joint_mp3_uncalibrated_class (tests.test_stereo_confidence.StereoConfidenceTests.test_no_joint_mp3_uncalibrated_class) ... ok
+test_shared_cap_sharing_and_uncalibrated_basis (tests.test_stereo_confidence.StereoConfidenceTests.test_shared_cap_sharing_and_uncalibrated_basis) ... ok
+test_sounding_share_evidence_factor (tests.test_stereo_confidence.StereoConfidenceTests.test_sounding_share_evidence_factor) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 8.312s
+
+OK

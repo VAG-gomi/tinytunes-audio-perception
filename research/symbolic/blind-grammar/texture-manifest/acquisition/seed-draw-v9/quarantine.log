@@ -1,0 +1,57 @@
+idf corpus 843 vocab 45347
+round 1 pool 724 minima True
+building stores for 443 clips
+ built 100
+ built 200
+ built 300
+ built 400
+round 1 pairs 91348 within 53628 vs-burned 37720
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/seed-draw-v9/stage_quarantine.py", line 189, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/seed-draw-v9/stage_quarantine.py", line 104, in main
+    rows, results = fv.run_parallel(
+                    ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/seed-draw-v9/fast_verify.py", line 920, in run_parallel
+    results = pool.map(_run_shard, jobs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 540, in _handle_tasks
+    put(task)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/reduction.py", line 51, in dumps
+    cls(buf, protocol).dump(obj)
+_pickle.PicklingError: Can't pickle <function _run_shard at 0x7599f7f791c0>: import of module 'fv' failed
+idf corpus 843 vocab 45347
+round 1 pool 724 minima True
+stores complete for 443 keys
+round 1 pairs 91348 within 53628 vs-burned 37720
+parallel results [(0, 22837, 22837, 0), (1, 22837, 22837, 0), (2, 22837, 22837, 0), (3, 22837, 22837, 0)] rows 91348 elapsed_min 46.2
+guard/collision rows for frozen recompute 730 guard 724 verified 1 suspect 5
+round summary {"round": 1, "verified": 1, "suspect": 5, "distinct": 91342, "collisions": 6, "hub_degree_max": 1} quarantined 11
+round 2 pool 713 minima True
+building stores for 11 clips
+round 2 pairs 91348 within 53628 vs-burned 37720
+idf corpus 843 vocab 45347
+resuming state excluded 11 rounds done 1
+round 2 pool 713 minima True
+stores complete for 443 keys
+round 2 pairs 91348 within 53628 vs-burned 37720
+round 2 exact pair cache reused 85550, already done 1024, new pairs 4774
+idf corpus 843 vocab 45347
+resuming state excluded 11 rounds done 1
+round 2 pool 713 minima True
+stores complete for 443 keys
+round 2 pairs 91348 within 53628 vs-burned 37720
+round 2 exact pair cache reused 86541, already done 0, new pairs 4807
+parallel results [(0, 825, 825, 22012), (1, 1075, 1075, 21762), (2, 906, 906, 21931), (3, 2001, 2001, 20836)] rows 91348 elapsed_min 2.2
+guard/collision rows for frozen recompute 744 guard 744 verified 0 suspect 0
+round summary {"round": 2, "verified": 0, "suspect": 0, "distinct": 91348, "collisions": 0, "hub_degree_max": 0} quarantined 0
+QUARANTINE PASS round 2 final draw written

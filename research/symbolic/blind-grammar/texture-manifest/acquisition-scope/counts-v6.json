@@ -1,0 +1,594 @@
+{
+ "backfill_max_clips": 384,
+ "bounds": [
+  "counts upper bound before duration/session/fingerprint/privacy/texture audio screens",
+  "partial acquisition = STOP-incomplete, no freeze, quarantined partial, amended hash to retry",
+  "backfill only from pinned reserve then reallocation release, within byte cap"
+ ],
+ "burned_audio_local": {
+  "checked": "filename existence in world-rules/real-bark/acquisition/pool/*.wav only; no audio read",
+  "missing": 24,
+  "missing_ids": [
+   "117116",
+   "119647",
+   "121909",
+   "145382",
+   "146033",
+   "165791",
+   "170338",
+   "172649",
+   "179866",
+   "185575",
+   "197454",
+   "198278",
+   "198891",
+   "209833",
+   "221568",
+   "23222",
+   "244933",
+   "250869",
+   "30344",
+   "39835",
+   "39901",
+   "61221",
+   "82538",
+   "84705"
+  ],
+  "present": 91
+ },
+ "burned_missing_local_clips": 24,
+ "cap_rule": "cap 96/stratum, reserve 48/stratum, uploader round-robin hash-rank texture-acq-v6, scarcest-first order",
+ "control_clips": 48,
+ "date": "2026-12-17",
+ "duplicate_clip_ids_across_strata_quarantined": 0,
+ "fingerprint_control_sources": {
+  "noise_like_no_stable_pitch": {
+   "distinct_control_pool": 351,
+   "distinct_uploaders_in_pool": 200,
+   "meets_16": true,
+   "pool_ids_sha256": "574dbfa6051c07cf3eb703d3bb80cf8abcb96af9d8b86b6b227e761ed7d9aa02",
+   "source1_burned_family": 0,
+   "source2_licence_burned_echo_reverb_excluded": 205,
+   "source3_allocation_lost_or_reserve": 146
+  },
+  "sparse_events": {
+   "distinct_control_pool": 567,
+   "distinct_uploaders_in_pool": 161,
+   "meets_16": true,
+   "pool_ids_sha256": "4c4a4810cd50dd39a862d488003926bd7e9555e6a3bce0aea0c1dfe0195470d1",
+   "source1_burned_family": 63,
+   "source2_licence_burned_echo_reverb_excluded": 455,
+   "source3_allocation_lost_or_reserve": 49
+  },
+  "sustained_tonal_bed_pad": {
+   "distinct_control_pool": 42,
+   "distinct_uploaders_in_pool": 16,
+   "meets_16": true,
+   "pool_ids_sha256": "6bbcb19bff1ecd0f187355fd7a155689592eee76be8c188d0cfba0715bd7e5d4",
+   "source1_burned_family": 0,
+   "source2_licence_burned_echo_reverb_excluded": 42,
+   "source3_allocation_lost_or_reserve": 0
+  }
+ },
+ "hard_cumulative_byte_cap": 10605168000,
+ "initial_acquisition_clips": 810,
+ "initial_capped_clips": 738,
+ "per_file_head_max_bytes": 10584000,
+ "planning_bytes_per_clip": 5292000,
+ "reserve_clips_not_downloaded_unless_backfill": 336,
+ "route": "HEAD-verify every initial/control/burned-missing URL before any GET (200, https, content-length <= per-file cap, audio/octet-stream); FSD50K per-file HF mirror, BSD pad per-Freesound-ID only, direct block = STOP-incomplete, no freeze/retry",
+ "schema": "tinytunes-texture-acquisition-scope-v6",
+ "scope": "metadata only; deterministic capped acquisition plan under v6 frozen screens; no audio/seed/draw/training",
+ "screen_reasons": {
+  "dense_bass_heavy": {
+   "candidates": 622,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 49,
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 0,
+    "excluded keyword: child*": 3,
+    "excluded keyword: echo*": 1,
+    "excluded keyword: layer*": 2,
+    "excluded keyword: loop*": 39,
+    "excluded keyword: reverb*": 5,
+    "excluded keyword: synth*": 2,
+    "licence not exact CC0/CC-BY": 97,
+    "pass": 424
+   },
+   "unique_candidates": 622
+  },
+  "high_frequency_above_core": {
+   "candidates": 705,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-id": 1,
+    "burned-uploader": 53,
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 0,
+    "excluded keyword: baby": 4,
+    "excluded keyword: child*": 2,
+    "excluded keyword: echo*": 10,
+    "excluded keyword: imitat*": 1,
+    "excluded keyword: loop*": 9,
+    "excluded keyword: reverb*": 2,
+    "excluded keyword: ringtone*": 3,
+    "excluded keyword: synth*": 6,
+    "excluded keyword: toddler": 1,
+    "licence not exact CC0/CC-BY": 126,
+    "pass": 487
+   },
+   "unique_candidates": 705
+  },
+  "noise_like_no_stable_pitch": {
+   "candidates": 971,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 80,
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 0,
+    "excluded keyword: a i": 1,
+    "excluded keyword: child*": 2,
+    "excluded keyword: echo*": 4,
+    "excluded keyword: layer*": 4,
+    "excluded keyword: loop*": 92,
+    "excluded keyword: reverb*": 3,
+    "excluded keyword: synth*": 7,
+    "licence not exact CC0/CC-BY": 118,
+    "pass": 659,
+    "privacy pattern": 1
+   },
+   "unique_candidates": 971
+  },
+  "percussive_rhythmic_hits": {
+   "candidates": 1972,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-id": 9,
+    "burned-uploader": 127,
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 0,
+    "excluded keyword: a i": 3,
+    "excluded keyword: ai": 1,
+    "excluded keyword: cartoon*": 2,
+    "excluded keyword: child*": 2,
+    "excluded keyword: echo*": 25,
+    "excluded keyword: layer*": 121,
+    "excluded keyword: loop*": 146,
+    "excluded keyword: reverb*": 50,
+    "excluded keyword: synth*": 32,
+    "licence not exact CC0/CC-BY": 194,
+    "pass": 1257,
+    "privacy pattern": 3
+   },
+   "unique_candidates": 1972
+  },
+  "sparse_events": {
+   "candidates": 789,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-id": 63,
+    "burned-uploader": 144,
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 0,
+    "excluded keyword: a i": 1,
+    "excluded keyword: echo*": 4,
+    "excluded keyword: kid*": 1,
+    "excluded keyword: loop*": 1,
+    "excluded keyword: reverb*": 6,
+    "excluded keyword: udio": 2,
+    "licence not exact CC0/CC-BY": 301,
+    "pass": 265,
+    "privacy pattern": 1
+   },
+   "unique_candidates": 789
+  },
+  "sustained_pitched_voice_like": {
+   "candidates": 1428,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 123,
+    "child-speech label": 76,
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 0,
+    "excluded keyword: baby": 8,
+    "excluded keyword: cartoon*": 28,
+    "excluded keyword: child*": 96,
+    "excluded keyword: echo*": 3,
+    "excluded keyword: imitat*": 1,
+    "excluded keyword: impersonat*": 1,
+    "excluded keyword: kid*": 1,
+    "excluded keyword: loop*": 3,
+    "excluded keyword: my name is": 2,
+    "excluded keyword: reverb*": 1,
+    "excluded keyword: synth*": 9,
+    "excluded keyword: teen*": 2,
+    "licence not exact CC0/CC-BY": 255,
+    "pass": 819
+   },
+   "unique_candidates": 1428
+  },
+  "sustained_tonal_bed_pad": {
+   "candidates": 201,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 5,
+    "excluded keyword: a i": 5,
+    "excluded keyword: ai": 4,
+    "excluded keyword: bass": 8,
+    "excluded keyword: drum*": 4,
+    "excluded keyword: echo*": 3,
+    "excluded keyword: lead": 1,
+    "excluded keyword: melodic": 4,
+    "excluded keyword: multisample": 59,
+    "excluded keyword: piano": 2,
+    "excluded keyword: reverb*": 28,
+    "excluded keyword: shout*": 1,
+    "licence not exact CC0/CC-BY": 11,
+    "pass": 66
+   },
+   "unique_candidates": 196
+  },
+  "tonal_layered_rhythmic": {
+   "candidates": 1871,
+   "licence_false_exclusions_cc_like_not_exact": 0,
+   "reasons": {
+    "burned-uploader": 114,
+    "duplicate-across-strata-quarantined-in-stratum": 0,
+    "duplicate-same-stratum-copies-discarded": 0,
+    "excluded keyword: a i": 4,
+    "excluded keyword: baby": 1,
+    "excluded keyword: cartoon*": 8,
+    "excluded keyword: child*": 1,
+    "excluded keyword: echo*": 9,
+    "excluded keyword: reverb*": 40,
+    "excluded keyword: synth*": 101,
+    "licence not exact CC0/CC-BY": 378,
+    "pass": 1215
+   },
+   "unique_candidates": 1871
+  }
+ },
+ "screens": "pool_freeze.screen_metadata v6 (embedded burned 115/75 canonical, widened X3 mechanics, pad label screen); duration/session/fingerprint/privacy-content/texture NOT ESTABLISHED",
+ "strata": {
+  "dense_bass_heavy": {
+   "allocation": {
+    "allocated": 406,
+    "eligible": 424,
+    "lost_ids_sha256": "954d49b86dd78809c2429e7ddd047929e2a4648c868312c7b35b92a31f4d2b92",
+    "lost_to_earlier_claim": 18
+   },
+   "capped": {
+    "cap2_selectable": 96,
+    "clips": 96,
+    "ids_sha256": "de34c2213d216324b317ef950322a05d5c7c859175e83cd945419e2b26f38408",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 96
+    },
+    "uploaders": 96
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 280,
+    "clips": 406,
+    "ids_sha256": "812d221e2b8ac6ffd4a60a158806bb9b74aafa6557b6ab0417bfa9ac6664de32",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 406
+    },
+    "uploaders": 210
+   },
+   "released_uploaders_to_stratum": 4,
+   "reserve": {
+    "cap2_selectable": 48,
+    "clips": 48,
+    "ids_sha256": "8e3e0aae7f9aa730967d43fd9eddcc009cd042d29a902aa47b201db0bd9217fc",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 48
+    },
+    "uploaders": 48
+   }
+  },
+  "high_frequency_above_core": {
+   "allocation": {
+    "allocated": 252,
+    "eligible": 487,
+    "lost_ids_sha256": "a326efafb9a58bc2a8ea78e0cc24149dda1373d4201bd00bfa9e44fb8932285e",
+    "lost_to_earlier_claim": 235
+   },
+   "capped": {
+    "cap2_selectable": 96,
+    "clips": 96,
+    "ids_sha256": "1b009583eb80bd692470d8cfce808ea00e8f5e309dbd3663c81dbaa34e8efdfb",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 96
+    },
+    "uploaders": 96
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 208,
+    "clips": 252,
+    "ids_sha256": "3ae0728473cc2f7939c34abdc3286b1a969b50294bf87a6c92ae459d34531d04",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 252
+    },
+    "uploaders": 168
+   },
+   "released_uploaders_to_stratum": 34,
+   "reserve": {
+    "cap2_selectable": 48,
+    "clips": 48,
+    "ids_sha256": "845c39176edf56ba0ae005e6a3da7bc8987c57543f2de219644e3d29bbab6922",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 48
+    },
+    "uploaders": 48
+   }
+  },
+  "noise_like_no_stable_pitch": {
+   "allocation": {
+    "allocated": 561,
+    "eligible": 659,
+    "lost_ids_sha256": "c56b1ac8bd2f655ed87c32ee9f57450fbef443ceaa72b61b47fcc901fb9d13b8",
+    "lost_to_earlier_claim": 98
+   },
+   "capped": {
+    "cap2_selectable": 96,
+    "clips": 96,
+    "ids_sha256": "29f878e9255fd94898bf1162676b05953ac1c9c1c44a799b66acbaae8842401b",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 96
+    },
+    "uploaders": 96
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 436,
+    "clips": 561,
+    "ids_sha256": "094db8080affda2d608978a366cc15940aad6fd88f2c4f0b39da9df8a4fd4a33",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 561
+    },
+    "uploaders": 350
+   },
+   "released_uploaders_to_stratum": 14,
+   "reserve": {
+    "cap2_selectable": 48,
+    "clips": 48,
+    "ids_sha256": "360d25b32ab42a7d676c5911d2e1eda403007be0e13c6d36a4d6aa58ae16e036",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 48
+    },
+    "uploaders": 48
+   }
+  },
+  "percussive_rhythmic_hits": {
+   "allocation": {
+    "allocated": 645,
+    "eligible": 1257,
+    "lost_ids_sha256": "20c64ebe4a5bc0f377a4226fe2eff630775ec71fc17c024be45e28d648473065",
+    "lost_to_earlier_claim": 612
+   },
+   "capped": {
+    "cap2_selectable": 96,
+    "clips": 96,
+    "ids_sha256": "d95744a6509c74528b2d6a7fcc235da1eaf59059dbf84548041ffbb05b038263",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 96
+    },
+    "uploaders": 96
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 370,
+    "clips": 645,
+    "ids_sha256": "82a8b435e1b5bf7a319a36aab3414df47ed2c8484ab49a3baf63651f3eafc352",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 645
+    },
+    "uploaders": 295
+   },
+   "released_uploaders_to_stratum": 27,
+   "reserve": {
+    "cap2_selectable": 48,
+    "clips": 48,
+    "ids_sha256": "70f763f20325f3ca520f68e8d626a9d9a2f056c910e84f20f8a827aa5508392a",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 48
+    },
+    "uploaders": 48
+   }
+  },
+  "sparse_events": {
+   "allocation": {
+    "allocated": 264,
+    "eligible": 265,
+    "lost_ids_sha256": "2dcd54440675ab9ac612967017ddb7ee9365e50f2fb3f9be96cce95e3a13246c",
+    "lost_to_earlier_claim": 1
+   },
+   "capped": {
+    "cap2_selectable": 96,
+    "clips": 96,
+    "ids_sha256": "97387c233e73ed36bd22cf2a429fece29d0d10434b5a4aface48f3298d0691da",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 96
+    },
+    "uploaders": 96
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 230,
+    "clips": 264,
+    "ids_sha256": "eae8c93116902f1979b3b1587b85512772a207f312adce53a86f15fdf0a441d0",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 264
+    },
+    "uploaders": 189
+   },
+   "released_uploaders_to_stratum": 0,
+   "reserve": {
+    "cap2_selectable": 48,
+    "clips": 48,
+    "ids_sha256": "47cecd9812da921df45aa23a557da7aba16cee3613bdbfdf502b0699fc3c78ca",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 48
+    },
+    "uploaders": 48
+   }
+  },
+  "sustained_pitched_voice_like": {
+   "allocation": {
+    "allocated": 332,
+    "eligible": 819,
+    "lost_ids_sha256": "66fe1ea19df29879ba022b8fb3a62fb76415fb55c3e8a7ce5bce1f4bcbbfcabc",
+    "lost_to_earlier_claim": 487
+   },
+   "capped": {
+    "cap2_selectable": 96,
+    "clips": 96,
+    "ids_sha256": "61eb3362ac3057da111812cd4702a3207fe3264c3fb742106a5944c8c159d49f",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 96
+    },
+    "uploaders": 96
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 145,
+    "clips": 332,
+    "ids_sha256": "f6252f8880a9f5e3922a1cee696f797b68e4753c82f76f106c4b2140d0e2e73a",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 332
+    },
+    "uploaders": 111
+   },
+   "released_uploaders_to_stratum": 11,
+   "reserve": {
+    "cap2_selectable": 48,
+    "clips": 48,
+    "ids_sha256": "41b57d96bde236a75ccef3a175959abee3d5996e14b23f706166d534e9f4ecae",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 48
+    },
+    "uploaders": 44
+   }
+  },
+  "sustained_tonal_bed_pad": {
+   "allocation": {
+    "allocated": 66,
+    "eligible": 66,
+    "lost_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lost_to_earlier_claim": 0
+   },
+   "capped": {
+    "cap2_selectable": 48,
+    "clips": 66,
+    "ids_sha256": "ef05f7a57023e17841cd4814db0fb264097fb1dd258288da76dc143c5f01cd44",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "BSD10k": 4,
+     "BSD35k-CS": 44,
+     "FSD50K": 18
+    },
+    "uploaders": 35
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 48,
+    "clips": 66,
+    "ids_sha256": "ef05f7a57023e17841cd4814db0fb264097fb1dd258288da76dc143c5f01cd44",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "BSD10k": 4,
+     "BSD35k-CS": 44,
+     "FSD50K": 18
+    },
+    "uploaders": 35
+   },
+   "released_uploaders_to_stratum": 0,
+   "reserve": {
+    "cap2_selectable": 0,
+    "clips": 0,
+    "ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "meets_minima_41cap2_21uploaders": false,
+    "partition_A20_B20_cal1_cap2": false,
+    "sources": {},
+    "uploaders": 0
+   }
+  },
+  "tonal_layered_rhythmic": {
+   "allocation": {
+    "allocated": 949,
+    "eligible": 1215,
+    "lost_ids_sha256": "379cad44ec0ff018a37eb6099f069d5cbb3ccd290d622ed7385ccacafb9c0361",
+    "lost_to_earlier_claim": 266
+   },
+   "capped": {
+    "cap2_selectable": 96,
+    "clips": 96,
+    "ids_sha256": "b500579d910e3e58d075e122b38ed3ffe6d64d4d0bec89d1edc26f9ccac4b56d",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 96
+    },
+    "uploaders": 96
+   },
+   "eligible_allocated": {
+    "cap2_selectable": 252,
+    "clips": 949,
+    "ids_sha256": "690f5a12eb92810838e50f63a859f77e8a9caf780376aa75b1618090b800deb6",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 949
+    },
+    "uploaders": 179
+   },
+   "released_uploaders_to_stratum": 12,
+   "reserve": {
+    "cap2_selectable": 48,
+    "clips": 48,
+    "ids_sha256": "7fcb3a62fa3db97442c01075d3dfeed3f7aa893b64d4bd60be28fa3c53c662ae",
+    "meets_minima_41cap2_21uploaders": true,
+    "partition_A20_B20_cal1_cap2": true,
+    "sources": {
+     "FSD50K": 48
+    },
+    "uploaders": 48
+   }
+  }
+ }
+}

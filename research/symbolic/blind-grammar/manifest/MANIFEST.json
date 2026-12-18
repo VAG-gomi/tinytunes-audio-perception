@@ -1,0 +1,629 @@
+{
+  "attempt_governance": {
+    "attempts_per_frozen_candidate": 1,
+    "cache_freeze": "producer fingerprint over candidate binary + every imported module + config + pool/draw/predict/score scripts + integrity library; cache key includes audio+producer+config+schema+stage; audio-only hit refused",
+    "fail": "set burned; new attempt = changed candidate + fresh manifest + fresh pool partition + owner ruling",
+    "repair_guard": "post-freeze code change voids attempt unless predeclared non-scoring allowlist + named regression suite passes + repair ledger appended (never overwritten) + no scored material produced or it is burned and attempt restarts",
+    "seed": "owner seed only, given after amended manifest hash; Muse-picked seed forbidden for this claim; no seed searching/reseed/tuning on scored material"
+  },
+  "authorization_boundary": {
+    "authorized_now": [
+      "build and hash this manifest",
+      "programme skeleton that refuses every stage"
+    ],
+    "next_gate": "owner approves/amends/stops this hash + interpretations I1-I10; approval of THIS hash still does not authorize seed until pre-seed gates G-a..G-e close under an amended manifest hash",
+    "not_authorized": [
+      "seed",
+      "draw",
+      "audio download/acquisition",
+      "training",
+      "candidate run",
+      "ear session",
+      "scoring",
+      "push",
+      "release",
+      "any naming claim"
+    ]
+  },
+  "bars_all_must_pass_no_rescue": [
+    {
+      "bar": "headline_strict",
+      "provenance": "[inherited] gap M1 via registry M4/U01",
+      "value": ">=128/160 (80%)"
+    },
+    {
+      "bar": "per_stratum_floor",
+      "provenance": "floor [proposal G0-G1 card]; no-zero-cause [inherited U02/M4]",
+      "value": "every stratum >=14/20; no stratum zero identity-held without named cause"
+    },
+    {
+      "bar": "identity_claims",
+      "provenance": "[inherited U01/U15]",
+      "value": "0"
+    },
+    {
+      "bar": "unknown_rate",
+      "provenance": "overall [proposal]; per-stratum cap [proposal this manifest, anti-dumping]",
+      "value": "<=24/160 (15%) overall AND <=6/20 per stratum; UNKNOWN counts as miss"
+    },
+    {
+      "bar": "ear_owner_vs_sealed",
+      "provenance": "[proposal values; ear subset inherited M11]",
+      "value": ">=18/24"
+    },
+    {
+      "bar": "ear_owner_vs_machine",
+      "provenance": "[proposal]",
+      "value": ">=15/24, reported beside"
+    },
+    {
+      "bar": "hash_chain",
+      "provenance": "mechanism [proposal]; prediction-before-reveal [inherited U01]",
+      "value": "complete, entry hashes owner-shown each step, all verify at reveal"
+    },
+    {
+      "bar": "integrity_checks",
+      "provenance": "[inherited direction U42/U45/U54]",
+      "value": "every registry field backed by executed check + evidence hash; any asserted-not-checked field = stage FAIL"
+    },
+    {
+      "bar": "confidence",
+      "provenance": "[inherited roadmap 4.3]",
+      "value": "reported in bins beside accuracy + high-confidence (>=0.9) miss count + null rate (null >15% = confidence verdict NOT ESTABLISHED); NON-gating for naming, gating for any CORA-bound data until U03/U31 bars land"
+    }
+  ],
+  "baseline_fail_known": {
+    "corpus_blind_seed7_strict": "5/24",
+    "fix2_fix3": "failed pre-stated bars; sets burned",
+    "pilot_strict": "2/6",
+    "real_bark_ear_before": "FAIL 4/12, seed unspent (gates grammar, not this manifest)"
+  },
+  "burned_registry_consolidation_M10": {
+    "gate": "pool freeze blocked until consolidation complete or affected strata declared NOT ESTABLISHED",
+    "plan": [
+      "inventory every programme's scored/ear/calibration/audited/revealed material: pilot 6, corpus-blind seed7 24, FIX2/FIX3, seed-11, seed-62, synthetic BEFORE-ear, real-bark ear-before + acquisition registry (91 IDs/70 uploaders already excluded in probe), harder-exam, displacement run8/9, merged seed-22, shadow/mini sets",
+      "one append-only registry; entry = audio sha256, source id, recording/session id, uploader id, duration, fingerprint tokens, programme, date, reason burned; corrections appended, never removed",
+      "counts reconciled per programme (inventoried vs known-scored); a programme not yet inventoried = UNKNOWN contamination and blocks pool admission for strata it could contaminate",
+      "registry canonical self-hash recorded at pool step of hash chain; admission query result logged per clip (executed check, not asserted)"
+    ],
+    "status": "PLAN ONLY, not executed in this manifest stage"
+  },
+  "candidate": {
+    "gate_G_a": "before seed: amended manifest pins candidate binary/code hash + config hash + adapter mapping (if any); if confidence/proof fix changes candidate first, that changed candidate is what gets pinned, under the new hash",
+    "identity": "NOT PINNED in this manifest (M8)"
+  },
+  "checker": {
+    "adoption": "future programme adopts it via producer fingerprint + freeze; until then old programmes' D-a..D-d defects remain open",
+    "integrity_library": "blind-grammar/integrity/integrity.py (g0g1-integrity-1), 23/23 synthetic-fixture tests pass at card time; synthetic evidence proves checker logic only"
+  },
+  "confidence_field": {
+    "bins": [
+      "[0,0.5)",
+      "[0.5,0.75)",
+      "[0.75,0.9)",
+      "[0.9,1]",
+      "null"
+    ],
+    "required_per_prediction": true,
+    "type": "float in [0,1] or null (null = confidence UNKNOWN, counted and reported, never imputed)"
+  },
+  "cora": "waits; this manifest authorizes no CORA dataset or learning",
+  "counts": {
+    "calibration_clips": 8,
+    "calibration_rule": "1 per stratum, labelled, separate session/section, never scored, never in A/B, burned after use, disjoint at recording+uploader level",
+    "core_stratum_rule": "all 8 strata are core for this claim; any stratum below minima at pool freeze = STOP + NOT ESTABLISHED for that stratum, no smaller exam under the same claim, no synthetic/easier substitution",
+    "denominators_never_shrink": true,
+    "ear_per_stratum": 3,
+    "ear_subset_total": 24,
+    "reserve_b_total": 160,
+    "set_a_total": 160,
+    "strata": 8
+  },
+  "date": "2026-12-17",
+  "ear_protocol": {
+    "burden": "hash approval minutes + one seed seconds (later gates) + ear 24 scored + 8 calibration clips, ~30-45 min total split into sessions <=25 min; zero collection burden",
+    "fail_rule": "ear fail = overall NOT PASS; no clip removed to rescue",
+    "loudness": "achieved level verified per delivered clip and recorded; no limiter-by-default on ear material; deviation stated, not assumed (U53)",
+    "owner_names_first": "own words, before machine or sealed labels shown; one-by-one; identity echo-back per clip; no 'rest are X' default; calibration separate+labelled+never scored",
+    "subset": "24 clips, 3 per stratum, drawn by owner seed from set A (subset of A by design; disjoint from B and calibration)"
+  },
+  "grammar_gate": "grammar starts only after fresh real-bark ear-before PASS (>=9/12, >=5/6 positives, >=4/6 rivals, all must pass; diag-D1-D4+U09 rulings owed) and ear before+after every gated symbol; this blind manifest neither starts grammar nor substitutes for ear grounding",
+  "hash_chain": {
+    "bound": "blindness is procedural/mechanical, not cryptographic against a cheating operator",
+    "ear_artifact": "hash covers ear answers + loudness-verification record + ear package hash",
+    "entry_fields": [
+      "stage",
+      "artifact_sha256",
+      "producer_fingerprint",
+      "prev_entry_sha256",
+      "entry_sha256"
+    ],
+    "entry_hash_owner_shown_each_step": true,
+    "prediction_artifact": "canonical JSON: predictions sorted by opaque clip id, each {clip_id, token, confidence, raw_output}; sha256 of canonical form; entry hash shown to owner BEFORE ear and BEFORE any label reveal",
+    "sealed_labels": "labels file hashed and unopened until score; predictor gets opaque shuffled ids, stripped metadata, no filenames/labels/network/fingerprint-lookup (any = attempt void)",
+    "stages_in_order": [
+      "manifest",
+      "pool",
+      "seed",
+      "sealed_labels",
+      "prediction",
+      "ear",
+      "score"
+    ],
+    "violation": "out-of-order/duplicate/hash-mismatch = attempt void, reported as such, set burned anyway"
+  },
+  "interpretations_for_owner_approval": [
+    "I1 PASS means: this frozen candidate names these 8 FSD50K Tier-A CC0/CC-BY kinds blind at >=80% strict with all floors/ear/chain bars; it does not mean universal hearing, real-world all-audio naming, words, identity, or confidence truth",
+    "I2 FAIL means blind naming remains FAIL-known for this candidate; set burned; diagnosis from misses, never tuning on the same set",
+    "I3 denominators fixed 160/20/24; UNKNOWN is a miss; no clip/stratum removal after draw for any reason except attempt-void integrity breach (then whole attempt void + burned)",
+    "I4 acceptable EN/Bangla lists above are complete for ear scoring; additions after ear = new manifest, never rescore",
+    "I5 silence/noise out of scope, speech = kind/presence only, no separate voice-presence claim",
+    "I6 [proposal, owner rules before seed] PASS counts toward CORA answers for these 8 kinds only as naming evidence; CORA dataset still needs confidence bars + known-answer dataset bars; PASS alone authorizes no CORA learning",
+    "I7 reserve B stays sealed/uninspected for post-grammar re-test; A-informed design disclosed then; if B cannot be filled, re-test acquires fresh material",
+    "I8 ear subset is part of set A (owner hears 24 of the 160); owner-vs-sealed checks material/label validity, owner-vs-machine checks ear agreement; both gate",
+    "I9 probe counts are upper-bound feasibility, not admission; pool freeze may still STOP on attrition/M10/fingerprint gates",
+    "I10 approving this hash approves design+interpretations only; seed requires amended hash closing G-a..G-e"
+  ],
+  "manifest_id": "blind-naming-g2-manifest-v1",
+  "owner": "Shariya Kabir",
+  "pinned_source_files": [
+    {
+      "path": "blind-grammar/manifest/build_manifest.py",
+      "sha256": "d2ec8ba1005bf1bffc617047dce6522982ec89f232ab64bab3e71d1e9715e9d0"
+    },
+    {
+      "path": "blind-grammar/manifest/programme.py",
+      "sha256": "8f6015e0e1253330e9acc62e61d6aad7ff8953320812d96f1b75c1d0da781889"
+    },
+    {
+      "path": "blind-grammar/integrity/integrity.py",
+      "sha256": "88907860939b8cb1bfd30c28cf52782f4a9884d9a60afb4f9a4b6019c9f15fef"
+    },
+    {
+      "path": "blind-grammar/integrity/test_integrity.py",
+      "sha256": "64b4a7f25d24259c78818a445eab4cf844f1032b556d82bcf9abd948fce2f7b4"
+    },
+    {
+      "path": "blind-grammar/metadata-probe/probe.py",
+      "sha256": "413a54ed5a4e3cf006cbe57937ee962054c11ce8d318f48f59815c1b7ff89d4a"
+    },
+    {
+      "path": "blind-grammar/metadata-probe/counts.json",
+      "sha256": "07736cea53ba3f769a48d2048d465e5f688b052e90be3d8e8d4ce52431d69f5d"
+    },
+    {
+      "path": "blind-grammar/metadata-probe/PROBE-REPORT.md",
+      "sha256": "715ed16a6e71ce0ad265c04b2ef78df8f3391365c1565f1654e68285198611d7"
+    },
+    {
+      "path": "blind-grammar/G0-G1-INTEGRITY-POOL-CARD.md",
+      "sha256": "a7ae48e287622784173c8db55697f90e133a8ca96b29c1cee9ef44e11df17cb1"
+    },
+    {
+      "path": "blind-grammar/BLIND-GRAMMAR-ROADMAP.md",
+      "sha256": "645b56d0c76c3f357f27021600e8a8a3edc5f1adc05b5c1299d25dc4848a5a90"
+    },
+    {
+      "path": "UNKNOWNS-REGISTRY.md",
+      "sha256": "c9ae24df3f9f15d81da164f44897b20666243f8b6440c3318719d16f8a3b964a"
+    },
+    {
+      "path": "PARALLEL-REBUILD-ROADMAP.md",
+      "sha256": "c5a3e1c672ba1883d2cbb086d4c9bd5ab710c3406260eb6224d8c8c848db449e"
+    }
+  ],
+  "pool_admission": {
+    "counts_reconciled": "candidate/admitted/excluded-by-reason counts published and summing exactly",
+    "disjointness": "no clip/recording/session/uploader shared with training, fixtures, calibration, ear, A vs B, or any burned set; same uploader across strata excluded; A and B uploader-disjoint within each stratum; <=5 clips/uploader within each of A and B per stratum (25% cap)",
+    "duration_note": "[proposal] bounds fixed here before pool freeze; attrition from these bounds is unmeasured and may kill a stratum honestly",
+    "duration_sec": [
+      2.0,
+      30.0
+    ],
+    "licence_exact_strings": [
+      "CC0-1.0",
+      "CC-BY-3.0",
+      "CC-BY-4.0",
+      "http://creativecommons.org/publicdomain/zero/1.0/",
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+      "http://creativecommons.org/licenses/by/3.0/",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "http://creativecommons.org/licenses/by/4.0/",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "licence_rule": "per-clip CC0/CC-BY only, licence snapshot hashed per clip, attribution file generated from registry; NC/ND/unknown/other CC-BY versions excluded unless amended manifest pins them; dataset-level licence admits nothing",
+    "near_duplicate": {
+      "duration_tolerance": 0.1,
+      "fingerprint_algorithm": "NOT YET PINNED - pre-seed gate G-c: name algorithm+version, pass positive controls (same-recording crops/codecs fire, distinct do not) before pool freeze; missing fingerprint tokens = exclusion",
+      "jaccard_threshold": 0.8
+    },
+    "probe_evidence": "metadata-only 8/8 strata meet minima; counts are an UPPER BOUND (duration/description/modifier attrition + M10 consolidation unmeasured); dog_bark thinnest 67 clips/61 uploaders",
+    "source": "FSD50K per-clip records only (metadata probe source); any added source = amended manifest",
+    "tier_rule": "Tier-A mechanical only: required label present AND all labels inside allowed family; any human-judged tier = inspection = clip burned/excluded"
+  },
+  "pre_seed_gates": [
+    "G-a candidate identity + adapter mapping pinned (amended hash)",
+    "G-b M10 burned-registry consolidation executed + reconciled",
+    "G-c fingerprint algorithm/version pinned + positive controls pass",
+    "G-d pool built by frozen script, admission checks executed+logged, counts reconciled, pool entry hash owner-shown; any stratum below minima = STOP/NOT ESTABLISHED",
+    "G-e owner rules pass-counts-toward-CORA (I6) and approves amended manifest hash + interpretations; only then owner seed"
+  ],
+  "proof_state_before": "tuned-on-known / calibrated-on-fixtures (+U31 never-calibrated debt)",
+  "published_version_unchanged": "v0.28.2.0 zip+SHA, no APK",
+  "rollback": "delete blind-grammar/manifest/; nothing else references it; no commit/push/release",
+  "stage": "G2 blind naming (manifest only; stop at hash before seed)",
+  "status": "STOPPED_AT_HASH_AWAITING_OWNER_APPROVAL",
+  "strata": [
+    {
+      "acceptable_bn": [
+        "কুকুরের ঘেউ ঘেউ",
+        "কুকুর ডাকছে",
+        "কুকুরের ডাক",
+        "ঘেউ ঘেউ",
+        "কুকুর"
+      ],
+      "acceptable_en": [
+        "dog bark",
+        "dog barking",
+        "barking dog",
+        "bark",
+        "dog"
+      ],
+      "allowed_family_labels": [
+        "Animal",
+        "Bark",
+        "Dog",
+        "Domestic_animals_and_pets",
+        "Growling",
+        "Whimper_(dog)"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "dog_bark",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 67,
+      "probe_uploaders": 61,
+      "required_labels": [
+        "Bark"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    },
+    {
+      "acceptable_bn": [
+        "পাখির ডাক",
+        "পাখি ডাকছে",
+        "কিচিরমিচির",
+        "পাখির গান",
+        "পাখি",
+        "হাঁসের ডাক",
+        "পেঁচার ডাক",
+        "কাকের ডাক"
+      ],
+      "acceptable_en": [
+        "bird",
+        "bird call",
+        "bird song",
+        "bird chirping",
+        "chirping",
+        "duck",
+        "goose",
+        "owl",
+        "crow",
+        "pigeon",
+        "dove"
+      ],
+      "allowed_family_labels": [
+        "Animal",
+        "Bird",
+        "Bird_vocalization_and_bird_call_and_bird_song",
+        "Chirp_and_tweet",
+        "Caw",
+        "Crow",
+        "Duck",
+        "Goose",
+        "Owl",
+        "Pigeon_and_dove",
+        "Squawk",
+        "Wild_animals"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "bird_vocal",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 407,
+      "probe_uploaders": 197,
+      "required_labels": [
+        "Bird_vocalization_and_bird_call_and_bird_song"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    },
+    {
+      "acceptable_bn": [
+        "মানুষের কথা",
+        "মানুষ কথা বলছে",
+        "কথা বলা",
+        "মানুষের কণ্ঠস্বর"
+      ],
+      "acceptable_en": [
+        "human speech",
+        "person speaking",
+        "people talking",
+        "speech",
+        "talking",
+        "voice speaking"
+      ],
+      "allowed_family_labels": [
+        "Child_speech_and_kid_speaking",
+        "Conversation",
+        "Female_speech_and_woman_speaking",
+        "Human_voice",
+        "Male_speech_and_man_speaking",
+        "Narration_and_monologue",
+        "Speech"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "human_speech",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 685,
+      "probe_uploaders": 151,
+      "required_labels": [
+        "Speech"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    },
+    {
+      "acceptable_bn": [
+        "পিয়ানো",
+        "পিয়ানো বাজনা"
+      ],
+      "acceptable_en": [
+        "piano",
+        "piano playing"
+      ],
+      "allowed_family_labels": [
+        "Keyboard_(musical)",
+        "Music",
+        "Musical_instrument",
+        "Piano"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "piano_tonal",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 431,
+      "probe_uploaders": 87,
+      "required_labels": [
+        "Piano"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    },
+    {
+      "acceptable_bn": [
+        "গিটার",
+        "গিটার বাজনা",
+        "ব্যাঞ্জো",
+        "ম্যান্ডোলিন",
+        "উকুলেলে"
+      ],
+      "acceptable_en": [
+        "guitar",
+        "guitar playing",
+        "acoustic guitar",
+        "electric guitar",
+        "bass guitar",
+        "banjo",
+        "mandolin",
+        "ukulele"
+      ],
+      "allowed_family_labels": [
+        "Acoustic_guitar",
+        "Banjo",
+        "Bass_guitar",
+        "Electric_guitar",
+        "Guitar",
+        "Mandolin",
+        "Music",
+        "Musical_instrument",
+        "Plucked_string_instrument",
+        "Ukulele"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "guitar_plucked",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 775,
+      "probe_uploaders": 189,
+      "required_labels": [
+        "Guitar"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    },
+    {
+      "acceptable_bn": [
+        "ড্রাম",
+        "ড্রাম বাজনা",
+        "সিম্বল",
+        "তাম্বুরিন"
+      ],
+      "acceptable_en": [
+        "drum",
+        "drums",
+        "drum kit",
+        "percussion",
+        "snare drum",
+        "bass drum",
+        "hi-hat",
+        "cymbal",
+        "tambourine"
+      ],
+      "allowed_family_labels": [
+        "Bass_drum",
+        "Crash_cymbal",
+        "Cymbal",
+        "Drum",
+        "Drum_kit",
+        "Hi-hat",
+        "Mallet_percussion",
+        "Music",
+        "Musical_instrument",
+        "Percussion",
+        "Snare_drum",
+        "Tambourine"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "drum_percussion",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 994,
+      "probe_uploaders": 161,
+      "required_labels": [
+        "Drum"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    },
+    {
+      "acceptable_bn": [
+        "বৃষ্টি",
+        "বৃষ্টির শব্দ",
+        "বৃষ্টি পড়ছে",
+        "বৃষ্টি ও বজ্রপাত"
+      ],
+      "acceptable_en": [
+        "rain",
+        "rainfall",
+        "raining",
+        "rain sound",
+        "rain and thunder"
+      ],
+      "allowed_family_labels": [
+        "Drip",
+        "Ocean",
+        "Rain",
+        "Raindrop",
+        "Splash_and_splatter",
+        "Stream",
+        "Thunder",
+        "Thunderstorm",
+        "Water"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "rain_water",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 307,
+      "probe_uploaders": 195,
+      "required_labels": [
+        "Rain"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    },
+    {
+      "acceptable_bn": [
+        "গাড়ির ইঞ্জিন",
+        "ইঞ্জিনের শব্দ",
+        "যানবাহনের শব্দ",
+        "গাড়ির শব্দ",
+        "মোটরসাইকেল",
+        "বাস",
+        "ট্রাক"
+      ],
+      "acceptable_en": [
+        "vehicle engine",
+        "car engine",
+        "engine",
+        "vehicle",
+        "motor vehicle",
+        "car",
+        "truck",
+        "bus",
+        "motorcycle"
+      ],
+      "allowed_family_labels": [
+        "Accelerating_and_revving_and_vroom",
+        "Bus",
+        "Car",
+        "Engine",
+        "Idling",
+        "Motor_vehicle_(road)",
+        "Motorcycle",
+        "Traffic_noise_and_roadway_noise",
+        "Truck",
+        "Vehicle"
+      ],
+      "ear_subset_clips_from_set_a": 3,
+      "id": "vehicle_engine",
+      "max_clips_per_uploader_per_set": 5,
+      "min_admitted_pool_clips": 40,
+      "min_uploaders_in_pool": 16,
+      "per_stratum_bar_correct_of_20": 14,
+      "per_stratum_unknown_cap_of_20": 6,
+      "probe_counts_are_upper_bound": true,
+      "probe_pool_clips": 393,
+      "probe_uploaders": 202,
+      "required_labels": [
+        "Engine"
+      ],
+      "reserve_b_clips": 20,
+      "set_a_clips": 20
+    }
+  ],
+  "twin": {
+    "v4": "governs: baseline, task card, verification, reversible handover",
+    "v5": "crucible shadow only: sealed journal, kill criteria, conversion log, correction carry; v5 alone not proven default"
+  },
+  "vocabulary": {
+    "adapter_rule": "if the frozen candidate natively emits other names, a deterministic raw->canonical mapping table must be pinned in an amended manifest before seed; unmapped raw output = UNKNOWN; mapping derived from candidate vocabulary only, never from pool/ear/scored material; no mapping may be created or edited after predictions",
+    "canonical_machine_tokens": [
+      "dog_bark",
+      "bird_vocal",
+      "human_speech",
+      "piano_tonal",
+      "guitar_plucked",
+      "drum_percussion",
+      "rain_water",
+      "vehicle_engine",
+      "UNKNOWN"
+    ],
+    "ear_rule": "owner names in own words (EN or Bangla); scored against acceptable_en/acceptable_bn per stratum after normalization (case, surrounding punctuation/whitespace only); anything else = not that stratum; no post-hoc 'close enough' additions",
+    "identity_claim_definition": "any output (token, raw_output, or evidence field) finer than the stratum token (brand/model/person/speaker identity/breed/species-beyond-stratum/exact words) is an identity claim; the stratum token itself (e.g. piano_tonal) is not",
+    "machine_rule": "candidate/adapter output must be exactly one canonical token per clip; any other string is scored UNKNOWN (a miss) and logged verbatim",
+    "silence_noise_scope": "OUT of scope in this manifest (U52); adding silence/noise strata requires a new manifest hash; voice-presence U18 is measured only inside human_speech and earns no separate >=85% claim",
+    "speech_scope": "human_speech tests speech-kind/presence only; words, language, speaker identity out of scope"
+  }
+}

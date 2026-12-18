@@ -1,0 +1,30 @@
+..........................................................................................................................[flac @ 0x5d8cdfbb8a80] Channel layout not supported by Flac, output stream will have incorrect channel layout.
+................................................................
+----------------------------------------------------------------------
+Ran 186 tests in 830.675s
+
+OK
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "GET /v1/capabilities HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "GET /v1/analyze?audio_path=%2Fhome%2Fhatch%2Fworkspace%2F.tmp%2Ftmpavl1emxq%2Ffixture.wav&naming=false&stereo=false&fingerprint=false&evidence=false HTTP/1.1" 200 -
+[audio-api] "GET /v1/analyze?audio_path=%2Fhome%2Fhatch%2Fworkspace%2F.tmp%2Ftmpavl1emxq%2Ffixture.wav&naming=maybe HTTP/1.1" 400 -
+[audio-api] "GET /health HTTP/1.1" 200 -
+[audio-api] "GET /v1/capabilities HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 400 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 400 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "GET /health HTTP/1.1" 200 -
+[audio-api] "GET /v1/capabilities HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 422 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 422 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+[audio-api] "POST /v1/analyze HTTP/1.1" 200 -
+naming fixtures per kind: {'rain': (4, 4), 'frying': (4, 4), 'drum': (4, 4), 'scratch': (4, 4), 'sparse': (4, 4), 'fan': (4, 4), 'rumble': (4, 4)} overall 28/28

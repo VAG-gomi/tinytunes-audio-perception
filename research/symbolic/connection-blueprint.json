@@ -1,0 +1,330 @@
+{
+  "repo_head": "fdf622f v0.28.2.0",
+  "tracked_files": 246,
+  "local_uncommitted": [
+    "README.md",
+    "ministries/evidence.py",
+    "ministries/naming.py",
+    "rust dec_wav_flac/lib/step6",
+    "untracked measure.py naming-routing.md naming_route_* test_naming_routes.py"
+  ],
+  "layers": [
+    "L0 source",
+    "L1 decode/desk record",
+    "L2 snapshot picture frames",
+    "L3 displacement MISSING",
+    "L4 symbolic story sub-tool",
+    "L5 NPC reconstruction",
+    "L6 naming/proof/owner ear"
+  ],
+  "components": [
+    {
+      "path": "audio_perception.py",
+      "kind": "coordinator",
+      "role": "SNAP hub",
+      "keep": "keep"
+    },
+    {
+      "path": "api_server.py",
+      "kind": "door",
+      "role": "NAME",
+      "keep": "keep"
+    },
+    {
+      "path": "client.py",
+      "kind": "door",
+      "role": "-",
+      "keep": "keep"
+    },
+    {
+      "path": "tinytunes_npc.py",
+      "kind": "npc",
+      "role": "RECON+PROOF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/decoder.py",
+      "kind": "decoder",
+      "role": "SURF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/aac.py",
+      "kind": "decoder",
+      "role": "SURF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/flac.py",
+      "kind": "decoder",
+      "role": "SURF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/mp3.py",
+      "kind": "decoder",
+      "role": "SURF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/mp4.py",
+      "kind": "decoder",
+      "role": "SURF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/picture.py",
+      "kind": "snapshot",
+      "role": "SNAP/DISP primary",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/peakiness.py",
+      "kind": "snapshot",
+      "role": "SNAP/DISP",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/bands.py",
+      "kind": "snapshot",
+      "role": "SNAP",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/melody.py",
+      "kind": "snapshot",
+      "role": "DISP pitch",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/rhythm.py",
+      "kind": "snapshot",
+      "role": "DISP events",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/texture.py",
+      "kind": "snapshot",
+      "role": "DISP holding",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/structure.py",
+      "kind": "snapshot",
+      "role": "DISP long/unknowns",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/split.py",
+      "kind": "layers",
+      "role": "DISP",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/partials.py",
+      "kind": "trace",
+      "role": "DISP tracks",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/partials_data.py",
+      "kind": "trace .ttp",
+      "role": "RECON",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/lattice.py",
+      "kind": "trace",
+      "role": "STORY one-body",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/stereo.py",
+      "kind": "snapshot",
+      "role": "DISP spatial",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/fingerprint.py",
+      "kind": "snapshot",
+      "role": "STORY formant static",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/eye.py",
+      "kind": "view",
+      "role": "SNAP human",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/listening.py",
+      "kind": "render",
+      "role": "PROOF ear",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/measure.py",
+      "kind": "features LOCAL FIX3 untracked",
+      "role": "STORY/NAME",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/naming.py",
+      "kind": "naming LOCAL FIX3 modified",
+      "role": "NAME",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/evidence.py",
+      "kind": "evidence LOCAL modified",
+      "role": "STORY/NAME",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/confidence.py",
+      "kind": "proof",
+      "role": "PROOF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/proof_state.py",
+      "kind": "proof",
+      "role": "PROOF ceiling",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/discards.py",
+      "kind": "proof",
+      "role": "SURF/PROOF",
+      "keep": "keep"
+    },
+    {
+      "path": "ministries/ml_export.py",
+      "kind": "export .ttml",
+      "role": "SNAP+trace machine",
+      "keep": "keep"
+    },
+    {
+      "path": "rust/tinytunes-core",
+      "kind": "port parity",
+      "role": "SNAP/NAME",
+      "keep": "keep"
+    },
+    {
+      "path": "app/src/server.ts",
+      "kind": "app stages",
+      "role": "door",
+      "keep": "keep"
+    },
+    {
+      "path": "ts/src/cli.ts",
+      "kind": "wrapper",
+      "role": "door",
+      "keep": "useful"
+    },
+    {
+      "path": "android/",
+      "kind": "APK code no GitHub asset",
+      "role": "door",
+      "keep": "keep"
+    },
+    {
+      "path": "research/tools/ (90)",
+      "kind": "prototypes",
+      "role": "DISP/RECON tried ideas",
+      "keep": "keep verdict-map incomplete"
+    },
+    {
+      "path": "research/reports/ (50)",
+      "kind": "evidence",
+      "role": "PROOF",
+      "keep": "keep"
+    },
+    {
+      "path": "tests/ (14+1 local)",
+      "kind": "tests 158 methods",
+      "role": "PROOF",
+      "keep": "keep"
+    },
+    {
+      "path": "docs/ (12+1 local)",
+      "kind": "docs",
+      "role": "PROOF",
+      "keep": "keep"
+    },
+    {
+      "path": "stack/programme.py",
+      "kind": "external copied atoms",
+      "role": "FAIL record",
+      "keep": "keep as record not foundation"
+    }
+  ],
+  "edges": [
+    [
+      "decoder",
+      "coordinator"
+    ],
+    [
+      "coordinator",
+      "picture/peakiness/bands/melody/rhythm/texture/structure"
+    ],
+    [
+      "picture",
+      "texture/structure/NPC/ml_export/eye"
+    ],
+    [
+      "split",
+      "partials/lattice/fingerprint/ml_export/stereo"
+    ],
+    [
+      "partials",
+      "lattice/ml_export/stereo/partials_data"
+    ],
+    [
+      "partials_data (.ttp)",
+      "NPC"
+    ],
+    [
+      "measure",
+      "naming/evidence"
+    ],
+    [
+      "naming",
+      "evidence/fingerprint/api/app"
+    ],
+    [
+      "discards",
+      "confidence/eye/naming/structure"
+    ],
+    [
+      "proof_state",
+      "naming/confidence/ml_export"
+    ],
+    [
+      "Rust",
+      "parity Python oracle"
+    ],
+    [
+      "app/APK",
+      "Rust stages -> JSON/eye/.ttml"
+    ]
+  ],
+  "missing_connections": [
+    "picture/partials/melody -> displacement trace (nobody computes)",
+    "displacement -> symbolic story on real TinyTunes outputs",
+    "story -> NPC trace-consistency",
+    "formant track over time",
+    "independence over time inside TinyTunes",
+    "surface/desk estimate from decoder_report+discards+bed",
+    "stereo displacement into naming",
+    "time-base alignment contract 0.25s/50ms/31.25ms/partial frames"
+  ],
+  "unknowns": [
+    "displacement definition",
+    "phase carrier",
+    "published vs local FIX3 as sub-tool input",
+    "research per-file verdicts",
+    "fresh blind material owed",
+    "listening verdict pending"
+  ]
+}
