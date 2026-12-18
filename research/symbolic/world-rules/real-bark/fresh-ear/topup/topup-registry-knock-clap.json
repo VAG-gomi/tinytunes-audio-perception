@@ -1,0 +1,140 @@
+{
+ "admitted": [
+  {
+   "freesound_id": "138323",
+   "stratum": "knock",
+   "source": "FSD50K",
+   "uploader": "Tdude9000",
+   "title": "Wooden_Cane_Knocking_on_Door_FourTimes.wav",
+   "description": "Door being knocked with a cane.  Four hits.",
+   "tags": [
+    "door",
+    "cane",
+    "knocking"
+   ],
+   "labels": [
+    "Knock",
+    "Door",
+    "Domestic_sounds_and_home_sounds"
+   ],
+   "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+   "licence": "CC-BY",
+   "source_url": "https://freesound.org/s/138323/",
+   "attribution": "\"Wooden_Cane_Knocking_on_Door_FourTimes.wav\" by Tdude9000 (Freesound 138323), http://creativecommons.org/licenses/by/3.0/",
+   "duration_s": 1.277,
+   "input_lufs": -13.13,
+   "input_true_peak_dbtp": 0.42,
+   "gain_to_target_db": -2.87,
+   "local_file": "fresh-ear/topup/pool/138323.wav",
+   "local_sha256": "de9930c5360015d2a913b67259517863fbc1393971c6ea6bf5461692904d7a46",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "342552",
+   "stratum": "knock",
+   "source": "FSD50K",
+   "uploader": "Terry93D",
+   "title": "Door knock (Hurried)",
+   "description": "A hurried door knocking sound. (Created with AudioSauna.)",
+   "tags": [
+    "knocks",
+    "door",
+    "knocking"
+   ],
+   "labels": [
+    "Knock",
+    "Door",
+    "Domestic_sounds_and_home_sounds"
+   ],
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "licence": "CC0",
+   "source_url": "https://freesound.org/s/342552/",
+   "attribution": "\"Door knock (Hurried)\" by Terry93D (Freesound 342552), http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_s": 1.498,
+   "input_lufs": -22.44,
+   "input_true_peak_dbtp": -6.72,
+   "gain_to_target_db": 6.44,
+   "local_file": "fresh-ear/topup/pool/342552.wav",
+   "local_sha256": "e55bb2adce275f8816b9acb8015a533d14bf3b88457c147191a324d5b7c75169",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "144510",
+   "stratum": "knock",
+   "source": "FSD50K",
+   "uploader": "FreqMan",
+   "title": "Door Knock - with urgency.wav",
+   "description": "I needed a door knock that didn't sound so nice - but wasn't a pounding. Recorded with Zoom H4 on a metal residential exterior door.",
+   "tags": [
+    "knock",
+    "door",
+    "urgent"
+   ],
+   "labels": [
+    "Knock",
+    "Door",
+    "Domestic_sounds_and_home_sounds"
+   ],
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "licence": "CC0",
+   "source_url": "https://freesound.org/s/144510/",
+   "attribution": "\"Door Knock - with urgency.wav\" by FreqMan (Freesound 144510), http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_s": 1.904,
+   "input_lufs": -14.51,
+   "input_true_peak_dbtp": 0.07,
+   "gain_to_target_db": -1.49,
+   "local_file": "fresh-ear/topup/pool/144510.wav",
+   "local_sha256": "bc51351e16a91d0c2913225f3b623bd6ad4698b2c719ed50cf9ab8db2fead9b5",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "412857",
+   "stratum": "knock",
+   "source": "FSD50K",
+   "uploader": "SoundsForHim",
+   "title": "Banging on a door.MP3",
+   "description": "Someone banging fervently/angrily on a door.  Heard from an inside perspective, but can be effected to sound like the knock is coming from the other side of the door.",
+   "tags": [
+    "impacting",
+    "hit",
+    "wood",
+    "bang",
+    "hitting",
+    "banging",
+    "knocking",
+    "wooden",
+    "door",
+    "knock",
+    "impact"
+   ],
+   "labels": [
+    "Knock",
+    "Door",
+    "Domestic_sounds_and_home_sounds"
+   ],
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "licence": "CC0",
+   "source_url": "https://freesound.org/s/412857/",
+   "attribution": "\"Banging on a door.MP3\" by SoundsForHim (Freesound 412857), http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_s": 4.702,
+   "input_lufs": -20.07,
+   "input_true_peak_dbtp": -5.76,
+   "gain_to_target_db": 4.07,
+   "local_file": "fresh-ear/topup/pool/412857.wav",
+   "local_sha256": "f427ab8968c1ce9219cf6f4343d32921180b6084d7777174dfa016a32144800e",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  }
+ ],
+ "rejections": {
+  "knock:duration": 59,
+  "knock:loudness_infeasible": 173
+ }
+}

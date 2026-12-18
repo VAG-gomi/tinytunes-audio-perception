@@ -1,0 +1,38 @@
+download candidates 206 Counter({'positive': 118, 'clap_drum': 24, 'other': 20, 'layered': 18, 'knock': 16, 'echo': 6, 'imitation': 4})
+0 100030 other 0.868776
+120 353135 other 5.07356
+160 414415 positive 6.52
+fetched admitted-duration 150
+near-duplicate quarantined 3
+pos_ok 80 {'single': 16, 'repeated': 64, 'distant': 33, 'indoor': 9}
+riv_ok {'other': 16, 'clap_drum': 20, 'knock': 15, 'layered': 11, 'echo': 2, 'imitation': 3}
+{
+ "positives": 48,
+ "rivals": 36,
+ "single": 14,
+ "repeated": 34,
+ "indoor": 9,
+ "distant": 19,
+ "rival_layered": 7,
+ "rival_echo": 2,
+ "rival_clap_drum": 8,
+ "rival_imitation": 3,
+ "rival_knock": 10,
+ "rival_other": 6,
+ "uploaders_pool": 68,
+ "uploaders_pos": 38,
+ "uploaders_riv": 31,
+ "uploaders_before": 12,
+ "uploaders_after": 12,
+ "before_pos": 6,
+ "before_riv": 6,
+ "after_pos": 6,
+ "after_riv": 6,
+ "calibration": 4,
+ "licences": {
+  "http://creativecommons.org/licenses/by/3.0/": 44,
+  "http://creativecommons.org/publicdomain/zero/1.0/": 44
+ }
+}
+FAILED MINIMA: {'rival_echo': (2, 4), 'rival_imitation': (3, 4)}
+registry 88 written

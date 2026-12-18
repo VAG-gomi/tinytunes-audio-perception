@@ -1,0 +1,7 @@
+{
+ "a": 2.135411604673669,
+ "b": -2.7816682023038606,
+ "fitted_on": "sweep64 only",
+ "raw": "symbolic_raw_confidence",
+ "cap": "strain>0.6 -> <=0.74 after calibration"
+}

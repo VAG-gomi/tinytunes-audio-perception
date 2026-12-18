@@ -1,0 +1,261 @@
+{
+ "date": "2026-12-17",
+ "gate": "real-bark ear-before",
+ "manifest_hash": "2a2293e964f488f7783ed8980019c49da81e9a6e7b4f22ccb1063d1c96724eb8",
+ "sealed_sha256_verified": "9739a7e44fbd5ec7ce381cfd07ca7b771885dad38d6cead68247c3b0bd9a73cc",
+ "owner_mapping_confirmed": {
+  "1": "dog barking",
+  "2": "firing",
+  "3": "dog barking",
+  "4": "dog barking",
+  "5": "door knock",
+  "6": "dog barking",
+  "7": "dog barking",
+  "8": "dog barking",
+  "9": "dog barking",
+  "10": "dog barking",
+  "11": "dog barking",
+  "12": "slap"
+ },
+ "owner_notes": [
+  "cat 13th outside scored 12 / calibration note, unscored",
+  "owner summary: 10 dog barking, 1 cat, 1 slap, 1 door tap tap; then Clip02 firing, Clip05 door knock, Clip12 slap, rest dog barking confirmed"
+ ],
+ "rows": [
+  {
+   "clip": "Clip01.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "echo",
+   "title": "barks with reverb.wav",
+   "freesound_id": "99185",
+   "licence": "CC0",
+   "acceptable": [
+    "echo",
+    "distant bark with echo",
+    "bark with echo",
+    "প্রতিধ্বনি"
+   ],
+   "agreement": false,
+   "boundary_unknown": true
+  },
+  {
+   "clip": "Clip02.mp3",
+   "owner": "firing",
+   "truth_stratum": "positive",
+   "title": "Dog Barking.wav",
+   "freesound_id": "264833",
+   "licence": "CC-BY",
+   "acceptable": [
+    "bark",
+    "dog barking",
+    "dog",
+    "কুকুরের ডাক",
+    "কুকুর"
+   ],
+   "agreement": false,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip03.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "knock",
+   "title": "five_knocks_on_bedroom_door1.wav",
+   "freesound_id": "182043",
+   "licence": "CC-BY",
+   "acceptable": [
+    "knock",
+    "percussive",
+    "other",
+    "not dog",
+    "ঠকঠক"
+   ],
+   "agreement": false,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip04.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "positive",
+   "title": "barking across street.wav",
+   "freesound_id": "196127",
+   "licence": "CC0",
+   "acceptable": [
+    "bark",
+    "dog barking",
+    "dog",
+    "কুকুরের ডাক",
+    "কুকুর"
+   ],
+   "agreement": true,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip05.mp3",
+   "owner": "door knock",
+   "truth_stratum": "imitation",
+   "title": "ANGRY DOG BARK SNARL Flat.wav",
+   "freesound_id": "260776",
+   "licence": "CC-BY",
+   "acceptable": [
+    "human",
+    "imitation",
+    "not dog",
+    "human imitating",
+    "মানুষের অনুকরণ"
+   ],
+   "agreement": false,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip06.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "positive",
+   "title": "small dog barking_close up.wav",
+   "freesound_id": "244469",
+   "licence": "CC-BY",
+   "acceptable": [
+    "bark",
+    "dog barking",
+    "dog",
+    "কুকুরের ডাক",
+    "কুকুর"
+   ],
+   "agreement": true,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip07.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "layered",
+   "title": "Dogs barking 2",
+   "freesound_id": "387685",
+   "licence": "CC-BY",
+   "acceptable": [
+    "two dogs",
+    "layered",
+    "both barking",
+    "multiple dogs",
+    "dogs barking together",
+    "দুটি কুকুর"
+   ],
+   "agreement": false,
+   "boundary_unknown": true
+  },
+  {
+   "clip": "Clip08.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "positive",
+   "title": "barkGrowl.wav",
+   "freesound_id": "142641",
+   "licence": "CC-BY",
+   "acceptable": [
+    "bark",
+    "dog barking",
+    "dog",
+    "কুকুরের ডাক",
+    "কুকুর"
+   ],
+   "agreement": true,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip09.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "positive",
+   "title": "Dog Shih Tzu Bark Single 07.wav",
+   "freesound_id": "372526",
+   "licence": "CC0",
+   "acceptable": [
+    "bark",
+    "dog barking",
+    "dog",
+    "কুকুরের ডাক",
+    "কুকুর"
+   ],
+   "agreement": true,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip10.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "clap_drum",
+   "title": "hand clap bathroom 2.wav",
+   "freesound_id": "180753",
+   "licence": "CC0",
+   "acceptable": [
+    "clap",
+    "drum",
+    "percussive",
+    "other",
+    "not dog",
+    "তালি",
+    "ঢোল"
+   ],
+   "agreement": false,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip11.mp3",
+   "owner": "dog barking",
+   "truth_stratum": "other",
+   "title": "Cat Purr & Meow",
+   "freesound_id": "131595",
+   "licence": "CC-BY",
+   "acceptable": [
+    "cat",
+    "bird",
+    "shout",
+    "other animal",
+    "other",
+    "not dog",
+    "বিড়াল",
+    "পাখি"
+   ],
+   "agreement": false,
+   "boundary_unknown": false
+  },
+  {
+   "clip": "Clip12.mp3",
+   "owner": "slap",
+   "truth_stratum": "positive",
+   "title": "dog_Bark_somedistorted_water.wav",
+   "freesound_id": "344",
+   "licence": "CC-BY",
+   "acceptable": [
+    "bark",
+    "dog barking",
+    "dog",
+    "কুকুরের ডাক",
+    "কুকুর"
+   ],
+   "agreement": false,
+   "boundary_unknown": false
+  }
+ ],
+ "score": {
+  "overall": [
+   4,
+   12,
+   "9/12"
+  ],
+  "positive": [
+   4,
+   6,
+   "5/6"
+  ],
+  "rival": [
+   0,
+   6,
+   "4/6"
+  ]
+ },
+ "bars": {
+  "agreement_min": "9/12",
+  "positive_min": "5/6",
+  "rival_min": "4/6"
+ },
+ "all_must_pass": false,
+ "verdict": "STOP — ear-before FAIL, seed unspent",
+ "seed_spent": false,
+ "training": false
+}

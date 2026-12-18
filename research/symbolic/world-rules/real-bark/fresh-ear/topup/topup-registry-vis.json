@@ -1,0 +1,137 @@
+{
+ "admitted": [
+  {
+   "freesound_id": null,
+   "vis_file": "VocalImitationSet/vocal_imitations/included/004Animal_Domestic animals_ pets_Dog_Bark-6259737666519040.wav",
+   "stratum": "imitation",
+   "source": "VocalImitationSet v1.1.3 (Zenodo 1340763)",
+   "uploader": "vis-participant-06ead54e751a",
+   "title": "Vocal imitation of dog bark (included, rater-passed)",
+   "description": "Crowd-sourced human vocal imitation of a reference dog-bark recording; included set = human raters deemed it a vocal imitation of the paired reference.",
+   "tags": [
+    "imitation",
+    "human voice",
+    "dog",
+    "bark"
+   ],
+   "labels": [
+    "Bark",
+    "Human_voice"
+   ],
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence": "CC-BY",
+   "source_url": "https://doi.org/10.5281/zenodo.1340763",
+   "attribution": "Vocal Imitation Set v1.1.3, Kim et al., Zenodo 1340763, CC-BY-4.0",
+   "duration_s": 4.523,
+   "input_lufs": -14.57,
+   "input_true_peak_dbtp": -1.46,
+   "gain_to_target_db": -1.43,
+   "local_file": "fresh-ear/topup/pool/vis-004Animal_Domestic animals_ pets_Dog_Bark-6259737666519040.wav",
+   "local_sha256": "ee5f04fcefcbbf4c7282e16ef5728e65380153f551a0fd557c3b15a11314093b",
+   "tier": "A",
+   "privacy_screen": "pass_no_identifying_text_participant_hashed",
+   "audio_route": "Zenodo range-extracted single file from dataset zip (declared)"
+  },
+  {
+   "freesound_id": null,
+   "vis_file": "VocalImitationSet/vocal_imitations/included/004Animal_Domestic animals_ pets_Dog_Bark-5949241595789312.wav",
+   "stratum": "imitation",
+   "source": "VocalImitationSet v1.1.3 (Zenodo 1340763)",
+   "uploader": "vis-participant-fbe7cef8ef49",
+   "title": "Vocal imitation of dog bark (included, rater-passed)",
+   "description": "Crowd-sourced human vocal imitation of a reference dog-bark recording; included set = human raters deemed it a vocal imitation of the paired reference.",
+   "tags": [
+    "imitation",
+    "human voice",
+    "dog",
+    "bark"
+   ],
+   "labels": [
+    "Bark",
+    "Human_voice"
+   ],
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence": "CC-BY",
+   "source_url": "https://doi.org/10.5281/zenodo.1340763",
+   "attribution": "Vocal Imitation Set v1.1.3, Kim et al., Zenodo 1340763, CC-BY-4.0",
+   "duration_s": 6.13,
+   "input_lufs": -12.22,
+   "input_true_peak_dbtp": 0.11,
+   "gain_to_target_db": -3.78,
+   "local_file": "fresh-ear/topup/pool/vis-004Animal_Domestic animals_ pets_Dog_Bark-5949241595789312.wav",
+   "local_sha256": "385248457c0828e8d6a6a6ccb89bed225538d1c510e072ea0a34c82360c5f03c",
+   "tier": "A",
+   "privacy_screen": "pass_no_identifying_text_participant_hashed",
+   "audio_route": "Zenodo range-extracted single file from dataset zip (declared)"
+  },
+  {
+   "freesound_id": null,
+   "vis_file": "VocalImitationSet/vocal_imitations/included/004Animal_Domestic animals_ pets_Dog_Bark-4876028589637632.wav",
+   "stratum": "imitation",
+   "source": "VocalImitationSet v1.1.3 (Zenodo 1340763)",
+   "uploader": "vis-participant-11f8b7b9529c",
+   "title": "Vocal imitation of dog bark (included, rater-passed)",
+   "description": "Crowd-sourced human vocal imitation of a reference dog-bark recording; included set = human raters deemed it a vocal imitation of the paired reference.",
+   "tags": [
+    "imitation",
+    "human voice",
+    "dog",
+    "bark"
+   ],
+   "labels": [
+    "Bark",
+    "Human_voice"
+   ],
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence": "CC-BY",
+   "source_url": "https://doi.org/10.5281/zenodo.1340763",
+   "attribution": "Vocal Imitation Set v1.1.3, Kim et al., Zenodo 1340763, CC-BY-4.0",
+   "duration_s": 6.571,
+   "input_lufs": -15.89,
+   "input_true_peak_dbtp": -0.56,
+   "gain_to_target_db": -0.11,
+   "local_file": "fresh-ear/topup/pool/vis-004Animal_Domestic animals_ pets_Dog_Bark-4876028589637632.wav",
+   "local_sha256": "9550b6e7a0e07b0ece63b4c0c8c7b713711d1c572f3e06cdb7cf46f38dcf3492",
+   "tier": "A",
+   "privacy_screen": "pass_no_identifying_text_participant_hashed",
+   "audio_route": "Zenodo range-extracted single file from dataset zip (declared)"
+  },
+  {
+   "freesound_id": null,
+   "vis_file": "VocalImitationSet/vocal_imitations/included/004Animal_Domestic animals_ pets_Dog_Bark-5963713488093184.wav",
+   "stratum": "imitation",
+   "source": "VocalImitationSet v1.1.3 (Zenodo 1340763)",
+   "uploader": "vis-participant-c9704ca414b2",
+   "title": "Vocal imitation of dog bark (included, rater-passed)",
+   "description": "Crowd-sourced human vocal imitation of a reference dog-bark recording; included set = human raters deemed it a vocal imitation of the paired reference.",
+   "tags": [
+    "imitation",
+    "human voice",
+    "dog",
+    "bark"
+   ],
+   "labels": [
+    "Bark",
+    "Human_voice"
+   ],
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence": "CC-BY",
+   "source_url": "https://doi.org/10.5281/zenodo.1340763",
+   "attribution": "Vocal Imitation Set v1.1.3, Kim et al., Zenodo 1340763, CC-BY-4.0",
+   "duration_s": 4.523,
+   "input_lufs": -14.4,
+   "input_true_peak_dbtp": 0.19,
+   "gain_to_target_db": -1.6,
+   "local_file": "fresh-ear/topup/pool/vis-004Animal_Domestic animals_ pets_Dog_Bark-5963713488093184.wav",
+   "local_sha256": "495e85e6a238265fd750370b3f6716c7cca014437a99d148e759ed7c6506793b",
+   "tier": "A",
+   "privacy_screen": "pass_no_identifying_text_participant_hashed",
+   "audio_route": "Zenodo range-extracted single file from dataset zip (declared)"
+  }
+ ],
+ "rejections": {
+  "duration": 2,
+  "loudness_infeasible": 2
+ },
+ "included_bark_total": 20
+}

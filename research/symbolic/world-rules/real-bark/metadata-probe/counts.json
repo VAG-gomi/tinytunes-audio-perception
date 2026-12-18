@@ -1,0 +1,125 @@
+{
+ "bark": {
+  "candidates": 536,
+  "eligible_cc0_ccby": 246,
+  "eligible_licences": {
+   "http://creativecommons.org/licenses/by/3.0/": 115,
+   "http://creativecommons.org/publicdomain/zero/1.0/": 131
+  },
+  "eligible_uploaders": 164
+ },
+ "bark_all_licences": {
+  "http://creativecommons.org/licenses/by-nc/3.0/": 279,
+  "http://creativecommons.org/licenses/by/3.0/": 115,
+  "http://creativecommons.org/licenses/sampling+/1.0/": 11,
+  "http://creativecommons.org/publicdomain/zero/1.0/": 131
+ },
+ "bark_clean_combo": {
+  "candidates": 438,
+  "eligible_cc0_ccby": 171,
+  "eligible_licences": {
+   "http://creativecommons.org/licenses/by/3.0/": 81,
+   "http://creativecommons.org/publicdomain/zero/1.0/": 90
+  },
+  "eligible_uploaders": 108
+ },
+ "clips_info_total": 51197,
+ "ground_truth_total": 51197,
+ "positive_flags_text_eligible_clean": {
+  "imitation_synth_flag": 12,
+  "speech_music_flag": 41
+ },
+ "positive_strata_text_eligible_clean": {
+  "distant_noisy": {
+   "clips": 63,
+   "uploaders": 42
+  },
+  "indoor": {
+   "clips": 9,
+   "uploaders": 9
+  },
+  "repeated_bout": {
+   "clips": 152,
+   "uploaders": 100
+  },
+  "single": {
+   "clips": 18,
+   "uploaders": 10
+  }
+ },
+ "raw_zips": {
+  "FSD50K.ground_truth.zip": {
+   "bytes": 334701,
+   "sha256": "db2396260a7b1fb06feb6ccac71685794fc89917d71c3a8d64a1de85c2cc0ebf"
+  },
+  "FSD50K.metadata.zip": {
+   "bytes": 6700838,
+   "sha256": "9a738e032546f9a2c6e3d04566928d04a65fb79b422cc9d78bb781723537bd19"
+  }
+ },
+ "rivals": {
+  "cat_bird_shout_labels": {
+   "candidates": 2519,
+   "eligible_cc0_ccby": 2150,
+   "eligible_licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 1150,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 1000
+   },
+   "eligible_uploaders": 805
+  },
+  "clapping_label": {
+   "candidates": 566,
+   "eligible_cc0_ccby": 513,
+   "eligible_licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 253,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 260
+   },
+   "eligible_uploaders": 232
+  },
+  "drum_labels": {
+   "candidates": 1764,
+   "eligible_cc0_ccby": 1519,
+   "eligible_licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 959,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 560
+   },
+   "eligible_uploaders": 292
+  },
+  "echo_reverb_text_bark_labelled": {
+   "candidates": 8,
+   "eligible_cc0_ccby": 5,
+   "eligible_licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 3,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 2
+   },
+   "eligible_uploaders": 5
+  },
+  "imitation_text_all": {
+   "candidates": 58,
+   "eligible_cc0_ccby": 46,
+   "eligible_licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 24,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 22
+   },
+   "eligible_uploaders": 20
+  },
+  "knock_label": {
+   "candidates": 373,
+   "eligible_cc0_ccby": 335,
+   "eligible_licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 109,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 226
+   },
+   "eligible_uploaders": 162
+  },
+  "layered_multi_dog_text_bark_labelled": {
+   "candidates": 38,
+   "eligible_cc0_ccby": 25,
+   "eligible_licences": {
+    "http://creativecommons.org/licenses/by/3.0/": 14,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 11
+   },
+   "eligible_uploaders": 19
+  }
+ }
+}

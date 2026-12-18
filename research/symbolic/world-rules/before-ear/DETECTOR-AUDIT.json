@@ -1,0 +1,1185 @@
+{
+ "manifest_sha256": "9b806fd14d7bb084ca48ba9ff077f4d9c6f6a64bba4e69bd56deba742eba9e01",
+ "material": "burned seed-11 non-mixture cases, hash-rank stratified surfaces; regression only",
+ "detector": "grammar-derived thresholds frozen in build_before_ear.py; bark strike+pitched-resonance+decay/silence, bass pulse-prominence+low-pitched-body+rhythm regularity; hop10ms",
+ "bound": "thresholds designed after burned outcomes known; audit is feasibility/regression, not proof; v1 bark precision 0.6047 FAIL (decay-OR-silence, layered FP121 clap FP24), corrected to grammar-required silence-gap and re-audited once, both results reported; no further tuning loop in this gate",
+ "bark": {
+  "symbol": "bark",
+  "tolerance_sec": 0.06,
+  "tp": 219,
+  "fp": 39,
+  "fn": 29,
+  "precision": 0.8488,
+  "recall": 0.8831,
+  "bar": "precision>=0.70 AND recall>=0.70",
+  "pass_": true,
+  "cases": [
+   {
+    "case_id": "story-train-f05-clean-s0r0",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 7,
+    "detected": 6,
+    "matched": 6
+   },
+   {
+    "case_id": "story-cal-combiner-f05-clean-s0r0",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 6,
+    "detected": 6,
+    "matched": 6
+   },
+   {
+    "case_id": "story-cal-combiner-f05-clean-s1r0",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 10,
+    "detected": 9,
+    "matched": 9
+   },
+   {
+    "case_id": "story-train-f05-clean-s1r2",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 8,
+    "detected": 8,
+    "matched": 8
+   },
+   {
+    "case_id": "story-cal-predicate_A-f05-clean-s1r0",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 10,
+    "detected": 9,
+    "matched": 9
+   },
+   {
+    "case_id": "story-train-f05-clean-s2r3",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 9,
+    "detected": 8,
+    "matched": 8
+   },
+   {
+    "case_id": "story-admission1-f05-clean-s0r0",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 6,
+    "detected": 5,
+    "matched": 5
+   },
+   {
+    "case_id": "story-train-f05-clean-s1r0",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 9,
+    "detected": 9,
+    "matched": 9
+   },
+   {
+    "case_id": "story-cal-predicate_B-f05-room-s0r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 6,
+    "detected": 5,
+    "matched": 5
+   },
+   {
+    "case_id": "story-train-f05-room-s2r2",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 8,
+    "detected": 7,
+    "matched": 7
+   },
+   {
+    "case_id": "story-train-f05-room-s0r3",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 7,
+    "detected": 7,
+    "matched": 7
+   },
+   {
+    "case_id": "story-cal-conformal-f05-room-s0r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 6,
+    "detected": 5,
+    "matched": 5
+   },
+   {
+    "case_id": "story-train-f05-room-s0r2",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 7,
+    "detected": 7,
+    "matched": 7
+   },
+   {
+    "case_id": "story-train-f05-room-s2r3",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 9,
+    "detected": 8,
+    "matched": 8
+   },
+   {
+    "case_id": "story-cal-combiner-f05-room-s1r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 10,
+    "detected": 9,
+    "matched": 9
+   },
+   {
+    "case_id": "story-cal-predicate_B-f05-room-s1r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 7,
+    "detected": 6,
+    "matched": 6
+   },
+   {
+    "case_id": "story-train-f05-padded-codec-s3r2",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 8,
+    "detected": 6,
+    "matched": 6
+   },
+   {
+    "case_id": "story-train-f05-padded-codec-s3r0",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 10,
+    "detected": 9,
+    "matched": 8
+   },
+   {
+    "case_id": "story-train-f05-padded-codec-s1r0",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 9,
+    "detected": 8,
+    "matched": 7
+   },
+   {
+    "case_id": "story-train-f05-padded-codec-s0r2",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 7,
+    "detected": 6,
+    "matched": 5
+   },
+   {
+    "case_id": "story-cal-confidence-f05-padded-codec-s0r0",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 7,
+    "detected": 5,
+    "matched": 4
+   },
+   {
+    "case_id": "story-train-f05-padded-codec-s1r2",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 8,
+    "detected": 7,
+    "matched": 6
+   },
+   {
+    "case_id": "story-cal-conformal-f05-padded-codec-s0r0",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 6,
+    "detected": 5,
+    "matched": 4
+   },
+   {
+    "case_id": "story-train-f05-padded-codec-s2r1",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 6,
+    "detected": 5,
+    "matched": 5
+   },
+   {
+    "case_id": "story-cal-confidence-f05-lossy-s1r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 9,
+    "detected": 9,
+    "matched": 9
+   },
+   {
+    "case_id": "story-admission1-f05-lossy-s1r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 9,
+    "detected": 8,
+    "matched": 8
+   },
+   {
+    "case_id": "story-train-f05-lossy-s0r2",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 7,
+    "detected": 7,
+    "matched": 7
+   },
+   {
+    "case_id": "story-train-f05-lossy-s1r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 9,
+    "detected": 9,
+    "matched": 9
+   },
+   {
+    "case_id": "story-admission2-f05-lossy-s2r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 8,
+    "detected": 7,
+    "matched": 7
+   },
+   {
+    "case_id": "story-train-f05-lossy-s0r3",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 7,
+    "detected": 7,
+    "matched": 7
+   },
+   {
+    "case_id": "story-cal-conformal-f05-lossy-s1r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 7,
+    "detected": 7,
+    "matched": 7
+   },
+   {
+    "case_id": "story-cal-combiner-f05-lossy-s0r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 6,
+    "detected": 6,
+    "matched": 6
+   },
+   {
+    "case_id": "story-cal-combiner-f06-clean-s1r0",
+    "role": "rival-fam6",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission2-f06-clean-s3r0",
+    "role": "rival-fam6",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-clean-s2r3",
+    "role": "rival-fam6",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-clean-s1r1",
+    "role": "rival-fam6",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_B-f06-room-s1r0",
+    "role": "rival-fam6",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-room-s3r2",
+    "role": "rival-fam6",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-room-s0r1",
+    "role": "rival-fam6",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-combiner-f06-room-s1r0",
+    "role": "rival-fam6",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-padded-codec-s1r3",
+    "role": "rival-fam6",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 3,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission1-f06-padded-codec-s1r0",
+    "role": "rival-fam6",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 2,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_A-f06-padded-codec-s1r0",
+    "role": "rival-fam6",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 2,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-combiner-f06-padded-codec-s1r0",
+    "role": "rival-fam6",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 2,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-lossy-s1r1",
+    "role": "rival-fam6",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-lossy-s0r3",
+    "role": "rival-fam6",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f06-lossy-s1r2",
+    "role": "rival-fam6",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_A-f06-lossy-s1r0",
+    "role": "rival-fam6",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-clean-s0r3",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-combiner-f11-clean-s1r0",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-clean-s2r0",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 10,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-clean-s3r2",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission2-f11-room-s3r0",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-room-s2r2",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 6,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-room-s0r1",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-combiner-f11-room-s0r0",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-padded-codec-s1r3",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-padded-codec-s2r0",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 8,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_A-f11-padded-codec-s1r0",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-combiner-f11-padded-codec-s0r0",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-confidence-f11-lossy-s0r0",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-confidence-f11-lossy-s1r0",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_A-f11-lossy-s0r0",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-lossy-s0r3",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   }
+  ]
+ },
+ "bass": {
+  "symbol": "bass",
+  "tolerance_sec": 0.04,
+  "tp": 548,
+  "fp": 16,
+  "fn": 54,
+  "precision": 0.9716,
+  "recall": 0.9103,
+  "bar": "precision>=0.70 AND recall>=0.70",
+  "pass_": true,
+  "cases": [
+   {
+    "case_id": "story-train-f12-clean-s3r3",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 24,
+    "detected": 24,
+    "matched": 24
+   },
+   {
+    "case_id": "story-train-f12-clean-s2r5",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 14,
+    "detected": 14,
+    "matched": 14
+   },
+   {
+    "case_id": "story-train-f12-clean-s3r4",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 25,
+    "detected": 25,
+    "matched": 25
+   },
+   {
+    "case_id": "story-train-f12-clean-s0r4",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 18,
+    "detected": 18,
+    "matched": 18
+   },
+   {
+    "case_id": "story-train-f12-clean-s0r7",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 16,
+    "detected": 16,
+    "matched": 16
+   },
+   {
+    "case_id": "story-train-f12-clean-s2r0",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 24,
+    "detected": 24,
+    "matched": 24
+   },
+   {
+    "case_id": "story-train-f12-clean-s0r6",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 12,
+    "detected": 12,
+    "matched": 12
+   },
+   {
+    "case_id": "story-train-f12-clean-s1r7",
+    "role": "positive",
+    "surface": "clean",
+    "truth_units": 22,
+    "detected": 22,
+    "matched": 22
+   },
+   {
+    "case_id": "story-admission1-f12-room-s0r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 18,
+    "detected": 18,
+    "matched": 18
+   },
+   {
+    "case_id": "story-cal-predicate_B-f12-room-s1r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 19,
+    "detected": 19,
+    "matched": 19
+   },
+   {
+    "case_id": "story-train-f12-room-s2r1",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 14,
+    "detected": 14,
+    "matched": 14
+   },
+   {
+    "case_id": "story-train-f12-room-s3r7",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 25,
+    "detected": 25,
+    "matched": 25
+   },
+   {
+    "case_id": "story-cal-confidence-f12-room-s1r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 13,
+    "detected": 12,
+    "matched": 12
+   },
+   {
+    "case_id": "story-train-f12-room-s1r1",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 14,
+    "detected": 14,
+    "matched": 14
+   },
+   {
+    "case_id": "story-train-f12-room-s0r4",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 18,
+    "detected": 18,
+    "matched": 18
+   },
+   {
+    "case_id": "story-train-f12-room-s3r0",
+    "role": "positive",
+    "surface": "room",
+    "truth_units": 24,
+    "detected": 24,
+    "matched": 24
+   },
+   {
+    "case_id": "story-train-f12-padded-codec-s2r6",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 23,
+    "detected": 19,
+    "matched": 16
+   },
+   {
+    "case_id": "story-admission1-f12-padded-codec-s1r0",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 15,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f12-padded-codec-s2r3",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 15,
+    "detected": 12,
+    "matched": 10
+   },
+   {
+    "case_id": "story-cal-conformal-f12-padded-codec-s0r0",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 14,
+    "detected": 12,
+    "matched": 9
+   },
+   {
+    "case_id": "story-train-f12-padded-codec-s1r5",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 16,
+    "detected": 14,
+    "matched": 12
+   },
+   {
+    "case_id": "story-train-f12-padded-codec-s3r7",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 25,
+    "detected": 22,
+    "matched": 20
+   },
+   {
+    "case_id": "story-train-f12-padded-codec-s3r6",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 27,
+    "detected": 22,
+    "matched": 20
+   },
+   {
+    "case_id": "story-train-f12-padded-codec-s3r4",
+    "role": "positive",
+    "surface": "padded-codec",
+    "truth_units": 25,
+    "detected": 22,
+    "matched": 20
+   },
+   {
+    "case_id": "story-train-f12-lossy-s3r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 24,
+    "detected": 24,
+    "matched": 24
+   },
+   {
+    "case_id": "story-train-f12-lossy-s2r3",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 15,
+    "detected": 15,
+    "matched": 15
+   },
+   {
+    "case_id": "story-cal-predicate_A-f12-lossy-s1r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 13,
+    "detected": 13,
+    "matched": 13
+   },
+   {
+    "case_id": "story-train-f12-lossy-s0r5",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 14,
+    "detected": 14,
+    "matched": 14
+   },
+   {
+    "case_id": "story-train-f12-lossy-s3r1",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 18,
+    "detected": 18,
+    "matched": 18
+   },
+   {
+    "case_id": "story-admission2-f12-lossy-s2r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 14,
+    "detected": 14,
+    "matched": 14
+   },
+   {
+    "case_id": "story-cal-confidence-f12-lossy-s0r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 14,
+    "detected": 14,
+    "matched": 14
+   },
+   {
+    "case_id": "story-admission2-f12-lossy-s3r0",
+    "role": "positive",
+    "surface": "lossy",
+    "truth_units": 30,
+    "detected": 30,
+    "matched": 30
+   },
+   {
+    "case_id": "story-cal-predicate_A-f10-clean-s1r0",
+    "role": "rival-fam10",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission2-f10-clean-s3r0",
+    "role": "rival-fam10",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-combiner-f10-clean-s0r0",
+    "role": "rival-fam10",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f10-clean-s3r2",
+    "role": "rival-fam10",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f10-room-s3r1",
+    "role": "rival-fam10",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f10-room-s3r2",
+    "role": "rival-fam10",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission1-f10-room-s0r0",
+    "role": "rival-fam10",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-conformal-f10-room-s1r0",
+    "role": "rival-fam10",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission2-f10-padded-codec-s2r0",
+    "role": "rival-fam10",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission1-f10-padded-codec-s1r0",
+    "role": "rival-fam10",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-conformal-f10-padded-codec-s0r0",
+    "role": "rival-fam10",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f10-padded-codec-s1r2",
+    "role": "rival-fam10",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f10-lossy-s2r1",
+    "role": "rival-fam10",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_B-f10-lossy-s1r0",
+    "role": "rival-fam10",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f10-lossy-s0r0",
+    "role": "rival-fam10",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f10-lossy-s3r2",
+    "role": "rival-fam10",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-clean-s3r2",
+    "role": "rival-fam1",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-clean-s3r0",
+    "role": "rival-fam1",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-clean-s3r3",
+    "role": "rival-fam1",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission2-f01-clean-s2r0",
+    "role": "rival-fam1",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission1-f01-room-s0r0",
+    "role": "rival-fam1",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-confidence-f01-room-s0r0",
+    "role": "rival-fam1",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-room-s3r2",
+    "role": "rival-fam1",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-confidence-f01-room-s1r0",
+    "role": "rival-fam1",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-padded-codec-s3r0",
+    "role": "rival-fam1",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-padded-codec-s0r0",
+    "role": "rival-fam1",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-padded-codec-s3r1",
+    "role": "rival-fam1",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-padded-codec-s3r3",
+    "role": "rival-fam1",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-combiner-f01-lossy-s1r0",
+    "role": "rival-fam1",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-conformal-f01-lossy-s1r0",
+    "role": "rival-fam1",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-lossy-s0r2",
+    "role": "rival-fam1",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f01-lossy-s0r3",
+    "role": "rival-fam1",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_A-f11-clean-s1r0",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-clean-s1r1",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-clean-s2r2",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-confidence-f11-clean-s1r0",
+    "role": "rival-fam11",
+    "surface": "clean",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-conformal-f11-room-s1r0",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_A-f11-room-s0r0",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-room-s1r1",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-room-s3r3",
+    "role": "rival-fam11",
+    "surface": "room",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-predicate_A-f11-padded-codec-s0r0",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-conformal-f11-padded-codec-s1r0",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission2-f11-padded-codec-s2r0",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission1-f11-padded-codec-s0r0",
+    "role": "rival-fam11",
+    "surface": "padded-codec",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-admission2-f11-lossy-s3r0",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-lossy-s0r0",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-train-f11-lossy-s3r0",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   },
+   {
+    "case_id": "story-cal-confidence-f11-lossy-s1r0",
+    "role": "rival-fam11",
+    "surface": "lossy",
+    "truth_units": 0,
+    "detected": 0,
+    "matched": 0
+   }
+  ]
+ },
+ "pass_": true
+}
