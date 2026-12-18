@@ -1,0 +1,891 @@
+{
+ "attainability_M4": {
+  "binomial_bound": "JOINT headline+floors E1 (exact convolution): 8x70% floors1.87% joint<1.87%; 8x80% floors48.4% joint37.5%; 8x85% floors83.7% joint82.6%; 4x85+4x60 floors0.36% joint0.18%; 4x80+4x50 floors0.001%; 7x90+1x50 floors5.67% joint5.67% floor-bound. Ear compounds: per-clip agreement 0.8 P(>=18/24)~81%, 0.7~39%. Burn consent is against joint+heterogeneous+ear together, not floors alone",
+  "owner_gate": "BURN-RISK DECIDED owner approved v6+burn+acquisition 2026-12-17; joint 8x80%37.5% 4x85+4x60=0.18% plus ear compounding; seed after freeze hashes owner-shown",
+  "rule_order": "gates -> sparse -> HF -> noise -> percussive -> voice-like -> pad -> voice-like-range -> bass -> layered -> mixed",
+  "stratum_routing_risks": "per-stratum feasibility_risk fields incl B1 counterexamples: cricket/bird fundamental below 8 kHz, fan hum tonal routes voice-range/layered, typing/clapping sparse, noise-before-percussive capture, layered route no rhythmic requirement, bass stolen by voice-like-range, pad partial>0.98 + pitch_conf<0.6 after voice-like, voice pitch/onset limits vs real speech, sparse quiet/onset vs continuous events"
+ },
+ "authorization_boundary": {
+  "authorized_by_this_manifest": [
+   "pool freeze same-uploader quarantine fp-waveform-v3 checkpointed",
+   "owner-shown pool/anonymized freeze hashes",
+   "stop before seed"
+  ],
+  "not_authorized": [
+   "seed",
+   "draw",
+   "pool audio download",
+   "prediction",
+   "ear package",
+   "training",
+   "tuning",
+   "commit",
+   "push",
+   "release",
+   "claim upgrade",
+   "CORA learning",
+   "grammar start"
+  ]
+ },
+ "bars_all_must_pass_no_rescue": [
+  {
+   "bar": "headline strict texture agreement",
+   "provenance": "[inherited] >=80% strict texture agreement (roadmap/U01 via registry M4)",
+   "value": ">=128/160 (80%) set A; strict = raw candidate name in stratum acceptable set; UNKNOWN/mixed/gate/out-of-vocab are misses"
+  },
+  {
+   "bar": "per-stratum floor",
+   "provenance": "[proposal] per-stratum floor value (roadmap proposal, M5 corrected; not inherited); no-zero-cause U02",
+   "value": "every stratum >=14/20; no stratum at zero without named cause"
+  },
+  {
+   "bar": "UNKNOWN/non-specific cap",
+   "provenance": "[proposal] UNKNOWN cap values (M5 corrected); per-stratum <=6/20 is new in this exam",
+   "value": "<=24/160 total and <=6/20 per stratum (gate5 + mixed + out-of-vocabulary)"
+  },
+  {
+   "bar": "identity claims",
+   "provenance": "[inherited]",
+   "value": "0 (token + raw output + evidence fields)"
+  },
+  {
+   "bar": "ear owner-vs-sealed",
+   "provenance": "[proposal] ear bar value (M5 corrected); lists texture phrases + canonical examples, ear grounds material (bound stated)",
+   "value": ">=18/24 owner free naming (EN/Bangla, own words first) in sealed acceptable list"
+  },
+  {
+   "bar": "ear owner-vs-machine",
+   "provenance": "[proposal] ear bar value (M5); agreement rule frozen in ear_protocol of this amended manifest (M8)",
+   "value": ">=15/24 owner naming agrees with machine texture (owner name acceptable for the stratum the machine named under frozen lists; machine mixed/gate/out-of-vocabulary = automatic disagreement, A4); scored by frozen_scripts/ear.py"
+  },
+  {
+   "bar": "hash chain",
+   "provenance": "[inherited]",
+   "value": "complete + verified; prediction entry hash owner-shown before ear and before any reveal"
+  },
+  {
+   "bar": "executed checks",
+   "provenance": "[inherited] U42/U45",
+   "value": "every registry/pool field backed by executed check + log, counts reconciled (admitted+excluded-by-reason=candidates)"
+  },
+  {
+   "bar": "confidence null/high-miss SCREEN (SEPARATE, W4 rename)",
+   "provenance": "[proposal] split verdicts, A5 semantics in verdict_semantics_A5 + frozen score.py",
+   "value": "content_confidence binned beside accuracy in fixed bins [0,0.5,0.65,0.75,0.85,0.9,1.0] + null bin, null stays null; null >15% of A or high-confidence (>=0.9) misses >2 = confidence SCREEN_FAIL (not calibration established). Naming PASS and confidence verdict are separate: neither flips the other; CORA-bound data gated by confidence screen, texture naming verdict is not. Attempt consumed at prediction-hash owner-showing; confidence-only failure permits NO retest same candidate"
+  }
+ ],
+ "burned_registry": {
+  "bounds": [
+   "ESC-50 uploaders known only for ids also in FSD50K metadata (see pool report); other ESC uploaders UNKNOWN, id-level exclusion still executed",
+   "synthetic programmes inventoried at programme level with existing burned-registry hashes; no FSD contamination path",
+   "candidate training/fixtures are synthetic designer fixtures; no FSD50K training material found in candidate tree reports",
+   "YAMNet shadow (AudioSet-trained) is not the candidate; if candidate ever becomes shadow/mini, this registry is void"
+  ],
+  "burned_uploaders": 75,
+  "burned_uploaders_breakdown": "70 real-bark + 6 ESC-known (AlaskaRobotics, Electron John, cmusounddesign, spaceemotion, thedogryan420, toiletrolltube; 75 unique, M3)",
+  "freesound_burned_ids": 115,
+  "programmes_inventoried": 12,
+  "reference": "pre-seed/burned-registry.json",
+  "rule": "append-only; texture exam sets burn after scoring/ear/reveal; uninventoried programme = UNKNOWN contamination blocking affected strata"
+ },
+ "candidate": {
+  "base_commit": "fdf622f2e932dc28dabbce9f97eae14b2b4645d7",
+  "confidence_field": "content_confidence (null behind gates); null stays null, never imputed",
+  "decode_config": "naming_audio_file(path, max_seconds=None) whole file, mono decode at NAMING_SR=44100, owned decoder first, FFmpeg fallback; unknown discards (ffmpeg/owned-fallback/discards None) cap confidence 0.85 in candidate; antiphase override names mono UNKNOWN",
+  "dirty_files_count": 39,
+  "dirty_files_sha256": {
+   "CHANGELOG.md": "a23513ee192d6b1355f23b91ccead4e4adc5c891ecd351d66951d42a3c4a261b",
+   "README.md": "f49012cfe91627c2a8a19159bf60a91b02dc75a2e04f510f083e3da679effaa0",
+   "STATUS.md": "37cdfef1413ed1b7f1bf013c89947f14f59200b25b73ed6516782fe5b354ca8e",
+   "android/app/src/main/assets/index.html": "6fc133d24f6c60b513cde6cbf58dd29b7dc6a1dbc41bc93f02c86e9b0b0e7393",
+   "android/app/src/main/java/com/tinytunes/app/Server.java": "819bcb26af6400c26dd12c09514614ab3248eae60b8582c1367eb5f74cd26860",
+   "api_server.py": "26184782924249f07d0885a074fea9a8ca17833b9869f7fb05942d5aa098d632",
+   "app/gate_app.py": "f6f314214ec45d9382be95cc3ada51416b7039b097c86c850ccd643615d4d062",
+   "app/public/index.html": "b99c8f7e8e965d85952540897e0069958dd8d2aab527abba1aceea0be30088b5",
+   "app/src/server.ts": "335e45486b1a9ebbf175521d42bd1a8180657cf4ef1abef420552db4819fd855",
+   "audio_perception.py": "c534c8eb4b0c3730fea15533c3e8d7fcebfabc27a4e3cf150334eec85ec51303",
+   "client.py": "c8e3dc1d2339668fa42daec2f946d0393e1a24067c1b9afb4e4bb322ceb9d1c6",
+   "docs/confidence-calibration.md": "e0b477b9eb47cf400cc463996c19a021210057e231d365a3a036ba0f192d6e01",
+   "docs/connections-schema.md": "e2e102666bda7139ba4f1040f438b8ba732a37fbdc16df5992a7d9409b186b2e",
+   "docs/ml-format.md": "a3b28625abb457e5354fcd32b0d0a3c62e6d58164608f77a79895ee6f7654223",
+   "ministries/confidence.py": "fa019b50ca252269c3afd4277c40154e30eb7ced9c74c516f73f275cdc921eb7",
+   "ministries/connections.py": "7c7dde08c6ad7d19c8010c3bad1fb0e94f5e0d8fdbd0c29125b8ab525a7f23f2",
+   "ministries/eye.py": "bbf8c9cbaf6d0e63432e3a1d9a80c96c36335fd34f6183a545c48864a54b399b",
+   "ministries/ml_export.py": "693012b7c80a0c8e164ccff5cf9542ce679158efadfd57d69add8aaae04ae2e9",
+   "ministries/naming.py": "a5c37f966fe68c8cf9e3139143852a3ea4b4ef9a4d5687df95ab50fa8a493725",
+   "ministries/proof_state.py": "282558e4a1b7d611283a030a9aca275adb104a864b78c935f280e1f30ebf8557",
+   "ministries/rhythm.py": "864e8803aa880cd8654e52fea9ce94f1b0ae8733efd528ac597ea40b1e03fd40",
+   "research/README.md": "6cf92c420e71a43e0c4cc14ba540ee97da8e38fef334fe9dea3e2b432036ccef",
+   "research/tools/confidence_calibration.py": "85dee093bce516b7129310bbf4494cb2dd075e45f95dc1677e1ba36225b8f60e",
+   "research/tools/ml_spec_decoder.py": "ec3c2ee72fd94a7f8269fc0ade4fe247c3bac310bc9d2382ba96b6a707bd724d",
+   "rust/tinytunes-core/src/connections.rs": "f2e0d4f1c825a6beb670d0d53fa5f13bb95cf16df086e256f0dfce0de4e79b9e",
+   "rust/tinytunes-core/src/eye_template.html": "82ffc5cdac6ae132c50ca01c9347ff4c84a2696b51df4244fc00465913ed050a",
+   "rust/tinytunes-core/src/lib.rs": "e9cbebcf6dad295e6d0e67eeca759363e643c443a6525ee236cedc3011b1b783",
+   "rust/tinytunes-core/src/main.rs": "09402679456031e5d377fcbe4d52a5353d2a9f09a1e38e660ef84d6604c19386",
+   "rust/tinytunes-core/src/ml.rs": "74856efba263f5c2f1b071bbf8f2840ff0b32cec2aea91ad90a1adb69baedb09",
+   "rust/tinytunes-core/src/step6.rs": "d3fe55d3b9ef005c67f99f203a704a35c8b174d01c87c05851dd1ebfa588bd60",
+   "tests/test_api_server.py": "1f0502b58b187f9ea42c21a70cc9d6e7d6ef1ddee8146a36052013470d7b4140",
+   "tests/test_audio_perception.py": "ac98b2ca0dbe91b4a30fffc5a006998ffbff13193c30e3f5e1ee9aad41592fb5",
+   "tests/test_client.py": "4529fad84067d206af2ab83fd0857da3bc5bb42c725de4ff549314c5786704a5",
+   "tests/test_confidence_consumers.py": "77ddf179b73298fb6d750853b442fda523869582bc5fed53f7f5cde52da23d3d",
+   "tests/test_connections.py": "ae7f464b38a0cacbfdaf34933149f6ae9f4209ecff808e7d4b9276777cccbe8d",
+   "tests/test_discards.py": "702b982d17efed35f8aa674f11dba215aaeb87177be97d93342e0132ed85bd4d",
+   "tests/test_ml_export.py": "602c266ad154e71bb840c7aca53c13db710cf2bfbd8dc59f0e58e3f0bf5fcfa1",
+   "tests/test_stereo_confidence.py": "fa319f325089bd2431883e06ce716e83728888fca5612fa610d932f7908c831a",
+   "ts/src/cli.ts": "a3e6b7f001988a497816546280be72922eaa1c1771ae6deae82386943371a7f5"
+  },
+  "entry": "ministries.naming.naming_audio_file via audio_perception.py",
+  "identity_claims_in_raw": 0,
+  "pinned_files_sha256": {
+   "audio_perception.py": "c534c8eb4b0c3730fea15533c3e8d7fcebfabc27a4e3cf150334eec85ec51303",
+   "ministries/confidence.py": "fa019b50ca252269c3afd4277c40154e30eb7ced9c74c516f73f275cdc921eb7",
+   "ministries/decoder.py": "06e788ed85cc75473672b70b9bb9570dab7cb966c3571d2e46aad9d8a3aabf78",
+   "ministries/discards.py": "2a47c99db0146b532ac22eca0db05d9acace296ced82049ff60c66df4decb254",
+   "ministries/naming.py": "a5c37f966fe68c8cf9e3139143852a3ea4b4ef9a4d5687df95ab50fa8a493725",
+   "ministries/proof_state.py": "282558e4a1b7d611283a030a9aca275adb104a864b78c935f280e1f30ebf8557",
+   "ministries/split.py": "bb2032efcfc84b1a63ee4d6afd76b57f97b95d3900c1e7f60e54ca7ee12d1b07"
+  },
+  "producer_fingerprint": "58fc03e52480dc6496e1d3a586dab591c55201cf2a9097ba132e4cbe08761806",
+  "runtime_baseline_C2": "Python 3.12.3 numpy 1.26.4 FFmpeg 8.1.2 in hash; mismatch amended hash/void",
+  "runtime_bound_B2": "FFmpeg binary/version + Python runtime recorded at prediction; mismatch with pool-freeze record = amended hash before seed or attempt void; dirty parser fail-closed on rename/deletion/untracked directory",
+  "scored_field": "whole-file result['name'] from ministries.naming.naming_audio_file; timeline windows/segments recorded for diagnosis, never scored (M6)",
+  "training_or_tuning_on_pool": "none; candidate not run on any texture pool clip; no adapter (raw names scored directly against acceptable sets)",
+  "tree": "tinytunes-connections-clean (local, uncommitted)"
+ },
+ "candidate_vocabulary": {
+  "covered_content_names": [
+   "dense bass-heavy sound",
+   "high-frequency noise-like sound above core bound",
+   "high-frequency tonal sound above core bound",
+   "noise-like sound, no stable pitch",
+   "percussive / rhythmic hits",
+   "sparse events in silence",
+   "sustained pitched source, voice-like",
+   "sustained pitched source, voice-like range",
+   "sustained tonal bed / pad, no single pitch",
+   "tonal layered sound with rhythmic layer"
+  ],
+  "covered_count": 10,
+  "gate_rule": "gate names are not strata (pool is audible 2-30 s Tier-A material; silence/too-short/DC/ultrasonic/antiphase truth cannot be sourced as real Tier-A families). Predicting a gate name is a miss and counts in the UNKNOWN cap. Gate behaviour itself remains fixture-tested, not blind-examined here (bound, U52 scope).",
+  "gate_unknown_names": [
+   "DC offset, no audible oscillation",
+   "antiphase stereo, mono content UNKNOWN",
+   "silence / below audibility gate",
+   "too short to name, content UNKNOWN",
+   "ultrasonic content above audibility gate"
+  ],
+  "out_of_vocabulary_rule": "any other string scored as UNKNOWN/non-specific miss + logged; identity claim in token/raw/evidence fails identity bar.",
+  "raw_names_count": 16,
+  "raw_names_exact": [
+   "DC offset, no audible oscillation",
+   "antiphase stereo, mono content UNKNOWN",
+   "dense bass-heavy sound",
+   "high-frequency noise-like sound above core bound",
+   "high-frequency tonal sound above core bound",
+   "mixed sound, texture only",
+   "noise-like sound, no stable pitch",
+   "percussive / rhythmic hits",
+   "silence / below audibility gate",
+   "sparse events in silence",
+   "sustained pitched source, voice-like",
+   "sustained pitched source, voice-like range",
+   "sustained tonal bed / pad, no single pitch",
+   "tonal layered sound with rhythmic layer",
+   "too short to name, content UNKNOWN",
+   "ultrasonic content above audibility gate"
+  ],
+  "residual_name": [
+   "mixed sound, texture only"
+  ],
+  "residual_rule": "'mixed sound, texture only' is the generic bucket (fixed confidence 0.50, no specific texture claimed). It is not a stratum: Tier-A single-family clips have a specific expected texture, so predicting mixed is a miss and counts in the UNKNOWN/non-specific cap. Rewarding it would reward non-naming."
+ },
+ "cora_counting": {
+  "options": [
+   "1. DECIDED: Texture PASS = texture naming evidence only (these 8 texture strata, Tier-A CC0/CC-BY, this candidate); NOT kind/identity/words/universal hearing evidence. CORA dataset still needs confidence bars + known-answer dataset bars (>=100 known-answer items, U47); PASS alone authorizes no CORA learning."
+  ],
+  "recommendation": "option 1: confidence still parked/uncalibrated for some kinds and producer proof uncalibrated; option 2 would admit uncalibrated-confidence items into CORA-bound data",
+  "status": "DECIDED option 1 by owner 2026-12-17: texture evidence only"
+ },
+ "counts": {
+  "allocation_algorithm": "cross-strata uploader allocation scarcest-first fixed order [sustained_tonal_bed_pad, sparse_events, dense_bass_heavy, noise_like_no_stable_pitch, high_frequency_above_core, tonal_layered_rhythmic, sustained_pitched_voice_like, percussive_rhythmic_hits]; uploader claimed by earliest stratum where eligible (v6 pool_freeze.allocate_cross_strata, canonical identity, hash-rank texture-cross-v6). Allocation losses E4 (eligible->allocated lost): pad0 sparse1 bass18 noise98 HF235 layered266 voice487 percussive612; need-aware variant not adopted, losses named as false-STOP bound, backfill reserve+reallocation release mitigate post-audio-screen (X6). Draw X1 rank-uniform uploader order + seeded option order + post-partition A/B swap, cap2 distinct>=10/set, exact feasibility DP; infeasible STOP seed burned attempt not consumed",
+  "calibration_total": 8,
+  "ear_subset_total": 24,
+  "pad_current_evidence": "BINDING v6 recount (acquisition-scope/counts-v6.json): pad 66 clips/35 uploaders/cap2-48, capped=all 66, reserve 0, cap2 margin 7, partition feasible, metadata upper bound PASS vs minima 41 cap2/21 uploaders. Historical superseded: 70/37/cap66, 67/35/cap2-49, 63/33/cap2-46; organ/choir alone STOP historical. Duration/session/fingerprint/privacy/texture NOT ESTABLISHED; pool freeze NOT ESTABLISHED",
+  "pool_min_per_stratum": "41 selectable clips (A20+B20+calibration1 cap2, W1) and 21 uploaders after all screens, with constructive A/B/calibration uploader-disjoint partition certificate (<=2/uploader/set); any stratum below minima at pool freeze = STOP + NOT ESTABLISHED, no smaller exam, no synthetic substitution, no stratum dropped",
+  "reserve_b_total": 160,
+  "set_a_total": 160,
+  "strata": 8
+ },
+ "date": "2026-12-18",
+ "design": "Design A v9 power-gate amendment: v8 fresh controls FAIL UNDERPOWERED only (discrimination all PASS transform pad111 noise110 sparse111/112, verified-false/suspect 0; pad wave>=0.40 distinct pairs 0/120 bar>=8); owner 2026-12-18 accepted bound, amended power gate, authorized pool freeze quarantine v8 + owner-shown hashes, stop seed. No refit, controls burned, candidate/bars/ear unchanged. Supersedes v8 6f1c22d0; kind FAIL remains.",
+ "ear_protocol": {
+  "ear_after": "after scoring, owner may listen to misses/disagreements for diagnosis; no rescore, no acceptable-list widening; misses are diagnosis, never tuning material for this candidate",
+  "ear_before": "calibration 8 (1/stratum drawn by seed, separate, never scored, burned): owner names first in own words one-by-one, category shown only after naming, acceptable phrases not shown; separate session from scored ear; identity echo-back, no 'rest are X' default, loudness verified per clip, no limiter-by-default",
+  "grammar_gate_unchanged": "grammar only after fresh real-bark ear-before PASS (>=9/12, >=5/6, >=4/6; diag-D1-D4+U09 owed); texture PASS does not open grammar; ear before+after every gated symbol",
+  "scored_ear": "24 clips (3/stratum drawn from A by seed via frozen draw.py, A2) after prediction hash owner-shown, before reveal/score; owner names texture/material in own words EN/Bangla one-by-one, identity echo-back",
+  "scoring_rule_frozen_X2_E2": "exactly24 3/stratum sealed phrases in ear.py, truth/machine derived from sealed+prediction artefacts, missing/empty disagreement, answered non-empty normalized only (E2), generic single-word false-agreement bound (voice/drone/engine/guitar/sustained sound can agree for wrong material); mechanical via frozen_scripts/ear.py (hash pinned), no semantic judge: normalization NFC lowercase ZWNJ/ZWJ removed possessive/apostrophe, hyphen/underscore/slash->space, punctuation/symbol categories incl Bangla danda and commas->space, letters/marks/digits kept, collapse spaces; agreement iff normalized answer exactly equals normalized sealed acceptable phrase; unlisted near-synonym = no agreement; ambiguous unqualified words (knock, typing, beeping, music, noise) agree with NO stratum; voice/drone/engine/guitar single words agree only for their stratum with false-agreement bound E2; lists verified zero normalized overlap at build; transcription verbatim correction before reveal logged, paraphrase forbidden/void, canonical V6 phrases, abandonment FAIL; owner-vs-machine iff acceptable for machine-named stratum, mixed/gate/out-of-vocabulary automatic disagreement, no canonical-example clause; ear order hash-rank from prediction hash; calibration shows category AFTER naming, acceptable phrases NOT shown before scored ear (no phrase recall); balanced 3/stratum + priming bound disclosed"
+ },
+ "fingerprint": {
+  "algorithm": "fp-waveform-v3 pinned in frozen_scripts/fingerprint_v3.py + supporting fp-landmark-v1 pinned in frozen_scripts/fingerprint.py (sha256 in pinned_source_files_sha256); extracted behaviour-identical from pre-seed/build_pre_seed_gates.py landmarks()/offset_score() where threshold fitted",
+  "bound": "v9 explicit: real pad hard-negative power NOT ESTABLISHED; no landmark ceiling all-pairs waveform; ceiling overlap<1s/coverage<0.90/pitch-time-EQ-reverb outside identity; same-preset re-render rate UNKNOWN quarantine-both; 0/120 upper ~2.5%/pair; suspect quarantine can STOP below minima; adjudication lottery accepted no reclassification",
+  "collision_disposition_A3": "v8: verified within-drawn both quarantined; verified/suspect vs burned drawn excluded; suspect within-drawn both quarantined (validity over cost); hub degree>4 STOP; suspect pairs>5000/round STOP; graph+scores logged; deterministic, no discretion: drawn clip colliding with burned = excluded; within-selectable colliding pair = BOTH quarantined; replacements by re-running frozen draw.py same seed on frozen pool minus quarantined, max 3 quarantine rounds, all logged; below 41cap2/21 after quarantine = STOP; no manual listening; collisions after 3 rounds/below41 STOP seed burned attempt not consumed; same-uploader full-pool both quarantined pre-draw; cross-uploader outside drawn residual; burned audio logged missing ID+uploader only",
+  "controls_existing": "48/48 same-recording transforms fire (min 0.136), 0/120 distinct false-fire (max 0.050) on burned sparse controls; threshold 0.10 fitted on burned controls only, disclosed; sparse-only bound",
+  "fresh_controls_X5": "48 controls, 16/texture pad/noise/sparse, source non-selectable priority burned-family (pad0 noise0 sparse63 counted) > licence/burned/echo/reverb-excluded family (pad42 noise205 sparse455) > allocation-lost/reserve (pad0 noise146 sparse49); distinct pools pad42/16uploaders noise351 sparse567, all meets16 metadata-counted; controls burned after use never selectable, licence/route HEAD usability skip-in-hash-order else STOP; gain=2 variants, 6/clip, 96 transform pairs/texture fire>=92, 288 total; distinct ALL pairs 1128 (within120/texture false0 explicit + cross768 false0), hardest not omittable; executable transforms fingerprint.apply_transform+commands; fail STOP",
+  "fresh_controls_v8_gate": "NEW 16/texture disjoint v6+v7 controls/pool/burned, supply metadata-first, pad hard-negative <8 wave>=0.40 pairs UNDERPOWERED STOP, 7 transforms verified>=107/112 + >=14/16/variant, verified false0/120+0/768, suspect<=3/120/texture + <=12/768 cross, one run burned failure STOP no refit, redesign cap third design",
+  "pair_scale_bound_X5": "0/1128 rule-of-three ~0.00266/pair; per quarantine round 91348 comparisons ~243 false compatible at upper bound, 3 rounds cumulative 274044 ~729 (correlated magnitude); same-uploader capped-pool pairs sum C(n_u,2) exact at freeze, both quarantined; pad cap2 margin 7, >=4 disjoint pad collision pairs can breach minima STOP no refit; generic-chord bias against pad; burned audio missing STOP never skip (91/115 local, 24 ESC to acquire in scope)",
+  "power_gate_amendment_v9": "owner accepted bound 2026-12-18: hard-negative power bar replaced by explicit NOT-ESTABLISHED bound + synthetic hard-negative supplement (distinct same-chord verified0/8 suspect0/8 wave-hard8/8; excerpt0/8 bar FAIL as written landmark-omitted, recorded no re-run); discrimination bars unchanged and passed; same-preset real re-render verify/suspect rate UNKNOWN, disposition quarantine-both costs pool size/minima not validity; pool freeze same-uploader quarantine under fp-waveform-v3 with landmark/IDF corpus pool+burned115, checkpointed, minima41cap2/21 or STOP; drawn-vs-burned/within-drawn quarantine after seed unchanged max3 rounds",
+  "scope_A3": "comparisons: (a) drawn selectable 328 (A+B+calibration) vs burned 115; (b) within drawn selectable all pairs; (c) same-uploader pairs in full frozen pool. Full-pool all-pairs is NOT run (pair explosion + false-collision bias bound stated); near-duplicate across uploaders outside drawn set is residual bound",
+  "score": "offset-consistent landmark votes / min landmark count",
+  "threshold_proposed": 0.1,
+  "v3_verifier": "waveform-primary all-pairs FFT alignment decimate8 top20 peaks refine+-16, no landmark gate; verified coverage>=0.90 overlap>=1s and ((wave>=0.60 spec>=0.35 micro) or (wave>=0.95 weighted>=0.10 micro) or (weighted>=0.50 spec>=0.60 envelope>=0.35)), micro=envelope>=0.35 or spec>=0.65, envelope logRMS4096/512 variance floor0.005; suspect coverage>=0.50 and ((wave>=0.50 spec>=0.20) or weighted>=0.30); thresholds after burned diagnostics disclosed attainability NOT ESTABLISHED",
+  "v6_controls_fail": "transforms288/288, noise/sparse distinct0/120, cross0/768, pad distinct false-fire 8/120 max0.2165; pool diagnostic minima pass all8, NOT frozen, seed blocked; generic sustained-chord token collision diagnosis in FINGERPRINT-V2-CARD.md",
+  "v7_controls_fail": "transform pad97 noise90 sparse95/112 bar107 crop/combined7-10/16 quantize12-15/16 gain/codec/lowpass16/16, pad verified false1/120 wave0.978 likely same recording, landmark-positive3/120 underpowered; controls burned no refit",
+  "v8_controls_result": "FAIL UNDERPOWERED only: transform verified pad111/112 noise110/112 sparse111/112 per-variant>=14/16, within verified-false0/120 suspect0/120 each texture, cross verified-false0/768 suspect0/768; pad wave>=0.40 distinct pairs0/120 bar>=8 power NOT ESTABLISHED; controls burned, no refit (acquisition/fresh-controls-v8/REPORT.md)"
+ },
+ "frozen_scripts_sha256": {
+  "frozen_scripts/draw.py": "09a40e885232ea1219ef1ee76c221ca22fa01ee927bc44703c82c9f824601383",
+  "frozen_scripts/ear.py": "1fa6e05516de48069218a1e5d642cf1019096a931ce2d9e808d8b044aa3110d4",
+  "frozen_scripts/fingerprint.py": "e44e4fc6373f00a0f11214aa949324c2fe44a8ea5b67dfb0984a4216c975fc02",
+  "frozen_scripts/fingerprint_v2.py": "c4ecbbdc88d8f34759b52adc0f0cddad155c4d065b5676089679b5494d875ad3",
+  "frozen_scripts/fingerprint_v3.py": "1e522bcf9dfa7f1fb567c1b9a2e6138aaea1d8373bfd4cd8ddb43d7164bcbac8",
+  "frozen_scripts/pool_freeze.py": "2158b9f4a69753167ee9a1605a93bcecee6e46dace6e4896cab135ed8ed264d8",
+  "frozen_scripts/predict.py": "5041149ed4f9b9b826dec4f6315689c3fb2580d8741697d6fc82b5eb35bda6ce",
+  "frozen_scripts/score.py": "5c0a286448d59c884bc1a78e4177d0b34d788af6691f06c842e959666f9fbdf9",
+  "rule": "pure/STOP scripts, synthetic-fixture tested; operational stages refuse exit 2 at manifest stage; change = amended hash before seed"
+ },
+ "hash_chain": {
+  "bound": "procedural/mechanical blindness, not cryptographic; builder is Muse, owner holds seed + entry hashes + ear",
+  "ear_artefact": "binds owner answers + loudness verification record + ear package hash",
+  "entry_hash": "v6 constructions: canonical identity NFC+casefold, pool-entry screens every record + hash-format/schema fail-closed, sealed {A160,B160,cal8} schema validated, anon 32-hex pinned order, seed CSPRNG/dice procedure weak rejected, predict chain hashes 64-hex validated, score/ear derive truth from sealed artefact + verify ear/chain artefacts (no caller truth/booleans); owner-shown every stage hash",
+  "frozen_scripts_M9": "draw/predict/score/ear/fingerprint/pool_freeze scripts EXIST and hashes are pinned in frozen_scripts_sha256 + pinned_source_files_sha256 of THIS hash; any script change = amended hash before seed; anonymized clip-list hash owner-shown at pool freeze; no manual inspection/selection after pool freeze except mechanical logged screens; discretionary exclusion after freeze voids attempt",
+  "prediction_rule": "prediction entry hash owner-shown BEFORE ear and BEFORE any reveal of sealed labels",
+  "stages_in_order": [
+   "manifest",
+   "pool",
+   "anonymized_list",
+   "seed",
+   "sealed_labels",
+   "prediction",
+   "ear",
+   "score"
+  ],
+  "violation": "attempt void + set burned; no reseed, no seed searching, no tuning after scoring"
+ },
+ "interpretations_for_owner_approval": [
+  "T-I1 Naming PASS means: this pinned candidate names these 8 texture strata blind >=80% strict against the sealed source-family->texture mapping on the clean pool only (Tier-A, CC0/CC-BY, 2-30 s, modifier-screened; pad combined sustained-chord family), with all floors/caps/identity/ear/chain bars. Confidence verdict is SEPARATE (A5): naming PASS does not establish confidence, confidence failure does not flip naming PASS. Texture evidence only; nothing about mixed real-world audio.",
+  "T-I2 PASS does NOT mean kind naming, source identity, words, voice presence as separate claim, universal hearing, or confidence calibration. Kind naming remains FAIL-known/unproven (G-a mismatch stands).",
+  "T-I3 Truth is a predeclared mapping proxy: source family label -> acceptable texture set. A clip whose actual texture differs from its family canonical texture scores against the mapping; ear subset grounds material but cannot relabel scored clips. Pad historical drone 53/70 chord-required STOP; binding v6 pad 66/35/cap2-48; mapping validity measured.",
+  "T-I4 Grouped pairs (voice-like, high-frequency) test the pair, not the within-pair distinction; mixed and gate names are misses, not strata (bounds stated).",
+  "T-I5 FAIL means FAIL-known stands for blind texture naming too; set burned; misses diagnosis, never tuning; no bar lowered, no stratum dropped, no reserve-B rescue. Attempt consumed at prediction-hash owner-showing; confidence-only failure permits no retest same candidate. Changed candidate = behaviour-affecting pinned-file/decode change owner-ruled material; cosmetic change cannot unlock B. B blindness bound disclosed at re-test.",
+  "T-I6 Denominators fixed 160/20/24; acceptable sets and ear lists complete as sealed; widening after draw/ear/reveal voids the attempt.",
+  "T-I7 Reserve B sealed for future attempt only with materially changed candidate (A5 definition) + fresh manifest + fresh partition + owner ruling; not a second chance inside this attempt.",
+  "T-I8 Metadata counts are upper-bound feasibility only: v6 capped recount 738 initial clips, pad 66/35/cap2-48; pool freeze v9 quarantine v8 authorized stop seed; approving hash approves no seed/draw/training/claim.",
+  "T-I9 CORA counting DECIDED option 1: texture evidence only, dataset bars still owed, PASS alone authorizes no CORA learning.",
+  "T-I10 Grammar unchanged: only after fresh real-bark ear-before PASS; texture result neither opens nor blocks grammar except as evidence owner may weigh."
+ ],
+ "owner_burden": {
+  "later": "one seed (seconds); calibration ear 8 + scored ear 24 clips honestly ~45-70 min total split into <=25 min sessions (clips up to 30 s + naming + echo-back + loudness, S6); candidate compute set A ~20-55 min; zero collection",
+  "not_asked": "no clip collection, no manual proof, no decision beyond rulings above",
+  "now": "pool freeze machine time zero listening; then owner-shown hashes + one generated seed shown for approval"
+ },
+ "owner_rulings": {
+  "attainability_burn_risk": "DECIDED 2026-12-17 owner approved v6 final + burn risk + acquisition knowing JOINT headline+floors (E1) 8x80% floors 48.4% vs joint 37.5%, 8x85% 83.7% vs 82.6%, 4x85+4x60 0.36% vs joint 0.18%, 7x90+1x50 5.67% floor-bound, 8x70% floors 1.87% joint lower, PLUS ear compounding (per-clip agreement 0.8 => P(>=18/24)~81%, 0.7=>~39%) and exact-phrase bound; seed still last after pool-freeze hashes owner-shown",
+  "cora_counting": "DECIDED option 1: texture PASS = texture naming evidence only; not kind/identity/words/universal; CORA dataset still needs confidence + known-answer bars; PASS alone authorizes no CORA learning",
+  "drone_evidence": "DECIDED 2026-12-17 drone=sustained-chord evidence, ear calibration distinction; historical 53/70 drone-only, chord-required STOP; binding pad count v6 66/35/cap2-48",
+  "fingerprint_power_bound": "DECIDED 2026-12-18 owner accepted v8 bound, amend power gate, pool freeze: real pad hard-negative power NOT ESTABLISHED (0/120 wave>=0.40, bar>=8) carried as explicit bound; synthetic same-chord re-renders distinct verified0/8 suspect0/8 wave-hard8/8, excerpt bar FAIL as written (landmark omitted); no refit/second controls; quarantine both on verified/suspect so false identity costs pool size not validity",
+  "grouped_8_strata": "DECIDED 2026-12-17: grouped-8 (voice-like pair + HF pair grouped, within-pair distinction not tested), not 10 strata",
+  "pad_family": "DECIDED 2026-12-17 combined sustained-chord family (synth-pad+organ+choir union); exclude AI-generated, one-shot, single-note; ambient alone insufficient; organ-any and piano forbidden; texture is sound shape, not synth-source proof"
+ },
+ "pinned_source_files_sha256": {
+  "tinytunes-connections-clean/ministries/naming.py": "a5c37f966fe68c8cf9e3139143852a3ea4b4ef9a4d5687df95ab50fa8a493725",
+  "tinytunes-symbolic/UNKNOWNS-REGISTRY.md": "c9ae24df3f9f15d81da164f44897b20666243f8b6440c3318719d16f8a3b964a",
+  "tinytunes-symbolic/blind-grammar/G0-G1-INTEGRITY-POOL-CARD.md": "a7ae48e287622784173c8db55697f90e133a8ca96b29c1cee9ef44e11df17cb1",
+  "tinytunes-symbolic/blind-grammar/integrity/integrity.py": "88907860939b8cb1bfd30c28cf52782f4a9884d9a60afb4f9a4b6019c9f15fef",
+  "tinytunes-symbolic/blind-grammar/manifest/MANIFEST.json": "abfee5de74f0e8a1abeb662e8181ad0f22b6dea41670963043f31917092288d6",
+  "tinytunes-symbolic/blind-grammar/pre-seed/PRE-SEED-REPORT.md": "5078821c916432e51db63f55db50f3effbe3739f9c68c56add22747da3844c58",
+  "tinytunes-symbolic/blind-grammar/pre-seed/burned-registry.json": "52f9fe30ca7780cac1310558ceb8f8b579c2eb8de851c7d19b15c17296d96356",
+  "tinytunes-symbolic/blind-grammar/pre-seed/candidate-pin.json": "9e8053ec49cb604a89a62ee28bcad257b8ea03fd7cdfba11b4cbe0bac03ecf09",
+  "tinytunes-symbolic/blind-grammar/pre-seed/fingerprint-controls.json": "8fc48b4c0eee20c36fb87df0385b799e2dbd961bd6c9d2319837452eb2101308",
+  "tinytunes-symbolic/blind-grammar/pre-seed/pool-metadata.json": "5d06d412cb2602274dfa72f2fbb018095a83053bc68d0b36da6fabb5b4c9cab8",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/AMENDED-STRESS-TEST.md": "7ea3e738458e8b5c8aec903b9933847a3e8c8e47e4e4c2326f5f1bd69a308969",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/FINGERPRINT-V2-CARD.md": "7366c1d7aa6b7f34707f749a60e6b706b09d4d6756b27f0a0dcc22edb0dc3ea4",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/FINGERPRINT-V2-STRESS-TEST.md": "c0428d9afd07c019196c57968e52d724b42655d1f4857050aec63420fdecae9b",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/FINGERPRINT-V3-CARD.md": "c5ae125ba64d94ced50f6648d4fb8e9752d57e01cf24c4c1c2babe756252a8e1",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/FINGERPRINT-V3-STRESS-TEST.md": "eaeb8e07b679d4b77e673fc2ca32c821d9f8aede8f73dbf966ed2562a686ddd3",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/STRESS-TEST.md": "638f099bcee260c05ce97bddf6804c2b42b927917f0fbceb735956137d47f7c9",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/V3-STRESS-TEST.md": "4a99341daa4b798e12a34466d69002dfe2be09cda8cb3efb38d2f59b6b16525f",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/V4-STRESS-TEST.md": "bb3271d5fbd468f0ae064b96127ecb064044f785f7932933851a5bc6d3e2e3e6",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/V5-STRESS-TEST.md": "15a1ce555544825b11f609958e9e7b5218d17ed5c9c1964aed843aca49562785",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/a1-recount/REPORT.md": "61f4183f84678ce73ba232cd94a73be14e899dd4ced196db659039fa1039f58f",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/a1-recount/counts.json": "77716bc67e482e85d4ba01a8fba4d43299325a2d894650c2a952f5f93cd4f6f7",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/a1-recount/recount_a1.py": "4217c37fc3043d6422a234bf8c7fcb797d7031869d23ee68166a21fffc83bee0",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition-scope/REPORT-v6.md": "415aec817bcbdcafad6724700e89a26a1a931ceea5071e9b8fecb6071cd9cd43",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition-scope/REPORT.md": "5d2e2a52e3e2faf43d3b3b9f7171705690e24db193efe89c88cdc21f6b3db078",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition-scope/counts-v6.json": "b08e216af6a26d791056c488f7a909ae02cf15bd69005a5f4180070c2360c256",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition-scope/counts.json": "3e59ad8063a770fb074cc1612cb3585a18524a2eb8b26263b07fe2757d11c3d5",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition-scope/recount_v5.py": "eb3007500d959f17d9dc0a20f771f667eace6339889f832d579f1e3147d72667",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition-scope/recount_v6.py": "b4b6506d3893643ec02baad9cbcb6bb71bfd37ac050c0c04ab1613323be139a0",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/REPORT.md": "cb526c1a4c3a60850509216c0e00ff94c78a900d8a6dabed8793b54c1bbe3aee",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/fingerprint-v9/SYNTHETIC-HARD-NEGATIVE.md": "8c52b7fbc668e5962540e0d81834d0756f8139e33bfa9b96df6e8e63f8f2de95",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/fingerprint-v9/synthetic-hard-negative.json": "3cdc175c9c61c3b32769549847e70b87a023123875b203b3652877f6e4dec477",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/fingerprint-v9/synthetic_hard_negative.py": "3c29c7396e6402159815de2a51195bb42ca4b6803bd9f3fc038a48cc22da14a8",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/fresh-controls-v8/REPORT.md": "6d582cc1561f6e2d39150559e0c387a83d88ddeac11e304adddc0a55aba4fcb8",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/acquisition/fresh-controls-v8/controls-result.json": "c1aa6049de9c12638c597871a3434ec876c80ca65ef9c8cee6cdb02966a1cb3b",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/build_manifest.py": "58893bcdb2ffad25cec4754ad28e9a03b2ced3eb4faf4fd73637a5d1514e40ec",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/draw.py": "09a40e885232ea1219ef1ee76c221ca22fa01ee927bc44703c82c9f824601383",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/ear.py": "1fa6e05516de48069218a1e5d642cf1019096a931ce2d9e808d8b044aa3110d4",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/fingerprint.py": "e44e4fc6373f00a0f11214aa949324c2fe44a8ea5b67dfb0984a4216c975fc02",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/fingerprint_v2.py": "c4ecbbdc88d8f34759b52adc0f0cddad155c4d065b5676089679b5494d875ad3",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/fingerprint_v3.py": "1e522bcf9dfa7f1fb567c1b9a2e6138aaea1d8373bfd4cd8ddb43d7164bcbac8",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/pool_freeze.py": "2158b9f4a69753167ee9a1605a93bcecee6e46dace6e4896cab135ed8ed264d8",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/predict.py": "5041149ed4f9b9b826dec4f6315689c3fb2580d8741697d6fc82b5eb35bda6ce",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/frozen_scripts/score.py": "5c0a286448d59c884bc1a78e4177d0b34d788af6691f06c842e959666f9fbdf9",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/pad-combined/REPORT.md": "caa899d208370d56342d0d860ed315d3bbe82e2a9e2e68dec47dcf117d04db6f",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/pad-combined/counts.json": "2a4424bc3098ee0b0cc3a0127f74218acc2bce9e01c35e388e3fa9ea073562fb",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/pad-combined/recount_pad_combined.py": "0e44e30f9c92a89de18708647447c0ae23c85dcfe1ba55adb0b86a345f72d0d7",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/pad-probe/REPORT.md": "b92374a53395c8b8128e85580f6a17b5c1ca4bcd0ebce0dbca54c316e303e9fa",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/pad-probe/counts.json": "05bccbea3085d50db61eacb153c0d6e523617aef4059e061a5d927c58b83d9fd",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/programme.py": "11b52f94dad8d36fb00c2875712436af18ce31c0e4678897c61814fbc498c9ca",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/td-probe/TD-PROBE-REPORT.md": "9dfd1e50696b4c37a90472edb4630c255accd28d5aa3d30cf9c841d10bc0ccc7",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/td-probe/counts.json": "a5658c5b8ed6ed044de5f7425bcd8bb474cf4bbeb7d26b82e5a6e2bcffc92f0b",
+  "tinytunes-symbolic/blind-grammar/texture-manifest/tests_v6.py": "2d994990dc4c84c26def9e896672cd98e23b34616965c7458b5726383ae8d51d"
+ },
+ "pool": {
+  "acquisition_scope_route_X6": "COUNTED capped acquisition acquisition-scope/counts-v6.json: initial capped 738 clips (pad66 + 96x7 strata) + 48 fingerprint controls + 24 burned-missing (91/115 burned audio local by filename existence, 24 ESC missing) = 810 initial acquisition clips; reserve 336 not downloaded unless backfill, backfill max 384; hard cumulative byte cap 10605168000 B, per-file HEAD max 10584000 B, planning 5292000 B/clip; HEAD-verify every initial/control/burned URL before any GET (200/https/content-length/content-type), order scarcest-first, FSD50K per-file HF mirror + BSD pad per-ID never whole archive, direct block/HEAD fail/byte-cap hit/partial = STOP-incomplete no freeze no retry under this hash, partial quarantined; backfill reserve order then reallocation release within cap; dedupe passing copy wins; decode ffmpeg -v error -i IN -ac 1 -ar 16000 OUT.wav hashes logged. ALL-passing 3536 historical superseded, not authorized",
+  "disjointness": "no clip/recording/session/uploader shared with training/fixtures/calibration/burned; A/B uploader-disjoint; ear subset of A, disjoint from B/calibration; <=2 clips/uploader/set, >=10 distinct uploaders/set (W1)",
+  "honesty": "BINDING v6 recount eligible allocated (clips/uploaders/cap2): pad 66/35/48, sparse 264/189/230, bass 406/210/280, noise 561/350/436, HF 252/168/208, layered 949/179/252, voice 332/111/145, percussive 645/295/370; capped 96/96/cap2-96 every stratum except pad 66/35/48; all meet minima 41 cap2/21 uploaders at metadata upper bound. A1/pad-combined/v5 counts historical superseded. Pool freeze NOT ESTABLISHED: duration/session/fingerprint/privacy/texture audio screens need authorized acquisition; counts upper bounds",
+  "licence": "per-clip CC0/CC-BY exact strings only, snapshot hashed, attribution generated; NC/ESC/UrbanSound excluded from admitted pool",
+  "modifier_screen_per_family_M2": {
+   "all_other_strata": "synth/layered/loop keywords excluded (fake/layered contamination)",
+   "global_exclude_all_strata": [
+    "imitation",
+    "echo",
+    "reverb",
+    "cartoon",
+    "ringtone"
+   ],
+   "keyword_mechanics_X3": "frozen pool_freeze.screen_metadata v6: Tier-A+embedded burned115/75 canonical+licence9+stemmed globals+AI class (ai/a i/artificial intelligence/machine generated)+child/teen/minors/kiddo class+layer* for default strata; underscore/zero-width normalized (ai_generated/one_shot/single_note/A.I./ch<ZWSP>ild rejected); pad labels speech/child rejected; musical minor not excluded; type fail-closed; duplicate canonical clip STOP",
+   "rule": "screen must exclude fakes, must not kill canonical material; no silent waiver - any change is amended hash",
+   "sustained_tonal_bed_pad": "combined sustained-chord family (see stratum pin); synth/pad/drone/held/chord/layered/loop keywords ALLOWED; ambient alone insufficient; AI-generated/one-shot/single-note excluded; imitation/echo/reverb excluded",
+   "tonal_layered_rhythmic": "layered/loop keywords ALLOWED (canonical material); synth excluded for Guitar family; imitation/echo excluded"
+  },
+  "pool_freeze_A2": {
+   "after_freeze": "no manual inspection/selection after pool freeze except mechanical logged screens in frozen scripts; discretionary exclusion voids attempt + burns set",
+   "frozen_pool_size": "deterministic capped pool (X6): cap 96/stratum uploader round-robin hash-rank, pad all 66 passing, reserve 48/stratum (pad 0) not downloaded unless backfill; frozen pool = capped survivors + backfill replacements passing every audio screen; anonymized-list hash over frozen pool owner-shown at freeze; never builder-chosen 41",
+   "privacy_audio_screen": "mechanical only: Tier-A allowed-label sets exclude speech labels outside voice stratum; voice child/privacy keyword screen; pad privacy keywords; NO manual listening to select/exclude clips; every mechanical exclusion logged with reason before freeze; residual speech-content privacy risk is a named bound, owner ear flag after prediction voids affected clip scoring only by predeclared rule: clip counts as miss, never replaced after prediction",
+   "selection": "A20/B20/calibration1 and ear 3/stratum from A assigned ONLY by owner seed through frozen_scripts/draw.py (hash pinned); calibration drawn the same way, separate and burned; ear subset never chosen after prediction"
+  },
+  "screens": [
+   "licence exact strings CC0/CC-BY only",
+   "burned ID exclusion (115 IDs)",
+   "burned uploader exclusion (75 uploaders: 70 real-bark + 6 ESC-known, M3)",
+   "modifier screen per-family (M2, below)",
+   "privacy keyword + child-speech exclusion",
+   "cross-strata uploader exclusion scarcest-first fixed order (M1)",
+   "duration 2-30 s pinned; per-stratum duration distribution reported at freeze (S4 confound bound)",
+   "recording/session disjoint (uploader proxy + fingerprint; no session field - bound)",
+   "near-duplicate fingerprint vs burned and within pool, collision disposition pinned (M7)",
+   "privacy beyond keywords (audio stage, A2: mechanical screens only, no manual listening selection; residual bound)",
+   "pad combined exclusions: AI-generated, one-shot, single-note (owner ruling v3)"
+  ],
+  "source": "FSD50K already-local metadata for 7 strata; pad combined FSD50K + BSD35k-CS + BSD10k metadata (pad-combined recount); audio only after owner acquisition authorization",
+  "synthetic_rule": "synthetic/rendered material never fills a real texture denominator; calibration also real Tier-A, separate and burned after use",
+  "texture_pool_status": "POOL_FREEZE_V9_QUARANTINE_V8_AUTHORIZED_STOP_SEED",
+  "tier_a": "mechanical: 7 FSD50K strata required label present AND clip labels subset of allowed family set (exact sets in a1-recount/recount_a1.py, hash pinned); pad tag-token family definition in pad-combined/recount_pad_combined.py (pinned); counts reconciled per stratum"
+ },
+ "pre_seed_gates": [
+  {
+   "gate": "T-a candidate re-pin",
+   "rule": "candidate tree/files re-hashed; any change from candidate-pin.json = new pin + amended hash; vocabulary re-extracted mechanically; no adapter, no tuning on pool"
+  },
+  {
+   "gate": "T-b burned registry",
+   "rule": "115 IDs / 75 uploaders (70+6 ESC-known, M3) re-verified + any new programme appended before pool build"
+  },
+  {
+   "gate": "T-c fingerprint",
+   "rule": "v8 controls discrimination PASS + power NOT ESTABLISHED bound accepted owner 2026-12-18 (v9 amendment); synthetic hard-negative distinct0/8; no refit/second controls; pool-freeze same-uploader quarantine fp-waveform-v3, drawn quarantine after seed"
+  },
+  {
+   "gate": "T-d texture pool",
+   "rule": "metadata evidence pinned: A1 recount 7/8 strata v6 recount capped738 pad66/35/cap2-48, all metadata upper bound; owner-authorized audio acquisition then duration/session/fingerprint/privacy/texture screens, integrated cross-strata recount under combined pad claiming, pool freeze = ALL capped survivors+backfill (X6), anonymized-list hash owner-shown, minima 41 cap2-selectable/21 uploaders + exact partition certificate every stratum or STOP NOT ESTABLISHED; frozen script hashes already pinned in this hash"
+  },
+  {
+   "gate": "T-e owner rulings",
+   "rule": "owner approved v6+burn+acquisition, v8 hash+controls, 2026-12-18 accepted v8 bound + power-gate amendment + pool freeze; owner-shown freeze hashes next, seed last CSPRNG only after hashes shown"
+  }
+ ],
+ "proof_state_unchanged": "tuned-on-known / calibrated-on-fixtures (+U31 debt); published v0.28.2.0 unchanged; blind naming FAIL-known (pilot 2/6, corpus seed7 5/24, FIX2/FIX3 failed)",
+ "schema": "tinytunes-texture-blind-exam-manifest-v9-power-gate-amended-pool-freeze",
+ "seed_procedure_X3": "seed GENERATED, shown to owner, never owner-invented: 16 CSPRNG bytes (secrets.token_bytes(16), 128 bits) rendered 32 hex via draw.seed_from_entropy_bytes, OR 8 words by CSPRNG/dice (5 dice/word) from >=7776-word list (~103 bits); owner copies/approves shown seed, commitment hash owner-shown before draw; weak/repeated/common/sequence seeds rejected mechanically in draw+pool_freeze validate_seed; one seed only, no searching/reseed",
+ "status": "V9_OWNER_ACCEPTED_V8_BOUND_POWER_GATE_AMENDED_POOL_FREEZE_STOP_SEED",
+ "strata": [
+  {
+   "acceptable_candidate_names": [
+    "sparse events in silence"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "মাঝে মাঝে শব্দ, মাঝখানে নীরবতা",
+    "কুকুরের ঘেউ ঘেউ",
+    "কুকুর ডাকছে",
+    "কুকুরের ডাক",
+    "ঠক ঠক শব্দ",
+    "মাঝে মাঝে ঠক ঠক",
+    "কুকুর ঘেউ ঘেউ করছে",
+    "ঠক ঠক আওয়াজ"
+   ],
+   "ear_acceptable_en": [
+    "sparse events",
+    "single barks with silence between",
+    "knocking with gaps",
+    "dog barking",
+    "dog bark",
+    "barking with silence between",
+    "knocking with silence between",
+    "separate knocks",
+    "a dog barking",
+    "dogs barking",
+    "barking dog",
+    "dog bark sound",
+    "knocking sound",
+    "knock knock",
+    "separate barks",
+    "a knock",
+    "knocks with gaps"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "CLEARED at metadata level (v6 recount: eligible allocated 264/189/cap2-230, capped 96/96; A1 271/194 historical superseded). Mapping risk remains: continuous barking/knocking breaks quiet_fraction>=0.5/onset<=3 and routes percussive (M4 attainability).",
+   "id": "sparse_events",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 64,
+    "kind": "dog_bark",
+    "uploaders": 58
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_excluded": [
+    "woodpecker: no FSD50K label; drumming bursts onset >>3/s route percussive, not sparse (M4 canonical counterexample removed)"
+   ],
+   "source_family_pinned": [
+    "Bark",
+    "Knock"
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  },
+  {
+   "acceptable_candidate_names": [
+    "high-frequency noise-like sound above core bound",
+    "high-frequency tonal sound above core bound"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "উঁচু কিচিরমিচির",
+    "পাখির ডাক",
+    "পাখি ডাকছে",
+    "ঝিঁঝিঁ পোকার ডাক",
+    "ঝিঁঝিঁ ডাকছে",
+    "পাখির কিচিরমিচির",
+    "ঝিঁঝিঁর ডাক"
+   ],
+   "ear_acceptable_en": [
+    "high chirping",
+    "bird chirping",
+    "insect chirping",
+    "bird song",
+    "cricket chirping",
+    "high pitched chirping",
+    "bird sound",
+    "cricket sound",
+    "birds chirping",
+    "crickets chirping",
+    "bird chirp",
+    "birds singing",
+    "cricket",
+    "crickets",
+    "insect sound",
+    "high chirp sound",
+    "bird chirping sound",
+    "chirping birds"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "v6 eligible allocated 252/168/cap2-208, capped 96/96 (A1 259/172 historical superseded). (Alarm removed). MEDIUM-HIGH attainability (M4/B1): HF route needs majority power or centroid >=8 kHz; bird fundamental ~2-6 kHz and cricket fundamental also typically below 8 kHz, so many clips route pitched/layered. Mapping validity measured, not assumed.",
+   "grouping_reason": "pair differs only by partial_frac>0.88 inside above-core gate (centroid/majority power above 8 kHz core Nyquist); source families do not cleanly pre-separate tonal vs noise-like HF. Within-pair distinction not tested by this exam.",
+   "id": "high_frequency_above_core",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 388,
+    "kind": "bird_vocal",
+    "uploaders": 189
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_excluded": [
+    "Alarm/beep removed (M4): beeps ~1-3 kHz canonically below 8 kHz core bound; T-d counts including Alarm (222/134 pre-cross) are superseded for this stratum and must be recounted without Alarm before pool freeze"
+   ],
+   "source_family_pinned": [
+    "Bird_vocalization_and_bird_call_and_bird_song",
+    "Cricket"
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  },
+  {
+   "acceptable_candidate_names": [
+    "noise-like sound, no stable pitch"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "বৃষ্টির শব্দ",
+    "বৃষ্টি পড়ছে",
+    "বাতাসের শব্দ",
+    "পানির শব্দ",
+    "পানি বইছে",
+    "ভাজার শব্দ",
+    "ফ্যানের শব্দ",
+    "বৃষ্টির আওয়াজ",
+    "বাতাস বইছে"
+   ],
+   "ear_acceptable_en": [
+    "noise like rain",
+    "rain",
+    "wind noise",
+    "water flowing",
+    "frying sound",
+    "fan noise",
+    "rain noise",
+    "stream water",
+    "frying",
+    "rain falling",
+    "rain sound",
+    "wind blowing",
+    "water sound",
+    "fan sound",
+    "stream sound",
+    "wind",
+    "frying pan sound",
+    "rainfall sound"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "v6 eligible allocated 561/350/cap2-436, capped 96/96 (A1 historical superseded). Mapping risk (B1): Mechanical_fan hum is tonal/stable-pitch and may route voice-like-range/layered, not noise; poppy noise tripping sparse rule is candidate behaviour under test.",
+   "id": "noise_like_no_stable_pitch",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 259,
+    "kind": "rain_water",
+    "uploaders": 177
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_pinned": [
+    "Rain",
+    "Wind",
+    "Stream",
+    "Frying_(food)",
+    "Mechanical_fan"
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  },
+  {
+   "acceptable_candidate_names": [
+    "percussive / rhythmic hits"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "ঢোলের আঘাত",
+    "ঢোল বাজছে",
+    "তালের শব্দ",
+    "হাততালি",
+    "তালে টাইপ করার শব্দ",
+    "ঢোল বাজানো",
+    "হাতে তালি"
+   ],
+   "ear_acceptable_en": [
+    "drum hits",
+    "percussion beats",
+    "rhythmic hits",
+    "clapping",
+    "rhythmic typing",
+    "drumming",
+    "hand claps",
+    "drumming sound",
+    "drum beat",
+    "clapping hands",
+    "hands clapping",
+    "typing on keyboard",
+    "keyboard typing",
+    "typing sound",
+    "drum sounds",
+    "rhythmic drumming"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "v6 eligible allocated 645/295/cap2-370, capped 96/96 (A1 historical superseded). Mapping risk (B1): sparse Typing/Clapping may route sparse; noise route runs before percussive, so flat-spectrum drum/typing can land in noise.",
+   "id": "percussive_rhythmic_hits",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 885,
+    "kind": "drum_percussion",
+    "uploaders": 107
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_pinned": [
+    "Drum",
+    "Clapping",
+    "Typing"
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  },
+  {
+   "acceptable_candidate_names": [
+    "sustained pitched source, voice-like",
+    "sustained pitched source, voice-like range"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "মানুষ কথা বলছে",
+    "মানুষের কণ্ঠস্বর",
+    "কথা বলা",
+    "কেউ কথা বলছে",
+    "মানুষের কথা",
+    "কেউ কথা বলছেন"
+   ],
+   "ear_acceptable_en": [
+    "person speaking",
+    "human voice",
+    "speech",
+    "talking",
+    "someone speaking",
+    "voice speaking",
+    "person talking",
+    "someone talking",
+    "man speaking",
+    "woman speaking",
+    "man talking",
+    "woman talking",
+    "person is talking",
+    "person is speaking",
+    "someone is talking",
+    "human speaking",
+    "man is talking",
+    "woman is talking",
+    "voice",
+    "speaking voice",
+    "a person talking"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "v6 eligible allocated 332/111/cap2-145, capped 96/96 (A1 historical superseded); HIGH attainability risk (M4): voice-like needs pitch<=200 Hz (excludes most female speech) onset<2/s, range onset<1/s; normal syllabic speech onsets faster, may route layered/mixed/percussive. Privacy/child screens owed.",
+   "grouping_reason": "pair differs only by pitch-confidence/pitch-range/onset thresholds on the same source families (speech); source label cannot pre-separate them. Within-pair distinction not tested.",
+   "id": "sustained_pitched_voice_like",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 576,
+    "kind": "human_speech",
+    "uploaders": 129
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_excluded": [
+    "singing (may be layered texture)",
+    "Speech_synthesizer (subset-excluded)"
+   ],
+   "source_family_pinned": [
+    "Speech"
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  },
+  {
+   "acceptable_candidate_names": [
+    "sustained tonal bed / pad, no single pitch"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "টানা সুরের স্তর",
+    "অর্গানের টানা সুর",
+    "সমবেত টানা গলা",
+    "টানা অর্গান",
+    "সিন্থ প্যাড",
+    "টানা কর্ড",
+    "টানা ড্রোন",
+    "অর্গানের আওয়াজ"
+   ],
+   "ear_acceptable_en": [
+    "sustained tonal bed",
+    "organ drone",
+    "choir pad",
+    "held chord pad",
+    "sustained organ",
+    "held organ chord",
+    "tonal pad",
+    "synth pad",
+    "ambient pad",
+    "sustained pad",
+    "pad chord",
+    "held chord",
+    "synth drone",
+    "ambient drone",
+    "drone pad",
+    "choir singing",
+    "organ playing",
+    "sustained drone",
+    "drone sound",
+    "sustained chord",
+    "pad sound",
+    "organ sound",
+    "choir sound",
+    "held pad",
+    "drone",
+    "sustained sound",
+    "chord pad sound"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "DRONE RULING owner 2026-12-17 drone=sustained-chord evidence; historical pad-combined 70 clips drone-only 53/70, chord-required 14/10 STOP (historical, superseded as count). BINDING v6 recount: pad 66 clips/35 uploaders/cap2-48, capped=all 66, reserve 0, cap2 margin 7 over minima 41 cap2/21 uploaders, partition feasible, metadata upper bound. Historical counts 70/37/cap66, 67/35/cap2-49, 63/33/cap2-46 are superseded, not binding. Duration/session/fingerprint/privacy/texture NOT ESTABLISHED until authorized audio screens; pool freeze NOT ESTABLISHED. Attainability weak: pad route needs partial_frac>0.98 AND pitch_confidence<0.6 after voice-like; confident-pitch sustained chord may route voice-like/range/layered. Drone can be single pitch; ear calibration shows distinction.",
+   "id": "sustained_tonal_bed_pad",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 369,
+    "kind": "piano_tonal",
+    "uploaders": 63
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_excluded": [
+    "organ-any (single-note/melodic organ is opposite texture)",
+    "piano (percussive-decay, never pad)",
+    "AI-generated pads",
+    "one-shot pads",
+    "single-note/multisample packs",
+    "ambient-only evidence without chord/drone/sustained tag",
+    "Wikimedia Commons (0 eligible among returned pages; namespace differs)"
+   ],
+   "source_family_pinned": [
+    "COMBINED sustained-chord family (owner ruling 2026-12-17): union of synth-pad (tag pad|synth-pad|synthpad AND tag chord|chords|drone|drones|sustained|sustain), organ (tag organ AND same sustained tags), choir (tag choir|choral AND sustained tags or humming); sources FSD50K + BSD35k-CS + BSD10k metadata, dedupe by Freesound ID; ambient alone is NOT sustained-chord evidence; exclude AI-generated, one-shot, single-note, multisample, melody/lead/bass/drum/piano/practice/shout/clap/child/speech/imitation/cartoon/echo/reverb/ringtone/privacy keywords; CC0/CC-BY only; burned 115/75 excluded. Exact mechanics in pad-combined/recount_pad_combined.py (pinned)."
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  },
+  {
+   "acceptable_candidate_names": [
+    "dense bass-heavy sound"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "ইঞ্জিনের গর্জন",
+    "গভীর ভারী শব্দ",
+    "গাড়ির ইঞ্জিন",
+    "ইঞ্জিন চলছে",
+    "ইঞ্জিনের আওয়াজ",
+    "গাড়ির আওয়াজ"
+   ],
+   "ear_acceptable_en": [
+    "engine rumble",
+    "bass-heavy rumble",
+    "vehicle engine",
+    "deep machinery hum",
+    "engine idling",
+    "deep engine sound",
+    "engine sound",
+    "engine running",
+    "engine noise",
+    "motor sound",
+    "vehicle sound",
+    "deep rumble",
+    "engine",
+    "engine rumble sound"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "v6 eligible allocated 406/210/cap2-280, capped 96/96 (A1 historical superseded); HIGH attainability risk (M4): steady engine idle (pitch 70-500 Hz, partial_frac>0.9, onset<1/s) is captured earlier by voice-like-range; bass route fires only if it escapes both voice routes first.",
+   "id": "dense_bass_heavy",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 367,
+    "kind": "vehicle_engine",
+    "uploaders": 187
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_excluded": [
+    "Mechanisms/machinery label too broad to pin as bass texture"
+   ],
+   "source_family_pinned": [
+    "Engine"
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  },
+  {
+   "acceptable_candidate_names": [
+    "tonal layered sound with rhythmic layer"
+   ],
+   "calibration_clips_separate": 1,
+   "ear_acceptable_bn": [
+    "স্তরযুক্ত সুর",
+    "গিটারের সুর",
+    "গিটার বাজছে",
+    "তালসহ সুর",
+    "গিটার বাজানো",
+    "সুর বাজছে"
+   ],
+   "ear_acceptable_en": [
+    "layered music",
+    "guitar music",
+    "tonal music with rhythm",
+    "instrumental music",
+    "guitar playing",
+    "music with guitar",
+    "guitar sound",
+    "guitar",
+    "music playing",
+    "guitar strumming",
+    "layered guitar",
+    "rhythmic music",
+    "instrumental guitar",
+    "guitar music playing"
+   ],
+   "ear_subset_clips_from_set_a": 3,
+   "feasibility_risk": "v6 eligible allocated 949/179/cap2-252, capped 96/96 (A1 historical superseded); solo guitar may route voice-like-range; layered route in code has no rhythmic requirement despite the name (B1). Modifier per-family (M2): layered/loop allowed, synth excluded for Guitar, imitation/echo excluded.",
+   "id": "tonal_layered_rhythmic",
+   "pool_min_clips": 41,
+   "pool_min_uploaders": 21,
+   "related_kind_evidence": {
+    "admitted": 542,
+    "kind": "guitar_plucked",
+    "uploaders": 146
+   },
+   "reserve_b_clips": 20,
+   "set_a_clips": 20,
+   "source_family_excluded": [
+    "Music label alone too broad (music ensemble not pinned)"
+   ],
+   "source_family_pinned": [
+    "Guitar"
+   ],
+   "truth_definition": "sealed source-label family -> acceptable candidate name set above, fixed in this manifest before any draw; per-clip stratum assignment sealed by hash before prediction. Acceptable set cannot widen after draw/ear/reveal."
+  }
+ ],
+ "twin": "Modder v4 governs (baseline/task card/verification/reversible handover); v5 crucible shadow only, not proven default (TWIN-JOURNAL.md).",
+ "verdict_semantics_A5": {
+  "attempt_consumed": "when prediction entry hash is owner-shown; set A burns on any reveal/scoring; confidence-only failure permits no retest of same candidate on A or reserve B",
+  "changed_candidate": "behaviour-affecting change to any pinned candidate file or decode config, ruled material by owner before retest; comment/docs/cosmetic byte change is NOT changed candidate and cannot unlock reserve B",
+  "denominator_guards_X2": "score160/8/20 truth derived from sealed artefact verified vs hash, ear24 3/stratum truth/machine derived + prediction hash recomputed, naming_pass ear/chain/executed artefacts hash-verified not booleans, identity lexical bound E3 examples, confidence SCREEN bins [0.9,1.0] inclusive, abandonment FAIL burned",
+  "naming_vs_confidence": "separate verdicts; naming PASS requires headline/floors/caps/identity/ear/chain bars; confidence SCREEN_PASS (null/high-miss only, not calibration) requires null<=15% and high-confidence misses<=2; neither flips the other; all-must-pass title applies within naming verdict, confidence reported beside it never averaged in",
+  "reserve_b": "future attempt only: changed candidate + fresh manifest + fresh partition + owner ruling; B blindness bound disclosed"
+ },
+ "x1_x6_e1_e4_fold": {
+  "E1": "joint headline+floors+ear burn statement",
+  "E2": "ear generic single-word false-agreement bound; answered non-empty only",
+  "E3": "identity examples voice belongs to Maria / this is John Smith singing fire, artist unknown negation no fire; bin [0.9,1.0] inclusive",
+  "E4": "allocation losses pad0 sparse1 bass18 noise98 HF235 layered266 voice487 percussive612 named",
+  "X1": "rank-uniform uploader order + seeded option order + post-partition A/B swap; canonical NFC+casefold identity draw/allocation/burned/screen/hash; synthetic A~B per size class",
+  "X2": "sealed truth/chain artefacts verified in frozen score/ear/predict; burned embedded hash-bound; pool/sealed hash schema fail-closed",
+  "X3": "seed entropy procedure + widened screen underscore/zero-width/A.I./artificial intelligence/machine generated/teen/minor/kiddo/layering; pad speech/child labels fail",
+  "X4": "single-vintage minima 41 cap2/21 everywhere; pad binding 66/35/cap2-48, historical labelled; smoke checks current numbers",
+  "X5": "control source counted pad42/noise351/sparse567 pools meets16; all-pairs1128 within false0; gain 2 variants 288 pairs; quarantine 3-round 274044 comparisons; pad margin 7",
+  "X6": "capped acquisition 738+48+24=810 initial, reserve336 backfill max384, byte cap 10605168000, HEAD route verification, scarcest-first, partial STOP no freeze/retry, burned91 local/24 missing, dedupe passing wins"
+ }
+}

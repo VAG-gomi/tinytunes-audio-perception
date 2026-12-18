@@ -232,12 +232,22 @@ def _estimate_tempo_support(beat_times: list[float], duration: float,
     return round(statistics.median(tempos)), (best[3], best[4]), best[2]
 
 
-def _select_beats(beat_times: list[float], duration: float,
-                  fast_beat_times: list[float] | None = None,
-                  ultra_beat_times: list[float] | None = None
-                  ) -> tuple[list[float], int | None,
-                             tuple[float, float] | None]:
-    """Pick the beat grid the evidence supports (G1).
+def _select_beats_with_support(
+        beat_times: list[float], duration: float,
+        fast_beat_times: list[float] | None = None,
+        ultra_beat_times: list[float] | None = None
+        ) -> tuple[list[float], int | None,
+                   tuple[float, float] | None, float | None]:
+    """_select_beats plus tempo_support_fraction (stage-2 D8).
+
+    Support fraction = share of kept inter-onset gaps in the
+    best supporting window within tolerance (15% of median
+    gap or one slice) of the median gap. It is None exactly
+    when tempo is None (absent evidence, never 0.0-as-floor).
+    The octave rival is not scored; confidence basis admits
+    that. Returns (beats, tempo, tempo_window, support).
+
+    Beat-grid selection (G1):
 
     The reported onsets must be the grid the tempo came from:
     before this, 180/240 BPM clicks reported the correct tempo
@@ -246,7 +256,6 @@ def _select_beats(beat_times: list[float], duration: float,
     wins first, then fast (>=150, support >=0.75); otherwise
     the primary grid stands, so a slower song's subdivisions
     never double its onsets or tempo (Kun 91 unchanged).
-    Returns (beats, tempo, tempo_window).
     """
     if ultra_beat_times:
         u_tempo, u_window, u_support = _estimate_tempo_support(
@@ -255,16 +264,27 @@ def _select_beats(beat_times: list[float], duration: float,
             max_bpm=ULTRA_TEMPO_MAX_BPM)
         if (u_tempo is not None and u_tempo > 240
                 and u_support >= ULTRA_TEMPO_MIN_SUPPORT):
-            return ultra_beat_times, u_tempo, u_window
+            return ultra_beat_times, u_tempo, u_window, u_support
     if fast_beat_times:
         f_tempo, f_window, f_support = _estimate_tempo_support(
             fast_beat_times, duration)
         if (f_tempo is not None and f_tempo >= 150
                 and f_support >= FAST_TEMPO_MIN_SUPPORT):
-            return fast_beat_times, f_tempo, f_window
-    tempo, window, _support = _estimate_tempo_support(
+            return fast_beat_times, f_tempo, f_window, f_support
+    tempo, window, support = _estimate_tempo_support(
         beat_times, duration)
-    return beat_times, tempo, window
+    return (beat_times, tempo, window,
+            support if tempo is not None else None)
+
+
+def _select_beats(beat_times: list[float], duration: float,
+                  fast_beat_times: list[float] | None = None,
+                  ultra_beat_times: list[float] | None = None
+                  ) -> tuple[list[float], int | None,
+                             tuple[float, float] | None]:
+    beats, tempo, window, _support = _select_beats_with_support(
+        beat_times, duration, fast_beat_times, ultra_beat_times)
+    return beats, tempo, window
 
 
 def _estimate_tempo(beat_times: list[float], duration: float,

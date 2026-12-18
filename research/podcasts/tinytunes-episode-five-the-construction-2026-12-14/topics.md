@@ -1,0 +1,6 @@
+- TinyTunes episode 5, the Construction: partials, partials_data, split, listening
+- partials.py (404 lines): owner direction partials give actual correct feedback; stereo 44.1 kHz full band, top-128 peaks with phase, residual as 96 band levels regenerated shaped noise, adaptive long/short frames; ear verdicts Weight 100% resembles, Kun passes
+- partials_data.py (387 lines): gap 2, .ttp saves the information itself, JSON header + compressed binary, decode without original; v2 quantization 516 to 154 KB/s, still larger than MP3
+- split.py (194 lines): HPSS pure Python own FFT, masks sum to 1, layers sum to original, behaviour not identity, consonant/drum leakage honest
+- listening.py (59 lines): EQ default removed by owner ruling, volume 101% + limiter only, test guards against colouring returning
+- Bounds: residual regenerated not original, transients/noise limits, two-song pass is not universal ear

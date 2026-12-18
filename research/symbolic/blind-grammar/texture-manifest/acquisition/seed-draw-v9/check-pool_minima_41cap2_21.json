@@ -1,0 +1,71 @@
+{
+ "minima_pass": true,
+ "pool_stats": {
+  "dense_bass_heavy": {
+   "cap2_selectable": 96,
+   "clips": 96,
+   "sources": {
+    "FSD50K": 96
+   },
+   "uploaders": 96
+  },
+  "high_frequency_above_core": {
+   "cap2_selectable": 96,
+   "clips": 96,
+   "sources": {
+    "FSD50K": 96
+   },
+   "uploaders": 96
+  },
+  "noise_like_no_stable_pitch": {
+   "cap2_selectable": 96,
+   "clips": 96,
+   "sources": {
+    "FSD50K": 96
+   },
+   "uploaders": 96
+  },
+  "percussive_rhythmic_hits": {
+   "cap2_selectable": 96,
+   "clips": 96,
+   "sources": {
+    "FSD50K": 96
+   },
+   "uploaders": 96
+  },
+  "sparse_events": {
+   "cap2_selectable": 96,
+   "clips": 96,
+   "sources": {
+    "FSD50K": 96
+   },
+   "uploaders": 96
+  },
+  "sustained_pitched_voice_like": {
+   "cap2_selectable": 85,
+   "clips": 85,
+   "sources": {
+    "FSD50K": 85
+   },
+   "uploaders": 72
+  },
+  "sustained_tonal_bed_pad": {
+   "cap2_selectable": 45,
+   "clips": 63,
+   "sources": {
+    "BSD10k": 3,
+    "BSD35k-CS": 44,
+    "FSD50K": 16
+   },
+   "uploaders": 33
+  },
+  "tonal_layered_rhythmic": {
+   "cap2_selectable": 96,
+   "clips": 96,
+   "sources": {
+    "FSD50K": 96
+   },
+   "uploaders": 96
+  }
+ }
+}

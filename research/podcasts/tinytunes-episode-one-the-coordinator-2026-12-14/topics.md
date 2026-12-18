@@ -1,0 +1,8 @@
+- TinyTunes v0.28.0 podcast series launch: each episode opens files and explains how they work, inspired by the QGRIM series
+- Episode 1, the Coordinator: audio_perception.py (500 lines) and ministries/core.py (5 lines, constants only, measures nothing)
+- Government of ministries architecture: coordinator governs and assembles, ministries measure
+- analyze_audio flow: file checks, 512 MB limit, owned decoder vs FFmpeg fallback, honest refusal when FFmpeg missing
+- One streaming pass, 0.25 s windows, no duration cap, never held whole in memory; melody pitch frames deferred across window boundaries
+- Assembly: onsets, tempo, sections, arc, melody tracking, separation, timbre, self-check, unknowns report, limitations inside every output
+- Optional ministries as CLI flags (naming, stereo, fingerprint, split, partials, eye) and stdio JSON-line mode for agents
+- Honest bounds: mono 16 kHz core path, deterministic, naming still needs a hearer

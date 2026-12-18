@@ -1,0 +1,121 @@
+duration capped survivors=620 excluded=118 by_stratum={'sustained_tonal_bed_pad': 1, 'sparse_events': 30, 'dense_bass_heavy': 1, 'noise_like_no_stable_pitch': 6, 'high_frequency_above_core': 3, 'tonal_layered_rhythmic': 13, 'sustained_pitched_voice_like': 35, 'percussive_rhythmic_hits': 29}
+backfill sustained_tonal_bed_pad have=65/66 cumulative_bytes=839285989
+backfill sparse_events have=96/96 cumulative_bytes=839285989
+backfill dense_bass_heavy have=96/96 cumulative_bytes=839285989
+backfill noise_like_no_stable_pitch have=96/96 cumulative_bytes=839285989
+backfill high_frequency_above_core have=96/96 cumulative_bytes=839285989
+backfill tonal_layered_rhythmic have=96/96 cumulative_bytes=839285989
+backfill sustained_pitched_voice_like have=87/96 cumulative_bytes=839285989
+backfill percussive_rhythmic_hits have=96/96 cumulative_bytes=839285989
+controls noise_like_no_stable_pitch chosen=16 skipped=35 [('86082', 'licence'), ('35872', 'licence'), ('275982', 'licence'), ('341604', 'licence'), ('366353', 'licence'), ('162569', 'licence'), ('17007', 'licence'), ('209925', 'licence'), ('330834', 'licence'), ('377880', 'licence'), ('115108', 'licence'), ('61285', 'licence'), ('327546', 'licence'), ('394489', 'licence'), ('262052', 'licence'), ('41135', 'licence'), ('391253', 'licence'), ('17443', 'licence'), ('157963', 'licence'), ('36291', 'licence')] cumulative=839285989
+controls sparse_events chosen=16 skipped=9 [('107190', 'crop-invalid duration 0.794875'), ('418106', 'crop-invalid duration 0.599796'), ('85664', 'crop-invalid duration 0.653061'), ('372523', 'crop-invalid duration 0.568912'), ('194301', 'crop-invalid duration 0.80941'), ('264833', 'crop-invalid duration 1.149388'), ('372527', 'crop-invalid duration 1.082676'), ('325479', 'crop-invalid duration 0.574059'), ('381799', 'crop-invalid duration 0.54127')] cumulative=839285989
+controls sustained_tonal_bed_pad chosen=16 skipped=10 [('317971', 'crop-invalid duration 0.859161'), ('372052', 'licence'), ('236309', 'licence'), ('318028', 'crop-invalid duration 1.24229'), ('318027', 'crop-invalid duration 1.34678'), ('372045', 'licence'), ('829180', 'licence'), ('317995', 'crop-invalid duration 0.97381'), ('317994', 'crop-invalid duration 1.283175'), ('413491', 'licence')] cumulative=839285989
+decode fail=[] burned_decoded=115/115
+fingerprint controls {'verdict': 'CONTROLS_FAIL', 'per_texture': {'sustained_tonal_bed_pad': {'transform_fires': 96, 'transform_pairs': 96, 'within_false_fires': 8, 'within_pairs': 120, 'pass': False}, 'noise_like_no_stable_pitch': {'transform_fires': 96, 'transform_pairs': 96, 'within_false_fires': 0, 'within_pairs': 120, 'pass': True}, 'sparse_events': {'transform_fires': 96, 'transform_pairs': 96, 'within_false_fires': 0, 'within_pairs': 120, 'pass': True}}, 'cross_false_fires': 0, 'cross_pairs': 768, 'distinct_pairs_all': 1128, 'transform_pairs_all': 288}
+same-uploader pairs=88 collisions=4 quarantined=7 [{'a': '21621', 'b': '835652', 'strata': ['sustained_tonal_bed_pad', 'sustained_tonal_bed_pad'], 'score': 0.17541666666666667}, {'a': '21621', 'b': '835650', 'strata': ['sustained_tonal_bed_pad', 'sustained_tonal_bed_pad'], 'score': 0.10854166666666666}, {'a': '380695', 'b': '380696', 'strata': ['sustained_tonal_bed_pad', 'sustained_tonal_bed_pad'], 'score': 0.4048611111111111}, {'a': '175234', 'b': '175233', 'strata': ['sustained_pitched_voice_like', 'sustained_pitched_voice_like'], 'score': 0.3032566477442486}]
+pool stats {'sustained_tonal_bed_pad': {'clips': 60, 'uploaders': 33, 'cap2_selectable': 45, 'sources': {'BSD35k-CS': 42, 'BSD10k': 2, 'FSD50K': 16}}, 'sparse_events': {'clips': 96, 'uploaders': 96, 'cap2_selectable': 96, 'sources': {'FSD50K': 96}}, 'dense_bass_heavy': {'clips': 96, 'uploaders': 96, 'cap2_selectable': 96, 'sources': {'FSD50K': 96}}, 'noise_like_no_stable_pitch': {'clips': 96, 'uploaders': 96, 'cap2_selectable': 96, 'sources': {'FSD50K': 96}}, 'high_frequency_above_core': {'clips': 96, 'uploaders': 96, 'cap2_selectable': 96, 'sources': {'FSD50K': 96}}, 'tonal_layered_rhythmic': {'clips': 96, 'uploaders': 96, 'cap2_selectable': 96, 'sources': {'FSD50K': 96}}, 'sustained_pitched_voice_like': {'clips': 85, 'uploaders': 72, 'cap2_selectable': 85, 'sources': {'FSD50K': 85}}, 'percussive_rhythmic_hits': {'clips': 96, 'uploaders': 96, 'cap2_selectable': 96, 'sources': {'FSD50K': 96}}}
+screen_record fail=[] n=0 minima_pass=True controls=CONTROLS_FAIL
+STAGE2_DONE {
+ "bytes": 839285989,
+ "pool": {
+  "sustained_tonal_bed_pad": {
+   "clips": 60,
+   "uploaders": 33,
+   "cap2_selectable": 45,
+   "sources": {
+    "BSD35k-CS": 42,
+    "BSD10k": 2,
+    "FSD50K": 16
+   }
+  },
+  "sparse_events": {
+   "clips": 96,
+   "uploaders": 96,
+   "cap2_selectable": 96,
+   "sources": {
+    "FSD50K": 96
+   }
+  },
+  "dense_bass_heavy": {
+   "clips": 96,
+   "uploaders": 96,
+   "cap2_selectable": 96,
+   "sources": {
+    "FSD50K": 96
+   }
+  },
+  "noise_like_no_stable_pitch": {
+   "clips": 96,
+   "uploaders": 96,
+   "cap2_selectable": 96,
+   "sources": {
+    "FSD50K": 96
+   }
+  },
+  "high_frequency_above_core": {
+   "clips": 96,
+   "uploaders": 96,
+   "cap2_selectable": 96,
+   "sources": {
+    "FSD50K": 96
+   }
+  },
+  "tonal_layered_rhythmic": {
+   "clips": 96,
+   "uploaders": 96,
+   "cap2_selectable": 96,
+   "sources": {
+    "FSD50K": 96
+   }
+  },
+  "sustained_pitched_voice_like": {
+   "clips": 85,
+   "uploaders": 72,
+   "cap2_selectable": 85,
+   "sources": {
+    "FSD50K": 85
+   }
+  },
+  "percussive_rhythmic_hits": {
+   "clips": 96,
+   "uploaders": 96,
+   "cap2_selectable": 96,
+   "sources": {
+    "FSD50K": 96
+   }
+  }
+ },
+ "minima": true,
+ "controls": {
+  "verdict": "CONTROLS_FAIL",
+  "per_texture": {
+   "sustained_tonal_bed_pad": {
+    "transform_fires": 96,
+    "transform_pairs": 96,
+    "within_false_fires": 8,
+    "within_pairs": 120,
+    "pass": false
+   },
+   "noise_like_no_stable_pitch": {
+    "transform_fires": 96,
+    "transform_pairs": 96,
+    "within_false_fires": 0,
+    "within_pairs": 120,
+    "pass": true
+   },
+   "sparse_events": {
+    "transform_fires": 96,
+    "transform_pairs": 96,
+    "within_false_fires": 0,
+    "within_pairs": 120,
+    "pass": true
+   }
+  },
+  "cross_false_fires": 0,
+  "cross_pairs": 768,
+  "distinct_pairs_all": 1128,
+  "transform_pairs_all": 288
+ },
+ "pool_hash": "9d9416d9a9516c93efcfdb24f6378096670eb48455404dbc9871e2f37c8f5199",
+ "anon_hash": "66349f6ba20b74392e5f3386d18ca5159518fd314cb5cc1c5584d4b23333712c"
+}

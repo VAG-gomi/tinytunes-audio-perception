@@ -1,0 +1,8 @@
+- TinyTunes episode 7, the Arrival: api_server, client, agent integration, app, Rust, Android APK
+- api_server.py (145 lines): stdlib HTTP, localhost by default, authorized paths only, safe only on loopback per examination
+- client.py (176 lines): Python SDK + tool schema for agents, translator facing the agent side
+- examples/agent_integration.py (38 lines): minimal plug-in distance for an agent to gain hearing
+- app/ TypeScript server + page; gate_app.py (78 lines): app naming equals CLI naming exactly
+- Rust chapter: speed with gates matching Python numbers; Android APK on owner's phone, showpiece ruling, zips main with checksums
+- Category ruling: tool until ear earned, versions mark maturity; ML and CORA chapters named next
+- Series close: seven episodes, every shipped v0.28.0 file exposed; research tools as future bonus episodes

@@ -1,0 +1,273 @@
+{
+ "algorithm": "fp-landmark-v1 (see landmarks() in build script)",
+ "control_clips": [
+  "196127",
+  "344",
+  "244469",
+  "387685",
+  "182043",
+  "131595",
+  "155311",
+  "254191",
+  "54545",
+  "235913",
+  "180147",
+  "155312",
+  "57596",
+  "146343",
+  "131258",
+  "7913"
+ ],
+ "date": "2026-12-17",
+ "distinct_false_fire_at_threshold": 0,
+ "distinct_max_score": 0.05,
+ "distinct_pairs": 120,
+ "gate_G_c": "PASS-BOUNDED on burned controls if fire rate is complete and false fires zero; extreme crops removing the main event remain a named bound",
+ "score": "offset-consistent landmark votes / min landmark count",
+ "threshold_note": "fitted on burned controls only, disclosed; re-verify on fresh controls at pool freeze. Replaces manifest jaccard>=0.8+duration+-10% proposal, which crops fail by construction",
+ "threshold_proposed": 0.1,
+ "transform_fire_rate_at_threshold": "48/48",
+ "transform_min_score": 0.136,
+ "transforms": [
+  {
+   "clip": "196127",
+   "offset_score": 0.82,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "196127",
+   "offset_score": 0.757,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "196127",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "196127",
+   "offset_score": 0.825,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "196127",
+   "offset_score": 0.918,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "196127",
+   "offset_score": 0.934,
+   "transform": "mp3-64k"
+  },
+  {
+   "clip": "344",
+   "offset_score": 0.326,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "344",
+   "offset_score": 0.739,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "344",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "344",
+   "offset_score": 0.779,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "344",
+   "offset_score": 0.842,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "344",
+   "offset_score": 0.888,
+   "transform": "mp3-64k"
+  },
+  {
+   "clip": "244469",
+   "offset_score": 0.424,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "244469",
+   "offset_score": 0.456,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "244469",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "244469",
+   "offset_score": 0.466,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "244469",
+   "offset_score": 0.924,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "244469",
+   "offset_score": 0.891,
+   "transform": "mp3-64k"
+  },
+  {
+   "clip": "387685",
+   "offset_score": 0.443,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "387685",
+   "offset_score": 0.29,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "387685",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "387685",
+   "offset_score": 0.941,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "387685",
+   "offset_score": 0.92,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "387685",
+   "offset_score": 0.865,
+   "transform": "mp3-64k"
+  },
+  {
+   "clip": "182043",
+   "offset_score": 0.657,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "182043",
+   "offset_score": 0.558,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "182043",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "182043",
+   "offset_score": 0.522,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "182043",
+   "offset_score": 0.855,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "182043",
+   "offset_score": 0.81,
+   "transform": "mp3-64k"
+  },
+  {
+   "clip": "131595",
+   "offset_score": 0.136,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "131595",
+   "offset_score": 0.514,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "131595",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "131595",
+   "offset_score": 0.305,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "131595",
+   "offset_score": 0.938,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "131595",
+   "offset_score": 0.895,
+   "transform": "mp3-64k"
+  },
+  {
+   "clip": "155311",
+   "offset_score": 0.798,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "155311",
+   "offset_score": 0.267,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "155311",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "155311",
+   "offset_score": 0.919,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "155311",
+   "offset_score": 0.96,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "155311",
+   "offset_score": 0.953,
+   "transform": "mp3-64k"
+  },
+  {
+   "clip": "254191",
+   "offset_score": 0.767,
+   "transform": "crop20-90pct"
+  },
+  {
+   "clip": "254191",
+   "offset_score": 0.204,
+   "transform": "crop30-70pct"
+  },
+  {
+   "clip": "254191",
+   "offset_score": 1.0,
+   "transform": "gain0.3"
+  },
+  {
+   "clip": "254191",
+   "offset_score": 0.406,
+   "transform": "quantize8bit"
+  },
+  {
+   "clip": "254191",
+   "offset_score": 0.97,
+   "transform": "lowpass8k"
+  },
+  {
+   "clip": "254191",
+   "offset_score": 0.94,
+   "transform": "mp3-64k"
+  }
+ ]
+}

@@ -1,0 +1,1259 @@
+{
+ "burned_exclusion": {
+  "esc_ids_in_fsd50k": 6,
+  "esc_uploaders_excluded": [
+   "AlaskaRobotics",
+   "Electron John",
+   "cmusounddesign",
+   "spaceemotion",
+   "thedogryan420",
+   "toiletrolltube"
+  ],
+  "freesound_ids": 115,
+  "total_uploaders_excluded": 75,
+  "uploaders_real_bark": 70
+ },
+ "clips_total": 51197,
+ "cross_strata_order_fixed": [
+  "sustained_tonal_bed_pad",
+  "sparse_events",
+  "dense_bass_heavy",
+  "noise_like_no_stable_pitch",
+  "high_frequency_above_core",
+  "tonal_layered_rhythmic",
+  "sustained_pitched_voice_like",
+  "percussive_rhythmic_hits"
+ ],
+ "date": "2026-12-17",
+ "keyword_mechanics_primary_reading": "word-boundary regex title+tags+description; stems imitat/synth/loop/sustain/chord/atmospher; exact echo/reverb/cartoon/ringtone/layered/drone/pad/held/ambient; impersonat dropped (manifest lists imitation only); pad layered/loop silent -> not excluded. Variants below.",
+ "licence_exact_strings_admitted": [
+  "CC-BY-3.0",
+  "CC-BY-4.0",
+  "CC0-1.0",
+  "http://creativecommons.org/licenses/by/3.0/",
+  "http://creativecommons.org/licenses/by/4.0/",
+  "http://creativecommons.org/publicdomain/zero/1.0/",
+  "https://creativecommons.org/licenses/by/3.0/",
+  "https://creativecommons.org/licenses/by/4.0/",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "manifest_sha256": "b5f7a8b251d6433143d77a0116d84043c107d7b430be9455a4e13ddf73f18b99",
+ "minima": {
+  "rule": "41 selectable = A20+B20+calibration1 with uploader-disjoint partition certificate (<=5/uploader/set) AND >=16 uploaders AND capped-selectable >=41; below = STOP NOT ESTABLISHED, no shrink/synthetic/drop/rescue",
+  "selectable_per_stratum": 41,
+  "uploaders_per_stratum": 16
+ },
+ "pad_diagnostics": {
+  "keyword_hits_within_sustained_pass": {
+   "cartoon": {
+    "clips": 0,
+    "uploaders": 0
+   },
+   "echo": {
+    "clips": 0,
+    "uploaders": 0
+   },
+   "imitat": {
+    "clips": 0,
+    "uploaders": 0
+   },
+   "layered_silent": {
+    "clips": 0,
+    "uploaders": 0
+   },
+   "loop_silent": {
+    "clips": 6,
+    "uploaders": 4
+   },
+   "reverb": {
+    "clips": 21,
+    "uploaders": 1
+   },
+   "ringtone": {
+    "clips": 0,
+    "uploaders": 0
+   },
+   "synth_allowed": {
+    "clips": 25,
+    "uploaders": 3
+   }
+  },
+  "sustained_organ_licence_burned_pass": {
+   "capped_selectable_le5": 34,
+   "clips": 61,
+   "note": "before modifier screen; even this superset is below 41 selectable / 16 uploaders, so pad STOP does not hinge on the global echo/reverb screen",
+   "per_uploader_counts_sorted_desc": [
+    22,
+    15,
+    5,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "uploaders": 14
+  }
+ },
+ "pad_single_note_spelling_counts_sustained_organ_licence_burned_pass": {
+  "single note": 0,
+  "single-note": 0,
+  "single_note": 0,
+  "singlenote": 0
+ },
+ "schema": "tinytunes-texture-a1-recount-v1",
+ "screens_executed_metadata": [
+  "Tier-A mechanical per pinned family (required subset-of labels subset-of allowed; allowed sets inherited from td-probe, Alarm family removed)",
+  "per-clip licence exact strings CC0/CC-BY only",
+  "burned ID exclusion (115 IDs)",
+  "burned uploader exclusion (75: 70 real-bark + 6 ESC-known)",
+  "pad sustained-keyword required + single-note excluded (Organ sustained-only)",
+  "modifier keyword screen per-family (M2) title/tags/description; global imitation/echo/reverb/cartoon/ringtone; pad synth/etc allowed; layered/loop allowed for layered stratum, synth excluded there; synth/layered/loop excluded all other strata",
+  "privacy keyword screen + child-speech exclusion (voice)",
+  "cross-strata uploader exclusion, manifest fixed scarcest-first order",
+  "exact A20+B20+calibration1 uploader-disjoint partition certificate (<=5/uploader/set), DP subset-sum"
+ ],
+ "screens_not_established_metadata_only": [
+  "duration 2-30 s (no duration field in clips_info)",
+  "recording/session disjoint (no session field; uploader proxy + fingerprint at audio stage)",
+  "near-duplicate fingerprint vs burned/within pool (audio)",
+  "privacy beyond keywords (speech content)",
+  "actual texture / mapping validity (labels only)",
+  "pad new source (Freesound-direct etc.): not probed here, counts NOT ESTABLISHED"
+ ],
+ "sensitivity_variants_post_cross": {
+  "impersonat_retained": {
+   "dense_bass_heavy": {
+    "capped_selectable": 346,
+    "clips": 417,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 212
+   },
+   "high_frequency_above_core": {
+    "capped_selectable": 251,
+    "clips": 259,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 172
+   },
+   "noise_like_no_stable_pitch": {
+    "capped_selectable": 514,
+    "clips": 563,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 352
+   },
+   "percussive_rhythmic_hits": {
+    "capped_selectable": 475,
+    "clips": 681,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 301
+   },
+   "sparse_events": {
+    "capped_selectable": 263,
+    "clips": 271,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 194
+   },
+   "sustained_pitched_voice_like": {
+    "capped_selectable": 214,
+    "clips": 348,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 114
+   },
+   "sustained_tonal_bed_pad": {
+    "capped_selectable": 30,
+    "clips": 40,
+    "meets_minima": false,
+    "partition_feasible": false,
+    "uploaders": 14
+   },
+   "tonal_layered_rhythmic": {
+    "capped_selectable": 377,
+    "clips": 954,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 181
+   }
+  },
+  "pad_layered_loop_excluded": {
+   "dense_bass_heavy": {
+    "capped_selectable": 346,
+    "clips": 417,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 212
+   },
+   "high_frequency_above_core": {
+    "capped_selectable": 251,
+    "clips": 259,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 172
+   },
+   "noise_like_no_stable_pitch": {
+    "capped_selectable": 514,
+    "clips": 563,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 352
+   },
+   "percussive_rhythmic_hits": {
+    "capped_selectable": 475,
+    "clips": 681,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 301
+   },
+   "sparse_events": {
+    "capped_selectable": 263,
+    "clips": 271,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 194
+   },
+   "sustained_pitched_voice_like": {
+    "capped_selectable": 216,
+    "clips": 350,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 115
+   },
+   "sustained_tonal_bed_pad": {
+    "capped_selectable": 24,
+    "clips": 34,
+    "meets_minima": false,
+    "partition_feasible": false,
+    "uploaders": 11
+   },
+   "tonal_layered_rhythmic": {
+    "capped_selectable": 377,
+    "clips": 954,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 181
+   }
+  },
+  "stemmed_global": {
+   "dense_bass_heavy": {
+    "capped_selectable": 345,
+    "clips": 416,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 212
+   },
+   "high_frequency_above_core": {
+    "capped_selectable": 251,
+    "clips": 259,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 172
+   },
+   "noise_like_no_stable_pitch": {
+    "capped_selectable": 512,
+    "clips": 561,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 351
+   },
+   "percussive_rhythmic_hits": {
+    "capped_selectable": 475,
+    "clips": 681,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 301
+   },
+   "sparse_events": {
+    "capped_selectable": 260,
+    "clips": 268,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 193
+   },
+   "sustained_pitched_voice_like": {
+    "capped_selectable": 210,
+    "clips": 335,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 113
+   },
+   "sustained_tonal_bed_pad": {
+    "capped_selectable": 30,
+    "clips": 40,
+    "meets_minima": false,
+    "partition_feasible": false,
+    "uploaders": 14
+   },
+   "tonal_layered_rhythmic": {
+    "capped_selectable": 378,
+    "clips": 955,
+    "meets_minima": true,
+    "partition_feasible": true,
+    "uploaders": 182
+   }
+  }
+ },
+ "source": "already-local FSD50K metadata + ground truth; no network",
+ "source_files_sha256": {
+  "FSD50K.ground_truth.zip": "db2396260a7b1fb06feb6ccac71685794fc89917d71c3a8d64a1de85c2cc0ebf",
+  "FSD50K.metadata.zip": "9a738e032546f9a2c6e3d04566928d04a65fb79b422cc9d78bb781723537bd19",
+  "pre-seed/burned-registry.json": "52f9fe30ca7780cac1310558ceb8f8b579c2eb8de851c7d19b15c17296d96356",
+  "td-probe/counts.json": "a5658c5b8ed6ed044de5f7425bcd8bb474cf4bbeb7d26b82e5a6e2bcffc92f0b",
+  "texture-manifest/MANIFEST.json": "b5f7a8b251d6433143d77a0116d84043c107d7b430be9455a4e13ddf73f18b99"
+ },
+ "strata": {
+  "dense_bass_heavy": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-uploader": 49,
+    "cross-strata-uploader": 19,
+    "licence": 97,
+    "modifier-keyword-per-family": 39,
+    "privacy/child": 1
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-uploader": 49,
+    "licence": 97,
+    "modifier-keyword-per-family": 39,
+    "privacy/child": 1
+   },
+   "families": {
+    "Engine": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "a70f917374fed3bdcbb5598da251c0acb15a2218afc508a34b6a6cbb48914779",
+      "capped_selectable_le5_per_uploader": 365,
+      "clips": 436,
+      "licences": {
+       "CC-BY": 170,
+       "CC0": 266
+      },
+      "max_uploader_share": 0.103,
+      "uploaders": 227
+     },
+     "allowed_family_labels": [
+      "Accelerating_and_revving_and_vroom",
+      "Bus",
+      "Car",
+      "Engine",
+      "Idling",
+      "Motor_vehicle_(road)",
+      "Motorcycle",
+      "Traffic_noise_and_roadway_noise",
+      "Truck",
+      "Vehicle"
+     ],
+     "required_labels": [
+      "Engine"
+     ],
+     "required_labels_in_vocabulary": {
+      "Engine": true
+     },
+     "tierA_candidates": 622
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "3767bf2210e6b626556bfb3426cd9b38005b59661b94fe310041dbe29270c58f",
+    "capped_selectable_le5_per_uploader": 346,
+    "clips": 417,
+    "licences": {
+     "CC-BY": 161,
+     "CC0": 256
+    },
+    "max_uploader_share": 0.108,
+    "meets_minima_41selectable_16uploaders": true,
+    "partition_certificate_A20_B20_cal1": {
+     "a_capped_capacity": 172,
+     "a_uploaders": 80,
+     "b_capped_capacity": 173,
+     "b_uploaders": 131,
+     "calibration_clips": 1,
+     "calibration_uploaders": 1,
+     "certificate_sha256": "83dc27664699be375b2664a32af36fd137b94a73b82a2a5f3eae23246e9ba0c1",
+     "feasible": true,
+     "max_partition_selectable_20_20_1": 41,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 212
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "a70f917374fed3bdcbb5598da251c0acb15a2218afc508a34b6a6cbb48914779",
+    "capped_selectable_le5_per_uploader": 365,
+    "clips": 436,
+    "licences": {
+     "CC-BY": 170,
+     "CC0": 266
+    },
+    "max_uploader_share": 0.103,
+    "uploaders": 227
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 414,
+    "delta_clips": 3,
+    "delta_uploaders": 2,
+    "uploaders": 210
+   },
+   "tierA_candidates_union": 622
+  },
+  "high_frequency_above_core": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-id": 1,
+    "burned-uploader": 53,
+    "cross-strata-uploader": 235,
+    "licence": 126,
+    "modifier-keyword-per-family": 31
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-id": 1,
+    "burned-uploader": 53,
+    "licence": 126,
+    "modifier-keyword-per-family": 31
+   },
+   "families": {
+    "Bird_vocalization": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "e460543fd63b2fc3671422bd5c7e4d335a33fdc8a79bed04885b8ff899d7c334",
+      "capped_selectable_le5_per_uploader": 299,
+      "clips": 388,
+      "licences": {
+       "CC-BY": 218,
+       "CC0": 170
+      },
+      "max_uploader_share": 0.09,
+      "uploaders": 189
+     },
+     "allowed_family_labels": [
+      "Animal",
+      "Bird",
+      "Bird_vocalization_and_bird_call_and_bird_song",
+      "Caw",
+      "Chirp_and_tweet",
+      "Crow",
+      "Duck",
+      "Goose",
+      "Owl",
+      "Pigeon_and_dove",
+      "Squawk",
+      "Wild_animals"
+     ],
+     "required_labels": [
+      "Bird_vocalization_and_bird_call_and_bird_song"
+     ],
+     "required_labels_in_vocabulary": {
+      "Bird_vocalization_and_bird_call_and_bird_song": true
+     },
+     "tierA_candidates": 539
+    },
+    "Cricket": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "4a8d11ca689ef1befa3afb3299c14d00bfaaea278bc0ee66636ad7402ff15d98",
+      "capped_selectable_le5_per_uploader": 106,
+      "clips": 106,
+      "licences": {
+       "CC-BY": 55,
+       "CC0": 51
+      },
+      "max_uploader_share": 0.047,
+      "uploaders": 75
+     },
+     "allowed_family_labels": [
+      "Animal",
+      "Cricket",
+      "Insect",
+      "Wild_animals"
+     ],
+     "required_labels": [
+      "Cricket"
+     ],
+     "required_labels_in_vocabulary": {
+      "Cricket": true
+     },
+     "tierA_candidates": 166
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "8aa9ccc430235c93ff03bfeb61c56c424548e9558994e6726cb634c6ca6ae512",
+    "capped_selectable_le5_per_uploader": 251,
+    "clips": 259,
+    "licences": {
+     "CC-BY": 109,
+     "CC0": 150
+    },
+    "max_uploader_share": 0.039,
+    "meets_minima_41selectable_16uploaders": true,
+    "partition_certificate_A20_B20_cal1": {
+     "a_capped_capacity": 125,
+     "a_uploaders": 65,
+     "b_capped_capacity": 125,
+     "b_uploaders": 106,
+     "calibration_clips": 1,
+     "calibration_uploaders": 1,
+     "certificate_sha256": "aa7589d7aca640929b465a6492bc7ffe29c0d253c3660344eef8d79d715182d4",
+     "feasible": true,
+     "max_partition_selectable_20_20_1": 41,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 172
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "da8d9b5cde3d227e58947e07ac7f9603a345507cfec6df1385f7efd02cbea6dc",
+    "capped_selectable_le5_per_uploader": 397,
+    "clips": 494,
+    "licences": {
+     "CC-BY": 273,
+     "CC0": 221
+    },
+    "max_uploader_share": 0.073,
+    "uploaders": 257
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 423,
+    "delta_clips": -164,
+    "delta_uploaders": -94,
+    "uploaders": 266
+   },
+   "tierA_candidates_union": 705
+  },
+  "noise_like_no_stable_pitch": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-uploader": 80,
+    "cross-strata-uploader": 102,
+    "licence": 118,
+    "modifier-keyword-per-family": 107,
+    "privacy/child": 1
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-uploader": 80,
+    "licence": 118,
+    "modifier-keyword-per-family": 107,
+    "privacy/child": 1
+   },
+   "families": {
+    "Frying": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "d5916ed64fec468fafcfe232712a1106c93446fc680b8da9bc136e617141d300",
+      "capped_selectable_le5_per_uploader": 70,
+      "clips": 70,
+      "licences": {
+       "CC-BY": 32,
+       "CC0": 38
+      },
+      "max_uploader_share": 0.043,
+      "uploaders": 58
+     },
+     "allowed_family_labels": [
+      "Crackle",
+      "Domestic_sounds_and_home_sounds",
+      "Frying_(food)"
+     ],
+     "required_labels": [
+      "Frying_(food)"
+     ],
+     "required_labels_in_vocabulary": {
+      "Frying_(food)": true
+     },
+     "tierA_candidates": 94
+    },
+    "Mechanical_fan": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "c4cdbc93374dbd282cb42279aa3ace4fb5ae542620c71837c653f81cf11a68c7",
+      "capped_selectable_le5_per_uploader": 66,
+      "clips": 71,
+      "licences": {
+       "CC-BY": 38,
+       "CC0": 33
+      },
+      "max_uploader_share": 0.127,
+      "uploaders": 53
+     },
+     "allowed_family_labels": [
+      "Mechanical_fan",
+      "Mechanisms"
+     ],
+     "required_labels": [
+      "Mechanical_fan"
+     ],
+     "required_labels_in_vocabulary": {
+      "Mechanical_fan": true
+     },
+     "tierA_candidates": 102
+    },
+    "Rain": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "84f71ba0a99b8e8b2e405b65fe63bee35b63db43a220e176645d3f3d60179828",
+      "capped_selectable_le5_per_uploader": 184,
+      "clips": 187,
+      "licences": {
+       "CC-BY": 80,
+       "CC0": 107
+      },
+      "max_uploader_share": 0.037,
+      "uploaders": 132
+     },
+     "allowed_family_labels": [
+      "Drip",
+      "Rain",
+      "Raindrop",
+      "Splash_and_splatter",
+      "Stream",
+      "Water"
+     ],
+     "required_labels": [
+      "Rain"
+     ],
+     "required_labels_in_vocabulary": {
+      "Rain": true
+     },
+     "tierA_candidates": 284
+    },
+    "Stream": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "877a67071d827005a46f6f3f995436515428bec2b71cb32dd0cee1d9f28a6efe",
+      "capped_selectable_le5_per_uploader": 148,
+      "clips": 148,
+      "licences": {
+       "CC-BY": 79,
+       "CC0": 69
+      },
+      "max_uploader_share": 0.034,
+      "uploaders": 106
+     },
+     "allowed_family_labels": [
+      "Gurgling",
+      "Liquid",
+      "Splash_and_splatter",
+      "Stream",
+      "Trickle_and_dribble",
+      "Water"
+     ],
+     "required_labels": [
+      "Stream"
+     ],
+     "required_labels_in_vocabulary": {
+      "Stream": true
+     },
+     "tierA_candidates": 228
+    },
+    "Wind": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "0961e830cf2266396330661adbbd3e3e02c37ef7f0cedd4b592f92946917c027",
+      "capped_selectable_le5_per_uploader": 156,
+      "clips": 189,
+      "licences": {
+       "CC-BY": 56,
+       "CC0": 133
+      },
+      "max_uploader_share": 0.159,
+      "uploaders": 109
+     },
+     "allowed_family_labels": [
+      "Ocean",
+      "Water",
+      "Waves_and_surf",
+      "Wind"
+     ],
+     "required_labels": [
+      "Wind"
+     ],
+     "required_labels_in_vocabulary": {
+      "Wind": true
+     },
+     "tierA_candidates": 263
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "b774fa6ee809f028076bf6cd17fb444a5937adbf039300b94831915ec79e5660",
+    "capped_selectable_le5_per_uploader": 514,
+    "clips": 563,
+    "licences": {
+     "CC-BY": 231,
+     "CC0": 332
+    },
+    "max_uploader_share": 0.053,
+    "meets_minima_41selectable_16uploaders": true,
+    "partition_certificate_A20_B20_cal1": {
+     "a_capped_capacity": 256,
+     "a_uploaders": 138,
+     "b_capped_capacity": 257,
+     "b_uploaders": 213,
+     "calibration_clips": 1,
+     "calibration_uploaders": 1,
+     "certificate_sha256": "d05537dfa3f5735c041d160e7fd15fd2a2b87bf327b5d3e401e2a2bb60cbb061",
+     "feasible": true,
+     "max_partition_selectable_20_20_1": 41,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 352
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "07e47a5488f5189d760ed69d510af393b12011aff18b058593769985f8ab3f42",
+    "capped_selectable_le5_per_uploader": 612,
+    "clips": 665,
+    "licences": {
+     "CC-BY": 285,
+     "CC0": 380
+    },
+    "max_uploader_share": 0.045,
+    "uploaders": 405
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 560,
+    "delta_clips": 3,
+    "delta_uploaders": 2,
+    "uploaders": 350
+   },
+   "tierA_candidates_union": 971
+  },
+  "percussive_rhythmic_hits": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-id": 9,
+    "burned-uploader": 127,
+    "cross-strata-uploader": 668,
+    "licence": 194,
+    "modifier-keyword-per-family": 290,
+    "privacy/child": 3
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-id": 9,
+    "burned-uploader": 127,
+    "licence": 194,
+    "modifier-keyword-per-family": 290,
+    "privacy/child": 3
+   },
+   "families": {
+    "Clapping": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "c2d05452ee07bab455219d6f940193a1ca3a3b648967b2bb9ececc0b45dfe28a",
+      "capped_selectable_le5_per_uploader": 135,
+      "clips": 177,
+      "licences": {
+       "CC-BY": 69,
+       "CC0": 108
+      },
+      "max_uploader_share": 0.119,
+      "uploaders": 87
+     },
+     "allowed_family_labels": [
+      "Clapping",
+      "Hands"
+     ],
+     "required_labels": [
+      "Clapping"
+     ],
+     "required_labels_in_vocabulary": {
+      "Clapping": true
+     },
+     "tierA_candidates": 363
+    },
+    "Drum": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "6eb340ed8acee59b16f9f2b489a7b9e0b2906d0182b2c54a28b5b37c594958e0",
+      "capped_selectable_le5_per_uploader": 240,
+      "clips": 890,
+      "licences": {
+       "CC-BY": 633,
+       "CC0": 257
+      },
+      "max_uploader_share": 0.475,
+      "uploaders": 110
+     },
+     "allowed_family_labels": [
+      "Bass_drum",
+      "Crash_cymbal",
+      "Cymbal",
+      "Drum",
+      "Drum_kit",
+      "Hi-hat",
+      "Mallet_percussion",
+      "Music",
+      "Musical_instrument",
+      "Percussion",
+      "Snare_drum",
+      "Tambourine"
+     ],
+     "required_labels": [
+      "Drum"
+     ],
+     "required_labels_in_vocabulary": {
+      "Drum": true
+     },
+     "tierA_candidates": 1225
+    },
+    "Typing": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "a32760b05998aa8d3df66a2194c0fa4158c3bc735407abf6213cf6c0e7bc9d10",
+      "capped_selectable_le5_per_uploader": 271,
+      "clips": 282,
+      "licences": {
+       "CC-BY": 102,
+       "CC0": 180
+      },
+      "max_uploader_share": 0.043,
+      "uploaders": 210
+     },
+     "allowed_family_labels": [
+      "Computer_keyboard",
+      "Domestic_sounds_and_home_sounds",
+      "Typewriter",
+      "Typing"
+     ],
+     "required_labels": [
+      "Typing"
+     ],
+     "required_labels_in_vocabulary": {
+      "Typing": true
+     },
+     "tierA_candidates": 384
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "aad8e8b79aef53c3a8122536b1dbdb2647f36c218711ecd54b262b5f8bb4c72a",
+    "capped_selectable_le5_per_uploader": 475,
+    "clips": 681,
+    "licences": {
+     "CC-BY": 204,
+     "CC0": 477
+    },
+    "max_uploader_share": 0.1,
+    "meets_minima_41selectable_16uploaders": true,
+    "partition_certificate_A20_B20_cal1": {
+     "a_capped_capacity": 237,
+     "a_uploaders": 108,
+     "b_capped_capacity": 237,
+     "b_uploaders": 192,
+     "calibration_clips": 1,
+     "calibration_uploaders": 1,
+     "certificate_sha256": "a096763ff5ab311976987493837fd756e1302fea36341086295839c62dd6997f",
+     "feasible": true,
+     "max_partition_selectable_20_20_1": 41,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 301
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "f483f3e632b6aef257c2d2f3dcded7f82afc3c8d1330947e579ebcb5f79e2e14",
+    "capped_selectable_le5_per_uploader": 639,
+    "clips": 1349,
+    "licences": {
+     "CC-BY": 804,
+     "CC0": 545
+    },
+    "max_uploader_share": 0.314,
+    "uploaders": 395
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 1052,
+    "delta_clips": -371,
+    "delta_uploaders": 4,
+    "uploaders": 297
+   },
+   "tierA_candidates_union": 1972
+  },
+  "sparse_events": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-id": 63,
+    "burned-uploader": 144,
+    "cross-strata-uploader": 1,
+    "licence": 301,
+    "modifier-keyword-per-family": 8,
+    "privacy/child": 1
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-id": 63,
+    "burned-uploader": 144,
+    "licence": 301,
+    "modifier-keyword-per-family": 8,
+    "privacy/child": 1
+   },
+   "families": {
+    "Bark": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "0441f972ea292a3d00c3ac5bf0a59ddfebbbf5f75d83a3c735ff94dc966a1a52",
+      "capped_selectable_le5_per_uploader": 85,
+      "clips": 86,
+      "licences": {
+       "CC-BY": 34,
+       "CC0": 52
+      },
+      "max_uploader_share": 0.07,
+      "uploaders": 72
+     },
+     "allowed_family_labels": [
+      "Animal",
+      "Bark",
+      "Dog",
+      "Domestic_animals_and_pets",
+      "Growling",
+      "Whimper_(dog)"
+     ],
+     "required_labels": [
+      "Bark"
+     ],
+     "required_labels_in_vocabulary": {
+      "Bark": true
+     },
+     "tierA_candidates": 459
+    },
+    "Knock": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "d1f47c3832d4bd6b718bf8f47f640e92c3a50d967580f452b7494c1ed7d4125c",
+      "capped_selectable_le5_per_uploader": 179,
+      "clips": 186,
+      "licences": {
+       "CC-BY": 84,
+       "CC0": 102
+      },
+      "max_uploader_share": 0.038,
+      "uploaders": 123
+     },
+     "allowed_family_labels": [
+      "Domestic_sounds_and_home_sounds",
+      "Door",
+      "Knock",
+      "Wood"
+     ],
+     "required_labels": [
+      "Knock"
+     ],
+     "required_labels_in_vocabulary": {
+      "Knock": true
+     },
+     "tierA_candidates": 330
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "5018221bf23e69a8f900122d412e72f4a48b6fa7d50893fb6e6f88987021d0e1",
+    "capped_selectable_le5_per_uploader": 263,
+    "clips": 271,
+    "licences": {
+     "CC-BY": 118,
+     "CC0": 153
+    },
+    "max_uploader_share": 0.026,
+    "meets_minima_41selectable_16uploaders": true,
+    "partition_certificate_A20_B20_cal1": {
+     "a_capped_capacity": 131,
+     "a_uploaders": 79,
+     "b_capped_capacity": 131,
+     "b_uploaders": 114,
+     "calibration_clips": 1,
+     "calibration_uploaders": 1,
+     "certificate_sha256": "656fe33523211fefc8760df862f0b02f5633d885e91e32884090fad1cdbb811a",
+     "feasible": true,
+     "max_partition_selectable_20_20_1": 41,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 194
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "66d02799a8f3fdd447b3fd539f010267885e69a031fa69a3286879d7106f265c",
+    "capped_selectable_le5_per_uploader": 264,
+    "clips": 272,
+    "licences": {
+     "CC-BY": 118,
+     "CC0": 154
+    },
+    "max_uploader_share": 0.026,
+    "uploaders": 195
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 271,
+    "delta_clips": 0,
+    "delta_uploaders": 0,
+    "uploaders": 194
+   },
+   "tierA_candidates_union": 789
+  },
+  "sustained_pitched_voice_like": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-uploader": 123,
+    "cross-strata-uploader": 507,
+    "licence": 255,
+    "modifier-keyword-per-family": 20,
+    "privacy/child": 174
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-uploader": 123,
+    "licence": 255,
+    "modifier-keyword-per-family": 20,
+    "privacy/child": 174
+   },
+   "families": {
+    "Speech": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "40e6c299b2c9c187fe5749a89cfd12d3465c95318805fcb06e54f65a39ca264d",
+      "capped_selectable_le5_per_uploader": 314,
+      "clips": 856,
+      "licences": {
+       "CC-BY": 616,
+       "CC0": 240
+      },
+      "max_uploader_share": 0.261,
+      "uploaders": 150
+     },
+     "allowed_family_labels": [
+      "Child_speech_and_kid_speaking",
+      "Conversation",
+      "Female_speech_and_woman_speaking",
+      "Human_voice",
+      "Male_speech_and_man_speaking",
+      "Narration_and_monologue",
+      "Speech"
+     ],
+     "required_labels": [
+      "Speech"
+     ],
+     "required_labels_in_vocabulary": {
+      "Speech": true
+     },
+     "tierA_candidates": 1428
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "151de12810d7ca7630e5fff1279fc23c3448092278fe13f62b639ae4319e95a6",
+    "capped_selectable_le5_per_uploader": 215,
+    "clips": 349,
+    "licences": {
+     "CC-BY": 175,
+     "CC0": 174
+    },
+    "max_uploader_share": 0.132,
+    "meets_minima_41selectable_16uploaders": true,
+    "partition_certificate_A20_B20_cal1": {
+     "a_capped_capacity": 107,
+     "a_uploaders": 32,
+     "b_capped_capacity": 107,
+     "b_uploaders": 81,
+     "calibration_clips": 1,
+     "calibration_uploaders": 1,
+     "certificate_sha256": "e09bb5a17e5a83821d357b1c2e28a295a637da8ead97dc1280ad7ffd6e87786d",
+     "feasible": true,
+     "max_partition_selectable_20_20_1": 41,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 114
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "40e6c299b2c9c187fe5749a89cfd12d3465c95318805fcb06e54f65a39ca264d",
+    "capped_selectable_le5_per_uploader": 314,
+    "clips": 856,
+    "licences": {
+     "CC-BY": 616,
+     "CC0": 240
+    },
+    "max_uploader_share": 0.261,
+    "uploaders": 150
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 347,
+    "delta_clips": 2,
+    "delta_uploaders": 1,
+    "uploaders": 113
+   },
+   "tierA_candidates_union": 1428
+  },
+  "sustained_tonal_bed_pad": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-uploader": 5,
+    "licence": 42,
+    "modifier-keyword-per-family": 21,
+    "pad-not-sustained-keyword": 224
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-uploader": 5,
+    "licence": 42,
+    "modifier-keyword-per-family": 21,
+    "pad-not-sustained-keyword": 224
+   },
+   "families": {
+    "Organ": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "211cbe4f7372a248f9b03e52d5839315b2576dc34a196b90097c162ac4aa0575",
+      "capped_selectable_le5_per_uploader": 30,
+      "clips": 40,
+      "licences": {
+       "CC-BY": 22,
+       "CC0": 18
+      },
+      "max_uploader_share": 0.375,
+      "uploaders": 14
+     },
+     "allowed_family_labels": [
+      "Keyboard_(musical)",
+      "Music",
+      "Musical_instrument",
+      "Organ"
+     ],
+     "required_labels": [
+      "Organ"
+     ],
+     "required_labels_in_vocabulary": {
+      "Organ": true
+     },
+     "tierA_candidates": 332
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "211cbe4f7372a248f9b03e52d5839315b2576dc34a196b90097c162ac4aa0575",
+    "capped_selectable_le5_per_uploader": 30,
+    "clips": 40,
+    "licences": {
+     "CC-BY": 22,
+     "CC0": 18
+    },
+    "max_uploader_share": 0.375,
+    "meets_minima_41selectable_16uploaders": false,
+    "partition_certificate_A20_B20_cal1": {
+     "feasible": false,
+     "max_partition_selectable_20_20_1": 30,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 14
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "211cbe4f7372a248f9b03e52d5839315b2576dc34a196b90097c162ac4aa0575",
+    "capped_selectable_le5_per_uploader": 30,
+    "clips": 40,
+    "licences": {
+     "CC-BY": 22,
+     "CC0": 18
+    },
+    "max_uploader_share": 0.375,
+    "uploaders": 14
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 186,
+    "delta_clips": -146,
+    "delta_uploaders": -22,
+    "uploaders": 36
+   },
+   "tierA_candidates_union": 332
+  },
+  "tonal_layered_rhythmic": {
+   "counts_reconciled_post_cross": true,
+   "counts_reconciled_pre_cross": true,
+   "excluded_by_reason_post_cross": {
+    "burned-uploader": 114,
+    "cross-strata-uploader": 269,
+    "licence": 378,
+    "modifier-keyword-per-family": 156
+   },
+   "excluded_by_reason_pre_cross": {
+    "burned-uploader": 114,
+    "licence": 378,
+    "modifier-keyword-per-family": 156
+   },
+   "families": {
+    "Guitar": {
+     "admitted_pre_cross": {
+      "admitted_ids_sha256": "5de03bbf1a298398b807b7ee236332cd772ccf13ada810d4b8a78339c9d681b6",
+      "capped_selectable_le5_per_uploader": 454,
+      "clips": 1223,
+      "licences": {
+       "CC-BY": 818,
+       "CC0": 405
+      },
+      "max_uploader_share": 0.203,
+      "uploaders": 212
+     },
+     "allowed_family_labels": [
+      "Acoustic_guitar",
+      "Banjo",
+      "Bass_guitar",
+      "Electric_guitar",
+      "Guitar",
+      "Mandolin",
+      "Music",
+      "Musical_instrument",
+      "Plucked_string_instrument",
+      "Ukulele"
+     ],
+     "required_labels": [
+      "Guitar"
+     ],
+     "required_labels_in_vocabulary": {
+      "Guitar": true
+     },
+     "tierA_candidates": 1871
+    }
+   },
+   "post_cross": {
+    "admitted_ids_sha256": "459b44ea69ebff5920be3d09fb6056743ceffff594070f16b57d6b9ee0c2df32",
+    "capped_selectable_le5_per_uploader": 377,
+    "clips": 954,
+    "licences": {
+     "CC-BY": 592,
+     "CC0": 362
+    },
+    "max_uploader_share": 0.26,
+    "meets_minima_41selectable_16uploaders": true,
+    "partition_certificate_A20_B20_cal1": {
+     "a_capped_capacity": 188,
+     "a_uploaders": 59,
+     "b_capped_capacity": 188,
+     "b_uploaders": 121,
+     "calibration_clips": 1,
+     "calibration_uploaders": 1,
+     "certificate_sha256": "618423f053f6950faed6256b570de643432962ce34a1aa2a585179695a62a0a5",
+     "feasible": true,
+     "max_partition_selectable_20_20_1": 41,
+     "method": "exact DP subset-sum over <=5/uploader capped capacities, all calibration-uploader choices; existence certificate only, not a draw"
+    },
+    "uploaders": 181
+   },
+   "pre_cross": {
+    "admitted_ids_sha256": "5de03bbf1a298398b807b7ee236332cd772ccf13ada810d4b8a78339c9d681b6",
+    "capped_selectable_le5_per_uploader": 454,
+    "clips": 1223,
+    "licences": {
+     "CC-BY": 818,
+     "CC0": 405
+    },
+    "max_uploader_share": 0.203,
+    "uploaders": 212
+   },
+   "td_probe_post_cross_pre_amendment": {
+    "clips": 563,
+    "delta_clips": 391,
+    "delta_uploaders": 41,
+    "uploaders": 140
+   },
+   "tierA_candidates_union": 1871
+  }
+ },
+ "strata_meeting_minima_names": [
+  "dense_bass_heavy",
+  "high_frequency_above_core",
+  "noise_like_no_stable_pitch",
+  "percussive_rhythmic_hits",
+  "sparse_events",
+  "sustained_pitched_voice_like",
+  "tonal_layered_rhythmic"
+ ],
+ "strata_meeting_minima_post_cross": 7,
+ "task": "amended-stress must-change A1 metadata recount only",
+ "verdict": "7/8 strata meet amended 41-selectable/16-uploader minima post-cross at metadata level (upper bound; duration/session/fingerprint/privacy-content screens still NOT ESTABLISHED). Pad sustained-only verdict in REPORT.md. No audio/seed/draw/training/candidate run.",
+ "vocabulary_labels": 200
+}

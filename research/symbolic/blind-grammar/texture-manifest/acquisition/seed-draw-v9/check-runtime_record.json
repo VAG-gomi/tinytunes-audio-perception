@@ -1,0 +1,5 @@
+{
+ "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "numpy": "1.26.4",
+ "python": "3.12.3"
+}

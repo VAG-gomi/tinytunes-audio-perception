@@ -1,10 +1,15 @@
-# TinyTunes ML format v2 (.ttml)
+# TinyTunes ML format v3 (.ttml)
 
 Root law (owner, 2026-12-13): if audio cannot be created
 without TinyTunes, it is not a virtual ear for AI. This spec
 is complete enough to write a decoder with no TinyTunes code.
 `research/tools/ml_spec_decoder.py` is that independent decoder
-(it also reads v1 files: top-32, no neighbour tensor).
+(it also reads v1/v2 files; see historical rule below).
+
+v3 (confidence/proof stage 2): construction tensors are
+unchanged from v2.  Confidence becomes fixed-8 + unknown mask
+(below), proof metadata gains `tensor_proof_details_json` and
+`proof_state_schema=tinytunes.proof-state/v2`.
 
 v2 (v0.28.1.0 fixes job 3, 2026-12-14): size-knee sweep —
 neighbours are the big lever. Top-16 peaks plus neighbour-bin
@@ -26,14 +31,16 @@ paragraph.
 
 ## Metadata
 
-`format=tinytunes-ml/v2 safetensors-compatible, sample_rate=
+`format=tinytunes-ml/v3 safetensors-compatible, sample_rate=
 44100, frame=2048, hop=512, top_k=16, residual_bands=24,
 channels=2, duration_sec, construction_frames, amp_db_min=-80,
 amp_db_max=0, neighbour_scale=64,
 neighbour_order=left_re,left_im,right_re,right_im,
 naming_vocab_json, confidence_names_json,
-quantization_discards, judgement`, plus proof-state keys
-(below).
+source_schema_version, proof_state_schema,
+confidence_mask_state, naming_run, naming_content_unknown,
+historical_v1, quantization_discards, judgement`, plus
+proof-state keys (below).
 
 ## Description tensors (ML features/labels)
 
@@ -44,7 +51,22 @@ quantization_discards, judgement`, plus proof-state keys
   not yet a tensor.
 - `timeline` F32 [windows,4] rms_db,bass,mid,treble
 - `naming_label_ids` I64 [windows], vocab in metadata JSON
-- `confidence` F32 [fields], names in metadata JSON
+- `confidence` F32 [8], fixed order in `confidence_names_json`:
+  loudness_bands, tempo, melody_pitch, sections,
+  separation_timbre_peakiness, picture, stereo_space, naming
+- `confidence_unknown_mask` F32 [8], same order, values in
+  {0,1}.  Mask 1 exactly where JSON confidence was null
+  (absent evidence) or naming did not run; the paired value
+  is 0.0.  Mask 0 with value 0.0 is a measured 0.0.  NaN and
+  sentinel values are forbidden.  `naming_run=false`
+  distinguishes naming-not-run (mask 1) from naming-ran with
+  UNKNOWN confidence (mask 1, `naming_run=true`);
+  `naming_content_unknown=true` records a null
+  `content_confidence` beside a numeric gate confidence.
+  Absent-evidence tensor values elsewhere (melody 0 Hz on
+  silence, stereo 0.0 silent windows) have no value-absence
+  encoding in v3: that is an explicit bound, not a claim
+  that 0 was measured content.
 - `stereo` F32 [windows,4] balance,correlation,width,centroid
 - `fingerprint_harmonics` F32 [10]
 
@@ -114,18 +136,33 @@ spectrum/phase replaced by seeded noise. Rebuild is
 construction/enhancement, not waveform identity. Owner ear
 is the final bar.
 
-## Proof state (v0.28.1.0, audit M3)
+## Proof state (v0.28.1.0 audit M3; stage-2 taxonomy)
 
 Every label/name/confidence carries proof state so ML
 consumers cannot trust unproven labels as ground truth.
 Metadata keys: `label_proof_state` (naming: `tuned-on-known`,
 texture-only, blind test owed), `label_proof_detail`,
-`confidence_calibration` (`calibrated-on-fixtures` synthetic
-known-truth, not measured probability),
-`confidence_proof_detail`, `tensor_proof_states_json`
-(per-tensor: measured / tuned-on-known /
-calibrated-on-fixtures / blind-tested; `partial_neigh_q` is
-measured), `proof_state_law`. A strict consumer must refuse
-or downweight labels whose proof state is not `blind-tested`.
-JSON naming and confidence fields carry the same
-`proof_state`.
+`confidence_calibration`, `confidence_proof_detail`,
+`tensor_proof_states_json`, `tensor_proof_details_json`
+(per-tensor method detail, length-capped), `proof_state_law`,
+`proof_state_schema=tinytunes.proof-state/v2`.  States:
+`measured` (deterministic transform, no selection),
+`estimated` (algorithmic/selection-dependent: melody,
+fingerprint, partial_* including `partial_neigh_q`, residual,
+stereo), `tuned-on-known`, `calibrated-on-fixtures`,
+`uncalibrated`, `unknown` (absent evidence; null confidence),
+`blind-tested` (reserved).  Enum-validating consumers may
+break on the new states; that breakage is stated, not safe.
+A strict consumer must refuse or downweight labels whose
+proof state is not `blind-tested`.  JSON naming and
+confidence fields carry the same `proof_state`; null
+confidence carries `level=unknown`, `proof_state=unknown`.
+
+## Historical v1/v2 files
+
+Old JSON (`tinytunes.audio-perception/v1`) and old .ttml
+(ML v1/v2, no mask tensor) remain readable as historical:
+`confidence_mask_state=unknown-historical-v1`, stored numeric
+confidence preserved, no mask invented, never reinterpreted
+as v2 honest UNKNOWN.  Exporting a v1 analysis writes ML v2
+historical form; exporting v2 writes ML v3 fixed-8 + mask.

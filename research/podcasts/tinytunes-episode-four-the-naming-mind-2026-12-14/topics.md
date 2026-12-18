@@ -1,0 +1,7 @@
+- TinyTunes episode 4, the Naming Mind: naming, melody, fingerprint, lattice, confidence
+- naming.py (252 lines): owner ruling Muse is namer first, OBSERVED/INFERRED/UNKNOWN labels, noises first, transparent rules, texture only, tuned not blind proof
+- melody.py (274 lines): YIN + autocorrelation + Viterbi, per-frame source labels; per-window pitch failure (91/1882, 41.6%) and 50 ms frame fix, deviation reported
+- fingerprint.py (110 lines): gap 4, harmonics H1-H10, odd/even, formant peak; adhan and solo voice both 759 Hz; evidence not identification
+- lattice.py (143 lines): geometry organises the original, partials as points in log-frequency, voices as harmonic lattices; owner ear: voice separates, harmonica remains
+- confidence.py (134 lines): gap 5, every number looked equally true; per-field confidence with basis, tempo 0.16 example, discards bound evidence, weights uncalibrated
+- Bounds: texture-level naming, instruments/words UNKNOWN, blind naming test still owed

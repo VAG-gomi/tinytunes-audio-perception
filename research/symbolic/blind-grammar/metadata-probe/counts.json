@@ -1,0 +1,127 @@
+{
+ "burned_exclusion": {
+  "burned_ids": 91,
+  "burned_uploaders": 70,
+  "source": "world-rules/real-bark/acquisition/registry.json"
+ },
+ "clips_total": 51197,
+ "kinds_meeting_minima": 8,
+ "min_pool_per_kind": 40,
+ "min_uploaders_per_kind": 16,
+ "raw_zips": {
+  "FSD50K.ground_truth.zip": {
+   "bytes": 334701,
+   "sha256": "db2396260a7b1fb06feb6ccac71685794fc89917d71c3a8d64a1de85c2cc0ebf"
+  },
+  "FSD50K.metadata.zip": {
+   "bytes": 6700838,
+   "sha256": "9a738e032546f9a2c6e3d04566928d04a65fb79b422cc9d78bb781723537bd19"
+  }
+ },
+ "strata": {
+  "bird_vocal": {
+   "after_burned_id_uploader_exclusion": 407,
+   "after_cross_strata_uploader_exclusion": 407,
+   "cc0_ccby": 443,
+   "licences": {
+    "CC-BY": 231,
+    "CC0": 176
+   },
+   "max_uploader_share": 0.086,
+   "meets_minima": true,
+   "tierA_candidates": 539,
+   "uploaders": 197
+  },
+  "dog_bark": {
+   "after_burned_id_uploader_exclusion": 89,
+   "after_cross_strata_uploader_exclusion": 67,
+   "cc0_ccby": 188,
+   "licences": {
+    "CC-BY": 26,
+    "CC0": 41
+   },
+   "max_uploader_share": 0.03,
+   "meets_minima": true,
+   "tierA_candidates": 459,
+   "uploaders": 61
+  },
+  "drum_percussion": {
+   "after_burned_id_uploader_exclusion": 1118,
+   "after_cross_strata_uploader_exclusion": 994,
+   "cc0_ccby": 1132,
+   "licences": {
+    "CC-BY": 630,
+    "CC0": 364
+   },
+   "max_uploader_share": 0.426,
+   "meets_minima": true,
+   "tierA_candidates": 1225,
+   "uploaders": 161
+  },
+  "guitar_plucked": {
+   "after_burned_id_uploader_exclusion": 1379,
+   "after_cross_strata_uploader_exclusion": 775,
+   "cc0_ccby": 1493,
+   "licences": {
+    "CC-BY": 370,
+    "CC0": 405
+   },
+   "max_uploader_share": 0.174,
+   "meets_minima": true,
+   "tierA_candidates": 1871,
+   "uploaders": 189
+  },
+  "human_speech": {
+   "after_burned_id_uploader_exclusion": 1050,
+   "after_cross_strata_uploader_exclusion": 685,
+   "cc0_ccby": 1173,
+   "licences": {
+    "CC-BY": 364,
+    "CC0": 321
+   },
+   "max_uploader_share": 0.171,
+   "meets_minima": true,
+   "tierA_candidates": 1428,
+   "uploaders": 151
+  },
+  "piano_tonal": {
+   "after_burned_id_uploader_exclusion": 682,
+   "after_cross_strata_uploader_exclusion": 431,
+   "cc0_ccby": 701,
+   "licences": {
+    "CC-BY": 261,
+    "CC0": 170
+   },
+   "max_uploader_share": 0.146,
+   "meets_minima": true,
+   "tierA_candidates": 826,
+   "uploaders": 87
+  },
+  "rain_water": {
+   "after_burned_id_uploader_exclusion": 417,
+   "after_cross_strata_uploader_exclusion": 307,
+   "cc0_ccby": 447,
+   "licences": {
+    "CC-BY": 143,
+    "CC0": 164
+   },
+   "max_uploader_share": 0.039,
+   "meets_minima": true,
+   "tierA_candidates": 509,
+   "uploaders": 195
+  },
+  "vehicle_engine": {
+   "after_burned_id_uploader_exclusion": 477,
+   "after_cross_strata_uploader_exclusion": 393,
+   "cc0_ccby": 525,
+   "licences": {
+    "CC-BY": 132,
+    "CC0": 261
+   },
+   "max_uploader_share": 0.115,
+   "meets_minima": true,
+   "tierA_candidates": 622,
+   "uploaders": 202
+  }
+ }
+}

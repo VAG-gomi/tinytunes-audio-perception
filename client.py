@@ -79,7 +79,30 @@ class AudioAnalysis:
 
     @property
     def confidence(self) -> Mapping[str, Any]:
-        return self.data.get("confidence", {})
+        """Per-field confidence; v2 null means UNKNOWN.
+
+        Entries are ``{confidence: number|null, level, basis,
+        proof_state}``.  Never coerce null to 0.0: a measured
+        0.0 and absent evidence are different claims.
+        """
+        value = self.data.get("confidence", {})
+        return value if isinstance(value, Mapping) else {}
+
+    @property
+    def proof_state_schema(self) -> str:
+        return str(self.data.get("proof_state_schema", ""))
+
+    @property
+    def is_historical_v1(self) -> bool:
+        """Old v1 result: stored floors are history, not v2 UNKNOWN."""
+        return self.schema_version == "tinytunes.audio-perception/v1"
+
+    @property
+    def confidence_unknown_fields(self) -> list[str]:
+        return sorted(
+            name for name, entry in self.confidence.items()
+            if isinstance(entry, Mapping)
+            and entry.get("confidence") is None)
 
     def to_dict(self) -> dict[str, Any]:
         return dict(self.data)
@@ -108,11 +131,21 @@ class AudioAnalysis:
             )
         elif self.data.get("evidence_bound"):
             evidence_text = f" Evidence bound: {self.data['evidence_bound']}."
+        unknown_fields = self.confidence_unknown_fields
+        confidence_text = ""
+        if unknown_fields:
+            confidence_text = (
+                " Confidence UNKNOWN (absent evidence, not 0.0) for: "
+                + ", ".join(unknown_fields) + ".")
+        if self.is_historical_v1:
+            confidence_text += (
+                " Historical schema v1: stored numeric confidence "
+                "is not v2 honest UNKNOWN.")
         return (
             f"Signal observations: duration {duration}s; average RMS {average_db} dB; "
             f"estimated tempo {tempo} BPM; onset cues {onset_count}; "
             f"energy sections: {section_text}."
-            f"{naming_text}{evidence_text} "
+            f"{naming_text}{evidence_text}{confidence_text} "
             "These are bounded signal features, not lyrics, identity, emotion, or semantic meaning."
         )
 
@@ -121,7 +154,7 @@ ANALYZE_AUDIO_TOOL_SCHEMA: dict[str, Any] = {
     "type": "function",
     "function": {
         "name": "analyze_audio",
-        "description": "Analyze an authorized local audio file and return bounded signal-level observations.",
+        "description": "Analyze an authorized local audio file and return bounded signal-level observations. Schema v2 confidence may be null (UNKNOWN/absent evidence); null is distinct from measured 0.0.",
         "parameters": {
             "type": "object",
             "additionalProperties": False,

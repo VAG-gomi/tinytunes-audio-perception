@@ -116,6 +116,19 @@ function evidenceText(v) {
   }
   return escapeHtml(v);
 }
+
+// Schema v2: null confidence = UNKNOWN (absent evidence),
+// distinct from measured 0.0.  Never render null as 0.
+function confidenceText(conf) {
+  if (!conf || typeof conf !== 'object') return 'not run';
+  return Object.entries(conf).map(([k, v]) => {
+    const known = v && typeof v.confidence === 'number' &&
+      Number.isFinite(v.confidence);
+    return escapeHtml(k) + ': ' + (known
+      ? escapeHtml(v.confidence) + ' ' + escapeHtml(v.level || '')
+      : 'UNKNOWN');
+  }).join(' · ');
+}
 runBtn.addEventListener('click', async () => {
   runBtn.disabled = true;
   document.getElementById('results').hidden = true;
@@ -163,6 +176,7 @@ runBtn.addEventListener('click', async () => {
         ' Hz · formant peak: ' + (f.formant_peak_hz ?? 'unknown') + ' Hz</p>' +
         '<p>Sections: ' + (job.sections || []).map(x =>
           x.label + ' ' + x.start_sec + '–' + x.end_sec + 's').join(', ') + '</p>' +
+        '<p>Confidence: ' + confidenceText(job.confidence) + '</p>' +
         (job.instrument_evidence != null
           ? '<p>Instrument evidence (ranked, identity UNKNOWN): ' +
             evidenceText(job.instrument_evidence) + '</p>' : '') +

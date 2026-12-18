@@ -1,0 +1,7 @@
+- TinyTunes episode 2, the Decoders: owning the 1% of FFmpeg actually used (WAV, FLAC, MP3, MP4/AAC)
+- decoder.py (1009 lines): instruction machine OPEN/PROBE/DECODE/RESAMPLE/REPORT, QGRIM logic moved not copied; WAV sample-identical to FFmpeg
+- flac.py (539 lines): lossless, exact gate, CRC-8/CRC-16 verified, corruption raises
+- mp3.py (1065 lines) + mp3_tables.py (80): lossy, labelled reconstructed, SNR 116-123 dB vs FFmpeg in prototype, minimp3 CC0 port credited; intensity stereo/free format/Layer I-II fall back honestly
+- mp4.py (512 lines) container demux + aac.py (949 lines) + aac_tables.py (25): fragmented/encrypted detected and refused
+- Discards report + discards.py (195 lines): format discards become bounds for unknowns, confidence, naming
+- Fallback contract: FFmpeg behind same contract, JSON records which decoder; honest bounds: pure Python speed, four formats owned
