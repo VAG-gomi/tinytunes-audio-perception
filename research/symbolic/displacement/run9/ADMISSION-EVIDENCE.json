@@ -1,0 +1,40 @@
+{
+ "run9_manifest_sha256": "66a83b08e5ea828bc3ba10a0da88aaf1ed921f7964e090f7cfe4421fbdb5f064",
+ "run9_seed": "19",
+ "seed_provenance": "MUSE-PICKED by owner delegation; owner-independent seed proof weakened",
+ "admission": {
+  "score": 48,
+  "denominator": 256,
+  "per_family": {
+   "1": 0,
+   "2": 9,
+   "3": 3,
+   "4": 4,
+   "5": 5,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0,
+   "10": 0,
+   "11": 0,
+   "12": 16,
+   "13": 4,
+   "14": 7,
+   "15": 0,
+   "16": 0
+  },
+  "padded_codec": 15,
+  "inseparable_families": 0,
+  "balance_monotonicity_rate": 0.765625,
+  "locks_pass": false
+ },
+ "admitted_channels": [],
+ "admitted_gate": false,
+ "gate_thresholds": {},
+ "gate_temperature": 0.2,
+ "hunt_fix_regression": {
+  "pass": false,
+  "evidence": "run9 probe STOP; no admitted gate"
+ },
+ "report_sha256": "fd08383f5b502656ee75116c4a061d99d35c591a1f76a11aeab5cb9da104fbbb"
+}

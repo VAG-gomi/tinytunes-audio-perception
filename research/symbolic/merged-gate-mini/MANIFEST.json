@@ -1,0 +1,564 @@
+{
+ "ablation_arms_margins": {
+  "discordant_pairs": "beside every margin, no rescue",
+  "global_mini_only": "+16",
+  "laws_floor_only": "+16",
+  "no_conformal": "F keep iff candidate singleton error<arm AND story>=arm-16; arm story>=candidate+16 and error<=candidate => F leaves NEW",
+  "no_distill": "+8 NEW",
+  "pair_mini_only": "+16",
+  "per_law_channel_masking": ">=4 worsening else decoration leaves",
+  "rules_only_run9_gate": "+32 weak-evidence bound gate already 48/256",
+  "yamnet_shadow_v1": "+32"
+ },
+ "admission_locks_STOP_holdout_unspent": [
+  "story <144/256 either admission half",
+  "bark <8/16 or bass <8/16",
+  "padded-codec <40/64",
+  "inseparable >=7",
+  "balance monotonicity <80% stratified",
+  "calibration self-check <144/256",
+  "all-laws-fail+floor-empty branch",
+  "alpha grid infeasible",
+  "candidate direction not shown vs all arms on admission",
+  "hunt-fix regression failure"
+ ],
+ "architecture": {
+  "combiner": "logistic stacking over 8x(P(A),P(B),P(neither))+allowed mask on combiner subpartition only; 16-way posterior allowed only; one global NLL temperature; confidence cap 0.55+0.34*coverage max0.89",
+  "conformal_F": "split-conformal nonconformity 1-p_true on conformal subpartition; set {p>=1-qhat}; singleton names, empty/multi UNKNOWN inside caps; alpha grid {0.05,0.10,0.15} smallest alpha admission-half2 UNKNOWN<=12.5% and singleton error<=10%, none=>STOP pre-holdout; exchangeability bound: holdout extrapolation voids guarantee, coverage measured bar only",
+  "laws_A_F": "mini admission unchanged pooled+split-half bars cap<=4 mirrored-pair slot tie-disable; G gate rule not law; H deferred; echo ineligible; all-laws-fail AND floor<1 predicate >8 families => STOP holdout unspent",
+  "order": "jurisdiction -> law veto + distilled defining floor (E) -> pair-mini inside allowed set (B+) -> global calibration -> conformal UNKNOWN (F) -> owner ear; struck cannot resurrect",
+  "pair_specialists": [
+   {
+    "A": "machine-cycle",
+    "B": "sustained-pad",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 1
+   },
+   {
+    "A": "stepped",
+    "B": "swept",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 2
+   },
+   {
+    "A": "bark-one-body",
+    "B": "layered-two-body",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 3
+   },
+   {
+    "A": "sparse-silence",
+    "B": "sparse-padded-event-bed",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 4
+   },
+   {
+    "A": "voice-glide",
+    "B": "static-hum",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 5
+   },
+   {
+    "A": "clap-drum-percussive",
+    "B": "pitched-bass-rhythmic",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 6
+   },
+   {
+    "A": "noise-bed",
+    "B": "tonal-high-chirp",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 7
+   },
+   {
+    "A": "true-mixed-many-body",
+    "B": "single-dense-body",
+    "classes": [
+     "A",
+     "B",
+     "neither"
+    ],
+    "pair": 8
+   }
+  ],
+  "specialist": "3-way multinomial logistic floor over admitted channels <=32 (mini M-I3 pool/selection carried); MLP hidden<=8 architecture selection on admission half2 frozen rule counted; class weights inverse-frequency frozen; claim iff P(neither)<0.5; false-claim reported; params/specialist <=(32+1)*3 logistic, MLP <=(32*8+8)+(8*3+3)=287",
+  "teacher_distillation_E": "teacher=244/256 comparator recipe logistic body channels retrained train split only, never candidate/names; per family top5 |standardized coef| predicates sign=coef; admission both predicate halves sign consistent AUC>=0.70, common-channel ban, per-surface AUC<0.60 padded/lossy excluded, cap<=4/family worst-half AUC rank tie-at-cutoff disables tied; floor threshold=10th percentile family evidence on predicate halves (interpretation); struck/truth-struck per family"
+ },
+ "bars_holdout_512": {
+  "10_ablation_decoration": "per-law inference-masking worsening >=4 jurisdiction cases; per-channel-group likewise incl embedding arm; decoration leaves",
+  "11_truth_struck_empty_jurisdiction": "holdout truth-struck <=25/512 and <=3/32 per family; empty allowed set <=16/512 and <=2/32 per family; jurisdiction-error <=16/512 reported; union false-veto reported",
+  "12_generator": "excluded <=20/512, scored misses",
+  "1_story": ">=320/512; per-family >=15/32; per-surface >=80/128; forbidden >=160/256; legal >=160/256",
+  "2_hard_pairs": "bark >=15/32 and bass >=15/32 separately",
+  "3_unknown": "<=64/512 and <=6/32 per family incl empty-allowed-set UNKNOWNs; identity forced UNKNOWN, zero identity claims as OBSERVED",
+  "4_confidence": "gap >=0.12 over non-UNKNOWN proposals (UNKNOWN rate beside gap); high-confidence >=0.8 misses <=10; zero >=0.9 bar deleted vacuous under 0.89 cap (V2-M7)",
+  "5_identity_hallucination": "SUSPENDED under D2 story-only (identity forced UNKNOWN); generic-only = abstain; identity branch bars in card V2-M8 apply only if owner opens identity later under amendment",
+  "6_gain_padding_stability": "+-6dB and silence-append probes change <=5% of story proposals; identity denominator suspended under D2",
+  "7_ear": "narration >=13.0/16, owner names in own words before reveal, UNKNOWN narration <=0.5 credit, narration hashed before listening, 101%+limiter no EQ; ear judges narration-vs-owner-hearing only, never story truth (circularity bound)",
+  "8_law_admission": "per admitted law pooled+split-half bars above; false-veto reported; no law admitted on refusal alone",
+  "9_ablation_margins": "hybrid >= rules-only run9 gate +32/512 AND >= YAMNet shadow v1 +32/512 AND >= laws-only +16/512 AND >= mini-only +16/512, each separately, no rescue; discordant-pair counts beside every margin; margins frozen here, never set after admission direction",
+  "NEW_conformal_coverage": ">=436/512 (85%) truth in set; per-family reported bark/bass named",
+  "NEW_pair_false_jurisdiction": "<=10% per specialist on holdout neither cases",
+  "NEW_singleton_error": "<=12% of named cases",
+  "arms_frozen": "mini-only retrained without law vetoes/record same material/budget; laws-only admitted laws + run9 rules gate no mini; rules-only run9 gate as admitted (NOT ESTABLISHED if no admitted gate, hybrid cannot claim beating it); YAMNet story = v1 shadow mapped family proposal or abstain-as-miss denominator 512",
+  "run9_carried_where_applicable": {
+   "12_classical_filter": "separate arm in gate: balance improvement >=0.75dB vs no-filter by corrected metric, bed shift <=2.5dB, story >=candidate-4, UNKNOWN <=64",
+   "13_learned_filter": "separate arm in gate: as classical plus <=classical-0.25dB; calibration-only training, balance-preserved target",
+   "14_connections": "per-connection admitted/bounded/decoration; no connection rescues failed bar",
+   "5_balance": "median error <=1.75dB, p90 <=3.5dB on covered; coverage >=90% (D3 addition); planted inversion >=80% measured on holdout planted set",
+   "6_movement": "flow-sign >=80% stepped and swept separately; onset median |err| <=50ms; invented-movement flag >=80% on 128 unique trace variants",
+   "8_trace": "trace-survival >=85%; planted wrong-story demotion >=80%; false demotion <=15%",
+   "9_cross_surface": "kept (tightened definition) >=104/128; silent renames <=24/128"
+  }
+ },
+ "burned_excluded": {
+  "esc50": "private only, never redistributed, never training under story-only branch",
+  "mechanism": "generated case excluded-and-scored-miss if audio SHA-256 or generator-parameter hash collides with burned registry assembled from named records (recon-manifest.json hash below + run8/run9/stack/symbolic records) before draw; registry file + hash reported at draw time; burned cases usable only as known regression",
+  "sets": [
+   "8 listening cases",
+   "stack 13-seed material",
+   "symbolic v1/v2 sweeps",
+   "FIX2/FIX3 holdouts",
+   "pilot clips",
+   "every ESC-50 draw",
+   "seed-8 displacement holdout (run8, burned, no tuning)",
+   "run8 ear cases narration/truth",
+   "shadow v0/v1 24 known cases (regression only, never training/tuning)",
+   "hunt2 probe cases",
+   "symbolic v1/v2 material",
+   "stack 13-seed material",
+   "run8 sweep+holdout+ear truth",
+   "seed-19 run9 sweep+admission (known, regression only, excluded training/proof)",
+   "seed-8 holdout",
+   "mini seed91 never drawn - no material"
+  ]
+ },
+ "card": "displacement/run9/GATE-DIAGNOSIS-AND-FIX-CARD.md v2 B+ + E + F owner-confirmed 2026-12-16",
+ "card_sha256": "24166c666e96a3c8619819c23ead76650c2c8a64a3c109aff7bd75ed989a42eb",
+ "card_stress_sha256": "4d3087958ab72a683df1a1b9eb60e782ba0adad575ca9f27a482e5bcb41fecd7",
+ "code_files": {
+  "programme.py": "c2628df9ffb31c87a14e7863ea9653f77c21de19db92fd428d4fa6b59a0be66a"
+ },
+ "date": "2026-12-16",
+ "echo": "ineligible everywhere",
+ "failure_attribution": [
+  "pair-only~=candidate => veto/conformal decoration",
+  "global~=pair => pair jurisdiction unearned simplify",
+  "no-distill~=candidate => distillation leaves",
+  "no-conformal dominates => F leaves",
+  "laws/floor-only~=candidate => mini unearned",
+  "candidate>arms bars fail => edges insufficient bound UNKNOWN/add sensors not threshold round",
+  "candidate<any arm => interaction defect hunt first",
+  "all fail locks => no holdout spend bound mechanism"
+ ],
+ "families": [
+  {
+   "holdout": [
+    1.8,
+    3.5
+   ],
+   "mechanism": "cycle_jitter_pct",
+   "n": 1,
+   "name": "machine-cycle",
+   "pair": "forbidden",
+   "sweep": [
+    0.3,
+    1.2
+   ]
+  },
+  {
+   "holdout": [
+    35,
+    70
+   ],
+   "mechanism": "sweep_rate_cents_per_sec",
+   "n": 2,
+   "name": "sustained-pad",
+   "pair": "legal",
+   "sweep": [
+    5,
+    25
+   ]
+  },
+  {
+   "holdout": [
+    4.5,
+    7
+   ],
+   "mechanism": "step_rate_per_sec",
+   "n": 3,
+   "name": "stepped",
+   "pair": "forbidden",
+   "sweep": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "holdout": [
+    1.1,
+    1.8
+   ],
+   "mechanism": "sweep_extent_octaves",
+   "n": 4,
+   "name": "swept",
+   "pair": "legal",
+   "sweep": [
+    0.4,
+    0.9
+   ]
+  },
+  {
+   "holdout": [
+    0.5,
+    0.95
+   ],
+   "mechanism": "burst_duration_sec",
+   "n": 5,
+   "name": "bark-one-body",
+   "pair": "forbidden",
+   "sweep": [
+    0.15,
+    0.4
+   ]
+  },
+  {
+   "holdout": [
+    -20,
+    -12
+   ],
+   "mechanism": "bed_level_rel_db",
+   "n": 6,
+   "name": "layered-two-body",
+   "pair": "legal",
+   "sweep": [
+    -30,
+    -22
+   ]
+  },
+  {
+   "holdout": [
+    -47,
+    -40
+   ],
+   "mechanism": "room_tone_dbfs",
+   "n": 7,
+   "name": "sparse-silence",
+   "pair": "forbidden",
+   "sweep": [
+    -58,
+    -50
+   ]
+  },
+  {
+   "holdout": "A 0.60-0.85 / B -19..-11",
+   "mechanism": "padding_fraction_or_bed_rel_db",
+   "n": 8,
+   "name": "sparse-padded-event-bed",
+   "pair": "legal",
+   "sweep": "A 0.30-0.50 / B -28..-21"
+  },
+  {
+   "holdout": [
+    1.1,
+    1.22
+   ],
+   "mechanism": "formant_excursion_ratio",
+   "n": 9,
+   "name": "voice-glide",
+   "pair": "forbidden",
+   "sweep": [
+    1.3,
+    1.7
+   ]
+  },
+  {
+   "holdout": [
+    1.0,
+    1.03
+   ],
+   "mechanism": "formant_excursion_ratio",
+   "n": 10,
+   "name": "static-hum",
+   "pair": "legal",
+   "sweep": [
+    1.0,
+    1.03
+   ]
+  },
+  {
+   "holdout": [
+    3.4,
+    5.5
+   ],
+   "mechanism": "event_rate_per_sec",
+   "n": 11,
+   "name": "clap-drum-percussive",
+   "pair": "forbidden",
+   "sweep": [
+    1.2,
+    2.8
+   ]
+  },
+  {
+   "holdout": [
+    92,
+    135
+   ],
+   "mechanism": "bass_f0_hz",
+   "n": 12,
+   "name": "pitched-bass-rhythmic",
+   "pair": "legal",
+   "sweep": [
+    50,
+    85
+   ]
+  },
+  {
+   "holdout": [
+    2400,
+    4800
+   ],
+   "mechanism": "bed_centroid_hz",
+   "n": 13,
+   "name": "noise-bed",
+   "pair": "forbidden",
+   "sweep": [
+    700,
+    1800
+   ]
+  },
+  {
+   "holdout": [
+    4600,
+    6800
+   ],
+   "mechanism": "centre_freq_hz",
+   "n": 14,
+   "name": "tonal-high-chirp",
+   "pair": "legal",
+   "sweep": [
+    2600,
+    4200
+   ]
+  },
+  {
+   "holdout": [
+    1.06,
+    1.28
+   ],
+   "mechanism": "nearest_rate_ratio",
+   "n": 15,
+   "name": "true-mixed-many-body",
+   "pair": "forbidden",
+   "sweep": [
+    1.35,
+    1.7
+   ]
+  },
+  {
+   "holdout": [
+    56,
+    96
+   ],
+   "mechanism": "partial_count",
+   "n": 16,
+   "name": "single-dense-body",
+   "pair": "legal",
+   "sweep": [
+    24,
+    48
+   ]
+  }
+ ],
+ "historical_manifests": {
+  "dependency_amendment": "mini run9_dependency amended by card v2 + owner confirm: run9 gate no longer gates channels/training; one merged programme, fresh hash+seed; historical manifests remain records",
+  "mini": "baa2b18515e34f216827b9a851292761a981af63888eb254b03117268cac1b18",
+  "run9": "66a83b08e5ea828bc3ba10a0da88aaf1ed921f7964e090f7cfe4421fbdb5f064"
+ },
+ "identity": "forced UNKNOWN",
+ "interpretations_for_owner_approval": [
+  "MG-I1 combiner-calibration 1024 subpartition arithmetic: predicate A256+B256+combiner256+conformal256 disjoint (card 512/512 predicate halves cannot also fit combiner/conformal disjointly in 1024; this is conservative disjoint reading)",
+  "MG-I2 specialist claim threshold P(neither)<0.5, inverse-frequency class weights, param budgets as frozen",
+  "MG-I3 floor threshold 10th percentile family evidence on predicate halves",
+  "MG-I4 channel pool/selection mini M-I3 carried <=32, selection admission half2 counted",
+  "MG-I5 run9 balance/movement/trace/cross-surface/filter/connection bars carried where applicable exact list in bars; texture margins A/B replaced by ablation arms section (labelled)",
+  "MG-I6 programme.py skeleton only: even hash+seed stops implementation-not-authorized; building programme inside manifest needs separate owner authorization after seed (manifest build authorized no implementation beyond skeleton/smoke)",
+  "MG-I7 burned registry mechanism carried, registry hash reported at draw; seed19/seed8 named excluded",
+  "MG-I8 ear template owner-names-first carried run9/mini"
+ ],
+ "layout": {
+  "admission": {
+   "cases": 512,
+   "form": "16x4x4x2 sweep; half1 256 law/floor story, half2 256 architecture/alpha/channel selection counted"
+  },
+  "balance_probe": "stratified all 16 families; plant validated per family type; monotonicity lock >=80%",
+  "calibration_self_check_lock": "derive predicates/floor on predicate_half_A, score direction on predicate_half_B >=144/256 (56.25%) else STOP before admission spent",
+  "combiner_calibration": {
+   "cases": 1024,
+   "form": "16x4x4x4 sweep ranges disjoint draw",
+   "subpartitions": {
+    "combiner": {
+     "cases": 256,
+     "form": "16x4x4x1 replicate2; combiner+NLL temperature"
+    },
+    "conformal": {
+     "cases": 256,
+     "form": "16x4x4x1 replicate3; split-conformal calibration"
+    },
+    "predicate_half_A": {
+     "cases": 256,
+     "form": "16x4x4x1 replicate0"
+    },
+    "predicate_half_B": {
+     "cases": 256,
+     "form": "16x4x4x1 replicate1"
+    }
+   }
+  },
+  "denominators_never_shrink": true,
+  "durations_sec_by_shape": [
+   6,
+   8,
+   8,
+   10
+  ],
+  "ear": {
+   "cases": 16,
+   "form": "one/family from holdout sub-seed; owner names own words before narration reveal; UNKNOWN narration <=0.5; hashed before listening; 101%+limiter no EQ"
+  },
+  "excluded_scored_misses": true,
+  "holdout": {
+   "cases": 512,
+   "form": "16x4x4x2 holdout ranges sealed until locks pass, scored once"
+  },
+  "law_pairs": {
+   "cases": 384,
+   "form": "6 laws A-F x64 (32 forbidden+32 legal), halves 16+16"
+  },
+  "real_bundle_smoke": "known/burned regression cases through pipeline pre-seed; synthetic-only insufficient",
+  "total_generated_cases": 4480,
+  "train": {
+   "cases": 2048,
+   "form": "16x4x4x8 sweep ranges; teacher+pair specialists+global-mini arm, known generator truth only"
+  }
+ },
+ "pass_meaning": "candidate status only; promotion needs bars+owner review disagreement/law-strike/conformal log+owner ruling own words; proof tuned-on-known",
+ "proof_state": "tuned-on-known",
+ "rollback": "delete merged-gate-mini/; run9/mini records repo v0.28.2.0 proof tuned-on-known unchanged; workspace only no commit/push/release/APK CORA waits",
+ "runtime_caps": {
+  "basis": "4480 cases estimate <2h machine bundle~0.8s CPU/case+shadow~0.31s/case; caps ceilings exceedance stop-and-report never shrink/drop arms",
+  "checkpoint": "per case, resume without redraw; freeze files hashed before admission/holdout scoring",
+  "memory_mb_per_process": 2048,
+  "per_case_wall_sec": 10,
+  "total_programme_wall_hours": 4,
+  "workers": 2
+ },
+ "seed_gate": {
+  "plain_why": "your number after hash so draw cannot suit method; no seed luckier; searching passing seed destroys proof",
+  "rule": "owner approves hash+interpretations first, then gives ONE seed (owner-given recommended restores independence; delegate again only deviation recorded)",
+  "sub_seeds": "sha256(manifest_sha256||owner_seed||label) labels train,combiner-calibration,law-pairs,admission-half1,admission-half2,holdout,ear,artefact-probes,mini-init"
+ },
+ "seed_provenance_bound": "run9 seed19/mini seed91 Muse-picked by owner delegation, independence weakened; seed19 material known regression only; seed91 never drawn. Fresh seed owner-given recommended.",
+ "stage": "MANIFEST ONLY - STOP at hash for owner approval of hash+interpretations, then owner seed; no training/draw/admission/holdout authorized by this file",
+ "suite": "tinytunes-merged-gate-mini-bplus-e-f-v1",
+ "surfaces": {
+  "clean": "gain only",
+  "lossy": {
+   "holdout": {
+    "kbps": [
+     48,
+     80
+    ],
+    "lowpass_khz": [
+     9,
+     12
+    ]
+   },
+   "sweep": {
+    "kbps": [
+     96,
+     128
+    ],
+    "lowpass_khz": [
+     14,
+     16
+    ]
+   }
+  },
+  "padded-codec": {
+   "holdout": {
+    "kbps": [
+     64,
+     96
+    ],
+    "padding_fraction": [
+     0.32,
+     0.5
+    ]
+   },
+   "sweep": {
+    "kbps": [
+     128,
+     192
+    ],
+    "padding_fraction": [
+     0.1,
+     0.25
+    ]
+   }
+  },
+  "room": {
+   "holdout": {
+    "rt60_sec": [
+     0.7,
+     1.1
+    ],
+    "wet_db": [
+     -13,
+     -8
+    ]
+   },
+   "sweep": {
+    "rt60_sec": [
+     0.25,
+     0.55
+    ],
+    "wet_db": [
+     -20,
+     -14
+    ]
+   }
+  }
+ },
+ "synthetic_only": true,
+ "version": 1
+}

@@ -1,0 +1,661 @@
+{
+ "suite": "tinytunes-harder-exam-ensemble-honesty-music-songwords",
+ "manifest_sha256": "051e58a61a445ef5c41bd4168a0b2750f7b5c167f59b00e9e82dd1d5f3d2a82d",
+ "seed": "62",
+ "seed_provenance": "owner-given after hash",
+ "proof_state": "tuned-on-known / calibrated-on-fixtures",
+ "deviations_bounds": [
+  "real music/words strata NOT ESTABLISHED licence/disjoint gate HE-I5; rendered/synthetic only",
+  "ASR comparator unavailable; words lock not shown",
+  "implementation choices frozen FREEZE.json pre-draw",
+  "conformal exchangeability void extrapolation",
+  "echo ineligible; untaught identity/word UNKNOWN"
+ ],
+ "burned_registry_sha256": "c0deb5408fdb4950ff7f5502274edb3fff3d2d7a25f84cf2912951d18fb1a44e",
+ "story": {
+  "teacher_candidates": {
+   "1": [
+    [
+     "formant_move",
+     -1,
+     -1.1745272882974966
+    ],
+    [
+     "onset_reg",
+     -1,
+     -0.8326664312421059
+    ],
+    [
+     "clusters",
+     1,
+     0.8183678244754936
+    ],
+    [
+     "bass",
+     1,
+     0.7879693339406337
+    ],
+    [
+     "mel_cv",
+     -1,
+     -0.7412945941778291
+    ]
+   ],
+   "2": [
+    [
+     "flux",
+     -1,
+     -1.233181770946783
+    ],
+    [
+     "phase_coh",
+     -1,
+     -1.1472684535988864
+    ],
+    [
+     "fing_pitch",
+     -1,
+     -1.0694692087823707
+    ],
+    [
+     "stereo_width",
+     1,
+     0.9603372048490476
+    ],
+    [
+     "peakbin_std",
+     1,
+     0.8066765276565073
+    ]
+   ],
+   "3": [
+    [
+     "fing_move",
+     1,
+     1.6620655465455954
+    ],
+    [
+     "mel_cv",
+     1,
+     1.2268865866542265
+    ],
+    [
+     "peakbin_std",
+     1,
+     0.5242961811072292
+    ],
+    [
+     "formant_move",
+     1,
+     0.4695963016673248
+    ],
+    [
+     "onset_reg",
+     -1,
+     -0.3377533968789188
+    ]
+   ],
+   "4": [
+    [
+     "lat1",
+     -1,
+     -1.3110667913090288
+    ],
+    [
+     "balance",
+     1,
+     1.0953205584172216
+    ],
+    [
+     "lat2",
+     -1,
+     -1.0398964401509165
+    ],
+    [
+     "flux",
+     1,
+     0.98256540361538
+    ],
+    [
+     "formant_move",
+     1,
+     0.7595845366212615
+    ]
+   ],
+   "5": [
+    [
+     "flux",
+     1,
+     1.504882997916322
+    ],
+    [
+     "holding_std",
+     1,
+     0.7884445852188593
+    ],
+    [
+     "phase_coh",
+     1,
+     0.6051176750773913
+    ],
+    [
+     "mel_cv",
+     -1,
+     -0.5185267634978618
+    ],
+    [
+     "lat1",
+     1,
+     0.5103778346026631
+    ]
+   ],
+   "6": [
+    [
+     "onset_reg",
+     1,
+     1.0833330196104962
+    ],
+    [
+     "holding_std",
+     1,
+     0.9912130215354875
+    ],
+    [
+     "onset_rate",
+     1,
+     0.7782007360323875
+    ],
+    [
+     "balance",
+     1,
+     0.6787358536130748
+    ],
+    [
+     "bass",
+     1,
+     0.636746170820767
+    ]
+   ],
+   "7": [
+    [
+     "quiet_frac",
+     1,
+     0.8800759962304389
+    ],
+    [
+     "env_cv",
+     1,
+     0.7090374500328256
+    ],
+    [
+     "crest",
+     1,
+     0.6500462420973347
+    ],
+    [
+     "peakbin_med",
+     -1,
+     -0.4461794370046527
+    ],
+    [
+     "centroid",
+     -1,
+     -0.42481189985815443
+    ]
+   ],
+   "8": [
+    [
+     "flux",
+     1,
+     0.953440528284333
+    ],
+    [
+     "peakbin_std",
+     1,
+     0.801735533064178
+    ],
+    [
+     "mel_cv",
+     1,
+     0.7597727937097448
+    ],
+    [
+     "formant_move",
+     1,
+     0.6964152396615768
+    ],
+    [
+     "onset_rate",
+     1,
+     0.6685564104235553
+    ]
+   ],
+   "9": [
+    [
+     "onset_reg",
+     1,
+     1.055792517966634
+    ],
+    [
+     "stereo_width",
+     -1,
+     -0.802693231200085
+    ],
+    [
+     "clusters",
+     1,
+     0.7325143070069134
+    ],
+    [
+     "bed",
+     1,
+     0.7101305295031137
+    ],
+    [
+     "bass",
+     -1,
+     -0.684571782370268
+    ]
+   ],
+   "10": [
+    [
+     "flux",
+     -1,
+     -1.0841721709956023
+    ],
+    [
+     "lat1",
+     -1,
+     -1.0253392675801303
+    ],
+    [
+     "mid",
+     1,
+     0.9954000352971284
+    ],
+    [
+     "stereo_width",
+     -1,
+     -0.7679847073494981
+    ],
+    [
+     "formant_move",
+     -1,
+     -0.5629906939358472
+    ]
+   ],
+   "11": [
+    [
+     "phase_coh",
+     1,
+     0.8459384027140937
+    ],
+    [
+     "partial_frac",
+     -1,
+     -0.5610277564658449
+    ],
+    [
+     "onset_rate",
+     1,
+     0.5574455078190828
+    ],
+    [
+     "env_cv",
+     1,
+     0.5188199624397443
+    ],
+    [
+     "lat2",
+     -1,
+     -0.498986285319962
+    ]
+   ],
+   "12": [
+    [
+     "flux",
+     -1,
+     -0.8609809943146836
+    ],
+    [
+     "active_frac",
+     1,
+     0.8007089579161035
+    ],
+    [
+     "lat1",
+     1,
+     0.7793243977020322
+    ],
+    [
+     "onset_reg",
+     1,
+     0.7081693830800555
+    ],
+    [
+     "mid",
+     -1,
+     -0.6643303726473552
+    ]
+   ],
+   "13": [
+    [
+     "stereo_width",
+     1,
+     0.9497088086019594
+    ],
+    [
+     "pitch_conf",
+     -1,
+     -0.8643441583778809
+    ],
+    [
+     "partial_frac",
+     -1,
+     -0.8037617773347663
+    ],
+    [
+     "harm",
+     -1,
+     -0.7503035563294657
+    ],
+    [
+     "holding",
+     -1,
+     -0.6593732696801475
+    ]
+   ],
+   "14": [
+    [
+     "formant_peak",
+     1,
+     0.643571560280457
+    ],
+    [
+     "treble",
+     1,
+     0.4807407989859574
+    ],
+    [
+     "centroid",
+     1,
+     0.44040773155470825
+    ],
+    [
+     "fing_pitch",
+     1,
+     0.36258126388127937
+    ],
+    [
+     "peakbin_med",
+     1,
+     0.32015846240398943
+    ]
+   ],
+   "15": [
+    [
+     "stereo_width",
+     1,
+     1.4017930021128058
+    ],
+    [
+     "onset_rate",
+     1,
+     0.8808316259555503
+    ],
+    [
+     "mid",
+     1,
+     0.6680137135293297
+    ],
+    [
+     "onset_reg",
+     1,
+     0.5103047646249959
+    ],
+    [
+     "lat2",
+     1,
+     0.4588467787875134
+    ]
+   ],
+   "16": [
+    [
+     "active_frac",
+     -1,
+     -0.9534857792688085
+    ],
+    [
+     "lat2",
+     1,
+     0.8970423746763769
+    ],
+    [
+     "lat1",
+     1,
+     0.8161847568199746
+    ],
+    [
+     "flux",
+     -1,
+     -0.7427883793220897
+    ],
+    [
+     "balance",
+     -1,
+     -0.710783788072719
+    ]
+   ]
+  },
+  "calibration_self_check": {
+   "score": 36,
+   "denominator": 128,
+   "lock": 72,
+   "pass_": false
+  },
+  "verdict": "STOP calibration self-check; holdout unspent"
+ },
+ "music": {
+  "arch": "mlp",
+  "arch_brier_val": 0.1033249717055852,
+  "admission": {
+   "solo_macro_rendered": 0.984375,
+   "per_class": {
+    "piano": 1.0,
+    "guitar": 1.0,
+    "violin": 1.0,
+    "flute": 1.0,
+    "drums-percussion": 1.0,
+    "bass": 1.0,
+    "synth-keyboard": 1.0,
+    "human-singing-voice": 0.875
+   },
+   "oov_false_accept": 0.0,
+   "unknown_solo": 0.0,
+   "mixture_macro_f1_rendered": 0.6998624431351808,
+   "solo_n": 64,
+   "oov_n": 64,
+   "mixture_n": 64,
+   "bars": {
+    "solo_macro_rendered>=70%": true,
+    "per_class>=50%": true,
+    "mixture_f1>=0.55": true,
+    "oov_fa<=10%": true,
+    "unknown<=30%": true
+   }
+  },
+  "admission_locks": {
+   "solo_macro>=60%": true,
+   "per_class>=40%": true,
+   "mixture_f1>=0.45": true,
+   "oov_fa<=15%": true,
+   "unknown<=35%": true,
+   "shadow_direction_beaten": true
+  },
+  "holdout": {
+   "solo_macro_rendered": 1.0,
+   "per_class": {
+    "piano": 1.0,
+    "guitar": 1.0,
+    "violin": 1.0,
+    "flute": 1.0,
+    "drums-percussion": 1.0,
+    "bass": 1.0,
+    "synth-keyboard": 1.0,
+    "human-singing-voice": 1.0
+   },
+   "oov_false_accept": 0.0,
+   "unknown_solo": 0.0,
+   "mixture_macro_f1_rendered": 0.6427970270726842,
+   "solo_n": 64,
+   "oov_n": 64,
+   "mixture_n": 64,
+   "locks": {
+    "solo_macro>=60%": true,
+    "per_class>=40%": true,
+    "mixture_f1>=0.45": true,
+    "oov_fa<=15%": true,
+    "unknown<=35%": true
+   }
+  },
+  "holdout_bars": {
+   "solo_macro_rendered>=70%": true,
+   "per_class>=50%": true,
+   "mixture_f1>=0.55": true,
+   "oov_fa<=10%": true,
+   "unknown<=30%": true
+  },
+  "verdict": "PASS stage1 rendered/synthetic",
+  "data_cases": {
+   "train": 700,
+   "admission": 192,
+   "holdout": 192
+  },
+  "real_solo": "NOT ESTABLISHED licence/disjoint gate (HE-I5)",
+  "real_mixture": "NOT ESTABLISHED licence/disjoint gate (HE-I5)",
+  "shadow_admission_solo_hits": "34/64"
+ },
+ "words-english": {
+  "arch": "logistic",
+  "arch_brier_val": 0.9925671814024567,
+  "admission": {
+   "synthetic_macro": 0.125,
+   "per_word": {
+    "love": 0.125,
+    "night": 0.25,
+    "heart": 0.0,
+    "light": 0.25,
+    "home": 0.0,
+    "river": 0.0,
+    "sky": 0.125,
+    "dream": 0.125,
+    "song": 0.125,
+    "forever": 0.25
+   },
+   "oov_false_accept": 0.05,
+   "unknown_solo": 0.0,
+   "spoken_diagnostic": 0.1625,
+   "solo_n": 80,
+   "oov_n": 80,
+   "bars": {
+    "synthetic>=70%": false,
+    "per_word>=45%": false,
+    "oov_fa<=10%": true,
+    "unknown<=35%": true
+   }
+  },
+  "admission_locks": {
+   "sung_solo>=55%": false,
+   "per_word>=35%": false,
+   "oov_fa<=15%": true,
+   "unknown<=40%": true,
+   "asr_direction_beaten": false
+  },
+  "admission_stop": true,
+  "verdict": "STOP at admission locks; holdout unspent",
+  "holdout": "unspent (admission STOP)",
+  "data_cases": {
+   "train": 300,
+   "admission": 240
+  },
+  "real_sung_solo": "NOT ESTABLISHED licence/disjoint gate",
+  "accompanied": "NOT ESTABLISHED licence/disjoint gate",
+  "asr_comparator": "unavailable; lock not shown"
+ },
+ "words-bangla": {
+  "arch": "logistic",
+  "arch_brier_val": 1.048179333401034,
+  "admission": {
+   "synthetic_macro": 0.125,
+   "per_word": {
+    "bhalobasa": 0.0,
+    "raat": 0.0,
+    "hridoy": 0.0,
+    "alo": 0.125,
+    "ghar": 0.0,
+    "nodi": 0.125,
+    "akash": 0.125,
+    "shopno": 0.125,
+    "gaan": 0.25,
+    "chirodin": 0.5
+   },
+   "oov_false_accept": 0.05,
+   "unknown_solo": 0.0,
+   "spoken_diagnostic": 0.1,
+   "solo_n": 80,
+   "oov_n": 80,
+   "bars": {
+    "synthetic>=70%": false,
+    "per_word>=45%": false,
+    "oov_fa<=10%": true,
+    "unknown<=35%": true
+   }
+  },
+  "admission_locks": {
+   "sung_solo>=55%": false,
+   "per_word>=35%": false,
+   "oov_fa<=15%": true,
+   "unknown<=40%": true,
+   "asr_direction_beaten": false
+  },
+  "admission_stop": true,
+  "verdict": "STOP at admission locks; holdout unspent",
+  "holdout": "unspent (admission STOP)",
+  "data_cases": {
+   "train": 300,
+   "admission": 240
+  },
+  "real_sung_solo": "NOT ESTABLISHED licence/disjoint gate",
+  "accompanied": "NOT ESTABLISHED licence/disjoint gate",
+  "asr_comparator": "unavailable; lock not shown"
+ },
+ "timing": {
+  "music-train_bundle_sec": 311.6,
+  "music-train_shadow_sec": 193.5,
+  "music-admission_bundle_sec": 100.6,
+  "music-admission_shadow_sec": 56.3,
+  "music-holdout_bundle_sec": 100.6,
+  "music-holdout_shadow_sec": 54.1,
+  "words-english-train_bundle_sec": 157.5,
+  "words-english-train_shadow_sec": 85.5,
+  "words-english-admission_bundle_sec": 124.8,
+  "words-english-admission_shadow_sec": 68.5,
+  "words-bangla-train_bundle_sec": 156.2,
+  "words-bangla-train_shadow_sec": 86.0,
+  "words-bangla-admission_bundle_sec": 124.9,
+  "words-bangla-admission_shadow_sec": 66.2
+ },
+ "verdict_vector": {
+  "story": "STOP calibration self-check; holdout unspent",
+  "music-identity-rendered": "PASS stage1 rendered/synthetic",
+  "music-identity-real-solo": "NOT ESTABLISHED",
+  "music-identity-mixture": "NOT ESTABLISHED real; rendered in music",
+  "song-words-synthetic": {
+   "english": "STOP at admission locks; holdout unspent",
+   "bangla": "STOP at admission locks; holdout unspent"
+  },
+  "song-words-real-sung-solo": "NOT ESTABLISHED",
+  "song-words-accompanied": "NOT ESTABLISHED"
+ },
+ "overall": "NOT PASS (real tracks NOT ESTABLISHED; stage1 synthetic/rendered verdicts separate, no rescue)"
+}

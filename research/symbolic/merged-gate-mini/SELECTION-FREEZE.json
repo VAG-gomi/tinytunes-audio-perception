@@ -1,0 +1,395 @@
+{
+ "selected_channels": [
+  "flow_magnitude",
+  "padding_fraction",
+  "embedding_pc2",
+  "embedding_pc5",
+  "embedding_pc1",
+  "embedding_pc3",
+  "envelope_cv",
+  "centroid_hz",
+  "cycle_stability",
+  "shadow_resemblance_mean",
+  "embedding_pc4",
+  "formant_coverage",
+  "attack_sharpness",
+  "shadow_resemblance_patch_fraction",
+  "balance_v2_db",
+  "stereo_width",
+  "split_holding_fraction",
+  "formant_movement",
+  "harmonic_fraction",
+  "embedding_pc0",
+  "shadow_voice-supporting_mean",
+  "original_loudness_db",
+  "bed_level",
+  "shadow_voice-supporting_max",
+  "shadow_churn",
+  "onset_rate",
+  "bed_present",
+  "shadow_resemblance_max",
+  "spectral_flatness",
+  "embedding_pc7",
+  "shadow_identity_mean",
+  "embedding_pc6"
+ ],
+ "active_laws": [],
+ "architecture": "logistic",
+ "alpha": 0.05,
+ "floor": {
+  "admitted": {
+   "1": [
+    {
+     "channel": "formant_move",
+     "sign": -1,
+     "worst_half_auc": 0.8497395833333333
+    },
+    {
+     "channel": "bass",
+     "sign": 1,
+     "worst_half_auc": 0.81796875
+    },
+    {
+     "channel": "onset_reg",
+     "sign": -1,
+     "worst_half_auc": 0.7833333333333333
+    }
+   ],
+   "2": [
+    {
+     "channel": "phase_coh",
+     "sign": -1,
+     "worst_half_auc": 0.8453125
+    },
+    {
+     "channel": "fing_pitch",
+     "sign": -1,
+     "worst_half_auc": 0.7854166666666667
+    },
+    {
+     "channel": "flux",
+     "sign": -1,
+     "worst_half_auc": 0.7630208333333334
+    },
+    {
+     "channel": "stereo_width",
+     "sign": 1,
+     "worst_half_auc": 0.7572916666666667
+    }
+   ],
+   "3": [
+    {
+     "channel": "fing_move",
+     "sign": 1,
+     "worst_half_auc": 1.0
+    },
+    {
+     "channel": "mel_cv",
+     "sign": 1,
+     "worst_half_auc": 0.9979166666666667
+    },
+    {
+     "channel": "formant_move",
+     "sign": 1,
+     "worst_half_auc": 0.91796875
+    },
+    {
+     "channel": "peakbin_std",
+     "sign": 1,
+     "worst_half_auc": 0.8773437499999999
+    }
+   ],
+   "4": [
+    {
+     "channel": "balance",
+     "sign": 1,
+     "worst_half_auc": 0.7755208333333333
+    },
+    {
+     "channel": "lat1",
+     "sign": -1,
+     "worst_half_auc": 0.7638020833333334
+    }
+   ],
+   "5": [
+    {
+     "channel": "flux",
+     "sign": 1,
+     "worst_half_auc": 0.9921875
+    },
+    {
+     "channel": "holding_std",
+     "sign": 1,
+     "worst_half_auc": 0.96015625
+    },
+    {
+     "channel": "lat1",
+     "sign": 1,
+     "worst_half_auc": 0.853515625
+    },
+    {
+     "channel": "phase_coh",
+     "sign": 1,
+     "worst_half_auc": 0.8427083333333334
+    }
+   ],
+   "6": [
+    {
+     "channel": "onset_reg",
+     "sign": 1,
+     "worst_half_auc": 0.8661458333333334
+    },
+    {
+     "channel": "balance",
+     "sign": 1,
+     "worst_half_auc": 0.796875
+    },
+    {
+     "channel": "holding_std",
+     "sign": 1,
+     "worst_half_auc": 0.7596354166666667
+    },
+    {
+     "channel": "onset_rate",
+     "sign": 1,
+     "worst_half_auc": 0.7122395833333333
+    }
+   ],
+   "7": [
+    {
+     "channel": "quiet_frac",
+     "sign": 1,
+     "worst_half_auc": 0.9997395833333333
+    },
+    {
+     "channel": "env_cv",
+     "sign": 1,
+     "worst_half_auc": 0.9864583333333332
+    },
+    {
+     "channel": "crest",
+     "sign": 1,
+     "worst_half_auc": 0.9606770833333333
+    },
+    {
+     "channel": "peakbin_med",
+     "sign": -1,
+     "worst_half_auc": 0.9212239583333334
+    }
+   ],
+   "8": [
+    {
+     "channel": "formant_move",
+     "sign": 1,
+     "worst_half_auc": 0.8656250000000001
+    },
+    {
+     "channel": "onset_rate",
+     "sign": 1,
+     "worst_half_auc": 0.865234375
+    },
+    {
+     "channel": "mel_cv",
+     "sign": 1,
+     "worst_half_auc": 0.7833333333333333
+    },
+    {
+     "channel": "peakbin_std",
+     "sign": 1,
+     "worst_half_auc": 0.7627604166666666
+    }
+   ],
+   "9": [
+    {
+     "channel": "onset_reg",
+     "sign": 1,
+     "worst_half_auc": 0.8247395833333333
+    },
+    {
+     "channel": "bed",
+     "sign": 1,
+     "worst_half_auc": 0.7921875
+    },
+    {
+     "channel": "clusters",
+     "sign": 1,
+     "worst_half_auc": 0.7708333333333333
+    },
+    {
+     "channel": "stereo_width",
+     "sign": -1,
+     "worst_half_auc": 0.7513020833333333
+    }
+   ],
+   "10": [
+    {
+     "channel": "flux",
+     "sign": -1,
+     "worst_half_auc": 0.9643229166666666
+    },
+    {
+     "channel": "formant_move",
+     "sign": -1,
+     "worst_half_auc": 0.9423177083333334
+    },
+    {
+     "channel": "lat1",
+     "sign": -1,
+     "worst_half_auc": 0.8588541666666667
+    },
+    {
+     "channel": "mid",
+     "sign": 1,
+     "worst_half_auc": 0.7916666666666666
+    }
+   ],
+   "11": [
+    {
+     "channel": "phase_coh",
+     "sign": 1,
+     "worst_half_auc": 0.96953125
+    },
+    {
+     "channel": "crest",
+     "sign": 1,
+     "worst_half_auc": 0.94609375
+    },
+    {
+     "channel": "env_cv",
+     "sign": 1,
+     "worst_half_auc": 0.9361979166666667
+    },
+    {
+     "channel": "onset_rate",
+     "sign": 1,
+     "worst_half_auc": 0.9305989583333333
+    }
+   ],
+   "12": [
+    {
+     "channel": "active_frac",
+     "sign": 1,
+     "worst_half_auc": 0.993359375
+    },
+    {
+     "channel": "balance",
+     "sign": 1,
+     "worst_half_auc": 0.9895833333333333
+    },
+    {
+     "channel": "lat1",
+     "sign": 1,
+     "worst_half_auc": 0.84609375
+    },
+    {
+     "channel": "flux",
+     "sign": -1,
+     "worst_half_auc": 0.83359375
+    }
+   ],
+   "13": [
+    {
+     "channel": "stereo_width",
+     "sign": 1,
+     "worst_half_auc": 0.96953125
+    },
+    {
+     "channel": "pitch_conf",
+     "sign": -1,
+     "worst_half_auc": 0.8954427083333334
+    },
+    {
+     "channel": "partial_frac",
+     "sign": -1,
+     "worst_half_auc": 0.891796875
+    },
+    {
+     "channel": "holding",
+     "sign": -1,
+     "worst_half_auc": 0.8828125
+    }
+   ],
+   "14": [
+    {
+     "channel": "treble",
+     "sign": 1,
+     "worst_half_auc": 1.0
+    },
+    {
+     "channel": "formant_peak",
+     "sign": 1,
+     "worst_half_auc": 0.996875
+    },
+    {
+     "channel": "fing_pitch",
+     "sign": 1,
+     "worst_half_auc": 0.9625
+    },
+    {
+     "channel": "centroid",
+     "sign": 1,
+     "worst_half_auc": 0.9520833333333334
+    }
+   ],
+   "15": [
+    {
+     "channel": "stereo_width",
+     "sign": 1,
+     "worst_half_auc": 0.9247395833333334
+    },
+    {
+     "channel": "onset_rate",
+     "sign": 1,
+     "worst_half_auc": 0.8563802083333334
+    },
+    {
+     "channel": "mid",
+     "sign": 1,
+     "worst_half_auc": 0.7888020833333333
+    }
+   ],
+   "16": [
+    {
+     "channel": "flux",
+     "sign": -1,
+     "worst_half_auc": 0.9182291666666667
+    },
+    {
+     "channel": "lat2",
+     "sign": 1,
+     "worst_half_auc": 0.876953125
+    },
+    {
+     "channel": "active_frac",
+     "sign": -1,
+     "worst_half_auc": 0.7393229166666666
+    },
+    {
+     "channel": "lat1",
+     "sign": 1,
+     "worst_half_auc": 0.7040364583333333
+    }
+   ]
+  },
+  "thresholds": {
+   "1": 0.0006785193277305666,
+   "2": 8.80731376526654e-05,
+   "3": 9.230114192691905e-09,
+   "4": 0.005091800437861668,
+   "5": 0.0034973404781670444,
+   "6": 0.03433525122266418,
+   "7": 3.882542730760984e-06,
+   "8": 0.1486699734764786,
+   "9": 0.0004257752896947218,
+   "10": 1.8855294554967916e-05,
+   "11": 0.0006422545369250589,
+   "12": 0.00012268029977085014,
+   "13": 0.0017935769620032805,
+   "14": 8.086017754914074e-06,
+   "15": 0.009943143001953515,
+   "16": 0.001480319188020137
+  },
+  "empty_families": []
+ },
+ "freeze_sha256": "2b4fdc54733dbbd1036fdbb5b6cba3d0fa984cb01ecd71ebd7b898bbfc8e9f85"
+}

@@ -1,0 +1,19 @@
+{
+ "manifest_sha256": "051e58a61a445ef5c41bd4168a0b2750f7b5c167f59b00e9e82dd1d5f3d2a82d",
+ "seed": "62",
+ "code_sha256": "624788e3d721bb5e86b32ed833692ceeeacbb05171c4cd7c4284000239168ceb",
+ "choices": [
+  "story splits: train base reps0-3 all fam/surf/shape (1024) + hard extra families2,4,7,12 reps4-7 (256); calibration 5 subpartitions x128 fam/surf/shape0-1 rep=subpartition; admission halves shape0-1/2-3 (128 each); holdout fam/surf/shape4 rep0 (256); ear 16 from holdout",
+  "story ranges/surfaces per manifest split band; calibration uses train band; mixtures 25% admission+holdout deterministic (fam+surf_index+shape)%4==0, secondary family != primary drawn subseed, level -18..-10dB rel primary core+bed RMS, dominance fail (secondary RMS > primary-10dB) excluded scored miss",
+  "channel selection on combiner split only (never admission): POOL rank best family AUC on train, greedy train_eval scoring combiner split, cap32 (mini select_channels rule, split substituted)",
+  "ensemble arch: global+pair same arch, logistic vs MLP selected by Brier on confidence split; stacker combiner128, temperature confidence128, conformal quantiles conformal128, dominance threshold grid {0.5,0.6,0.7,0.8} fitted conformal split (max story, tie lower)",
+  "extreme floor: strike fam iff >=2 admitted predicates (channel-group dedup by base.FEATS group) signed value below family q05 on predicate halves, or 1 below q005; seed22-strength arm = old 10th-pct evidence floor",
+  "conformal alpha grid {0.02,0.05,0.10} smallest feasible admission half2 UNKNOWN<=12.5% singleton error<=10% (manifest rule)",
+  "music rendered synth per class + OOV rendered; real strata NOT ESTABLISHED licence gate; UNKNOWN taught as extra class from OOV train renders; mixture presence multi-label threshold 0.5 logistic heads",
+  "words synthetic sung formant-pattern renders per word/language + OOV; real strata NOT ESTABLISHED; spoken diagnostic admission only; ASR comparator unavailable -> lock not shown, words track STOP after admission actuals, holdout unspent",
+  "music/words features body FEATS + shadow embedding PCA8 fitted train; arch logistic vs MLP by train-internal deterministic 80/20 Brier",
+  "ear: story 16 holdout cases, music/words 12+12 admission-passed tracks only; MP3 A/B volume1.01 alimiter no EQ; sealed truth hashed"
+ ],
+ "burned_registry_sha256": "c0deb5408fdb4950ff7f5502274edb3fff3d2d7a25f84cf2912951d18fb1a44e",
+ "frozen_before_draw": true
+}

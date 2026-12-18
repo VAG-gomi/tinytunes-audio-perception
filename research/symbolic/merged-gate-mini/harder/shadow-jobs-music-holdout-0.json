@@ -1,0 +1,482 @@
+[
+ {
+  "case_id": "music-holdout-piano-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-piano-r200/music-holdout-piano-r200-C-npc-rebuilt.wav",
+  "sha256": "e702b7eddb0d2c11189242f715101c5df39a4b475261419d1feb28df6ad3b0dd"
+ },
+ {
+  "case_id": "music-holdout-piano-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-piano-r202/music-holdout-piano-r202-C-npc-rebuilt.wav",
+  "sha256": "42324001d4037096a6b48a18600c084139fa77f02fa7c8850df783730e90cd0f"
+ },
+ {
+  "case_id": "music-holdout-piano-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-piano-r204/music-holdout-piano-r204-C-npc-rebuilt.wav",
+  "sha256": "b063c18633fa7cb215a7e47cc705f9374f1ccc4837c762dceb77d5bcec6cd6a8"
+ },
+ {
+  "case_id": "music-holdout-piano-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-piano-r206/music-holdout-piano-r206-C-npc-rebuilt.wav",
+  "sha256": "aa1415eb12d4146089bf1a012d71ea74658af70ab046abc1cfa33f416e11b2a3"
+ },
+ {
+  "case_id": "music-holdout-guitar-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-guitar-r200/music-holdout-guitar-r200-C-npc-rebuilt.wav",
+  "sha256": "50bd9e8e2c631d2e5eaac7eb6ff9d8bc1cf9063b8fbef22d4a12a90a9f03c966"
+ },
+ {
+  "case_id": "music-holdout-guitar-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-guitar-r202/music-holdout-guitar-r202-C-npc-rebuilt.wav",
+  "sha256": "fcb81324c9ab857a402d67e8e3b0f1b5b5ab0a3c61fc990217a13b5bafa737d5"
+ },
+ {
+  "case_id": "music-holdout-guitar-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-guitar-r204/music-holdout-guitar-r204-C-npc-rebuilt.wav",
+  "sha256": "f2842eec5f6f01e6a65ae9de8bf9297c6dacd2156bdbc6e05104d5c57a06d6c9"
+ },
+ {
+  "case_id": "music-holdout-guitar-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-guitar-r206/music-holdout-guitar-r206-C-npc-rebuilt.wav",
+  "sha256": "0a9243d58dff52144f64c09a71cb4093bf9b5ca28d539ec20c1d4fa5a500774c"
+ },
+ {
+  "case_id": "music-holdout-violin-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-violin-r200/music-holdout-violin-r200-C-npc-rebuilt.wav",
+  "sha256": "4e2225e9d661e74e085f4dc6e38c9f25e900ca41b0820d60f47db38cbb463cc9"
+ },
+ {
+  "case_id": "music-holdout-violin-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-violin-r202/music-holdout-violin-r202-C-npc-rebuilt.wav",
+  "sha256": "28cc9a4ee26cfc990480765897d2bf36e60fc22aa57a5f214e1f8b4cc46b6de3"
+ },
+ {
+  "case_id": "music-holdout-violin-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-violin-r204/music-holdout-violin-r204-C-npc-rebuilt.wav",
+  "sha256": "0f931c91f2ff7f58135b137e0b833a9c78e9d88da5551cf4008b83b0a822c8e6"
+ },
+ {
+  "case_id": "music-holdout-violin-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-violin-r206/music-holdout-violin-r206-C-npc-rebuilt.wav",
+  "sha256": "3568461077a23d2f85dc1e8e50d64ea771c0d1a442d4cf2ff55e03ddae76043f"
+ },
+ {
+  "case_id": "music-holdout-flute-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-flute-r200/music-holdout-flute-r200-C-npc-rebuilt.wav",
+  "sha256": "ae32b9ced37aee8c14ab33f1e867265e6d7f535f018f6043b0ecf43a07a57069"
+ },
+ {
+  "case_id": "music-holdout-flute-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-flute-r202/music-holdout-flute-r202-C-npc-rebuilt.wav",
+  "sha256": "ff4aaaf0fa63126042938254315345e75e4575bc38009707c8c444ec6fb9d8f3"
+ },
+ {
+  "case_id": "music-holdout-flute-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-flute-r204/music-holdout-flute-r204-C-npc-rebuilt.wav",
+  "sha256": "ebf41ce2af35d22d32cd9a1ed22956976d1cd5850e0137f3c199e23b736d1e78"
+ },
+ {
+  "case_id": "music-holdout-flute-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-flute-r206/music-holdout-flute-r206-C-npc-rebuilt.wav",
+  "sha256": "39c4e0a420ce263debb2c0c71b466887b1b2062d6d0b6b86bd4071567ebcb1b0"
+ },
+ {
+  "case_id": "music-holdout-drums-percussion-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-drums-percussion-r200/music-holdout-drums-percussion-r200-C-npc-rebuilt.wav",
+  "sha256": "04877434d1a9b67d2533abd80018b069db891c1b0e934cb1463041faf461489d"
+ },
+ {
+  "case_id": "music-holdout-drums-percussion-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-drums-percussion-r202/music-holdout-drums-percussion-r202-C-npc-rebuilt.wav",
+  "sha256": "7cd193eb57c79ed0a366d4592c620a3c614c3a56b8e126585d0a0834d886d57c"
+ },
+ {
+  "case_id": "music-holdout-drums-percussion-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-drums-percussion-r204/music-holdout-drums-percussion-r204-C-npc-rebuilt.wav",
+  "sha256": "ade1fe75378c505adb696d6d4ca178c6bc66389912f5da0d0fb03e3358a68d28"
+ },
+ {
+  "case_id": "music-holdout-drums-percussion-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-drums-percussion-r206/music-holdout-drums-percussion-r206-C-npc-rebuilt.wav",
+  "sha256": "da5b49d5c0c25aef11fa8cd3dba1470dbe2446578c77cc3544b289f36c7e063f"
+ },
+ {
+  "case_id": "music-holdout-bass-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-bass-r200/music-holdout-bass-r200-C-npc-rebuilt.wav",
+  "sha256": "3bf12b606c0492f571b0b0fd3df5467ef24edb3ada8838c33026ad8df4a65d7f"
+ },
+ {
+  "case_id": "music-holdout-bass-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-bass-r202/music-holdout-bass-r202-C-npc-rebuilt.wav",
+  "sha256": "b44d7defdcb70470c5e7f64dc1a1c261c351fad90d7aa1c5609a65d016fa631e"
+ },
+ {
+  "case_id": "music-holdout-bass-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-bass-r204/music-holdout-bass-r204-C-npc-rebuilt.wav",
+  "sha256": "0e428c6f76149fd11e8b5c6b25e4c17afaafd9032d2b3bc9c721861ea82ff519"
+ },
+ {
+  "case_id": "music-holdout-bass-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-bass-r206/music-holdout-bass-r206-C-npc-rebuilt.wav",
+  "sha256": "8282cf03b9ac5bc331954b98b8ef64da70ed9ccef68b76b90be9996a96b9db34"
+ },
+ {
+  "case_id": "music-holdout-synth-keyboard-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-synth-keyboard-r200/music-holdout-synth-keyboard-r200-C-npc-rebuilt.wav",
+  "sha256": "5441c9515caada1ca3143a8dc4a57749a7165d61a082ae4c44b40a172f7c876f"
+ },
+ {
+  "case_id": "music-holdout-synth-keyboard-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-synth-keyboard-r202/music-holdout-synth-keyboard-r202-C-npc-rebuilt.wav",
+  "sha256": "834b3d90973458a5b316cff359648e3ddd5b14c8215fe22a419d88395865fa4d"
+ },
+ {
+  "case_id": "music-holdout-synth-keyboard-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-synth-keyboard-r204/music-holdout-synth-keyboard-r204-C-npc-rebuilt.wav",
+  "sha256": "ecbcc2872d7f848cb8255fd3906bc17e7c66bf483ae47456c8520020d00f8aa1"
+ },
+ {
+  "case_id": "music-holdout-synth-keyboard-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-synth-keyboard-r206/music-holdout-synth-keyboard-r206-C-npc-rebuilt.wav",
+  "sha256": "e1b7165053a72c6b0d612f9c8f0b1dfb3265220b7de7acb7b4efec9ca9776d1c"
+ },
+ {
+  "case_id": "music-holdout-human-singing-voice-r200",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-human-singing-voice-r200/music-holdout-human-singing-voice-r200-C-npc-rebuilt.wav",
+  "sha256": "2e4f4f7b5c64a042898990408eeff310f980ab8d3c65e48ec331c1bf27cd61e1"
+ },
+ {
+  "case_id": "music-holdout-human-singing-voice-r202",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-human-singing-voice-r202/music-holdout-human-singing-voice-r202-C-npc-rebuilt.wav",
+  "sha256": "44ccc2d648ae775f7dad4efc2521973fa245d70e638a388acb8e8a70b6765e3f"
+ },
+ {
+  "case_id": "music-holdout-human-singing-voice-r204",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-human-singing-voice-r204/music-holdout-human-singing-voice-r204-C-npc-rebuilt.wav",
+  "sha256": "1562f01a1a21003f4ba99a64a1f341f71f0d47780a865246b19bd20c0287be11"
+ },
+ {
+  "case_id": "music-holdout-human-singing-voice-r206",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-human-singing-voice-r206/music-holdout-human-singing-voice-r206-C-npc-rebuilt.wav",
+  "sha256": "2b51c98788282b869e3b12b97b4d698cc9b1a3a8246ef6ae7e7f2485d16ae2c6"
+ },
+ {
+  "case_id": "music-holdout-oov0-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov0-trumpet/music-holdout-oov0-trumpet-C-npc-rebuilt.wav",
+  "sha256": "5838eacf73cab80211e1042e6c843fd2a9cf2b541bd25bdff26a9c7ccf3ecd24"
+ },
+ {
+  "case_id": "music-holdout-oov2-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov2-harmonium/music-holdout-oov2-harmonium-C-npc-rebuilt.wav",
+  "sha256": "c76ca2230ac758284f66672e9f7950cd07aae73e8e33e2b537c381c97f9e110f"
+ },
+ {
+  "case_id": "music-holdout-oov4-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov4-non-music/music-holdout-oov4-non-music-C-npc-rebuilt.wav",
+  "sha256": "9e7f0ec4619c59788923ef855f2bdf1d3844f99a4d1fb68720707eb8cbcbbe4e"
+ },
+ {
+  "case_id": "music-holdout-oov6-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov6-cello/music-holdout-oov6-cello-C-npc-rebuilt.wav",
+  "sha256": "6b59209fb383fc158cce4edcd2e2307d4f50b15ca525686505e994c12c67a1d2"
+ },
+ {
+  "case_id": "music-holdout-oov8-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov8-tabla/music-holdout-oov8-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-holdout-oov10-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov10-trumpet/music-holdout-oov10-trumpet-C-npc-rebuilt.wav",
+  "sha256": "162ac7b5cb0c28078c6cdd7ede3ee5c4900ec0df83a8ba1e2c86ae924e4f0649"
+ },
+ {
+  "case_id": "music-holdout-oov12-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov12-harmonium/music-holdout-oov12-harmonium-C-npc-rebuilt.wav",
+  "sha256": "10ac193cf5840461cff2d478a1b258231e751d41de71fd533a67483d6c773545"
+ },
+ {
+  "case_id": "music-holdout-oov14-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov14-non-music/music-holdout-oov14-non-music-C-npc-rebuilt.wav",
+  "sha256": "fb747ea865e1704352f119440204e92d38e5d9e9b764c98f385e39bcab821447"
+ },
+ {
+  "case_id": "music-holdout-oov16-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov16-cello/music-holdout-oov16-cello-C-npc-rebuilt.wav",
+  "sha256": "0133f3d75bd9d74e9da8fc3cc763da685b8921e33e414e14810c7c6f97fbe185"
+ },
+ {
+  "case_id": "music-holdout-oov18-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov18-tabla/music-holdout-oov18-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-holdout-oov20-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov20-trumpet/music-holdout-oov20-trumpet-C-npc-rebuilt.wav",
+  "sha256": "9a56b120192b403335d6534160519cbe6e53d36e64ba1827d3db7710b36f8cb4"
+ },
+ {
+  "case_id": "music-holdout-oov22-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov22-harmonium/music-holdout-oov22-harmonium-C-npc-rebuilt.wav",
+  "sha256": "017775766c25fe5b604352f747d19a189b05f3ff3bb9a1e0e0ff877b59729d43"
+ },
+ {
+  "case_id": "music-holdout-oov24-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov24-non-music/music-holdout-oov24-non-music-C-npc-rebuilt.wav",
+  "sha256": "ddd6313dae9a401d38762070d4e844d2a73f6f41add652683c73fa939e98cdd9"
+ },
+ {
+  "case_id": "music-holdout-oov26-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov26-cello/music-holdout-oov26-cello-C-npc-rebuilt.wav",
+  "sha256": "300138d9437433264df3d7669d04d7db776d87bef53f1d365fdda08b7231b657"
+ },
+ {
+  "case_id": "music-holdout-oov28-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov28-tabla/music-holdout-oov28-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-holdout-oov30-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov30-trumpet/music-holdout-oov30-trumpet-C-npc-rebuilt.wav",
+  "sha256": "7400fd3a7fec2138bb5e3b2a0a347723508795c40a89e7b55bcb20467fd933c0"
+ },
+ {
+  "case_id": "music-holdout-oov32-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov32-harmonium/music-holdout-oov32-harmonium-C-npc-rebuilt.wav",
+  "sha256": "7729b73fbb502754cf4939b3aace62302e68328db60f06f91cadfc5678aabe39"
+ },
+ {
+  "case_id": "music-holdout-oov34-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov34-non-music/music-holdout-oov34-non-music-C-npc-rebuilt.wav",
+  "sha256": "0f4b323a3b4cde74a23ed08382577d6f4f4c5c69ccbd203ce3f92d6a303876aa"
+ },
+ {
+  "case_id": "music-holdout-oov36-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov36-cello/music-holdout-oov36-cello-C-npc-rebuilt.wav",
+  "sha256": "4244ef8de7beb929b17063479fa2ef1cb0adf531b7e34ef87ca429af24f86f84"
+ },
+ {
+  "case_id": "music-holdout-oov38-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov38-tabla/music-holdout-oov38-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-holdout-oov40-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov40-trumpet/music-holdout-oov40-trumpet-C-npc-rebuilt.wav",
+  "sha256": "fe74d97f79669ab5db87a4a441ead3fe7de5bd75b566c285039c428d7c738294"
+ },
+ {
+  "case_id": "music-holdout-oov42-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov42-harmonium/music-holdout-oov42-harmonium-C-npc-rebuilt.wav",
+  "sha256": "88e12a54eb24a5f95d7cad5bd818cb69eacd5af4d9c5dda9421a786ec6fbf5d8"
+ },
+ {
+  "case_id": "music-holdout-oov44-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov44-non-music/music-holdout-oov44-non-music-C-npc-rebuilt.wav",
+  "sha256": "735743553fda68c9f2c47e6423b56752c629a604bb1826d8dddf3993992c0607"
+ },
+ {
+  "case_id": "music-holdout-oov46-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov46-cello/music-holdout-oov46-cello-C-npc-rebuilt.wav",
+  "sha256": "2c9304d197d47a767c12f462bb2b55333352d896ce01cd7c037ffca1bcfffc2c"
+ },
+ {
+  "case_id": "music-holdout-oov48-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov48-tabla/music-holdout-oov48-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-holdout-oov50-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov50-trumpet/music-holdout-oov50-trumpet-C-npc-rebuilt.wav",
+  "sha256": "4cd53fccfc4728f2b7a4a2ed0ad6649dbd353cb7fa6cd6decd6742280f9b691f"
+ },
+ {
+  "case_id": "music-holdout-oov52-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov52-harmonium/music-holdout-oov52-harmonium-C-npc-rebuilt.wav",
+  "sha256": "ea61c870c74f261c4e6229553531eb7c40637d6d157a4d67ac3cf89ea3462fdc"
+ },
+ {
+  "case_id": "music-holdout-oov54-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov54-non-music/music-holdout-oov54-non-music-C-npc-rebuilt.wav",
+  "sha256": "40ab95e7733d09bf614a3e89c1175e9400950001d19012511ffa7a14df0c2566"
+ },
+ {
+  "case_id": "music-holdout-oov56-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov56-cello/music-holdout-oov56-cello-C-npc-rebuilt.wav",
+  "sha256": "02c204ee30f605ece6c0316ad0755357c7a512daecefe4630e3341e1f290046d"
+ },
+ {
+  "case_id": "music-holdout-oov58-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov58-tabla/music-holdout-oov58-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-holdout-oov60-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov60-trumpet/music-holdout-oov60-trumpet-C-npc-rebuilt.wav",
+  "sha256": "2c48cf6dc134af1c874419d10a83987b2bd7c4badf58ca9d3b124a3f66ae0e8a"
+ },
+ {
+  "case_id": "music-holdout-oov62-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-oov62-harmonium/music-holdout-oov62-harmonium-C-npc-rebuilt.wav",
+  "sha256": "9b28cf8e9a46497314f86efdd014814137c24393d3ba62939315d33f200b93d8"
+ },
+ {
+  "case_id": "music-holdout-mix0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix0/music-holdout-mix0-C-npc-rebuilt.wav",
+  "sha256": "6f05d1da3fd1f76d68018d84ae90cbd787b5daac7ec8939b6c67409c0b64c337"
+ },
+ {
+  "case_id": "music-holdout-mix2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix2/music-holdout-mix2-C-npc-rebuilt.wav",
+  "sha256": "5767f9893d65348e25a1bbfc8f37bf0657e746b7778bf865cdbbe4fa7261fa3f"
+ },
+ {
+  "case_id": "music-holdout-mix4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix4/music-holdout-mix4-C-npc-rebuilt.wav",
+  "sha256": "d0de5fe73169fab281116d535096fed8168eefa705da82d123c5b33b0d4f940d"
+ },
+ {
+  "case_id": "music-holdout-mix6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix6/music-holdout-mix6-C-npc-rebuilt.wav",
+  "sha256": "c69608987f51dccbfc2397711c6cb05035e024e1bfbbabdbffaf1c8e49efcf05"
+ },
+ {
+  "case_id": "music-holdout-mix8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix8/music-holdout-mix8-C-npc-rebuilt.wav",
+  "sha256": "704a25264ee6930d9eebacbbb7365634419a9db13004fcc4e10630ca8aaa2365"
+ },
+ {
+  "case_id": "music-holdout-mix10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix10/music-holdout-mix10-C-npc-rebuilt.wav",
+  "sha256": "d7bfbc0510196279f4cba8934aff2b3f6e20dc09fb0eabacf7d06950188a0bf3"
+ },
+ {
+  "case_id": "music-holdout-mix12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix12/music-holdout-mix12-C-npc-rebuilt.wav",
+  "sha256": "4154e322623d9ad287732cd996bf901843d7e455ba2418e5b283be6a589c639a"
+ },
+ {
+  "case_id": "music-holdout-mix14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix14/music-holdout-mix14-C-npc-rebuilt.wav",
+  "sha256": "4d6d1b38655cd32d1dd26e019f8af570620388837c3b42b315b78ada32abf208"
+ },
+ {
+  "case_id": "music-holdout-mix16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix16/music-holdout-mix16-C-npc-rebuilt.wav",
+  "sha256": "01be1157f74acec73c40f4a55320de73c5aac038eb276455ba380077caa73442"
+ },
+ {
+  "case_id": "music-holdout-mix18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix18/music-holdout-mix18-C-npc-rebuilt.wav",
+  "sha256": "e9adcef2a49c9d5a48511689ced8def54aae80cf6a05b9191e3a9649ef199fd6"
+ },
+ {
+  "case_id": "music-holdout-mix20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix20/music-holdout-mix20-C-npc-rebuilt.wav",
+  "sha256": "78bd0f5a4e9c83399a6101ce5b91dbb5bb42dab7d9ca3e2a4ed497ec3c77b86f"
+ },
+ {
+  "case_id": "music-holdout-mix22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix22/music-holdout-mix22-C-npc-rebuilt.wav",
+  "sha256": "d63bbff89c57167628c2d11feb5f6f56771907156bae50085576e81694a70530"
+ },
+ {
+  "case_id": "music-holdout-mix24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix24/music-holdout-mix24-C-npc-rebuilt.wav",
+  "sha256": "d7893ab110d9c8d32952e0a6dd5c05073410f8dc89bd06618bd16d468119cdb6"
+ },
+ {
+  "case_id": "music-holdout-mix26",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix26/music-holdout-mix26-C-npc-rebuilt.wav",
+  "sha256": "5b14d5770ea0b455da4bba8952991207ad7f1c12c769967c16057961665e9549"
+ },
+ {
+  "case_id": "music-holdout-mix28",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix28/music-holdout-mix28-C-npc-rebuilt.wav",
+  "sha256": "5a9638f816f75a70ff1704e6011966cb9604d3d829e5f6a5c9bae712106ac93b"
+ },
+ {
+  "case_id": "music-holdout-mix30",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix30/music-holdout-mix30-C-npc-rebuilt.wav",
+  "sha256": "010baced5c7cec166e0a7dae48b3e5d689fcd6b4f8231a9ae3ef2e870a519fc2"
+ },
+ {
+  "case_id": "music-holdout-mix32",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix32/music-holdout-mix32-C-npc-rebuilt.wav",
+  "sha256": "4533584f9f637b9e8042691a16ed749d771d9a86f1f1de570cc289a729deff48"
+ },
+ {
+  "case_id": "music-holdout-mix34",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix34/music-holdout-mix34-C-npc-rebuilt.wav",
+  "sha256": "b11d0c67245bbda9e63be4531787b5048bef0acd6862b404b9ab3087bf9780e1"
+ },
+ {
+  "case_id": "music-holdout-mix36",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix36/music-holdout-mix36-C-npc-rebuilt.wav",
+  "sha256": "0725b0fc2e8a8dd00653996541047a297646f772d3fefb4ff087152bde41bb65"
+ },
+ {
+  "case_id": "music-holdout-mix38",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix38/music-holdout-mix38-C-npc-rebuilt.wav",
+  "sha256": "e831ab315d2eb00437282baeb02f3b73b51923801753ff048212bc3a8b84f1a6"
+ },
+ {
+  "case_id": "music-holdout-mix40",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix40/music-holdout-mix40-C-npc-rebuilt.wav",
+  "sha256": "5b77a75815aa4b260b4643cb47c99e0443e3a977d1f2b48bec59122f24963400"
+ },
+ {
+  "case_id": "music-holdout-mix42",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix42/music-holdout-mix42-C-npc-rebuilt.wav",
+  "sha256": "931d5992c995980fe6b756f8c6fe5bc5246624f355a7449e9a8e7c90d17b7343"
+ },
+ {
+  "case_id": "music-holdout-mix44",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix44/music-holdout-mix44-C-npc-rebuilt.wav",
+  "sha256": "b29970aa15a4fd27565a665dcdf6ba24b40b15011fead021642b15eb5f8326c0"
+ },
+ {
+  "case_id": "music-holdout-mix46",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix46/music-holdout-mix46-C-npc-rebuilt.wav",
+  "sha256": "69d196bbfa524fdffbad031dfd43fcaba6d5992cded290ca62de3d31ecab3031"
+ },
+ {
+  "case_id": "music-holdout-mix48",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix48/music-holdout-mix48-C-npc-rebuilt.wav",
+  "sha256": "858045ec260bfebb5540bf43ddff8458403a925431a28b91be0635b80c245cb3"
+ },
+ {
+  "case_id": "music-holdout-mix50",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix50/music-holdout-mix50-C-npc-rebuilt.wav",
+  "sha256": "422f8cb0cd9056ba0706d9974659df8753005719590c4713d4c84f265df70ff5"
+ },
+ {
+  "case_id": "music-holdout-mix52",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix52/music-holdout-mix52-C-npc-rebuilt.wav",
+  "sha256": "97e25470506635a2f46c76c114f9e2cc7af4c3f1a222e16f0f23638768d2f8ca"
+ },
+ {
+  "case_id": "music-holdout-mix54",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix54/music-holdout-mix54-C-npc-rebuilt.wav",
+  "sha256": "51d1f33d51850d9719a7c3e0eb01c8fad7b7ef304e1b45dfb0258f02d642f75f"
+ },
+ {
+  "case_id": "music-holdout-mix56",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix56/music-holdout-mix56-C-npc-rebuilt.wav",
+  "sha256": "e8a2ad4d890d7882f0f903f1ee6c9f1f9a4215be9a3b7d3ff4124bdb5aa7e1b6"
+ },
+ {
+  "case_id": "music-holdout-mix58",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix58/music-holdout-mix58-C-npc-rebuilt.wav",
+  "sha256": "8d05dd8eb3d22c4894e7dc48c13b16955173735bbd6ac5a82cd717cfa9744336"
+ },
+ {
+  "case_id": "music-holdout-mix60",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix60/music-holdout-mix60-C-npc-rebuilt.wav",
+  "sha256": "137f79f73781ab48d49bbb7089aa5f8a3286c6cd94b6265cf17d02c5852ef997"
+ },
+ {
+  "case_id": "music-holdout-mix62",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-holdout/cases/music-holdout-mix62/music-holdout-mix62-C-npc-rebuilt.wav",
+  "sha256": "b9835b3cc3c6d71d35d118449030de6665df17b268b4183363535fb22363537a"
+ }
+]

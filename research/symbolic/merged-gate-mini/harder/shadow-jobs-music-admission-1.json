@@ -1,0 +1,482 @@
+[
+ {
+  "case_id": "music-admission-piano-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-piano-r101/music-admission-piano-r101-C-npc-rebuilt.wav",
+  "sha256": "d095ed419547d37efb443c9fe8966f017f88cfd5e6029dc87f43654d0b85e7e7"
+ },
+ {
+  "case_id": "music-admission-piano-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-piano-r103/music-admission-piano-r103-C-npc-rebuilt.wav",
+  "sha256": "9499930e6eef50a32d907094f391de8c146098712ecc1639017f6f0557de6e0f"
+ },
+ {
+  "case_id": "music-admission-piano-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-piano-r105/music-admission-piano-r105-C-npc-rebuilt.wav",
+  "sha256": "08bca1746fb6b065c2cf6e56bfc094f9344117b424ae342c94929d6a10c127c0"
+ },
+ {
+  "case_id": "music-admission-piano-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-piano-r107/music-admission-piano-r107-C-npc-rebuilt.wav",
+  "sha256": "5fe902385377e67b58bd747e8fdb4f353622440af1fdbee93bfb36ee2ae708ae"
+ },
+ {
+  "case_id": "music-admission-guitar-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-guitar-r101/music-admission-guitar-r101-C-npc-rebuilt.wav",
+  "sha256": "8dc839075d26fc1ae581a939ffa7e788f1b20541144ac12e682238f0eb630e08"
+ },
+ {
+  "case_id": "music-admission-guitar-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-guitar-r103/music-admission-guitar-r103-C-npc-rebuilt.wav",
+  "sha256": "43b73368ae7789c9a59e43c5f7740b0a4afab8752444b291528b927d6fcbb5fd"
+ },
+ {
+  "case_id": "music-admission-guitar-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-guitar-r105/music-admission-guitar-r105-C-npc-rebuilt.wav",
+  "sha256": "778d332a02e2e639b6d676b4cf7741115241a852c689ee6fc57e3b5ff9ebb1e2"
+ },
+ {
+  "case_id": "music-admission-guitar-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-guitar-r107/music-admission-guitar-r107-C-npc-rebuilt.wav",
+  "sha256": "fa3cab6b3977dab16a155366da4d5983525416021e1940c048ad8e76e3e63613"
+ },
+ {
+  "case_id": "music-admission-violin-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-violin-r101/music-admission-violin-r101-C-npc-rebuilt.wav",
+  "sha256": "f02f173b10fb5f38f704cf0d55ad5b25c24d6011e40ff9b710527dc0ffed9aa7"
+ },
+ {
+  "case_id": "music-admission-violin-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-violin-r103/music-admission-violin-r103-C-npc-rebuilt.wav",
+  "sha256": "69ad7bb77241641a82a2fb959b3fc6dfd620ed49f48bce1645649ce9f77455cc"
+ },
+ {
+  "case_id": "music-admission-violin-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-violin-r105/music-admission-violin-r105-C-npc-rebuilt.wav",
+  "sha256": "fb999d394e8685a53f05214cdb903440cfa57dde9f56a6c0cc03650a04c8ac78"
+ },
+ {
+  "case_id": "music-admission-violin-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-violin-r107/music-admission-violin-r107-C-npc-rebuilt.wav",
+  "sha256": "087e1f43627ae3694a6e3656182ee85de6e2e241f4247d625b56b24247dbc3c8"
+ },
+ {
+  "case_id": "music-admission-flute-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-flute-r101/music-admission-flute-r101-C-npc-rebuilt.wav",
+  "sha256": "0e9c62964171669f76861eafba721043c7c7fe6d0f9b9bd1f6dc7632af1d90fb"
+ },
+ {
+  "case_id": "music-admission-flute-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-flute-r103/music-admission-flute-r103-C-npc-rebuilt.wav",
+  "sha256": "2a4b8d5df950ddf1cee12d00def80ae7134c7ed968fc4fbf3395396ec71a8b43"
+ },
+ {
+  "case_id": "music-admission-flute-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-flute-r105/music-admission-flute-r105-C-npc-rebuilt.wav",
+  "sha256": "7d36e5a4bb0031efe6e67610c9eb5c5fa292f9b2815ffaa929cfb85e6dfb4a8f"
+ },
+ {
+  "case_id": "music-admission-flute-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-flute-r107/music-admission-flute-r107-C-npc-rebuilt.wav",
+  "sha256": "4f47bf8fb31293628735f2bca61539c41aee491e7fe950e1fa6fb31eea3473f2"
+ },
+ {
+  "case_id": "music-admission-drums-percussion-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-drums-percussion-r101/music-admission-drums-percussion-r101-C-npc-rebuilt.wav",
+  "sha256": "35fd0c3aa7fb12c9809cf5278e9bd2663a1614dba2efd1a7161bf1c3f6d722b2"
+ },
+ {
+  "case_id": "music-admission-drums-percussion-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-drums-percussion-r103/music-admission-drums-percussion-r103-C-npc-rebuilt.wav",
+  "sha256": "997e6864491af5101bcf2f6c33aa0e01988e3fe817a9188e2171c229c46fed79"
+ },
+ {
+  "case_id": "music-admission-drums-percussion-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-drums-percussion-r105/music-admission-drums-percussion-r105-C-npc-rebuilt.wav",
+  "sha256": "528ebb4b508ab1ec9c0a3d00e4ee5ecbfe45555747e5435139d843d38ad6b1ee"
+ },
+ {
+  "case_id": "music-admission-drums-percussion-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-drums-percussion-r107/music-admission-drums-percussion-r107-C-npc-rebuilt.wav",
+  "sha256": "47c506038c782e7f8507ecc7ebd2d83853cce3a3adcfa225a31c069db9c4caa4"
+ },
+ {
+  "case_id": "music-admission-bass-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-bass-r101/music-admission-bass-r101-C-npc-rebuilt.wav",
+  "sha256": "1542dd8ce78a5cd38486c1a04010e633bdb5d4ff8e91d6d68cc392a5142cffb8"
+ },
+ {
+  "case_id": "music-admission-bass-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-bass-r103/music-admission-bass-r103-C-npc-rebuilt.wav",
+  "sha256": "316c8d20f3a51f79c5a01d10a5c765cacd395fdbe2f516688b510702c6de7334"
+ },
+ {
+  "case_id": "music-admission-bass-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-bass-r105/music-admission-bass-r105-C-npc-rebuilt.wav",
+  "sha256": "dd31e706ff82dfe8a83b8a15d73c6f9fd5b388ff9d4cb205b29e4dbb3040b778"
+ },
+ {
+  "case_id": "music-admission-bass-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-bass-r107/music-admission-bass-r107-C-npc-rebuilt.wav",
+  "sha256": "b808353d6b22be75505e35685fb101fe146425943eb3e40f70b82f3ef94e702c"
+ },
+ {
+  "case_id": "music-admission-synth-keyboard-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-synth-keyboard-r101/music-admission-synth-keyboard-r101-C-npc-rebuilt.wav",
+  "sha256": "14099fb69ef6c1bbc0758ce514d0cc5ea9906d769a3807c805414a790a7914f9"
+ },
+ {
+  "case_id": "music-admission-synth-keyboard-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-synth-keyboard-r103/music-admission-synth-keyboard-r103-C-npc-rebuilt.wav",
+  "sha256": "a61cd9cd68934797e73f123837a8f0227e349dce63edbb49246d5349d02c9977"
+ },
+ {
+  "case_id": "music-admission-synth-keyboard-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-synth-keyboard-r105/music-admission-synth-keyboard-r105-C-npc-rebuilt.wav",
+  "sha256": "bf65952fdf4f12a69c0c9647d3a47f6cc6f7d40445f9e1e440c8dababfa59531"
+ },
+ {
+  "case_id": "music-admission-synth-keyboard-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-synth-keyboard-r107/music-admission-synth-keyboard-r107-C-npc-rebuilt.wav",
+  "sha256": "b3e2a5305dd6e836ea7039ccf2ce6131fd262318fc8498a697e5b5211c25dd9e"
+ },
+ {
+  "case_id": "music-admission-human-singing-voice-r101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-human-singing-voice-r101/music-admission-human-singing-voice-r101-C-npc-rebuilt.wav",
+  "sha256": "724324cdad6d52fb34dc1fbb06ccac745533c33a0fd511f6024d73d0ffd4c5b0"
+ },
+ {
+  "case_id": "music-admission-human-singing-voice-r103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-human-singing-voice-r103/music-admission-human-singing-voice-r103-C-npc-rebuilt.wav",
+  "sha256": "72ebb7a791c212288f0c778dd6444056ca1c5e4f1f6adb523726954e72b47857"
+ },
+ {
+  "case_id": "music-admission-human-singing-voice-r105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-human-singing-voice-r105/music-admission-human-singing-voice-r105-C-npc-rebuilt.wav",
+  "sha256": "fe45dd3a04476a937912ad965a23c4ede94f576f96a88f8e111082868f8bbe59"
+ },
+ {
+  "case_id": "music-admission-human-singing-voice-r107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-human-singing-voice-r107/music-admission-human-singing-voice-r107-C-npc-rebuilt.wav",
+  "sha256": "06ad1e6670ae3016881a50fadcda01093660c001ba7c2b21f97c5d784c4c9ece"
+ },
+ {
+  "case_id": "music-admission-oov1-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov1-cello/music-admission-oov1-cello-C-npc-rebuilt.wav",
+  "sha256": "86083d90d5b1ed2356d0e1bbab61a419f80cb381229d323a8c408f49c18071c3"
+ },
+ {
+  "case_id": "music-admission-oov3-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov3-tabla/music-admission-oov3-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-admission-oov5-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov5-trumpet/music-admission-oov5-trumpet-C-npc-rebuilt.wav",
+  "sha256": "04735bad77af9ff69261b20e8041098b092dcfd9529519a55a220c8fed8dcd7f"
+ },
+ {
+  "case_id": "music-admission-oov7-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov7-harmonium/music-admission-oov7-harmonium-C-npc-rebuilt.wav",
+  "sha256": "dea774b667da77afebb2b607f9f18d8b96405a03cdbc5239c764555858edb37c"
+ },
+ {
+  "case_id": "music-admission-oov9-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov9-non-music/music-admission-oov9-non-music-C-npc-rebuilt.wav",
+  "sha256": "889c0cb16b51c0e269ba5bd5dc86926571a95fe0b8e87fe672ad2c9ae00381d7"
+ },
+ {
+  "case_id": "music-admission-oov11-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov11-cello/music-admission-oov11-cello-C-npc-rebuilt.wav",
+  "sha256": "838843b27fb12f898711efbb9ce7da0d2d9340a7f059b514001441edf52d0d95"
+ },
+ {
+  "case_id": "music-admission-oov13-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov13-tabla/music-admission-oov13-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-admission-oov15-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov15-trumpet/music-admission-oov15-trumpet-C-npc-rebuilt.wav",
+  "sha256": "55cca90dd726d191b003ff121720a76a0ba37cbb69de8e051d14c84b1b147f20"
+ },
+ {
+  "case_id": "music-admission-oov17-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov17-harmonium/music-admission-oov17-harmonium-C-npc-rebuilt.wav",
+  "sha256": "f7804e64f5d389e4f13e4891ff55dc34ede22341547e03784e47a889fbad1cd1"
+ },
+ {
+  "case_id": "music-admission-oov19-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov19-non-music/music-admission-oov19-non-music-C-npc-rebuilt.wav",
+  "sha256": "3c799cb27d4b138998b6da633aa1fca7c60e13c3048dcca48aafa7e8193970aa"
+ },
+ {
+  "case_id": "music-admission-oov21-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov21-cello/music-admission-oov21-cello-C-npc-rebuilt.wav",
+  "sha256": "e0cedf4ae0b2b233eecf326c550a6f37ed962c1d0c67c6b00c13fa9f248004fe"
+ },
+ {
+  "case_id": "music-admission-oov23-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov23-tabla/music-admission-oov23-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-admission-oov25-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov25-trumpet/music-admission-oov25-trumpet-C-npc-rebuilt.wav",
+  "sha256": "c316652cf84530c081bf50cacee02f98d7f70e48cfbdea724165ea5f172b6fab"
+ },
+ {
+  "case_id": "music-admission-oov27-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov27-harmonium/music-admission-oov27-harmonium-C-npc-rebuilt.wav",
+  "sha256": "8327318a84939c43be983a0bca39ad73ac963e00016e9709216a962844836b7d"
+ },
+ {
+  "case_id": "music-admission-oov29-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov29-non-music/music-admission-oov29-non-music-C-npc-rebuilt.wav",
+  "sha256": "bcdf90f50e14ec6ca996dfaa9e06ca25a7e5a2a4d65d9b50cba52e61e03a50a7"
+ },
+ {
+  "case_id": "music-admission-oov31-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov31-cello/music-admission-oov31-cello-C-npc-rebuilt.wav",
+  "sha256": "4972620083a252c7dcbe3829b273d202ca28a338e9ada9118644c88c5c240051"
+ },
+ {
+  "case_id": "music-admission-oov33-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov33-tabla/music-admission-oov33-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-admission-oov35-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov35-trumpet/music-admission-oov35-trumpet-C-npc-rebuilt.wav",
+  "sha256": "c296e9830c7cfc89b1b1282e184663d5f5551eca31783879f837327d992ac2d7"
+ },
+ {
+  "case_id": "music-admission-oov37-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov37-harmonium/music-admission-oov37-harmonium-C-npc-rebuilt.wav",
+  "sha256": "8db20f140f4fc42929ecf85511fae334cde1a598e4577a4fe0c9f3513b668b45"
+ },
+ {
+  "case_id": "music-admission-oov39-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov39-non-music/music-admission-oov39-non-music-C-npc-rebuilt.wav",
+  "sha256": "2ee0d997e7904b31e05342bde54175068c2469fbcd59faf4cd992cda9883ad23"
+ },
+ {
+  "case_id": "music-admission-oov41-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov41-cello/music-admission-oov41-cello-C-npc-rebuilt.wav",
+  "sha256": "f063bdabb5f20913738a3c925a92914a9dbaecbbf5988f00a7720aeda0a1db57"
+ },
+ {
+  "case_id": "music-admission-oov43-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov43-tabla/music-admission-oov43-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-admission-oov45-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov45-trumpet/music-admission-oov45-trumpet-C-npc-rebuilt.wav",
+  "sha256": "75d3907a5c4cba7b53079c5b3bdd67b8fefe84810c475851bb058e066068535f"
+ },
+ {
+  "case_id": "music-admission-oov47-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov47-harmonium/music-admission-oov47-harmonium-C-npc-rebuilt.wav",
+  "sha256": "36774737a8619575f8ce3599a89c6f5dac158d7b6a39f74b78fcf737d4bb5ceb"
+ },
+ {
+  "case_id": "music-admission-oov49-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov49-non-music/music-admission-oov49-non-music-C-npc-rebuilt.wav",
+  "sha256": "fe697cd3a49bcf4510227c21cc7ae902145fe1e06b18d8371d39cc2097b06894"
+ },
+ {
+  "case_id": "music-admission-oov51-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov51-cello/music-admission-oov51-cello-C-npc-rebuilt.wav",
+  "sha256": "b0330f5aff7bbb3f1375c92520ff3d8d5d2a8dff72b139d24dbe5e3fa2c73416"
+ },
+ {
+  "case_id": "music-admission-oov53-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov53-tabla/music-admission-oov53-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-admission-oov55-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov55-trumpet/music-admission-oov55-trumpet-C-npc-rebuilt.wav",
+  "sha256": "6bc2e145552852e2d4c46c87099aac4d39407da5a2e6b4f32a3cff1dee6f1332"
+ },
+ {
+  "case_id": "music-admission-oov57-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov57-harmonium/music-admission-oov57-harmonium-C-npc-rebuilt.wav",
+  "sha256": "2762335a6ca5eb6e669e3018a8176b1d7f8a4a832e8b71b1def96e5673ed8146"
+ },
+ {
+  "case_id": "music-admission-oov59-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov59-non-music/music-admission-oov59-non-music-C-npc-rebuilt.wav",
+  "sha256": "624eefa42943934362bb0c6fbee03b4a99d85a237b2d9257ea27230a394f772e"
+ },
+ {
+  "case_id": "music-admission-oov61-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov61-cello/music-admission-oov61-cello-C-npc-rebuilt.wav",
+  "sha256": "be42bec8f10a7dce7ab4d006c4d5c0da7ca00a43aa864c4ddf1947705b1c0854"
+ },
+ {
+  "case_id": "music-admission-oov63-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-oov63-tabla/music-admission-oov63-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-admission-mix1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix1/music-admission-mix1-C-npc-rebuilt.wav",
+  "sha256": "57e8769b49c506a76d6cdc95339aa7b2fa8519b3d6764c19903691f185423003"
+ },
+ {
+  "case_id": "music-admission-mix3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix3/music-admission-mix3-C-npc-rebuilt.wav",
+  "sha256": "936f208aa91f40ae36ecc50ddcdfa5949dbef8cd979af757649f5cfb5f379001"
+ },
+ {
+  "case_id": "music-admission-mix5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix5/music-admission-mix5-C-npc-rebuilt.wav",
+  "sha256": "da80a1549dd600f26cf535c86fbbbf8abd423d54e1c5c18049529baf79c5e05b"
+ },
+ {
+  "case_id": "music-admission-mix7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix7/music-admission-mix7-C-npc-rebuilt.wav",
+  "sha256": "6a9e07854c80fb44f07cb422d7af3a2118a4a944dcad684d4295c04813480b07"
+ },
+ {
+  "case_id": "music-admission-mix9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix9/music-admission-mix9-C-npc-rebuilt.wav",
+  "sha256": "66531f825e248191c5f8fb526f3c270d41b9e25f11e15a2c36d28192b1a603ba"
+ },
+ {
+  "case_id": "music-admission-mix11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix11/music-admission-mix11-C-npc-rebuilt.wav",
+  "sha256": "fa4669a560c59abd747310dbd7a466079260be13ecec8758d4013b69b3a5fee1"
+ },
+ {
+  "case_id": "music-admission-mix13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix13/music-admission-mix13-C-npc-rebuilt.wav",
+  "sha256": "a4857affc684dd64ea52d716d70a6d8b8695dcf266ed4b243f7f6ba654ed3acf"
+ },
+ {
+  "case_id": "music-admission-mix15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix15/music-admission-mix15-C-npc-rebuilt.wav",
+  "sha256": "b6b2f6d6bbf2b88968e7dd1c86b3200eec7cfc1616b447b348d196343d065b1c"
+ },
+ {
+  "case_id": "music-admission-mix17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix17/music-admission-mix17-C-npc-rebuilt.wav",
+  "sha256": "8239f79e249e66ab2a9acff86d7d8845b759b33b5b9fb151715462ed9bb0bf4b"
+ },
+ {
+  "case_id": "music-admission-mix19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix19/music-admission-mix19-C-npc-rebuilt.wav",
+  "sha256": "a34f855db638cbe7d00aacc2dff6be2490bd69e41d986cdff84d62c55c2ce824"
+ },
+ {
+  "case_id": "music-admission-mix21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix21/music-admission-mix21-C-npc-rebuilt.wav",
+  "sha256": "da49c2645dbc758b78da285f2b9784707e049cfd566814c4bbced40013623240"
+ },
+ {
+  "case_id": "music-admission-mix23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix23/music-admission-mix23-C-npc-rebuilt.wav",
+  "sha256": "9586f1254eac5f04189cd5886bba803ab77f76a612549295995363d2a19a61bc"
+ },
+ {
+  "case_id": "music-admission-mix25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix25/music-admission-mix25-C-npc-rebuilt.wav",
+  "sha256": "b1d2269bed6421cf23cacc846eddb1aff73dbf9a8542f093c77cb0bf1a6855fd"
+ },
+ {
+  "case_id": "music-admission-mix27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix27/music-admission-mix27-C-npc-rebuilt.wav",
+  "sha256": "85a14a7ba065f25190bb4fc032036dc671c31135bac9db5231f646939d5e8f5d"
+ },
+ {
+  "case_id": "music-admission-mix29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix29/music-admission-mix29-C-npc-rebuilt.wav",
+  "sha256": "4fe2000523c3414067f709d9183952e4d49cad291738bddaac71aeea12ce219a"
+ },
+ {
+  "case_id": "music-admission-mix31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix31/music-admission-mix31-C-npc-rebuilt.wav",
+  "sha256": "70363eb3bdd3a99ff35a5fd1eb4645d34e6cc2b217f6ae398351ab9a6d25c60a"
+ },
+ {
+  "case_id": "music-admission-mix33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix33/music-admission-mix33-C-npc-rebuilt.wav",
+  "sha256": "1d6fbaa789f5fd7a611fc1e17d90e456225d97f3f3362b73a6f97fb74fd50b12"
+ },
+ {
+  "case_id": "music-admission-mix35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix35/music-admission-mix35-C-npc-rebuilt.wav",
+  "sha256": "8f4d1f6485ea09c6802490df69429a430973f34fcfe225eb80aa26d388e763c7"
+ },
+ {
+  "case_id": "music-admission-mix37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix37/music-admission-mix37-C-npc-rebuilt.wav",
+  "sha256": "cf51322d8d8ec35214191229b40c2c48867fafb765d437adfd38d2be68a681da"
+ },
+ {
+  "case_id": "music-admission-mix39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix39/music-admission-mix39-C-npc-rebuilt.wav",
+  "sha256": "b44749fdf944b349e5a15ed2a7734fd32102709ca10337cb837b79f6c7d11529"
+ },
+ {
+  "case_id": "music-admission-mix41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix41/music-admission-mix41-C-npc-rebuilt.wav",
+  "sha256": "048fd2f297782c78da164874832f85647624cd755599fcd2066e70497f658ea7"
+ },
+ {
+  "case_id": "music-admission-mix43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix43/music-admission-mix43-C-npc-rebuilt.wav",
+  "sha256": "a85dd49bf9d1d9968e42f04f00c368250afc9c69c00bec1723e47e0cfad36101"
+ },
+ {
+  "case_id": "music-admission-mix45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix45/music-admission-mix45-C-npc-rebuilt.wav",
+  "sha256": "cac4f8849244c964c1ed9503b7797a6de691283d43f321d71c340bcf140bbfad"
+ },
+ {
+  "case_id": "music-admission-mix47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix47/music-admission-mix47-C-npc-rebuilt.wav",
+  "sha256": "ee1c824c84dcbae03bfb1cc3acaf21c96b1425e7fe04c0aad1da79a4a2b41cb7"
+ },
+ {
+  "case_id": "music-admission-mix49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix49/music-admission-mix49-C-npc-rebuilt.wav",
+  "sha256": "7d04973cf52bf82274cfaaeb468ae8bc5fd2a70bd341e43fcb31cbae4af2f1e6"
+ },
+ {
+  "case_id": "music-admission-mix51",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix51/music-admission-mix51-C-npc-rebuilt.wav",
+  "sha256": "149acde89739e98da7065604f274ebaefbe6bae87c6fc1b899e5d5f89606d9e5"
+ },
+ {
+  "case_id": "music-admission-mix53",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix53/music-admission-mix53-C-npc-rebuilt.wav",
+  "sha256": "829479891ca9e30dd71c21a523286ecae436fd93b49e4280481b43b7ad9e768e"
+ },
+ {
+  "case_id": "music-admission-mix55",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix55/music-admission-mix55-C-npc-rebuilt.wav",
+  "sha256": "6703a427c67a68079a48415ee634d7f72f31a2ecf29472ba57d945cf4d5db399"
+ },
+ {
+  "case_id": "music-admission-mix57",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix57/music-admission-mix57-C-npc-rebuilt.wav",
+  "sha256": "c6ace7d36ab33ccb29574be83f5df3a25770de5c1c2ef3cb5b5070be030bf2af"
+ },
+ {
+  "case_id": "music-admission-mix59",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix59/music-admission-mix59-C-npc-rebuilt.wav",
+  "sha256": "e5ae5caaf3e502e3b6bb5d4bc94774cc48e5ace12847a8b2c4a3cd506b1c5a79"
+ },
+ {
+  "case_id": "music-admission-mix61",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix61/music-admission-mix61-C-npc-rebuilt.wav",
+  "sha256": "1d23abc1a993ec6aced7dd5ab805a728da368917222f868dfd869882e887e14c"
+ },
+ {
+  "case_id": "music-admission-mix63",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-admission/cases/music-admission-mix63/music-admission-mix63-C-npc-rebuilt.wav",
+  "sha256": "5c00566377c76d3f25a0e04730ad2d707539c55daad29329586ebc6eec235467"
+ }
+]

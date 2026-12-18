@@ -1,0 +1,322 @@
+[
+ {
+  "case_id": "story-cal-combiner-f01-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f01-clean-s1r0/story-cal-combiner-f01-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "1868f4f0be0ad074b555222ed02c75c73e52635d9de51bf7cd94b6e8d8b74229"
+ },
+ {
+  "case_id": "story-cal-combiner-f01-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f01-room-s1r0/story-cal-combiner-f01-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "11a11f8028b6d2971c4d396d3b94de4063b9c5d4aeead644d7f157b5c5f21ba9"
+ },
+ {
+  "case_id": "story-cal-combiner-f01-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f01-padded-codec-s1r0/story-cal-combiner-f01-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "c1cfcfc972c515bbe833fe8316098ed9e3ca037089434eba15786fb932238b50"
+ },
+ {
+  "case_id": "story-cal-combiner-f01-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f01-lossy-s1r0/story-cal-combiner-f01-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "ca80e91ca2d36ee1f85089842137dbc6fa9b6424edb3b9e32a3ef55ba88ed26f"
+ },
+ {
+  "case_id": "story-cal-combiner-f02-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f02-clean-s1r0/story-cal-combiner-f02-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "918eafcb43149b0655784681c03ff6f1fc6fdd8d2b1a90a82fe95b2970bd9d96"
+ },
+ {
+  "case_id": "story-cal-combiner-f02-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f02-room-s1r0/story-cal-combiner-f02-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "22305db953ccfe690e60b15b6aec62d0c8dc6c98dd108e259e81f5ddf6294b31"
+ },
+ {
+  "case_id": "story-cal-combiner-f02-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f02-padded-codec-s1r0/story-cal-combiner-f02-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "bcd53b51df7e330a2ada3aac9853d30b50944acbfea31e49c8ae2c0be8c54823"
+ },
+ {
+  "case_id": "story-cal-combiner-f02-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f02-lossy-s1r0/story-cal-combiner-f02-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "632eba99f149ff86ed6eaedf3801c3c4f1af1f84cfb9d2addd6a25c65d77e467"
+ },
+ {
+  "case_id": "story-cal-combiner-f03-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f03-clean-s1r0/story-cal-combiner-f03-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "bae379e3608662abc99f405d0b0a4bc62c5c887e44f100d6e2447637a102b8dd"
+ },
+ {
+  "case_id": "story-cal-combiner-f03-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f03-room-s1r0/story-cal-combiner-f03-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "09d09d26cc15bf93309300d88a7a0377dbb972adacddda980bcc1ae4cd802e14"
+ },
+ {
+  "case_id": "story-cal-combiner-f03-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f03-padded-codec-s1r0/story-cal-combiner-f03-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "86a70d49672592f2e54efb9e2516536a43f23f16c1a96890ef83c58f91dc60ce"
+ },
+ {
+  "case_id": "story-cal-combiner-f03-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f03-lossy-s1r0/story-cal-combiner-f03-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "8bd749ee82b527871cf2cd83e140993d900e21ea2ea90ef45dbe28886b883bc6"
+ },
+ {
+  "case_id": "story-cal-combiner-f04-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f04-clean-s1r0/story-cal-combiner-f04-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "2476fb8c55af1ac472aeb7020bb718020fb3fbd92eb855267ef7306f57047999"
+ },
+ {
+  "case_id": "story-cal-combiner-f04-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f04-room-s1r0/story-cal-combiner-f04-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "c7b47450867523c1f107d16408e1cc38608c411e6f7c58b3814196dadcf707ca"
+ },
+ {
+  "case_id": "story-cal-combiner-f04-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f04-padded-codec-s1r0/story-cal-combiner-f04-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "2c385d4b2d53e1a55057e59e28d69886679ccbc0b1597e9417bde9c26d9b4df2"
+ },
+ {
+  "case_id": "story-cal-combiner-f04-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f04-lossy-s1r0/story-cal-combiner-f04-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "6596d663f7e3538d86571560824ae07446a83bf076f33efecb849b55ce9423ec"
+ },
+ {
+  "case_id": "story-cal-combiner-f05-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f05-clean-s1r0/story-cal-combiner-f05-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "bc4abc73b442cdf7d3d4906d027d9720d652948753eb14eefa298cd8efda8812"
+ },
+ {
+  "case_id": "story-cal-combiner-f05-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f05-room-s1r0/story-cal-combiner-f05-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "d244144049484a4e86836d4d82f1445738b501247245d1b3050f70a40ccf3c26"
+ },
+ {
+  "case_id": "story-cal-combiner-f05-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f05-padded-codec-s1r0/story-cal-combiner-f05-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "54daff87a657b3b4e090b742545586ea4cb9369618d7fa22c9e6551f561a2d73"
+ },
+ {
+  "case_id": "story-cal-combiner-f05-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f05-lossy-s1r0/story-cal-combiner-f05-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "81c6c96b21641fae992dbbd46b1e88ee200fd87cb2c5355841de62b5117dfceb"
+ },
+ {
+  "case_id": "story-cal-combiner-f06-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f06-clean-s1r0/story-cal-combiner-f06-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "1682ec34bcfcab7655eaeb0d85bd1d0676d92fbc18550d22ce568f6723931930"
+ },
+ {
+  "case_id": "story-cal-combiner-f06-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f06-room-s1r0/story-cal-combiner-f06-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "f5aafd8312cfd4437f8743d5ba90eb6ad317756814a38655db9022e4f401e0b3"
+ },
+ {
+  "case_id": "story-cal-combiner-f06-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f06-padded-codec-s1r0/story-cal-combiner-f06-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "01843637f526ad091919fe85a48c2ef9070655dd03b1f19cd3ea2d188d55ae53"
+ },
+ {
+  "case_id": "story-cal-combiner-f06-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f06-lossy-s1r0/story-cal-combiner-f06-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "ba8d8b705ff5818d8d262695d4e56541ca47b00bcd20ff8d110a824faba84442"
+ },
+ {
+  "case_id": "story-cal-combiner-f07-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f07-clean-s1r0/story-cal-combiner-f07-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "3e64e10cb9be03c02b4247ecf588ba7e20212246d0604bc450911e37c1b8aad9"
+ },
+ {
+  "case_id": "story-cal-combiner-f07-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f07-room-s1r0/story-cal-combiner-f07-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "117c11f0efc738c7d60f343c9bd4939b17eba571b3f90a0f81c8d28147790c1e"
+ },
+ {
+  "case_id": "story-cal-combiner-f07-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f07-padded-codec-s1r0/story-cal-combiner-f07-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "73df325981fcb8c48bb826f4452e4625e2db7b7f642fa76d84f33ba937191bee"
+ },
+ {
+  "case_id": "story-cal-combiner-f07-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f07-lossy-s1r0/story-cal-combiner-f07-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "e04f7770b3e190d8dde76661463f274a8aec43d130fc7833053acc161b2afcff"
+ },
+ {
+  "case_id": "story-cal-combiner-f08-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f08-clean-s1r0/story-cal-combiner-f08-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "2dc769d12fe36ce8a3526826ff4484075a111e0f56aa4056881ef566b004e1be"
+ },
+ {
+  "case_id": "story-cal-combiner-f08-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f08-room-s1r0/story-cal-combiner-f08-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "950bb59f3e82468afcbcc5b8a0c730c7397fde5d88b02c9ea154a7d089b71de7"
+ },
+ {
+  "case_id": "story-cal-combiner-f08-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f08-padded-codec-s1r0/story-cal-combiner-f08-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "db46387a8840df029509a8aa21dacf9f0f791d155da0a06e6e05d4fb948d671d"
+ },
+ {
+  "case_id": "story-cal-combiner-f08-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f08-lossy-s1r0/story-cal-combiner-f08-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "a20e9ad095662ac081ca17e3f1b739c77af11a9ccc8b43c03a0582de9d2581d1"
+ },
+ {
+  "case_id": "story-cal-combiner-f09-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f09-clean-s1r0/story-cal-combiner-f09-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "8b5015d7a72cf89027a738562eea9b95733091385d1de16856f8e08245a25e5e"
+ },
+ {
+  "case_id": "story-cal-combiner-f09-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f09-room-s1r0/story-cal-combiner-f09-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "4070f7a545f1e9303ecc8e7945fede8d9b56c3b911e805ec827b3e19bf7de8fb"
+ },
+ {
+  "case_id": "story-cal-combiner-f09-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f09-padded-codec-s1r0/story-cal-combiner-f09-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "a3f5d412d53f81f82015ddb481ae4a5cf6d3c45cefa5f523693bd30db5d94ace"
+ },
+ {
+  "case_id": "story-cal-combiner-f09-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f09-lossy-s1r0/story-cal-combiner-f09-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "0474d467d98cd65beff8267fc6ffc5b27f70b86d690cce718e2ab4caa62dd080"
+ },
+ {
+  "case_id": "story-cal-combiner-f10-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f10-clean-s1r0/story-cal-combiner-f10-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "bba3d91ba45e555527eefc0474a2c4d8699de86e13d109154fccacb9f8f44172"
+ },
+ {
+  "case_id": "story-cal-combiner-f10-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f10-room-s1r0/story-cal-combiner-f10-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "24da32b10b032809543aacc48c8e5ab1deb9703e8cf78f997222ad2d81ac0702"
+ },
+ {
+  "case_id": "story-cal-combiner-f10-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f10-padded-codec-s1r0/story-cal-combiner-f10-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "d71797fe8d9e45b476e075d0fdbcdc37ad7d28a2d952afcd4b0e131019760cce"
+ },
+ {
+  "case_id": "story-cal-combiner-f10-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f10-lossy-s1r0/story-cal-combiner-f10-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "a9cfe2e83df09bf5e1d037d419e055ca36ff89eb1e64afc3325ed4688daa5777"
+ },
+ {
+  "case_id": "story-cal-combiner-f11-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f11-clean-s1r0/story-cal-combiner-f11-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "dd88f5bf8e2644cd4ca57eae932b11c7c0f26d02d76278c86be8b07c1099a4ab"
+ },
+ {
+  "case_id": "story-cal-combiner-f11-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f11-room-s1r0/story-cal-combiner-f11-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "4e1c65ae547979fb2fbcab1fc7a9a835d6dc3e5df5fe45edde56911437590097"
+ },
+ {
+  "case_id": "story-cal-combiner-f11-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f11-padded-codec-s1r0/story-cal-combiner-f11-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "cc4449b4986064b7b3a04750030de1a67053c78287ea112ba06218b19f710b99"
+ },
+ {
+  "case_id": "story-cal-combiner-f11-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f11-lossy-s1r0/story-cal-combiner-f11-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "d2c9d0cf6f4b2067b4299829f76b2bffdc18444b160ea73e4cd159e1459b15c4"
+ },
+ {
+  "case_id": "story-cal-combiner-f12-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f12-clean-s1r0/story-cal-combiner-f12-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "c40ec7c4606e14bc1583c65c9327c732f2b56aff8409f506245a767259c255a8"
+ },
+ {
+  "case_id": "story-cal-combiner-f12-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f12-room-s1r0/story-cal-combiner-f12-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "923d65e8874cf11f788e364945893ad296120f3e16b7f856a191db5605324ba8"
+ },
+ {
+  "case_id": "story-cal-combiner-f12-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f12-padded-codec-s1r0/story-cal-combiner-f12-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "040b97be59e4373a3be45fdb08081abee53225345c7607105092779e323d14b4"
+ },
+ {
+  "case_id": "story-cal-combiner-f12-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f12-lossy-s1r0/story-cal-combiner-f12-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "18d6d1c2565b2fa6a628b54298e2bd3528034355d1e50652e43ec1e5616373b7"
+ },
+ {
+  "case_id": "story-cal-combiner-f13-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f13-clean-s1r0/story-cal-combiner-f13-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "58eed46018856e7220a4e96ca39d6470c0ed351e67fa7b8876d590161b4d525d"
+ },
+ {
+  "case_id": "story-cal-combiner-f13-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f13-room-s1r0/story-cal-combiner-f13-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "c0d24ddca1c57286cd08399c6edd5efb06230e78670999ecd61a00c9e61ad3f3"
+ },
+ {
+  "case_id": "story-cal-combiner-f13-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f13-padded-codec-s1r0/story-cal-combiner-f13-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "797a84808455463c1042110edfd0a51d6e38661933a407b47a9f82802a856e5e"
+ },
+ {
+  "case_id": "story-cal-combiner-f13-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f13-lossy-s1r0/story-cal-combiner-f13-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "48f42a2bd525a09bfbdbbf86d16ee8dc7bb4e9cbcb30885ae0e8186d9b3aff53"
+ },
+ {
+  "case_id": "story-cal-combiner-f14-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f14-clean-s1r0/story-cal-combiner-f14-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "1f05c04441474803a15ad22c3433b0238ff3dd6ff0a38ce997c42707a3d90407"
+ },
+ {
+  "case_id": "story-cal-combiner-f14-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f14-room-s1r0/story-cal-combiner-f14-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "9b1544e55b62daca147f6806d3eac4c0bb6bc9d1cf9500bce7a28dca3db44b6c"
+ },
+ {
+  "case_id": "story-cal-combiner-f14-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f14-padded-codec-s1r0/story-cal-combiner-f14-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "c671901893d53781f148d86d51097d082fd8323f3c8a9a85e0d240a9f114725b"
+ },
+ {
+  "case_id": "story-cal-combiner-f14-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f14-lossy-s1r0/story-cal-combiner-f14-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "8503c6bcaf3960e9f2504483b0667b418956d2eea55c790048e80acef9b8d69a"
+ },
+ {
+  "case_id": "story-cal-combiner-f15-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f15-clean-s1r0/story-cal-combiner-f15-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "cb906db4276d91e7589b369f6bdbe0acfc4297b45ad40b86fb859bc344b249cd"
+ },
+ {
+  "case_id": "story-cal-combiner-f15-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f15-room-s1r0/story-cal-combiner-f15-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "dee5ec85df2dd256c7459aa907b762bf2bff1e7b8d778e2807f2f3e5e54757bf"
+ },
+ {
+  "case_id": "story-cal-combiner-f15-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f15-padded-codec-s1r0/story-cal-combiner-f15-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "45c5eaf38157e54bec5a84afd277854da5c94ea1734a9d4e81bd85dcc18aeaf6"
+ },
+ {
+  "case_id": "story-cal-combiner-f15-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f15-lossy-s1r0/story-cal-combiner-f15-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "04d81687898a49b30cc91355d68234a721516edc98c64e9be580a1fe3186cb5a"
+ },
+ {
+  "case_id": "story-cal-combiner-f16-clean-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f16-clean-s1r0/story-cal-combiner-f16-clean-s1r0-C-npc-rebuilt.wav",
+  "sha256": "9b311eb3880d8f5f6bb34261d4e55344f8cfe9cad49fdb81ac7226658c57f698"
+ },
+ {
+  "case_id": "story-cal-combiner-f16-room-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f16-room-s1r0/story-cal-combiner-f16-room-s1r0-C-npc-rebuilt.wav",
+  "sha256": "cfb117f7002da20cb942ca350fd9682b0b537ed11d7dabe98af8b10b59c34074"
+ },
+ {
+  "case_id": "story-cal-combiner-f16-padded-codec-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f16-padded-codec-s1r0/story-cal-combiner-f16-padded-codec-s1r0-C-npc-rebuilt.wav",
+  "sha256": "2145cb0f2b1b52a601036c65826c73af8a2521a1379932f10929077e236cdd5e"
+ },
+ {
+  "case_id": "story-cal-combiner-f16-lossy-s1r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-story-cal-combiner/cases/story-cal-combiner-f16-lossy-s1r0/story-cal-combiner-f16-lossy-s1r0-C-npc-rebuilt.wav",
+  "sha256": "137b1e123de927fc7400eb6ace3a29f4cd8d5d1c022760fee4dd8b4fc12836a4"
+ }
+]

@@ -1,0 +1,113 @@
+[freeze] code frozen before draw
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 1377, in main
+    run_story(prod, report)
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 674, in run_story
+    run_dir, truths = prod.produce('story-train', 'story-train', specs,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 150, in produce
+    t = time.time(); base.run_bundle(jobs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/displacement/run9/base.py", line 268, in run_bundle
+    if p.wait()!=0: raise RuntimeError('bundle failed')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: bundle failed
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 1384, in main
+    run_music(prod, report)
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 1249, in run_music
+    rep, data = generic_track(prod, report, 'music', MUSIC_CLASSES,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 1121, in generic_track
+    run_dir, truths = prod.produce(f'{track}-{split}',
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 150, in produce
+    t = time.time(); base.run_bundle(jobs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/displacement/run9/base.py", line 268, in run_bundle
+    if p.wait()!=0: raise RuntimeError('bundle failed')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: bundle failed
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 1391, in main
+    run_words(prod, report)
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 1337, in run_words
+    rep, _ = generic_track(prod, report, f'words-{lang}', WORDS[lang],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 1121, in generic_track
+    run_dir, truths = prod.produce(f'{track}-{split}',
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/programme.py", line 150, in produce
+    t = time.time(); base.run_bundle(jobs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/tinytunes-symbolic/displacement/run9/base.py", line 268, in run_bundle
+    if p.wait()!=0: raise RuntimeError('bundle failed')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: bundle failed
+
+{
+ "story": "STOP exception",
+ "music-identity-rendered": "STOP exception",
+ "music-identity-real-solo": "NOT ESTABLISHED",
+ "music-identity-mixture": "NOT ESTABLISHED real; rendered in music",
+ "song-words-synthetic": {
+  "english": null,
+  "bangla": null
+ },
+ "song-words-real-sung-solo": "NOT ESTABLISHED",
+ "song-words-accompanied": "NOT ESTABLISHED"
+}
+RESUME Wed Dec 16 22:03:10 UTC 2026 bundle rebuilt generic sha8824a252
+[produce] story-train: 1280 (1057 new) 1520s
+[shadow] story-train: 1280 747s
+[produce] story-cal-predicate_A: 128 (128 new) 172s
+[shadow] story-cal-predicate_A: 128 79s
+[produce] story-cal-predicate_B: 128 (128 new) 173s
+[shadow] story-cal-predicate_B: 128 72s
+[produce] story-cal-combiner: 128 (128 new) 176s
+[shadow] story-cal-combiner: 128 74s
+[produce] story-cal-confidence: 128 (128 new) 173s
+[shadow] story-cal-confidence: 128 72s
+[produce] story-cal-conformal: 128 (128 new) 176s
+[shadow] story-cal-conformal: 128 74s
+[story self-check] 36/128 lock>=72
+RESUME2 Wed Dec 16 23:33:25 UTC 2026 after runtime restart, checkpoint reuse
+[produce] story-train: 1280 checkpoint
+[produce] story-cal-predicate_A: 128 checkpoint
+[produce] story-cal-predicate_B: 128 checkpoint
+[produce] story-cal-combiner: 128 checkpoint
+[produce] story-cal-confidence: 128 checkpoint
+[produce] story-cal-conformal: 128 checkpoint
+[story self-check] 36/128 lock>=72
+[produce] music-train: 700 (584 new) 312s
+[shadow] music-train: 700 194s
+[produce] music-admission: 192 (192 new) 101s
+[shadow] music-admission: 192 56s
+[music admission] {'solo_macro_rendered': 0.984375, 'per_class': {'piano': 1.0, 'guitar': 1.0, 'violin': 1.0, 'flute': 1.0, 'drums-percussion': 1.0, 'bass': 1.0, 'synth-keyboard': 1.0, 'human-singing-voice': 0.875}, 'oov_false_accept': 0.0, 'unknown_solo': 0.0, 'mixture_macro_f1_rendered': 0.6998624431351808, 'solo_n': 64, 'oov_n': 64, 'mixture_n': 64, 'locks': {'solo_macro>=60%': True, 'per_class>=40%': True, 'mixture_f1>=0.45': True, 'oov_fa<=15%': True, 'unknown<=35%': True}, 'bars': {'solo_macro_rendered>=70%': True, 'per_class>=50%': True, 'mixture_f1>=0.55': True, 'oov_fa<=10%': True, 'unknown<=30%': True}}
+[produce] music-holdout: 192 (192 new) 101s
+[shadow] music-holdout: 192 54s
+[music holdout] {'solo_macro_rendered': 1.0, 'per_class': {'piano': 1.0, 'guitar': 1.0, 'violin': 1.0, 'flute': 1.0, 'drums-percussion': 1.0, 'bass': 1.0, 'synth-keyboard': 1.0, 'human-singing-voice': 1.0}, 'oov_false_accept': 0.0, 'unknown_solo': 0.0, 'mixture_macro_f1_rendered': 0.6427970270726842, 'solo_n': 64, 'oov_n': 64, 'mixture_n': 64, 'locks': {'solo_macro>=60%': True, 'per_class>=40%': True, 'mixture_f1>=0.45': True, 'oov_fa<=15%': True, 'unknown<=35%': True}, 'bars': {'solo_macro_rendered>=70%': True, 'per_class>=50%': True, 'mixture_f1>=0.55': True, 'oov_fa<=10%': True, 'unknown<=30%': True}}
+[produce] words-english-train: 300 (300 new) 158s
+[shadow] words-english-train: 300 85s
+[produce] words-english-admission: 240 (240 new) 125s
+[shadow] words-english-admission: 240 68s
+[words-english admission] {'synthetic_macro': 0.125, 'per_word': {'love': 0.125, 'night': 0.25, 'heart': 0.0, 'light': 0.25, 'home': 0.0, 'river': 0.0, 'sky': 0.125, 'dream': 0.125, 'song': 0.125, 'forever': 0.25}, 'oov_false_accept': 0.05, 'unknown_solo': 0.0, 'spoken_diagnostic': 0.1625, 'solo_n': 80, 'oov_n': 80, 'locks': {'sung_solo>=55%': False, 'per_word>=35%': False, 'oov_fa<=15%': True, 'unknown<=40%': True, 'asr_direction_beaten': False}, 'bars': {'synthetic>=70%': False, 'per_word>=45%': False, 'oov_fa<=10%': True, 'unknown<=35%': True}}
+[produce] words-bangla-train: 300 (300 new) 156s
+[shadow] words-bangla-train: 300 86s
+[produce] words-bangla-admission: 240 (240 new) 125s
+[shadow] words-bangla-admission: 240 66s
+[words-bangla admission] {'synthetic_macro': 0.125, 'per_word': {'bhalobasa': 0.0, 'raat': 0.0, 'hridoy': 0.0, 'alo': 0.125, 'ghar': 0.0, 'nodi': 0.125, 'akash': 0.125, 'shopno': 0.125, 'gaan': 0.25, 'chirodin': 0.5}, 'oov_false_accept': 0.05, 'unknown_solo': 0.0, 'spoken_diagnostic': 0.1, 'solo_n': 80, 'oov_n': 80, 'locks': {'sung_solo>=55%': False, 'per_word>=35%': False, 'oov_fa<=15%': True, 'unknown<=40%': True, 'asr_direction_beaten': False}, 'bars': {'synthetic>=70%': False, 'per_word>=45%': False, 'oov_fa<=10%': True, 'unknown<=35%': True}}
+{
+ "story": "STOP calibration self-check; holdout unspent",
+ "music-identity-rendered": "PASS stage1 rendered/synthetic",
+ "music-identity-real-solo": "NOT ESTABLISHED",
+ "music-identity-mixture": "NOT ESTABLISHED real; rendered in music",
+ "song-words-synthetic": {
+  "english": "STOP at admission locks; holdout unspent",
+  "bangla": "STOP at admission locks; holdout unspent"
+ },
+ "song-words-real-sung-solo": "NOT ESTABLISHED",
+ "song-words-accompanied": "NOT ESTABLISHED"
+}

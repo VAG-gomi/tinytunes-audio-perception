@@ -1,0 +1,292 @@
+{
+ "thresholds": {
+  "1:onset_reg": {
+   "thr": 0.2938018198531348,
+   "scale": 0.24626028647601106,
+   "degenerate": false
+  },
+  "1:onset_rate": {
+   "thr": 0.3333333333333333,
+   "scale": 0.27656250000000004,
+   "degenerate": false
+  },
+  "1:crest": {
+   "thr": 4.0649999999999995,
+   "scale": 1.791875,
+   "degenerate": false
+  },
+  "1:harm": {
+   "thr": 0.9658749999999999,
+   "scale": 0.08271875000000001,
+   "degenerate": false
+  },
+  "2:harm": {
+   "thr": 0.9581249999999999,
+   "scale": 0.08274999999999999,
+   "degenerate": false
+  },
+  "2:flat": {
+   "thr": 0.0091,
+   "scale": 0.00843125,
+   "degenerate": false
+  },
+  "2:onset_rate": {
+   "thr": 0.3333333333333333,
+   "scale": 0.27656250000000004,
+   "degenerate": false
+  },
+  "2:flux": {
+   "thr": 6.053818298182639,
+   "scale": 0.7116764740197856,
+   "degenerate": false
+  },
+  "3:peakbin_std": {
+   "thr": 7.538867387820196,
+   "scale": 2.4577782701310933,
+   "degenerate": false
+  },
+  "3:abs_flow": {
+   "thr": 0.5531899012970061,
+   "scale": 0.13955683663884233,
+   "degenerate": false
+  },
+  "3:onset_rate": {
+   "thr": 0.3333333333333333,
+   "scale": 0.27656250000000004,
+   "degenerate": false
+  },
+  "4:abs_mel_flow": {
+   "thr": 409.5205048574136,
+   "scale": 129.18534241167376,
+   "degenerate": false
+  },
+  "4:peakbin_std": {
+   "thr": 4.313493796669549,
+   "scale": 2.3562062124305996,
+   "degenerate": false
+  },
+  "4:onset_rate": {
+   "thr": 0.3333333333333333,
+   "scale": 0.27656250000000004,
+   "degenerate": false
+  },
+  "5:onset_rate": {
+   "thr": 0.6,
+   "scale": 0.29166666666666663,
+   "degenerate": false
+  },
+  "5:clusters": {
+   "thr": 4.5,
+   "scale": 1.25,
+   "degenerate": false
+  },
+  "5:bed_present": {
+   "thr": 0.20499999999999996,
+   "scale": 0.0821875,
+   "degenerate": false
+  },
+  "5:harm": {
+   "thr": 0.72625,
+   "scale": 0.14440624999999996,
+   "degenerate": false
+  },
+  "5:env_cv": {
+   "thr": 1.2395,
+   "scale": 0.2624375,
+   "degenerate": false
+  },
+  "6:clusters": {
+   "thr": 6.375,
+   "scale": 2.46875,
+   "degenerate": false
+  },
+  "6:bed_present": {
+   "thr": 0.35437499999999994,
+   "scale": 0.11817708333333318,
+   "degenerate": false
+  },
+  "6:lat2": {
+   "thr": 0.1706375,
+   "scale": 0.053224999999999995,
+   "degenerate": false
+  },
+  "7:onset_rate": {
+   "thr": 0.41666666666666663,
+   "scale": 0.32343750000000004,
+   "degenerate": false
+  },
+  "7:rms_std": {
+   "thr": 8.633871268761926,
+   "scale": 9.91688480854295,
+   "degenerate": false
+  },
+  "7:bed_present": {
+   "thr": 0.20499999999999996,
+   "scale": 0.07072916666666663,
+   "degenerate": false
+  },
+  "8:bed_present": {
+   "thr": 0.2881249999999999,
+   "scale": 0.16479166666666661,
+   "degenerate": false
+  },
+  "8:onset_rate": {
+   "thr": 1.05,
+   "scale": 0.8421875000000001,
+   "degenerate": false
+  },
+  "8:clusters": {
+   "thr": 7.75,
+   "scale": 2.28125,
+   "degenerate": false
+  },
+  "9:formant_move": {
+   "thr": 0.25654141796428176,
+   "scale": 0.15514098824497957,
+   "degenerate": false
+  },
+  "9:harm": {
+   "thr": 0.9481249999999999,
+   "scale": 0.0849375,
+   "degenerate": false
+  },
+  "9:mel_cov": {
+   "thr": 0.9968553459119497,
+   "scale": 0.042737985020499136,
+   "degenerate": false
+  },
+  "10:flux": {
+   "thr": 5.3776965725806445,
+   "scale": 0.6881292452888319,
+   "degenerate": false
+  },
+  "10:peakbin_std": {
+   "thr": 2.20789527674206,
+   "scale": 2.0628790183062677,
+   "degenerate": false
+  },
+  "10:harm": {
+   "thr": 0.969625,
+   "scale": 0.08374999999999999,
+   "degenerate": false
+  },
+  "10:onset_rate": {
+   "thr": 0.3333333333333333,
+   "scale": 0.27656250000000004,
+   "degenerate": false
+  },
+  "11:flat": {
+   "thr": 0.12075,
+   "scale": 0.026828125,
+   "degenerate": false
+  },
+  "11:onset_rate": {
+   "thr": 1.1625,
+   "scale": 0.4338541666666667,
+   "degenerate": false
+  },
+  "11:crest": {
+   "thr": 13.94,
+   "scale": 2.8156250000000003,
+   "degenerate": false
+  },
+  "11:harm": {
+   "thr": 0.728,
+   "scale": 0.09743749999999998,
+   "degenerate": false
+  },
+  "12:bass": {
+   "thr": 0.6311,
+   "scale": 0.16443125,
+   "degenerate": false
+  },
+  "12:mel_med": {
+   "thr": 129.4925,
+   "scale": 54.93437499999999,
+   "degenerate": false
+  },
+  "12:onset_reg": {
+   "thr": 0.3094787663195938,
+   "scale": 0.29075195383422736,
+   "degenerate": false
+  },
+  "12:flat": {
+   "thr": 0.0078625,
+   "scale": 0.0073375,
+   "degenerate": false
+  },
+  "13:flat": {
+   "thr": 0.06520000000000001,
+   "scale": 0.05304062500000001,
+   "degenerate": false
+  },
+  "13:harm": {
+   "thr": 0.7737499999999999,
+   "scale": 0.05246875000000001,
+   "degenerate": false
+  },
+  "13:mel_cov": {
+   "thr": 1.0,
+   "scale": 0.03958342130822176,
+   "degenerate": false
+  },
+  "14:centroid": {
+   "thr": 1765.55,
+   "scale": 137.87499999999994,
+   "degenerate": false
+  },
+  "14:peakbin_med": {
+   "thr": 33.75,
+   "scale": 3.21875,
+   "degenerate": false
+  },
+  "14:harm": {
+   "thr": 0.9588749999999999,
+   "scale": 0.08265624999999999,
+   "degenerate": false
+  },
+  "15:clusters": {
+   "thr": 7.625,
+   "scale": 1.5,
+   "degenerate": false
+  },
+  "15:lat2": {
+   "thr": 0.18506250000000002,
+   "scale": 0.062209375,
+   "degenerate": false
+  },
+  "15:onset_rate": {
+   "thr": 0.725,
+   "scale": 0.35625,
+   "degenerate": false
+  },
+  "15:stereo_width": {
+   "thr": 0.068,
+   "scale": 0.0112875,
+   "degenerate": false
+  },
+  "16:partial_frac": {
+   "thr": 0.983,
+   "scale": 0.04043749999999999,
+   "degenerate": false
+  },
+  "16:harm": {
+   "thr": 0.9632499999999999,
+   "scale": 0.08281249999999998,
+   "degenerate": false
+  },
+  "16:clusters": {
+   "thr": 8.0,
+   "scale": 2.5,
+   "degenerate": false
+  },
+  "16:peakbin_std": {
+   "thr": 2.2342012413576997,
+   "scale": 2.020620670264796,
+   "degenerate": false
+  }
+ },
+ "temperature": 0.2,
+ "calibration_nll": 2.0964630388852834,
+ "thresholds_sha256": "77e6f517a1699b8528edba1ede340c18da59bddd10965200656e9298a69a5fed"
+}
