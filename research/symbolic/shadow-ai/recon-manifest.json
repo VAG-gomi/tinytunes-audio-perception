@@ -1,0 +1,29 @@
+{
+ "note": "Sealed reconstruction hashes from shadow v0 run (known/burned cases). Runner verifies before scoring (H2-09); renamed original refuses by hash mismatch.",
+ "recon_sha256": {
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case01B.mp3": "e041d887503d7f1ac5e634f8077e1b6a5418597b48ecbb30ee55ef5425582ead",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case02B.mp3": "1eb33e2f67e48e29dafea8abd10b783ba1d6a68db39a3ab071a1357f310605cf",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case03B.mp3": "132708e1f629a4e4654713cfbb471357cf87a6e5352abecfac41d9c3db9d1912",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case04B.mp3": "318811f6bd70b68f5eff742f00ff5d33bc937baa42125f3df79e8d608c63745f",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case05B.mp3": "bb2e35da4f5c1beb142f512851338f1fe5a2b6e0d3357d86b865e7300a233baf",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case06B.mp3": "46828bd2def0a02abbb13087083303bfcceec5f6066b62464f6a85331e8c88e2",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case07B.mp3": "9d80e7fdb0bb936909e7baff264e68b1de4e2f46372b23a44ef84884e4c8ea1c",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case08B.mp3": "190bcdbb2f8ca13972143b1ca1e3c9e661c719d3a12324e175db7a24bf77edf9",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case09B.mp3": "ad792dabd87b4c81d14697713cb79d1b24ac574ad26e48bf1a3bbe2682497742",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case10B.mp3": "7267302c3ebff6ce0420720b083dd35ef406b860259414ff2d722882dd9c43e0",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case11B.mp3": "c634b5d1d47e7bd5aefbf08c028fd7774730c4b8f230b66ff528b1091e1d2817",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case12B.mp3": "b628c272be5a65702f766d73353dcad016dc10741edad4503267369315deaac6",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case13B.mp3": "eeaef481d4bf38acf9400c006c0f5637f9aba42f6729b8a2f12ff3b4b5b177ec",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case14B.mp3": "7e198b4d4d2af9098f46287193b7f0e9b982dba200b158655b4516457e3259b9",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case15B.mp3": "73ceb1e84b63ac1ae756a172920751706a05e4b831b8387ac1cf45cf86a68ac0",
+  "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case16B.mp3": "43716ca60fd0c41a271d22b6a329dc357e5e10f64c6b4d87e2a34c28f7edf990",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case1B.mp3": "2647d6b31d36a8bbc73621f03a3e50e6f481563bc78a8de1a68a305dc09ecb37",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case2B.mp3": "8824487ded591a2e16c34da6aab4b353f11fb5285b886f2a4da7c535eef71552",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case3B.mp3": "8848e671078c0df6da187a18882d6cafc37c42029fdac68852929ccd985a5186",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case4B.mp3": "c37e36bead8c4576822a2cdd42a8b0c2a68a25d6f324b0c9acaf3bef84fe440a",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case5B.mp3": "440cffbbacd15530826a4fdf2b5b4bcc6348f3aab4fc0d5b0874cc15a9e485ec",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case6B.mp3": "641804007dcad7d6c4a8fbf260c6563de01b235acd151ddbb1f4d05f7257256c",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case7B.mp3": "6efa098ebaf8bd8afc19321537470304d0483e591b2dd193248dbb3d73e80ea1",
+  "/home/hatch/workspace/your_files/micemouse-listening/Case8B.mp3": "1feb0b54c846054b4a0273505cdb4dae48459255db00944016d98d1fb415aab0"
+ }
+}

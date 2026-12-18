@@ -1,0 +1,6 @@
+{
+ "original_code_sha256": "d92e7462c05bc3ba936d6aaff3b01b2bf6884ec1eb84d0a740ca9fabbc514b4d",
+ "repaired_code_sha256": "65164eee59aeda6d7d2a4fff7a29b4f44fa27258bd38859ec4acf3fa7311639b",
+ "repair": "detail_extra sanitize None confidence yamnet/rules; gap/ece None for confidence-less arms; no scoring/bar change",
+ "admission_produced_unscored_locks": true
+}

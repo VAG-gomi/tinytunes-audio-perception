@@ -1,0 +1,2396 @@
+{
+ "model": "YAMNet ONNX (Google Apache-2.0, bragigmbh export)",
+ "model_sha256": "eeb6971b50009526c918a324b8816c83b266856830c375cb3181efbce0f727a3",
+ "class_map_sha256": "cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2",
+ "abstain_threshold": 0.3,
+ "artefact_demote_threshold": 0.7,
+ "temperature": 1.0,
+ "confidence": "none claimed; ranking scores uncalibrated (H2-05)",
+ "input_contract": {
+  "preferred": "NPC wav reconstruction (TinyTunes-output-derived)",
+  "accepted": [
+   "wav",
+   "mp3 (ear-package bound: no NPC wav for v0 cases)"
+  ],
+  "decode": "ffmpeg 8.1.2, mono downmix (-ac 1, ffmpeg channel mix), aresample to 16000 Hz, resampler=soxr if available else swr; actual resampler recorded per run",
+  "sample_rate_hz": 16000,
+  "channels": 1,
+  "patch_samples": 15600,
+  "hop_samples": 7800,
+  "tail_patch": "incomplete tail patch dropped; coverage fraction reported",
+  "loudness": "RMS normalised to 0.1 (-20 dBFS), gain cap +/-24.0 dB; original RMS kept as separate channel",
+  "padding": "leading/trailing below -60 dB rel. peak trimmed+declared; padded fraction is surface feature, never story"
+ },
+ "resampler_used": "soxr",
+ "input": "hash-verified NPC reconstruction only",
+ "runtime_s": 7.37,
+ "cases": [
+  {
+   "set": "run8-ear",
+   "case": 1,
+   "truth": "machine-cycle",
+   "body": "machine-cycle",
+   "owner_ear": "B partly; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case01B.mp3",
+   "recon_sha256": "e041d887503d7f1ac5e634f8077e1b6a5418597b48ecbb30ee55ef5425582ead",
+   "seconds_decoded": 10.0,
+   "prepare": {
+    "original_rms": 0.240844,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 1,
+    "applied_gain_db": -7.635,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.577,
+    "zizz": 0.0018,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.5523,
+    "echo_prominence": 0.577,
+    "hf_energy_fraction": 0.0004,
+    "max": 0.0018,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 19,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 2,
+    "patches": 19,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Keys jangling",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.7036,
+     "max": 0.974,
+     "patch_fraction": 0.8947
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.0608,
+     "max": 0.39,
+     "patch_fraction": 0.0526
+    },
+    {
+     "label": "Electric piano",
+     "class_": "identity",
+     "mean": 0.0428,
+     "max": 0.2007,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Piano",
+     "class_": "identity",
+     "mean": 0.042,
+     "max": 0.1681,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0361,
+     "max": 0.1816,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.7036,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "run8-ear",
+   "case": 2,
+   "truth": "sustained-pad",
+   "body": "sustained-pad",
+   "owner_ear": "B partly; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case02B.mp3",
+   "recon_sha256": "1eb33e2f67e48e29dafea8abd10b783ba1d6a68db39a3ab071a1357f310605cf",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.402351,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 1,
+    "applied_gain_db": -12.092,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.235,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.5289,
+    "echo_prominence": 0.235,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 15,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.6126,
+     "max": 0.9181,
+     "patch_fraction": 0.8
+    },
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.1313,
+     "max": 0.3599,
+     "patch_fraction": 0.0667
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.1246,
+     "max": 0.3123,
+     "patch_fraction": 0.0667
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0912,
+     "max": 0.1385,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Piano",
+     "class_": "identity",
+     "mean": 0.0642,
+     "max": 0.1324,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.6126,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "run8-ear",
+   "case": 3,
+   "truth": "stepped",
+   "body": "stepped",
+   "owner_ear": "B matched; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case03B.mp3",
+   "recon_sha256": "132708e1f629a4e4654713cfbb471357cf87a6e5352abecfac41d9c3db9d1912",
+   "seconds_decoded": 10.0,
+   "prepare": {
+    "original_rms": 0.326979,
+    "padded_fraction": 0.0005,
+    "trimmed_samples": 82,
+    "applied_gain_db": -10.293,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.5099,
+    "echo": 0.1335,
+    "zizz": 0.0239,
+    "tick_rate_per_s": 5.2,
+    "echo_autocorr_peak": 0.7699,
+    "echo_prominence": 0.1335,
+    "hf_energy_fraction": 0.0061,
+    "max": 0.5099,
+    "demote": true,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 19,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9755
+   },
+   "churn": {
+    "distinct_patch_top1": 9,
+    "patches": 19,
+    "patch_top1": [
+     "Ringtone",
+     "Ding",
+     "Sine wave",
+     "Beep, bleep",
+     "Ringtone",
+     "Telephone",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Heart murmur",
+     "Heart sounds, heartbeat",
+     "Heart murmur",
+     "Heart sounds, heartbeat",
+     "Silence",
+     "Silence",
+     "Heart sounds, heartbeat",
+     "Silence"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.2022,
+     "max": 0.9585,
+     "patch_fraction": 0.2632
+    },
+    {
+     "label": "Heart sounds, heartbeat",
+     "class_": "identity",
+     "mean": 0.1414,
+     "max": 0.6378,
+     "patch_fraction": 0.2105
+    },
+    {
+     "label": "Ringtone",
+     "class_": "resemblance",
+     "mean": 0.1401,
+     "max": 0.9967,
+     "patch_fraction": 0.1579
+    },
+    {
+     "label": "Telephone",
+     "class_": "identity",
+     "mean": 0.1234,
+     "max": 0.9976,
+     "patch_fraction": 0.1579
+    },
+    {
+     "label": "Heart murmur",
+     "class_": "identity",
+     "mean": 0.1052,
+     "max": 0.5461,
+     "patch_fraction": 0.2105
+    }
+   ],
+   "ranking_score": 0.2022,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  },
+  {
+   "set": "run8-ear",
+   "case": 4,
+   "truth": "swept",
+   "body": "swept",
+   "owner_ear": "B partly; narration partial",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case04B.mp3",
+   "recon_sha256": "318811f6bd70b68f5eff742f00ff5d33bc937baa42125f3df79e8d608c63745f",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.299272,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 1,
+    "applied_gain_db": -9.521,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.2593,
+    "echo": 0.2293,
+    "zizz": 0.0,
+    "tick_rate_per_s": 1.75,
+    "echo_autocorr_peak": 0.3816,
+    "echo_prominence": 0.2293,
+    "hf_energy_fraction": 0.0,
+    "max": 0.2593,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 3,
+    "patches": 15,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Mantra",
+     "Sine wave",
+     "Mantra",
+     "Mantra",
+     "Mantra",
+     "Mantra",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.2579,
+     "max": 0.6213,
+     "patch_fraction": 0.4
+    },
+    {
+     "label": "Mantra",
+     "class_": "identity",
+     "mean": 0.1833,
+     "max": 0.8396,
+     "patch_fraction": 0.1333
+    },
+    {
+     "label": "Chant",
+     "class_": "identity",
+     "mean": 0.1688,
+     "max": 0.8298,
+     "patch_fraction": 0.1333
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0929,
+     "max": 0.2348,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Electronic tuner",
+     "class_": "identity",
+     "mean": 0.0633,
+     "max": 0.2777,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.2579,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  },
+  {
+   "set": "run8-ear",
+   "case": 5,
+   "truth": "bark-one-body",
+   "body": "layered two-body",
+   "owner_ear": "B did-not; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case05B.mp3",
+   "recon_sha256": "bb2e35da4f5c1beb142f512851338f1fe5a2b6e0d3357d86b865e7300a233baf",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.145236,
+    "padded_fraction": 0.0235,
+    "trimmed_samples": 3012,
+    "applied_gain_db": -3.345,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.8491,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.6951,
+    "echo_prominence": 0.8491,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9985
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 15,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.7011,
+     "max": 0.9851,
+     "patch_fraction": 0.9333
+    },
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.1473,
+     "max": 0.4701,
+     "patch_fraction": 0.1333
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.0997,
+     "max": 0.2674,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0798,
+     "max": 0.185,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Electronic tuner",
+     "class_": "identity",
+     "mean": 0.0696,
+     "max": 0.2034,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.7011,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "run8-ear",
+   "case": 6,
+   "truth": "layered-two-body",
+   "body": "layered two-body",
+   "owner_ear": "B did-not; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case06B.mp3",
+   "recon_sha256": "46828bd2def0a02abbb13087083303bfcceec5f6066b62464f6a85331e8c88e2",
+   "seconds_decoded": 6.0,
+   "prepare": {
+    "original_rms": 0.207108,
+    "padded_fraction": 0.0008,
+    "trimmed_samples": 79,
+    "applied_gain_db": -6.328,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.7428,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.5263,
+    "echo_prominence": 0.7428,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 11,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9758
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 11,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.8012,
+     "max": 0.9916,
+     "patch_fraction": 0.9091
+    },
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.2144,
+     "max": 0.4233,
+     "patch_fraction": 0.1818
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.1326,
+     "max": 0.2408,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Sampler",
+     "class_": "identity",
+     "mean": 0.0887,
+     "max": 0.1787,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0578,
+     "max": 0.1262,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.8012,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "run8-ear",
+   "case": 7,
+   "truth": "sparse-silence",
+   "body": "sparse-silence",
+   "owner_ear": "B did-not; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case07B.mp3",
+   "recon_sha256": "9d80e7fdb0bb936909e7baff264e68b1de4e2f46372b23a44ef84884e4c8ea1c",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.038125,
+    "padded_fraction": 0.2444,
+    "trimmed_samples": 31281,
+    "applied_gain_db": 7.159,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0903,
+    "echo": 0.2825,
+    "zizz": 0.0026,
+    "tick_rate_per_s": 0.5,
+    "echo_autocorr_peak": 0.945,
+    "echo_prominence": 0.2825,
+    "hf_energy_fraction": 0.0006,
+    "max": 0.0903,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 11,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9678
+   },
+   "churn": {
+    "distinct_patch_top1": 7,
+    "patches": 11,
+    "patch_top1": [
+     "Vehicle horn, car horn, honking",
+     "Telephone dialing, DTMF",
+     "Vehicle horn, car horn, honking",
+     "Vehicle horn, car horn, honking",
+     "Rustle",
+     "Silence",
+     "Outside, rural or natural",
+     "Vehicle horn, car horn, honking",
+     "Beep, bleep",
+     "Pink noise",
+     "Vehicle horn, car horn, honking"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Vehicle horn, car horn, honking",
+     "class_": "identity",
+     "mean": 0.354,
+     "max": 0.9119,
+     "patch_fraction": 0.5455
+    },
+    {
+     "label": "Beep, bleep",
+     "class_": "resemblance",
+     "mean": 0.1229,
+     "max": 0.4664,
+     "patch_fraction": 0.1818
+    },
+    {
+     "label": "Noise",
+     "class_": "generic",
+     "mean": 0.108,
+     "max": 0.809,
+     "patch_fraction": 0.0909
+    },
+    {
+     "label": "Pink noise",
+     "class_": "generic",
+     "mean": 0.1049,
+     "max": 0.8912,
+     "patch_fraction": 0.0909
+    },
+    {
+     "label": "Outside, rural or natural",
+     "class_": "generic",
+     "mean": 0.0458,
+     "max": 0.1787,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.354,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "Vehicle horn, car horn, honking",
+   "accounting": "identity",
+   "demoted": false
+  },
+  {
+   "set": "run8-ear",
+   "case": 8,
+   "truth": "sparse-padded/event-bed",
+   "body": "sparse-padded/event-bed",
+   "owner_ear": "B did-not; narration partial",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case08B.mp3",
+   "recon_sha256": "190bcdbb2f8ca13972143b1ca1e3c9e661c719d3a12324e175db7a24bf77edf9",
+   "seconds_decoded": 10.0,
+   "prepare": {
+    "original_rms": 0.019566,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": 14.17,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.4505,
+    "echo": 0.9658,
+    "zizz": 0.5873,
+    "tick_rate_per_s": 4.1,
+    "echo_autocorr_peak": 0.8226,
+    "echo_prominence": 0.9658,
+    "hf_energy_fraction": 0.3558,
+    "max": 0.5873,
+    "demote": true,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 19,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 2,
+    "patches": 19,
+    "patch_top1": [
+     "Rattle",
+     "Rattle",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Rattle",
+     "Engine",
+     "Engine",
+     "Engine",
+     "Engine"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Engine",
+     "class_": "identity",
+     "mean": 0.3721,
+     "max": 0.7603,
+     "patch_fraction": 0.5263
+    },
+    {
+     "label": "Idling",
+     "class_": "identity",
+     "mean": 0.2492,
+     "max": 0.5462,
+     "patch_fraction": 0.3684
+    },
+    {
+     "label": "Medium engine (mid frequency)",
+     "class_": "identity",
+     "mean": 0.1309,
+     "max": 0.3018,
+     "patch_fraction": 0.0526
+    },
+    {
+     "label": "Heavy engine (low frequency)",
+     "class_": "identity",
+     "mean": 0.1204,
+     "max": 0.251,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Rattle",
+     "class_": "identity",
+     "mean": 0.0827,
+     "max": 0.2869,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.3721,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (artefact-demoted)",
+   "accounting": "identity-demoted-artefact",
+   "demoted": true,
+   "demoted_label": "Engine"
+  },
+  {
+   "set": "run8-ear",
+   "case": 9,
+   "truth": "voice-glide",
+   "body": "voice-glide",
+   "owner_ear": "B matched; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case09B.mp3",
+   "recon_sha256": "ad792dabd87b4c81d14697713cb79d1b24ac574ad26e48bf1a3bbe2682497742",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.147144,
+    "padded_fraction": 0.0009,
+    "trimmed_samples": 118,
+    "applied_gain_db": -3.359,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.4746,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.3863,
+    "echo_prominence": 0.4746,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9759
+   },
+   "churn": {
+    "distinct_patch_top1": 7,
+    "patches": 15,
+    "patch_top1": [
+     "Sound effect",
+     "Buzzer",
+     "Synthesizer",
+     "Music",
+     "Music",
+     "Buzzer",
+     "Music",
+     "Buzzer",
+     "Music",
+     "Synthesizer",
+     "Animal",
+     "Alarm",
+     "Synthesizer",
+     "Music",
+     "Trumpet"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.2057,
+     "max": 0.3891,
+     "patch_fraction": 0.1333
+    },
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.1917,
+     "max": 0.3932,
+     "patch_fraction": 0.3333
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.1657,
+     "max": 0.3663,
+     "patch_fraction": 0.1333
+    },
+    {
+     "label": "Alarm",
+     "class_": "resemblance",
+     "mean": 0.1478,
+     "max": 0.4169,
+     "patch_fraction": 0.1333
+    },
+    {
+     "label": "Sound effect",
+     "class_": "generic",
+     "mean": 0.1333,
+     "max": 0.2389,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.2057,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  },
+  {
+   "set": "run8-ear",
+   "case": 10,
+   "truth": "static-hum",
+   "body": "static-hum",
+   "owner_ear": "B partly; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case10B.mp3",
+   "recon_sha256": "7267302c3ebff6ce0420720b083dd35ef406b860259414ff2d722882dd9c43e0",
+   "seconds_decoded": 10.0,
+   "prepare": {
+    "original_rms": 0.372273,
+    "padded_fraction": 0.3075,
+    "trimmed_samples": 49200,
+    "applied_gain_db": -13.013,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.2025,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.9665,
+    "echo_prominence": 0.2025,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 13,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9856
+   },
+   "churn": {
+    "distinct_patch_top1": 5,
+    "patches": 13,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Doorbell",
+     "Doorbell",
+     "Alarm",
+     "Telephone",
+     "Silence",
+     "Music",
+     "Doorbell",
+     "Doorbell",
+     "Music",
+     "Doorbell",
+     "Doorbell"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Doorbell",
+     "class_": "identity",
+     "mean": 0.1558,
+     "max": 0.386,
+     "patch_fraction": 0.1538
+    },
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.1411,
+     "max": 0.2564,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0978,
+     "max": 0.1604,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Bell",
+     "class_": "identity",
+     "mean": 0.0898,
+     "max": 0.2009,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Tubular bells",
+     "class_": "identity",
+     "mean": 0.0834,
+     "max": 0.1673,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.1558,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  },
+  {
+   "set": "run8-ear",
+   "case": 11,
+   "truth": "clap/drum percussive",
+   "body": "clap/drum percussive",
+   "owner_ear": "B partly; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case11B.mp3",
+   "recon_sha256": "c634b5d1d47e7bd5aefbf08c028fd7774730c4b8f230b66ff528b1091e1d2817",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.011955,
+    "padded_fraction": 0.2872,
+    "trimmed_samples": 36766,
+    "applied_gain_db": 16.978,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.4571,
+    "echo": 0.5402,
+    "zizz": 0.6178,
+    "tick_rate_per_s": 4.21,
+    "echo_autocorr_peak": 0.7941,
+    "echo_prominence": 0.5402,
+    "hf_energy_fraction": 0.4041,
+    "max": 0.6178,
+    "demote": true,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 10,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9404
+   },
+   "churn": {
+    "distinct_patch_top1": 4,
+    "patches": 10,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Glass",
+     "Silence",
+     "Inside, small room",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.4317,
+     "max": 0.8023,
+     "patch_fraction": 0.7
+    },
+    {
+     "label": "Percussion",
+     "class_": "resemblance",
+     "mean": 0.1645,
+     "max": 0.3666,
+     "patch_fraction": 0.1
+    },
+    {
+     "label": "Drum machine",
+     "class_": "resemblance",
+     "mean": 0.1242,
+     "max": 0.3418,
+     "patch_fraction": 0.1
+    },
+    {
+     "label": "Silence",
+     "class_": "generic",
+     "mean": 0.1033,
+     "max": 1.0,
+     "patch_fraction": 0.1
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.09,
+     "max": 0.2163,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.4317,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "run8-ear",
+   "case": 12,
+   "truth": "bass-rhythmic",
+   "body": "machine-cycle",
+   "owner_ear": "B did-not; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case12B.mp3",
+   "recon_sha256": "b628c272be5a65702f766d73353dcad016dc10741edad4503267369315deaac6",
+   "seconds_decoded": 6.0,
+   "prepare": {
+    "original_rms": 0.30341,
+    "padded_fraction": 0.0004,
+    "trimmed_samples": 37,
+    "applied_gain_db": -9.642,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0323,
+    "echo": 0.948,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.17,
+    "echo_autocorr_peak": 0.878,
+    "echo_prominence": 0.948,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0323,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 11,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9754
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 11,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.8642,
+     "max": 0.9642,
+     "patch_fraction": 1.0
+    },
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.1615,
+     "max": 0.2294,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.0941,
+     "max": 0.1288,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0538,
+     "max": 0.0836,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Electric piano",
+     "class_": "identity",
+     "mean": 0.0343,
+     "max": 0.0665,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.8642,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "run8-ear",
+   "case": 13,
+   "truth": "noise bed",
+   "body": "noise bed",
+   "owner_ear": "B did-not; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case13B.mp3",
+   "recon_sha256": "eeaef481d4bf38acf9400c006c0f5637f9aba42f6729b8a2f12ff3b4b5b177ec",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.065355,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": 3.694,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.052,
+    "zizz": 0.6534,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.0486,
+    "echo_prominence": 0.052,
+    "hf_energy_fraction": 0.4713,
+    "max": 0.6534,
+    "demote": true,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 15,
+    "patch_top1": [
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl",
+     "Ratchet, pawl"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Ratchet, pawl",
+     "class_": "identity",
+     "mean": 0.8712,
+     "max": 0.9827,
+     "patch_fraction": 1.0
+    },
+    {
+     "label": "Gears",
+     "class_": "identity",
+     "mean": 0.7656,
+     "max": 0.9667,
+     "patch_fraction": 0.9333
+    },
+    {
+     "label": "Mechanisms",
+     "class_": "identity",
+     "mean": 0.5469,
+     "max": 0.8319,
+     "patch_fraction": 0.8
+    },
+    {
+     "label": "Rattle",
+     "class_": "identity",
+     "mean": 0.1813,
+     "max": 0.4737,
+     "patch_fraction": 0.2
+    },
+    {
+     "label": "Camera",
+     "class_": "identity",
+     "mean": 0.1542,
+     "max": 0.699,
+     "patch_fraction": 0.1333
+    }
+   ],
+   "ranking_score": 0.8712,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (artefact-demoted)",
+   "accounting": "identity-demoted-artefact",
+   "demoted": true,
+   "demoted_label": "Ratchet, pawl"
+  },
+  {
+   "set": "run8-ear",
+   "case": 14,
+   "truth": "tonal-high chirp",
+   "body": "tonal-high chirp",
+   "owner_ear": "B did-not; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case14B.mp3",
+   "recon_sha256": "7e198b4d4d2af9098f46287193b7f0e9b982dba200b158655b4516457e3259b9",
+   "seconds_decoded": 10.0,
+   "prepare": {
+    "original_rms": 0.473619,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": -13.509,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0196,
+    "echo": 0.2088,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.1,
+    "echo_autocorr_peak": 0.2119,
+    "echo_prominence": 0.2088,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0196,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 19,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 5,
+    "patches": 19,
+    "patch_top1": [
+     "Sine wave",
+     "Sound effect",
+     "Sine wave",
+     "Theremin",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sound effect",
+     "Sine wave",
+     "Silence",
+     "Beep, bleep",
+     "Silence",
+     "Sine wave",
+     "Silence",
+     "Sine wave"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Sine wave",
+     "class_": "generic",
+     "mean": 0.3609,
+     "max": 0.8094,
+     "patch_fraction": 0.5263
+    },
+    {
+     "label": "Chirp tone",
+     "class_": "identity",
+     "mean": 0.1227,
+     "max": 0.3928,
+     "patch_fraction": 0.1579
+    },
+    {
+     "label": "Beep, bleep",
+     "class_": "resemblance",
+     "mean": 0.1221,
+     "max": 0.4297,
+     "patch_fraction": 0.0526
+    },
+    {
+     "label": "Sound effect",
+     "class_": "generic",
+     "mean": 0.086,
+     "max": 0.2124,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Harmonic",
+     "class_": "generic",
+     "mean": 0.0629,
+     "max": 0.2509,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.3609,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Sine wave"
+  },
+  {
+   "set": "run8-ear",
+   "case": 15,
+   "truth": "true mixed many-body",
+   "body": "UNKNOWN",
+   "owner_ear": "B did-not; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case15B.mp3",
+   "recon_sha256": "73ceb1e84b63ac1ae756a172920751706a05e4b831b8387ac1cf45cf86a68ac0",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.123282,
+    "padded_fraction": 0.238,
+    "trimmed_samples": 30465,
+    "applied_gain_db": -2.999,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0,
+    "echo": 0.3062,
+    "zizz": 0.0002,
+    "tick_rate_per_s": 0.0,
+    "echo_autocorr_peak": 0.9466,
+    "echo_prominence": 0.3062,
+    "hf_energy_fraction": 0.0001,
+    "max": 0.0002,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 11,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9597
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 11,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.7964,
+     "max": 0.9841,
+     "patch_fraction": 0.9091
+    },
+    {
+     "label": "Piano",
+     "class_": "identity",
+     "mean": 0.0609,
+     "max": 0.1704,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Electric piano",
+     "class_": "identity",
+     "mean": 0.0589,
+     "max": 0.1486,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.0422,
+     "max": 0.1329,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.0363,
+     "max": 0.1004,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.7964,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "run8-ear",
+   "case": 16,
+   "truth": "single dense body",
+   "body": "UNKNOWN",
+   "owner_ear": "B partly; narration agree",
+   "recon": "/home/hatch/workspace/tinytunes-symbolic/displacement/run8/ear/package/Case16B.mp3",
+   "recon_sha256": "43716ca60fd0c41a271d22b6a329dc357e5e10f64c6b4d87e2a34c28f7edf990",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.110747,
+    "padded_fraction": 0.307,
+    "trimmed_samples": 39300,
+    "applied_gain_db": -2.48,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.8071,
+    "echo": 0.254,
+    "zizz": 0.1662,
+    "tick_rate_per_s": 20.92,
+    "echo_autocorr_peak": 0.9559,
+    "echo_prominence": 0.254,
+    "hf_energy_fraction": 0.0498,
+    "max": 0.8071,
+    "demote": true,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 10,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9673
+   },
+   "churn": {
+    "distinct_patch_top1": 4,
+    "patches": 10,
+    "patch_top1": [
+     "Synthesizer",
+     "Synthesizer",
+     "Synthesizer",
+     "Synthesizer",
+     "Beep, bleep",
+     "Sound effect",
+     "Buzzer",
+     "Synthesizer",
+     "Synthesizer",
+     "Synthesizer"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.4205,
+     "max": 0.8082,
+     "patch_fraction": 0.7
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.3422,
+     "max": 0.73,
+     "patch_fraction": 0.5
+    },
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.3402,
+     "max": 0.7113,
+     "patch_fraction": 0.5
+    },
+    {
+     "label": "Sampler",
+     "class_": "identity",
+     "mean": 0.2337,
+     "max": 0.4853,
+     "patch_fraction": 0.4
+    },
+    {
+     "label": "Musical instrument",
+     "class_": "identity",
+     "mean": 0.2021,
+     "max": 0.4507,
+     "patch_fraction": 0.4
+    }
+   ],
+   "ranking_score": 0.4205,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "Synthesizer",
+   "accounting": "resemblance",
+   "demoted": false
+  },
+  {
+   "set": "micemouse",
+   "case": 1,
+   "truth": "machine-cycle",
+   "body": "stack=sustained-pad; weighted=voice-like",
+   "owner_ear": "B low, freq mismatched",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case1B.mp3",
+   "recon_sha256": "2647d6b31d36a8bbc73621f03a3e50e6f481563bc78a8de1a68a305dc09ecb37",
+   "seconds_decoded": 6.0,
+   "prepare": {
+    "original_rms": 0.07824,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 1,
+    "applied_gain_db": 2.131,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.9198,
+    "echo": 0.9711,
+    "zizz": 0.0,
+    "tick_rate_per_s": 57.33,
+    "echo_autocorr_peak": 0.8469,
+    "echo_prominence": 0.9711,
+    "hf_energy_fraction": 0.0,
+    "max": 0.9198,
+    "demote": true,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 11,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 11,
+    "patch_top1": [
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave",
+     "Sine wave"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Sine wave",
+     "class_": "generic",
+     "mean": 0.7368,
+     "max": 0.9331,
+     "patch_fraction": 1.0
+    },
+    {
+     "label": "Chirp tone",
+     "class_": "identity",
+     "mean": 0.2428,
+     "max": 0.6649,
+     "patch_fraction": 0.2727
+    },
+    {
+     "label": "Harmonic",
+     "class_": "generic",
+     "mean": 0.131,
+     "max": 0.2349,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Dial tone",
+     "class_": "identity",
+     "mean": 0.0922,
+     "max": 0.2852,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Sidetone",
+     "class_": "identity",
+     "mean": 0.0509,
+     "max": 0.1446,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.7368,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Sine wave"
+  },
+  {
+   "set": "micemouse",
+   "case": 2,
+   "truth": "stepped-hybrid",
+   "body": "stack=sustained-pad; weighted=mixed-unknown",
+   "owner_ear": "100% matched",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case2B.mp3",
+   "recon_sha256": "8824487ded591a2e16c34da6aab4b353f11fb5285b886f2a4da7c535eef71552",
+   "seconds_decoded": 6.0,
+   "prepare": {
+    "original_rms": 0.176776,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": -4.948,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0323,
+    "echo": 0.8975,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.17,
+    "echo_autocorr_peak": 0.8006,
+    "echo_prominence": 0.8975,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0323,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 11,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 5,
+    "patches": 11,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Synthesizer",
+     "Telephone",
+     "Music",
+     "Telephone",
+     "Synthesizer",
+     "Telephone",
+     "Ringtone",
+     "Alarm",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Telephone",
+     "class_": "identity",
+     "mean": 0.2778,
+     "max": 0.6006,
+     "patch_fraction": 0.4545
+    },
+    {
+     "label": "Alarm",
+     "class_": "resemblance",
+     "mean": 0.2377,
+     "max": 0.6695,
+     "patch_fraction": 0.2727
+    },
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.2374,
+     "max": 0.5601,
+     "patch_fraction": 0.3636
+    },
+    {
+     "label": "Ringtone",
+     "class_": "resemblance",
+     "mean": 0.2264,
+     "max": 0.6401,
+     "patch_fraction": 0.2727
+    },
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.1565,
+     "max": 0.3345,
+     "patch_fraction": 0.0909
+    }
+   ],
+   "ranking_score": 0.2778,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  },
+  {
+   "set": "micemouse",
+   "case": 3,
+   "truth": "swept-tonal",
+   "body": "stack=sustained-pad; weighted=voice-like",
+   "owner_ear": "tune ok, timing delayed, bed breaking",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case3B.mp3",
+   "recon_sha256": "8848e671078c0df6da187a18882d6cafc37c42029fdac68852929ccd985a5186",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.172863,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": -4.754,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0244,
+    "echo": 0.181,
+    "zizz": 0.0043,
+    "tick_rate_per_s": 0.12,
+    "echo_autocorr_peak": 0.9508,
+    "echo_prominence": 0.181,
+    "hf_energy_fraction": 0.0011,
+    "max": 0.0244,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 4,
+    "patches": 15,
+    "patch_top1": [
+     "Alarm",
+     "Alarm",
+     "Alarm",
+     "Alarm",
+     "Siren",
+     "Alarm",
+     "Music",
+     "Alarm",
+     "Alarm",
+     "Siren",
+     "Alarm",
+     "Sine wave",
+     "Music",
+     "Alarm",
+     "Alarm"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Alarm",
+     "class_": "resemblance",
+     "mean": 0.4318,
+     "max": 0.8279,
+     "patch_fraction": 0.6
+    },
+    {
+     "label": "Siren",
+     "class_": "resemblance",
+     "mean": 0.3535,
+     "max": 0.8276,
+     "patch_fraction": 0.4667
+    },
+    {
+     "label": "Police car (siren)",
+     "class_": "identity",
+     "mean": 0.0877,
+     "max": 0.2289,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.0643,
+     "max": 0.444,
+     "patch_fraction": 0.0667
+    },
+    {
+     "label": "Sound effect",
+     "class_": "generic",
+     "mean": 0.0517,
+     "max": 0.1162,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.4318,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "Alarm",
+   "accounting": "resemblance",
+   "demoted": false
+  },
+  {
+   "set": "micemouse",
+   "case": 4,
+   "truth": "voice-like (bark_like double_burst)",
+   "body": "stack=sustained-pad; weighted=voice-like",
+   "owner_ear": "horn + grgrgrg + rain/FM",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case4B.mp3",
+   "recon_sha256": "c37e36bead8c4576822a2cdd42a8b0c2a68a25d6f324b0c9acaf3bef84fe440a",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.089944,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": 0.921,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0244,
+    "echo": 0.4249,
+    "zizz": 0.0002,
+    "tick_rate_per_s": 0.12,
+    "echo_autocorr_peak": 0.9053,
+    "echo_prominence": 0.4249,
+    "hf_energy_fraction": 0.0001,
+    "max": 0.0244,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 7,
+    "patches": 15,
+    "patch_top1": [
+     "Siren",
+     "Emergency vehicle",
+     "Vehicle",
+     "Vehicle",
+     "Toot",
+     "Vehicle",
+     "Fire engine, fire truck (siren)",
+     "Vehicle",
+     "Vehicle horn, car horn, honking",
+     "Toot",
+     "Siren",
+     "Fire engine, fire truck (siren)",
+     "Vehicle",
+     "Air horn, truck horn",
+     "Vehicle horn, car horn, honking"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Vehicle",
+     "class_": "identity",
+     "mean": 0.3026,
+     "max": 0.5072,
+     "patch_fraction": 0.5333
+    },
+    {
+     "label": "Emergency vehicle",
+     "class_": "identity",
+     "mean": 0.2107,
+     "max": 0.5083,
+     "patch_fraction": 0.3333
+    },
+    {
+     "label": "Siren",
+     "class_": "resemblance",
+     "mean": 0.2053,
+     "max": 0.7098,
+     "patch_fraction": 0.2667
+    },
+    {
+     "label": "Vehicle horn, car horn, honking",
+     "class_": "identity",
+     "mean": 0.2037,
+     "max": 0.6075,
+     "patch_fraction": 0.2667
+    },
+    {
+     "label": "Air horn, truck horn",
+     "class_": "identity",
+     "mean": 0.1966,
+     "max": 0.6782,
+     "patch_fraction": 0.2667
+    }
+   ],
+   "ranking_score": 0.3026,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "Vehicle",
+   "accounting": "identity",
+   "demoted": false
+  },
+  {
+   "set": "micemouse",
+   "case": 5,
+   "truth": "layered two-body",
+   "body": "stack=sustained-pad; weighted=bass-body",
+   "owner_ear": "guitar string; B bed raised",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case5B.mp3",
+   "recon_sha256": "440cffbbacd15530826a4fdf2b5b4bcc6348f3aab4fc0d5b0874cc15a9e485ec",
+   "seconds_decoded": 6.0,
+   "prepare": {
+    "original_rms": 0.091279,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": 0.793,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0323,
+    "echo": 0.6793,
+    "zizz": 0.0,
+    "tick_rate_per_s": 0.17,
+    "echo_autocorr_peak": 0.5786,
+    "echo_prominence": 0.6793,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0323,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 11,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 1,
+    "patches": 11,
+    "patch_top1": [
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music",
+     "Music"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Music",
+     "class_": "generic",
+     "mean": 0.9724,
+     "max": 0.9967,
+     "patch_fraction": 1.0
+    },
+    {
+     "label": "New-age music",
+     "class_": "identity",
+     "mean": 0.0545,
+     "max": 0.1348,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Electronic music",
+     "class_": "resemblance",
+     "mean": 0.0421,
+     "max": 0.0821,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Keyboard (musical)",
+     "class_": "resemblance",
+     "mean": 0.0405,
+     "max": 0.1469,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Ambient music",
+     "class_": "resemblance",
+     "mean": 0.0285,
+     "max": 0.1535,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.9724,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (generic-abstain)",
+   "accounting": "generic-abstain",
+   "demoted": false,
+   "generic_label": "Music"
+  },
+  {
+   "set": "micemouse",
+   "case": 6,
+   "truth": "sustained-pad",
+   "body": "stack=sustained-pad; weighted=voice-like",
+   "owner_ear": "B rising/falling; motorbike-like",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case6B.mp3",
+   "recon_sha256": "641804007dcad7d6c4a8fbf260c6563de01b235acd151ddbb1f4d05f7257256c",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.106132,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 1,
+    "applied_gain_db": -0.517,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0244,
+    "echo": 0.0918,
+    "zizz": 0.0002,
+    "tick_rate_per_s": 0.13,
+    "echo_autocorr_peak": 0.9113,
+    "echo_prominence": 0.0918,
+    "hf_energy_fraction": 0.0,
+    "max": 0.0244,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 5,
+    "patches": 15,
+    "patch_top1": [
+     "Alarm",
+     "Clock",
+     "Clock",
+     "Clock",
+     "Clock",
+     "Clock",
+     "Vehicle horn, car horn, honking",
+     "Vehicle horn, car horn, honking",
+     "Vehicle horn, car horn, honking",
+     "Alarm",
+     "Clock",
+     "Clock",
+     "Clock",
+     "Bell",
+     "Rail transport"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Clock",
+     "class_": "identity",
+     "mean": 0.2388,
+     "max": 0.5662,
+     "patch_fraction": 0.4
+    },
+    {
+     "label": "Tick-tock",
+     "class_": "identity",
+     "mean": 0.1279,
+     "max": 0.2968,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Alarm",
+     "class_": "resemblance",
+     "mean": 0.1153,
+     "max": 0.3223,
+     "patch_fraction": 0.0667
+    },
+    {
+     "label": "Tick",
+     "class_": "resemblance",
+     "mean": 0.0863,
+     "max": 0.2315,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Train",
+     "class_": "identity",
+     "mean": 0.0797,
+     "max": 0.9014,
+     "patch_fraction": 0.0667
+    }
+   ],
+   "ranking_score": 0.2388,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  },
+  {
+   "set": "micemouse",
+   "case": 7,
+   "truth": "voice-like (syllabic)",
+   "body": "stack=UNKNOWN; weighted=voice-like",
+   "owner_ear": "grr bed high, core low",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case7B.mp3",
+   "recon_sha256": "6efa098ebaf8bd8afc19321537470304d0483e591b2dd193248dbb3d73e80ea1",
+   "seconds_decoded": 8.0,
+   "prepare": {
+    "original_rms": 0.061081,
+    "padded_fraction": 0.0,
+    "trimmed_samples": 0,
+    "applied_gain_db": 4.282,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.0244,
+    "echo": 0.4293,
+    "zizz": 0.0016,
+    "tick_rate_per_s": 0.12,
+    "echo_autocorr_peak": 0.7454,
+    "echo_prominence": 0.4293,
+    "hf_energy_fraction": 0.0004,
+    "max": 0.0244,
+    "demote": false,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 15,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.975
+   },
+   "churn": {
+    "distinct_patch_top1": 8,
+    "patches": 15,
+    "patch_top1": [
+     "Insect",
+     "Vehicle",
+     "Vehicle",
+     "Vehicle",
+     "Speech",
+     "Ship",
+     "Foghorn",
+     "Animal",
+     "Outside, urban or manmade",
+     "Boat, Water vehicle",
+     "Ship",
+     "Ship",
+     "Speech",
+     "Ship",
+     "Ship"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Ship",
+     "class_": "identity",
+     "mean": 0.177,
+     "max": 0.5873,
+     "patch_fraction": 0.2667
+    },
+    {
+     "label": "Vehicle",
+     "class_": "identity",
+     "mean": 0.1219,
+     "max": 0.2103,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Foghorn",
+     "class_": "identity",
+     "mean": 0.1081,
+     "max": 0.6485,
+     "patch_fraction": 0.1333
+    },
+    {
+     "label": "Boat, Water vehicle",
+     "class_": "identity",
+     "mean": 0.0825,
+     "max": 0.1984,
+     "patch_fraction": 0.0
+    },
+    {
+     "label": "Motorboat, speedboat",
+     "class_": "identity",
+     "mean": 0.0551,
+     "max": 0.183,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.177,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  },
+  {
+   "set": "micemouse",
+   "case": 8,
+   "truth": "machine-cycle",
+   "body": "stack=sparse-padded; weighted=layered",
+   "owner_ear": "sound 100%, bars mismatched",
+   "recon": "/home/hatch/workspace/your_files/micemouse-listening/Case8B.mp3",
+   "recon_sha256": "1feb0b54c846054b4a0273505cdb4dae48459255db00944016d98d1fb415aab0",
+   "seconds_decoded": 10.0,
+   "prepare": {
+    "original_rms": 0.082582,
+    "padded_fraction": 0.0297,
+    "trimmed_samples": 4756,
+    "applied_gain_db": 1.531,
+    "all_padding": false
+   },
+   "artefact": {
+    "tick": 0.8407,
+    "echo": 0.6932,
+    "zizz": 0.0,
+    "tick_rate_per_s": 26.38,
+    "echo_autocorr_peak": 0.5717,
+    "echo_prominence": 0.6932,
+    "hf_energy_fraction": 0.0,
+    "max": 0.8407,
+    "demote": true,
+    "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+   },
+   "patch_info": {
+    "patches": 18,
+    "short_case_zero_padded": false,
+    "coverage_fraction": 0.9546
+   },
+   "churn": {
+    "distinct_patch_top1": 6,
+    "patches": 18,
+    "patch_top1": [
+     "Sidetone",
+     "Music",
+     "Sound effect",
+     "Sidetone",
+     "Synthesizer",
+     "Beep, bleep",
+     "Sidetone",
+     "Silence",
+     "Beep, bleep",
+     "Sidetone",
+     "Sound effect",
+     "Sound effect",
+     "Synthesizer",
+     "Sidetone",
+     "Beep, bleep",
+     "Sidetone",
+     "Sidetone",
+     "Sound effect"
+    ]
+   },
+   "proposal_label": "INFERRED",
+   "top5": [
+    {
+     "label": "Sidetone",
+     "class_": "identity",
+     "mean": 0.2391,
+     "max": 0.6728,
+     "patch_fraction": 0.5
+    },
+    {
+     "label": "Sound effect",
+     "class_": "generic",
+     "mean": 0.2147,
+     "max": 0.3526,
+     "patch_fraction": 0.1111
+    },
+    {
+     "label": "Beep, bleep",
+     "class_": "resemblance",
+     "mean": 0.1546,
+     "max": 0.5904,
+     "patch_fraction": 0.1667
+    },
+    {
+     "label": "Synthesizer",
+     "class_": "resemblance",
+     "mean": 0.1174,
+     "max": 0.476,
+     "patch_fraction": 0.0556
+    },
+    {
+     "label": "Noise",
+     "class_": "generic",
+     "mean": 0.0832,
+     "max": 0.1966,
+     "patch_fraction": 0.0
+    }
+   ],
+   "ranking_score": 0.2391,
+   "confidence": null,
+   "confidence_note": "uncalibrated ranking score; T=1.0 placeholder pending calibration split",
+   "proposal": "UNKNOWN (abstain)",
+   "accounting": "abstain",
+   "demoted": false
+  }
+ ]
+}

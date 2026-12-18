@@ -1,0 +1,30 @@
+{
+ "determinism": "24/24",
+ "gain_pm6db_proposal_changes": [],
+ "gain_pm6db_stable": "48/48",
+ "silence_append_2s_proposal_changes": [],
+ "renamed_A": "refused (refused: /tmp/tmp90mz1xmd/Case01B.mp3 not in sealed recon ma\u2026)",
+ "tampered_recon": "refused (hash mismatch)",
+ "shuffled_map": "refused (index validation)",
+ "empty": "refused (honest refusal)",
+ "corrupt": "refused (honest refusal)",
+ "mp3_vs_wav_transcode_agreement": "24/24",
+ "mp3_vs_wav_disagreements": [],
+ "calibration_toy": {
+  "fit": {
+   "temperature": 3.25,
+   "nll": 0.664792500745014,
+   "fitted_on": "caller-declared calibration split only"
+  },
+  "curve_n": 1000,
+  "note": "synthetic toy only; no T fitted on cases"
+ },
+ "label_class_counts": {
+  "voice-supporting": 22,
+  "identity": 448,
+  "resemblance": 31,
+  "generic": 20
+ },
+ "class_map_sha256": "cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2",
+ "resampler_used": "soxr"
+}

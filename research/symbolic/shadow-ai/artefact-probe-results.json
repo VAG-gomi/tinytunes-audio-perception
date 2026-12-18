@@ -1,0 +1,98 @@
+{
+ "clean_sine": {
+  "tick": 0.0,
+  "echo": 0.8369,
+  "zizz": 0.0,
+  "tick_rate_per_s": 0.0,
+  "echo_autocorr_peak": 0.9875,
+  "echo_prominence": 0.8369,
+  "hf_energy_fraction": 0.0,
+  "max": 0.0,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ },
+ "clean_pad": {
+  "tick": 0.0,
+  "echo": 1.0,
+  "zizz": 0.0,
+  "tick_rate_per_s": 0.0,
+  "echo_autocorr_peak": 0.9179,
+  "echo_prominence": 1.091,
+  "hf_energy_fraction": 0.0,
+  "max": 0.0,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ },
+ "tick_train_2hz": {
+  "tick": 0.2593,
+  "echo": 0.8845,
+  "zizz": 0.0,
+  "tick_rate_per_s": 1.75,
+  "echo_autocorr_peak": 0.875,
+  "echo_prominence": 0.8845,
+  "hf_energy_fraction": 0.0,
+  "max": 0.2593,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ },
+ "sine_plus_echo200ms": {
+  "tick": 0.0,
+  "echo": 0.753,
+  "zizz": 0.0,
+  "tick_rate_per_s": 0.0,
+  "echo_autocorr_peak": 0.7493,
+  "echo_prominence": 0.753,
+  "hf_energy_fraction": 0.0,
+  "max": 0.0,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ },
+ "burst_train": {
+  "tick": 0.0,
+  "echo": 0.5479,
+  "zizz": 0.0,
+  "tick_rate_per_s": 0.0,
+  "echo_autocorr_peak": 0.4569,
+  "echo_prominence": 0.5479,
+  "hf_energy_fraction": 0.0,
+  "max": 0.0,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ },
+ "burst_plus_echo250ms": {
+  "tick": 0.0,
+  "echo": 0.5543,
+  "zizz": 0.0,
+  "tick_rate_per_s": 0.0,
+  "echo_autocorr_peak": 0.3908,
+  "echo_prominence": 0.5543,
+  "hf_energy_fraction": 0.0,
+  "max": 0.0,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ },
+ "sine_plus_hf_zizz": {
+  "tick": 0.0,
+  "echo": 0.0818,
+  "zizz": 0.4164,
+  "tick_rate_per_s": 0.0,
+  "echo_autocorr_peak": 0.0807,
+  "echo_prominence": 0.0818,
+  "hf_energy_fraction": 0.1784,
+  "max": 0.4164,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ },
+ "white_noise": {
+  "tick": 0.0,
+  "echo": 0.0782,
+  "zizz": 0.4937,
+  "tick_rate_per_s": 0.0,
+  "echo_autocorr_peak": 0.0792,
+  "echo_prominence": 0.0782,
+  "hf_energy_fraction": 0.2437,
+  "max": 0.4937,
+  "demote": false,
+  "demotion_basis": "hf>=0.40 or tick_rate>=3/s; echo channel only, unvalidated (periodicity confound: clean pad probe > planted echo probe)"
+ }
+}

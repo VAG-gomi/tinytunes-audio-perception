@@ -1,0 +1,17 @@
+{
+ "suite": "tinytunes-mini-ai-hybrid-v2",
+ "stage": "CODE ONLY - no draw, no training, no holdout run",
+ "manifest_sha256": "baa2b18515e34f216827b9a851292761a981af63888eb254b03117268cac1b18",
+ "approved_interpretations": "M-I1..M-I10",
+ "declared_seed": "91",
+ "seed_provenance": "Muse-picked by owner delegation; DEVIATION owner-independent seed proof weakened",
+ "run9_manifest_sha256": "66a83b08e5ea828bc3ba10a0da88aaf1ed921f7964e090f7cfe4421fbdb5f064",
+ "code_files": {
+  "programme.py": "d40fed823b832911444281d5576302b86ac60da23f42c8dbdc990db4e5a32bd3",
+  "test_mini.py": "803864a92e04686e68ab3809096eee43aae230cbf8e37b9bd2fe0c86ff1528bf",
+  "BUILD-REPORT.md": "56d63608af3af5471cf8ba7065f121ebadb78ee4dcf305dcef3d457aaa4819d5"
+ },
+ "smoke_tests": "35/35 pass, synthetic fixtures only",
+ "runtime_estimate": "~1.1-1.4h machine wall + ~30min ear; caps 10s/case, 4h total, 2 workers",
+ "dependency_gate": "run9 admission evidence required before any draw; absent/failed => STOP, holdout unspent, no channel substitution"
+}
