@@ -1,3 +1,5 @@
+> **New here? Read [CURRENT.md](CURRENT.md) first** — live gate, proof labels ([PROOF.md](PROOF.md)), and what not to touch. This branch is a backup/working branch; published release is v0.28.2.0 on `main`.
+
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)

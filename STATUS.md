@@ -1,3 +1,5 @@
+> **Superseded as current state:** this file is dated history ("local only, uncommitted" lines predate the 2026-12-18 backup push). Live state: [CURRENT.md](CURRENT.md). Proof table: [PROOF.md](PROOF.md).
+
 # TinyTunes status — fixture expansion + naming fit recalibration (2026-12-17)
 
 Local only, uncommitted; no seed/training/push/release/claim

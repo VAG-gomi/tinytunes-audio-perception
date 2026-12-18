@@ -1,3 +1,5 @@
+> **Current (2026-12-18): seed/draw/prediction/ear done, STOP before reveal — owner ear next.** Entries below are chronological; earlier "seed blocked" lines are history. See `../../../../CURRENT.md` and `SUPERSEDED-STATUS.md`.
+
 # Design A texture blind exam — STATUS
 
 - 2026-12-17 manifest only, STOPPED AT HASH before seed. Owner
