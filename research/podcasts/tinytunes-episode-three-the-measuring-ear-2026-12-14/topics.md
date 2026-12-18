@@ -1,0 +1,9 @@
+- TinyTunes episode 3, the Measuring Ear: picture, bands, rhythm, structure, texture, peakiness, stereo
+- picture.py (55 lines): 64-bin Goertzel picture 50-8000 Hz per 0.25 s window, Stockfish position analogy, 1-199 sweep found 64, ~4 Hz resolution binds
+- bands.py (166 lines): Butterworth filters; old fixed-frequency method cancelled pure tones, 100/200 Hz read as mid, exam 9/15, failure preserved in code
+- rhythm.py (182 lines): onsets in 31.25 ms slices; tempo per 60 s window, Kun 60 vs 88/91 failure, honest null tempo
+- structure.py (381 lines): sections (3 dB, 2 s), arc, dynamic range, self-check, unknowns builder
+- texture.py (173 lines): separation holding vs hitting from picture medians, timbre centroid/flatness/rolloff, texture not naming
+- peakiness.py (96 lines): concentration inside each bin, first ministry extracted byte-identical, born from reconstruction tonality failure
+- stereo.py (94 lines): gap 3, balance/correlation/width/treble above 8/12 kHz, full-band centroid at 44.1 kHz
+- Bounds: window smearing, smoothed magnitudes without phase, sections are loudness not musical structure

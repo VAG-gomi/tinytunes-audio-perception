@@ -1,0 +1,26 @@
+{
+  "score": 6.0343759058090365,
+  "parts": {
+    "picture": 0.8138888888888889,
+    "bands": 0.5831124999999998,
+    "flatness": 0.7209619191739489,
+    "yin": 0.2986209310795326,
+    "onsets": 1.0,
+    "loudness": 1.0,
+    "penalty": 0.009986111111111353
+  },
+  "genes": {
+    "alpha": 0.0,
+    "alpha_bass": 1.0,
+    "alpha_treble": 1.0,
+    "harm_width": 0.0,
+    "gamma": 1.0,
+    "envelope": 1.0,
+    "phase_drift": 0.0,
+    "sep_use": 1.0,
+    "fade_ms": 10.0,
+    "seed": 0.0,
+    "ch_melody": 1.0,
+    "ch_picture": 1.0
+  }
+}

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Independent .ttml decoder written ONLY from docs/ml-format.md.
 No TinyTunes imports. Proof: creation without TinyTunes.
-Decodes v2 (top-16 + neighbour ratios) and v1 (top-32, no
-neighbour tensor) by tensor presence."""
+Decodes v3 (v2 construction + fixed-8 confidence mask),
+v2 (top-16 + neighbour ratios) and v1 (top-32, no neighbour
+tensor) by tensor presence.  Files without a mask tensor are
+historical: confidence mask-unknown, never all-measured."""
 import cmath, json, math, struct, sys
 from pathlib import Path
 
@@ -98,7 +100,15 @@ def main():
     pcm=struct.pack(f"<{len(inter)}h",*[int(v*32767) for v in inter])
     hdr=b"RIFF"+struct.pack("<I",36+len(pcm))+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,2,sr,sr*4,4,16)+b"data"+struct.pack("<I",len(pcm))
     Path(sys.argv[2]).write_bytes(hdr+pcm)
-    print(json.dumps({"decoded_from_spec_only":True,"samples":n,"tensors":sorted(t)}))
+    mask=t.get("confidence_unknown_mask")
+    mask_state=("present" if mask and mask[0]==[8]
+                and all(v in (0.0,1.0) for v in mask[1])
+                else meta.get("confidence_mask_state")
+                or "unknown-historical-v1")
+    print(json.dumps({"decoded_from_spec_only":True,"samples":n,
+                      "tensors":sorted(t),"format":meta.get("format"),
+                      "confidence_mask_state":mask_state,
+                      "historical_v1":mask_state=="unknown-historical-v1"}))
 if __name__=="__main__":
     # B11: structured refusal + nonzero exit, never a traceback.
     try:

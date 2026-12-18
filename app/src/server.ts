@@ -129,7 +129,8 @@ async function pipeline(job: Job, inputPath: string): Promise<void> {
       : null;
     const sources = (analysis.melody.source as string[]) ?? [];
     const result: Record<string, unknown> = {
-      schema_version: "tinytunes.audio-perception/v1",
+      schema_version: "tinytunes.audio-perception/v2",
+      proof_state_schema: "tinytunes.proof-state/v2",
       engine: "rust+typescript app",
       source: {
         file_name: job.fileName, duration_sec: duration,
@@ -142,6 +143,8 @@ async function pipeline(job: Job, inputPath: string): Promise<void> {
         dynamic_range_db: analysis.structure.dynamic_range_db,
         estimated_tempo_bpm: analysis.rhythm.tempo_bpm,
         tempo_window_sec: analysis.rhythm.tempo_window,
+        tempo_support_fraction:
+          analysis.rhythm.tempo_support_fraction ?? null,
         onset_count: (analysis.rhythm.beats_sec as unknown[]).length,
       },
       timeline: windows.map((w, i) => ({
@@ -194,6 +197,13 @@ async function pipeline(job: Job, inputPath: string): Promise<void> {
     writeFileSync(resultPath, JSON.stringify(result));
     const confidence = await stage("confidence ministry", () =>
       run(["confidence", resultPath])) as Record<string, unknown>;
+    // Join naming confidence (null stays UNKNOWN) so the
+    // fixed-8 ML naming slot and result.json agree.
+    const namingConfidence = (naming as Record<string, unknown>).confidence;
+    if (namingConfidence !== undefined &&
+        confidence && typeof confidence === "object") {
+      (confidence as Record<string, unknown>).naming = namingConfidence;
+    }
     result.confidence = confidence;
     writeFileSync(resultPath, JSON.stringify(result));
     const eye = await stage("eye ministry", () =>
@@ -280,6 +290,8 @@ const server = createServer((req, res) => {
     const { result, ...rest } = job;
     send(200, JSON.stringify({
       ...rest,
+      schema_version: result?.schema_version,
+      proof_state_schema: result?.proof_state_schema,
       summary: result?.summary, naming: result?.naming,
       fingerprint: result?.fingerprint,
       stereo_windows: (result?.stereo as Record<string, unknown>)?.windows

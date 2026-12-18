@@ -226,3 +226,20 @@
   exact on gate cases; pilot clips burned, now known regression
   6/6 tuned-on-known, NOT blind proof; fresh 12-clip blind test
   still owed, CORA learning still waits.
+
+- Confidence/proof stage 2 (consumers, 2026-12-17, workspace
+  only, inside unreleased 0.29.0 labelling): schema
+  `tinytunes.audio-perception/v2` + `tinytunes.proof-state/v2`
+  at API/app/android doors; confidence may be `null`
+  (UNKNOWN, absent evidence) distinct from measured 0.0;
+  eye/app/android render UNKNOWN; TS/client types null-safe;
+  ML format `tinytunes-ml/v3` fixed-8 confidence +
+  `confidence_unknown_mask` F32[8] (0.0+mask, NaN forbidden,
+  naming slot always present with `naming_run` metadata);
+  `tensor_proof_details_json` added, heuristic tensors
+  `estimated`; old v1 JSON/.ttml readable as historical
+  mask-unknown, never reinterpreted.  Consumer impact:
+  float-assuming and enum-validating consumers may break
+  loudly on null/new proof states.  Calibration tool scores
+  evidence-present vs evidence-absent separately; no new
+  calibrated/blind claim earned by this entry.

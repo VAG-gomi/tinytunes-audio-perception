@@ -52,6 +52,7 @@ from ministries.ml_export import ml_export_audio_file
 from ministries.naming import NAMING_SR, naming_audio_file
 from ministries.partials import STEREO_SR
 from ministries.stereo import stereo_audio_file
+from ministries.connections import connections_audio_file, parse_connections
 from ministries.structure import join_naming_story
 
 try:  # Evidence ministry may land after this layer; absence is a bound.
@@ -61,6 +62,9 @@ except Exception:  # noqa: BLE001 - any import failure means "not available"
 
 MAX_REQUEST_BYTES = 1_048_576
 SERVICE_VERSION = "0.2.0"
+SCHEMA_VERSION = "tinytunes.audio-perception/v2"
+HISTORICAL_SCHEMA_VERSION = "tinytunes.audio-perception/v1"
+PROOF_STATE_SCHEMA = "tinytunes.proof-state/v2"
 
 OPTION_DEFAULTS: dict[str, bool] = {
     "naming": True,
@@ -68,6 +72,7 @@ OPTION_DEFAULTS: dict[str, bool] = {
     "fingerprint": True,
     "evidence": True,
     "ml_export": False,
+    "connections": False,
 }
 OPTION_FIELDS: dict[str, list[str]] = {
     "naming": ["naming"],
@@ -75,6 +80,7 @@ OPTION_FIELDS: dict[str, list[str]] = {
     "fingerprint": ["fingerprint"],
     "evidence": ["instrument_evidence", "voice_presence"],
     "ml_export": ["ml_export"],
+    "connections": ["connections"],
 }
 _TRUE = {"1", "true", "yes", "on"}
 _FALSE = {"0", "false", "no", "off"}
@@ -106,7 +112,7 @@ def resolve_options(payload: dict[str, Any]) -> tuple[dict[str, bool], str | Non
     specified: set[str] = set()
     for name in OPTION_DEFAULTS:
         if name in payload:
-            options[name] = _parse_bool(payload[name], name)
+            options[name] = payload[name] if name == "connections" and isinstance(payload[name], (str, list)) else _parse_bool(payload[name], name)
             specified.add(name)
     nested = payload.get("options")
     if nested is not None:
@@ -118,7 +124,7 @@ def resolve_options(payload: dict[str, Any]) -> tuple[dict[str, bool], str | Non
                 f"unknown option(s): {', '.join(unknown)}; "
                 f"known options: {', '.join(sorted(OPTION_DEFAULTS))}")
         for name, value in nested.items():
-            options[name] = _parse_bool(value, name)
+            options[name] = value if name == "connections" and isinstance(value, (str, list)) else _parse_bool(value, name)
             specified.add(name)
     prefix = payload.get("ml_export_prefix")
     if prefix is not None:
@@ -186,6 +192,10 @@ def analyze_with_options(audio_path: str, max_seconds: float | None,
         views.append((NAMING_SR, 1, max_seconds))
     if options["ml_export"]:
         views.append((STEREO_SR, 2, max_seconds))
+    if options.get("connections"):
+        views.append((SAMPLE_RATE, 1, max_seconds))
+        if "stereo" in (parse_connections(options["connections"]) or []):
+            views.append((STEREO_SR, 2, max_seconds))
     if len(views) == 1:
         return _analyze_with_options(audio_path, max_seconds,
                                      options, ml_export_prefix)
@@ -200,6 +210,17 @@ def _analyze_with_options(audio_path: str,
                           ml_export_prefix: str | None
                           ) -> dict[str, Any]:
     result = analyze_audio(audio_path, max_seconds)
+    # Schema-v2 assembly door: stamp the v2 identifiers before
+    # ministry joins / ML export so every consumer sees one
+    # contract.  Confidence values themselves come from the
+    # producer; null means UNKNOWN and is never converted here.
+    result["schema_version"] = SCHEMA_VERSION
+    result["proof_state_schema"] = PROOF_STATE_SCHEMA
+    if options.get("connections"):
+        result["connections"] = connections_audio_file(
+            audio_path, options["connections"],
+            result["picture"]["windows_db"], max_seconds,
+            picture_duration=result["source"]["duration_sec"])
     if options["stereo"]:
         result["stereo"] = stereo_audio_file(audio_path, max_seconds)
     if options["fingerprint"]:
@@ -268,18 +289,30 @@ class AudioPerceptionHandler(BaseHTTPRequestHandler):
         if parsed.path == "/v1/capabilities":
             self._send_json(200, {
                 "ok": True,
-                "schema_version": "tinytunes.audio-perception/v1",
+                "schema_version": SCHEMA_VERSION,
+                "proof_state_schema": PROOF_STATE_SCHEMA,
+                "historical_schema_versions": [HISTORICAL_SCHEMA_VERSION],
+                "confidence_contract": {
+                    "type": "number|null",
+                    "null_meaning": "UNKNOWN: absent evidence, "
+                                    "level=unknown, proof_state=unknown",
+                    "measured_zero": "numeric 0.0 is distinct from null",
+                    "ml_encoding": "tinytunes-ml/v3 confidence F32[8] "
+                                   "+ confidence_unknown_mask F32[8]",
+                },
                 "max_seconds": None,
                 "max_file_size_bytes": 512 * 1024 * 1024,
                 "endpoints": ["GET /health", "GET /v1/capabilities",
                               "POST /v1/analyze", "GET /v1/analyze"],
                 "options": {
                     name: {
-                        "type": "boolean",
+                        "type": ("boolean|string|array" if name == "connections" else "boolean"),
                         "default": OPTION_DEFAULTS[name],
                         "result_fields": OPTION_FIELDS[name],
                         **({"available": evidence_audio_file is not None}
                            if name == "evidence" else {}),
+                        **({"note": "true/all or comma list/array: formant,independence,lattice,split,phase,stereo; docs/connections-schema.md"}
+                           if name == "connections" else {}),
                         **({"note": "writes PREFIX-ml.ttml on this machine; "
                                     "without ml_export_prefix a temp-dir "
                                     "file is written and named in "

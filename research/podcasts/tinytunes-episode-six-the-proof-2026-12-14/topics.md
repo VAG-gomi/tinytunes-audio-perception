@@ -1,0 +1,7 @@
+- TinyTunes episode 6, the Proof: NPC verifier, annual exam, verification gate, owner-eye page
+- tinytunes_npc.py (152 lines): owner idea, Muse creating audio cannot prove hearing; refuses original audio by design, reads .ttp/JSON only, rebuilds + proof report naming used and missing; owner ear first, Muse after; pass bounded, not ML understandable yet
+- exam_annual.py (283 lines): ground-truth fixtures, tolerances fixed before running, rank Z top, subjects incl. honesty; caught bands failure
+- verification_gate.py (123 lines): D8 eight bars ruled 2026-12-11, picture 99% rows at 0.9 held not lowered, owner ear final bar; gate not fully passed
+- eye.py (112 lines): gap 6, owner could not see what tool hands Muse without trusting reading; self-contained HTML picture/arc/naming/confidence
+- Seven test files at v0.28.0, full suite every build, remote verified before claiming release
+- Bounds: picture bar open, blind naming owed, proof bounded/dated/re-runnable

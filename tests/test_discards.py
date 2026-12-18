@@ -20,9 +20,12 @@ def _fake_result(source):
     return {
         "source": dict(source, duration_sec=100.0),
         "summary": {"estimated_tempo_bpm": 60,
-                    "tempo_window_sec": [80.0, 100.0]},
-        "melody": {"yin_frames": 10, "ac_only_frames": 90,
-                   "interp_frames": 0},
+                    "tempo_window_sec": [80.0, 100.0],
+                    "tempo_support_fraction": 1.0},
+        "melody": {"pitch_hz": [440.0] * 10,
+                   "source": ["yin"] * 10},
+        "picture": {"windows_db": [[-20.0] * 64]},
+        "separation": {"overall_harmonic_fraction": 0.9},
         "timeline": [{"end_sec": 50.0, "rms_db": -20.0},
                      {"end_sec": 100.0, "rms_db": -10.0}],
         "sections": [{"start_sec": 0.0}, {"start_sec": 50.0}],
@@ -72,7 +75,7 @@ class DiscardBoundsTest(unittest.TestCase):
             self.assertIn("lossless", unknowns[0]["what"])
             conf = build_confidence(_fake_result(source))
             self.assertEqual(
-                conf["loudness_bands"]["confidence"], 1.0)
+                conf["loudness_bands"]["confidence"], 0.95)
             self.assertIsNone(encoder_shaped_note(source))
             self.assertIn("lossless", discards_summary_line(source))
 
@@ -86,7 +89,8 @@ class DiscardBoundsTest(unittest.TestCase):
         conf = build_confidence(_fake_result(source))
         self.assertIn("discards unknown",
                       conf["loudness_bands"]["basis"])
-        self.assertEqual(conf["stereo_space"]["confidence"], 0.4)
+        self.assertIsNone(conf["stereo_space"]["confidence"])
+        self.assertEqual(conf["stereo_space"]["level"], "unknown")
         # Owned-bound fallback record: reason named, still unknown.
         bound = {"decoder": "ffmpeg",
                  "discards": [{"kind": "owned-decoder-fallback",
@@ -122,7 +126,7 @@ class DiscardIntegrationTest(unittest.TestCase):
         self.assertIn("encoder_bandwidth", topics)
         self.assertIn("low_bitrate", topics)
         conf = result["confidence"]
-        self.assertLess(conf["loudness_bands"]["confidence"], 1.0)
+        self.assertLess(conf["loudness_bands"]["confidence"], 0.95)
         self.assertIn("encoder bandwidth",
                       conf["loudness_bands"]["basis"])
         named = naming_audio_file(str(p))
@@ -140,7 +144,7 @@ class DiscardIntegrationTest(unittest.TestCase):
         self.assertNotIn("encoder_bandwidth", topics)
         self.assertEqual(
             result["confidence"]["loudness_bands"]["confidence"],
-            1.0)
+            0.95)
 
     @unittest.skipUnless(KUN.exists(),
                          "owner Kun file not present (local only)")

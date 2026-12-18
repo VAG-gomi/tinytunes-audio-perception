@@ -1,0 +1,340 @@
+{
+  "variants": [
+    {
+      "name": "v4",
+      "decoder": "v4",
+      "note": "plain 64-sine decoder; the first round trip",
+      "gain_db": -2.38,
+      "loudness_within_pct": 99.9,
+      "loudness_mean_abs_err_db": 0.0,
+      "sections_same": true,
+      "arc_max_diff_db": 0.03,
+      "bands_orig": {
+        "bass": 0.371,
+        "mid": 0.573,
+        "treble": 0.051
+      },
+      "bands_recon": {
+        "bass": 0.626,
+        "mid": 0.358,
+        "treble": 0.011
+      },
+      "band_err": {
+        "bass": 0.255,
+        "mid": -0.215,
+        "treble": -0.04
+      },
+      "onset_count": 390,
+      "onset_count_pct": 81.8,
+      "beats_within_pct": 77.9,
+      "tempo_orig": 91,
+      "tempo_recon": null,
+      "tempo_honest_unknown": true,
+      "picture_rows_ge_09_pct": 99.1,
+      "picture_mean_corr": 0.974,
+      "picture_mean_abs_db": 8.5,
+      "picture_per_bin_std_db": 4.2,
+      "unknowns_timeline_orig": 33,
+      "unknowns_timeline_recon": 56,
+      "self_check_passed": true,
+      "bars": {
+        "loudness": "PASS",
+        "sections": "PASS",
+        "bands": "FAIL",
+        "picture": "PASS",
+        "onsets": "FAIL",
+        "tempo": "FAIL",
+        "owner_ear": "OPEN"
+      },
+      "bars_passed": 3
+    },
+    {
+      "name": "spread2",
+      "decoder": "spread2",
+      "note": "spread decoder, 2 Hz sub-sines; REFUTED (picture 42%)",
+      "gain_db": -4.47,
+      "loudness_within_pct": 99.9,
+      "loudness_mean_abs_err_db": 0.0,
+      "sections_same": true,
+      "arc_max_diff_db": 0.06,
+      "bands_orig": {
+        "bass": 0.371,
+        "mid": 0.573,
+        "treble": 0.051
+      },
+      "bands_recon": {
+        "bass": 0.383,
+        "mid": 0.54,
+        "treble": 0.07
+      },
+      "band_err": {
+        "bass": 0.011,
+        "mid": -0.033,
+        "treble": 0.02
+      },
+      "onset_count": 466,
+      "onset_count_pct": 97.7,
+      "beats_within_pct": 73.8,
+      "tempo_orig": 91,
+      "tempo_recon": 80,
+      "tempo_honest_unknown": false,
+      "picture_rows_ge_09_pct": 41.6,
+      "picture_mean_corr": 0.886,
+      "picture_mean_abs_db": 4.96,
+      "picture_per_bin_std_db": 6.49,
+      "unknowns_timeline_orig": 33,
+      "unknowns_timeline_recon": 38,
+      "self_check_passed": true,
+      "bars": {
+        "loudness": "PASS",
+        "sections": "PASS",
+        "bands": "PASS",
+        "picture": "FAIL",
+        "onsets": "FAIL",
+        "tempo": "FAIL",
+        "owner_ear": "OPEN"
+      },
+      "bars_passed": 3
+    },
+    {
+      "name": "spread05",
+      "decoder": "spread05",
+      "note": "spread decoder, 0.5 Hz sub-sines; REFUTED (picture 39%); denser direction closed",
+      "gain_db": -4.55,
+      "loudness_within_pct": 99.9,
+      "loudness_mean_abs_err_db": 0.0,
+      "sections_same": true,
+      "arc_max_diff_db": 0.06,
+      "bands_orig": {
+        "bass": 0.371,
+        "mid": 0.573,
+        "treble": 0.051
+      },
+      "bands_recon": {
+        "bass": 0.379,
+        "mid": 0.544,
+        "treble": 0.071
+      },
+      "band_err": {
+        "bass": 0.008,
+        "mid": -0.03,
+        "treble": 0.02
+      },
+      "onset_count": 459,
+      "onset_count_pct": 96.2,
+      "beats_within_pct": 74.9,
+      "tempo_orig": 91,
+      "tempo_recon": null,
+      "tempo_honest_unknown": true,
+      "picture_rows_ge_09_pct": 39.3,
+      "picture_mean_corr": 0.883,
+      "picture_mean_abs_db": 5.07,
+      "picture_per_bin_std_db": 6.6,
+      "unknowns_timeline_orig": 33,
+      "unknowns_timeline_recon": 40,
+      "self_check_passed": true,
+      "bars": {
+        "loudness": "PASS",
+        "sections": "PASS",
+        "bands": "PASS",
+        "picture": "FAIL",
+        "onsets": "FAIL",
+        "tempo": "FAIL",
+        "owner_ear": "OPEN"
+      },
+      "bars_passed": 3
+    },
+    {
+      "name": "spread",
+      "decoder": "spread",
+      "note": "spread decoder, 4 Hz FFT grid; best whole by gate-check count",
+      "gain_db": -3.79,
+      "loudness_within_pct": 99.9,
+      "loudness_mean_abs_err_db": 0.0,
+      "sections_same": true,
+      "arc_max_diff_db": 0.05,
+      "bands_orig": {
+        "bass": 0.371,
+        "mid": 0.573,
+        "treble": 0.051
+      },
+      "bands_recon": {
+        "bass": 0.386,
+        "mid": 0.539,
+        "treble": 0.069
+      },
+      "band_err": {
+        "bass": 0.015,
+        "mid": -0.035,
+        "treble": 0.019
+      },
+      "onset_count": 466,
+      "onset_count_pct": 97.7,
+      "beats_within_pct": 71.7,
+      "tempo_orig": 91,
+      "tempo_recon": null,
+      "tempo_honest_unknown": true,
+      "picture_rows_ge_09_pct": 66.7,
+      "picture_mean_corr": 0.909,
+      "picture_mean_abs_db": 4.37,
+      "picture_per_bin_std_db": 5.72,
+      "unknowns_timeline_orig": 33,
+      "unknowns_timeline_recon": 40,
+      "self_check_passed": true,
+      "bars": {
+        "loudness": "PASS",
+        "sections": "PASS",
+        "bands": "PASS",
+        "picture": "FAIL",
+        "onsets": "FAIL",
+        "tempo": "FAIL",
+        "owner_ear": "OPEN"
+      },
+      "bars_passed": 3
+    },
+    {
+      "name": "overlap",
+      "decoder": "overlap",
+      "note": "overlap-add decoder, 50% overlap Hann, spread synthesis; blends adjacent windows",
+      "gain_db": -3.94,
+      "loudness_within_pct": 99.9,
+      "loudness_mean_abs_err_db": 0.0,
+      "sections_same": true,
+      "arc_max_diff_db": 0.06,
+      "bands_orig": {
+        "bass": 0.371,
+        "mid": 0.573,
+        "treble": 0.051
+      },
+      "bands_recon": {
+        "bass": 0.395,
+        "mid": 0.532,
+        "treble": 0.067
+      },
+      "band_err": {
+        "bass": 0.023,
+        "mid": -0.041,
+        "treble": 0.017
+      },
+      "onset_count": 493,
+      "onset_count_pct": 103.4,
+      "beats_within_pct": 75.3,
+      "tempo_orig": 91,
+      "tempo_recon": null,
+      "tempo_honest_unknown": true,
+      "picture_rows_ge_09_pct": 15.0,
+      "picture_mean_corr": 0.849,
+      "picture_mean_abs_db": 5.69,
+      "picture_per_bin_std_db": 7.34,
+      "unknowns_timeline_orig": 33,
+      "unknowns_timeline_recon": 42,
+      "self_check_passed": true,
+      "bars": {
+        "loudness": "PASS",
+        "sections": "PASS",
+        "bands": "PASS",
+        "picture": "FAIL",
+        "onsets": "FAIL",
+        "tempo": "FAIL",
+        "owner_ear": "OPEN"
+      },
+      "bars_passed": 3
+    },
+    {
+      "name": "spread-envelope",
+      "decoder": "spread",
+      "note": "spread decoder + slice-RMS envelope (Gap 2 prototype); slice RMS imposed from the original audio",
+      "gain_db": -7.26,
+      "loudness_within_pct": 99.8,
+      "loudness_mean_abs_err_db": 0.01,
+      "sections_same": true,
+      "arc_max_diff_db": 0.08,
+      "bands_orig": {
+        "bass": 0.371,
+        "mid": 0.573,
+        "treble": 0.051
+      },
+      "bands_recon": {
+        "bass": 0.37,
+        "mid": 0.549,
+        "treble": 0.075
+      },
+      "band_err": {
+        "bass": -0.002,
+        "mid": -0.025,
+        "treble": 0.024
+      },
+      "onset_count": 477,
+      "onset_count_pct": 100.0,
+      "beats_within_pct": 100.0,
+      "tempo_orig": 91,
+      "tempo_recon": 91,
+      "tempo_honest_unknown": false,
+      "picture_rows_ge_09_pct": 52.6,
+      "picture_mean_corr": 0.895,
+      "picture_mean_abs_db": 4.86,
+      "picture_per_bin_std_db": 6.12,
+      "unknowns_timeline_orig": 33,
+      "unknowns_timeline_recon": 37,
+      "self_check_passed": true,
+      "bars": {
+        "loudness": "PASS",
+        "sections": "PASS",
+        "bands": "PASS",
+        "picture": "FAIL",
+        "onsets": "PASS",
+        "tempo": "PASS",
+        "owner_ear": "OPEN"
+      },
+      "bars_passed": 5
+    },
+    {
+      "name": "spread-envelope2",
+      "decoder": "spread-envelope",
+      "note": "D2 build: spread + slice-RMS envelope, slice RMS read from the tool's own slice_rms_db (not the original audio)",
+      "gain_db": -7.26,
+      "loudness_within_pct": 99.8,
+      "loudness_mean_abs_err_db": 0.01,
+      "sections_same": true,
+      "arc_max_diff_db": 0.07,
+      "bands_orig": {
+        "bass": 0.371,
+        "mid": 0.573,
+        "treble": 0.051
+      },
+      "bands_recon": {
+        "bass": 0.37,
+        "mid": 0.549,
+        "treble": 0.075
+      },
+      "band_err": {
+        "bass": -0.002,
+        "mid": -0.025,
+        "treble": 0.024
+      },
+      "onset_count": 477,
+      "onset_count_pct": 100.0,
+      "beats_within_pct": 100.0,
+      "tempo_orig": 91,
+      "tempo_recon": 91,
+      "tempo_honest_unknown": false,
+      "picture_rows_ge_09_pct": 52.5,
+      "picture_mean_corr": 0.895,
+      "picture_mean_abs_db": 4.86,
+      "picture_per_bin_std_db": 6.12,
+      "unknowns_timeline_orig": 33,
+      "unknowns_timeline_recon": 36,
+      "self_check_passed": true,
+      "bars": {
+        "loudness": "PASS",
+        "sections": "PASS",
+        "bands": "PASS",
+        "picture": "FAIL",
+        "onsets": "PASS",
+        "tempo": "PASS",
+        "owner_ear": "OPEN"
+      },
+      "bars_passed": 5
+    }
+  ]
+}

@@ -367,6 +367,40 @@ fn step6_mode(args: &[String]) -> bool {
     true
 }
 
+/// Connections mode: connections <mono16.f32> [all|formant,...]
+/// [stereo44.f32]. Prints the tinytunes.connections/v1 object only,
+/// same as Python ministries.connections.build_connections for the
+/// same mono samples and picture rows computed in Rust. Fields
+/// default to "all"; absent stereo is mono (all UNKNOWN, reason
+/// "mono"). A lone .f32 second argument is read as the stereo file.
+fn connections_mode(args: &[String]) -> bool {
+    if args.get(1).map(|s| s.as_str()) != Some("connections") { return false; }
+    use tinytunes_core::connections::*;
+    let (fields, stereo_path) = match (args.get(3), args.get(4)) {
+        (Some(f), s) if f.to_lowercase().ends_with(".f32") => ("all", Some(f).or(s)),
+        (Some(f), s) => (f.as_str(), s),
+        (None, _) => ("all", None),
+    };
+    if let Err(e) = parse_connections(fields) {
+        refuse(&e, "ValueError", Some(&args[2]));
+    }
+    let samples = read_f32(&args[2]);
+    let rows = picture_rows(&samples);
+    let stereo_owned: Option<(Vec<f64>, Vec<f64>)> = stereo_path.map(|path| {
+        let inter = read_f32(path);
+        let left: Vec<f64> = inter.iter().step_by(2).copied().collect();
+        let right: Vec<f64> = inter.iter().skip(1).step_by(2).copied().collect();
+        let n = left.len().min(right.len());
+        (left[..n].to_vec(), right[..n].to_vec())
+    });
+    let stereo_ref = stereo_owned.as_ref().map(|(l, r)| (l.as_slice(), r.as_slice()));
+    match build_connections(&samples, &rows, fields, stereo_ref, None) {
+        Ok(obj) => println!("{}", obj.to_string_compact()),
+        Err(e) => refuse(&e, "ValueError", Some(&args[2])),
+    }
+    true
+}
+
 fn main() {
     // B3 safety net: any residual panic (index/expect in a
     // library path) becomes the same structured refusal,
@@ -391,13 +425,16 @@ fn real_main() {
              | "listening") => 4,
         Some("ml-export") => 5,
         Some("naming" | "stereo" | "fingerprint" | "evidence"
-             | "confidence") => 3,
+             | "confidence" | "connections") => 3,
         _ => 0,
     };
     if args.len() < required {
         refuse(&format!("mode {} needs {} arguments, got {}",
                         args[1], required - 1, args.len() - 1),
                "UsageError", None);
+    }
+    if connections_mode(&args) {
+        return;
     }
     if step6_mode(&args) {
         return;

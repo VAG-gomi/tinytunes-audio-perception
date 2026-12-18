@@ -71,6 +71,23 @@ drop.addEventListener('drop', (e) => {
   e.preventDefault(); drop.classList.remove('over');
   pick(e.dataTransfer.files[0]);
 });
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, (c) =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Schema v2: null confidence = UNKNOWN (absent evidence),
+// distinct from measured 0.0.  Never render null as 0.
+function confidenceText(conf) {
+  if (!conf || typeof conf !== 'object') return 'not run';
+  return Object.entries(conf).map(([k, v]) => {
+    const known = v && typeof v.confidence === 'number' &&
+      Number.isFinite(v.confidence);
+    return escapeHtml(k) + ': ' + (known
+      ? escapeHtml(v.confidence) + ' ' + escapeHtml(v.level || '')
+      : 'UNKNOWN');
+  }).join(' · ');
+}
 runBtn.addEventListener('click', async () => {
   runBtn.disabled = true;
   document.getElementById('results').hidden = true;
@@ -110,7 +127,8 @@ runBtn.addEventListener('click', async () => {
         '<p>Fingerprint pitch: ' + (f.pitch_hz ?? 'unknown') +
         ' Hz · formant peak: ' + (f.formant_peak_hz ?? 'unknown') + ' Hz</p>' +
         '<p>Sections: ' + (job.sections || []).map(x =>
-          x.label + ' ' + x.start_sec + '–' + x.end_sec + 's').join(', ') + '</p>';
+          x.label + ' ' + x.start_sec + '–' + x.end_sec + 's').join(', ') + '</p>' +
+        '<p>Confidence: ' + confidenceText(job.confidence) + '</p>';
       document.getElementById('honest').textContent = JSON.stringify(
         { confidence: job.confidence, unknowns: job.unknowns,
           discards: job.discards }, null, 2);

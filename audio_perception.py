@@ -33,7 +33,7 @@ from ministries.picture import (
 from ministries.bands import _BandFilters, _biquad_coefficients
 from ministries.texture import _separation, _timbre
 from ministries.melody import MELODY_FRAME_SEC, MelodyFramer, _distance_transform_min, _pitch_window, _track_melody
-from ministries.rhythm import ONSET_FAST_MIN_GAP_SEC, ONSET_ULTRA_MIN_GAP_SEC, _detect_onsets, _estimate_tempo, _select_beats
+from ministries.rhythm import ONSET_FAST_MIN_GAP_SEC, ONSET_ULTRA_MIN_GAP_SEC, _detect_onsets, _estimate_tempo, _select_beats, _select_beats_with_support
 from ministries.structure import _build_arc, _build_sections, _build_unknowns, _dynamic_range_db, _self_check, join_naming_story
 from ministries.peakiness import (
     PEAKINESS_SUBPOINTS,
@@ -50,9 +50,13 @@ from ministries.partials_data import decode_partials_file, partials_data_audio_f
 from ministries.stereo import stereo_audio_file
 from ministries.fingerprint import fingerprint_audio_file
 from ministries.confidence import build_confidence
+from ministries.proof_state import (AUDIO_PERCEPTION_SCHEMA,
+                                     PROOF_STATE_SCHEMA,
+                                     proof_state_metadata)
 from ministries.eye import write_eye_page
 from ministries.ml_export import ml_export_audio_file
 from ministries.evidence import evidence_audio_file
+from ministries.connections import connections_audio_file, parse_connections
 from ministries.decoder import (
     DECODER_FFMPEG, SanitizeStats, aac_fallback_report,
     active_decode_cache, decode_audio, decode_plan,
@@ -310,7 +314,8 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
     # G1: reported beats/onset_count are the grid the tempo
     # came from (fast/ultra promoted only on tight support),
     # not the primary grid with its count halved above 150 BPM.
-    beat_times, tempo, tempo_window = _select_beats(
+    (beat_times, tempo, tempo_window,
+     tempo_support) = _select_beats_with_support(
         primary_beat_times, decoded_seconds,
         fast_beat_times, ultra_beat_times)
     for beat in beat_times:
@@ -403,7 +408,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
                 "discards": decoder_report["discards"],
                 "decoder_report": decoder_report})
     result = {
-        "schema_version": "tinytunes.audio-perception/v1",
+        "schema_version": AUDIO_PERCEPTION_SCHEMA,
+        "proof_state_schema": PROOF_STATE_SCHEMA,
+        "proof": proof_state_metadata(),
         "source": {
             "path": str(path),
             "file_name": path.name,
@@ -425,6 +432,9 @@ def analyze_audio(audio_path: str, max_seconds: float | None = None) -> dict[str
             "dynamic_range_db": _dynamic_range_db(energies),
             "estimated_tempo_bpm": tempo,
             "tempo_window_sec": tempo_window_sec,
+            "tempo_support_fraction": (round(tempo_support, 4)
+                                       if tempo_support is not None
+                                       else None),
             "onset_count": len(beat_times),
         },
         "timeline": frames,
@@ -471,6 +481,11 @@ def _run_stdio() -> int:
             if request.get("tool") not in (None, "analyze_audio"):
                 raise ValueError("Unknown tool; use analyze_audio")
             result = analyze_audio(request["audio_path"], request.get("max_seconds"))
+            if request.get("connections"):
+                result["connections"] = connections_audio_file(
+                    request["audio_path"], request["connections"],
+                    result["picture"]["windows_db"], request.get("max_seconds"),
+                    picture_duration=result["source"]["duration_sec"])
             print(json.dumps({"ok": True, "result": result}), flush=True)
         except Exception as error:  # Keep connector failures machine-readable.
             print(json.dumps({"ok": False, "error": str(error)}), flush=True)
@@ -524,6 +539,9 @@ def main() -> int:
                         help="Also export ML tensors + compact construction "
                              "partials to PREFIX-ml.ttml (ML ministry, "
                              "safetensors-compatible, docs/ml-format.md)")
+    parser.add_argument("--connections", nargs="?", const="all", default=None,
+                        help="Also emit connections/v2 fields: all or "
+                             "comma list formant,independence,lattice,split,phase,stereo")
     parser.add_argument("--listen", action="store_true",
                         help="With --split-prefix, also render the holding layer "
                              "clean listening render (vol 101%%, no EQ)")
@@ -586,6 +604,12 @@ def _dispatch(args, parser) -> int:
         views.append((NAMING_SR, 1, args.max_seconds))
     if args.ml_export_prefix:
         views.append((STEREO_SR, 2, args.max_seconds))
+    connections = getattr(args, "connections", None)
+    if connections:
+        parse_connections(connections)
+        views.append((SAMPLE_RATE, 1, args.max_seconds))
+        if "stereo" in parse_connections(connections):
+            views.append((STEREO_SR, 2, args.max_seconds))
     if len(views) == 1:
         result = _dispatch_report(args)
     else:
@@ -598,6 +622,11 @@ def _dispatch(args, parser) -> int:
 
 def _dispatch_report(args) -> dict[str, Any]:
     result = analyze_audio(args.audio_path, args.max_seconds)
+    if getattr(args, "connections", None):
+        result["connections"] = connections_audio_file(
+            args.audio_path, args.connections,
+            result["picture"]["windows_db"], args.max_seconds,
+            picture_duration=result["source"]["duration_sec"])
     if args.split_prefix:
         result["split"] = split_audio_file(
             args.audio_path, args.split_prefix, args.max_seconds)

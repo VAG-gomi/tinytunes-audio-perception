@@ -1,12 +1,14 @@
 # TinyTunes Audio Perception
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-0.29.0-green)
+![Published version](https://img.shields.io/badge/published-0.28.2.0-green)
 ![Dependencies](https://img.shields.io/badge/python%20dependencies-none-brightgreen)
 ![External helper](https://img.shields.io/badge/external%20helper-FFmpeg-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**An ear — and an eye — for AI agents, built from measurement.**
+**A measurement tool toward an ear — and an eye — for AI agents. Not yet ear software, not a universal or virtual ear: blind naming is unproven and identity/words remain UNKNOWN (see Verification status).**
+
+Published release: v0.28.2.0 (zip + SHA, no APK asset). This local tree carries package version 0.29.0 in `pyproject.toml`; that version is unreleased and must not be read as the published version.
 
 TinyTunes listens to an audio file the way a measuring instrument
 does, and hands an AI agent structured information instead of raw
@@ -44,8 +46,9 @@ genre, emotion, or meaning. It never uploads audio.
 | Eye page | `--eye-prefix` | self-contained HTML: picture, arc, naming segments, confidence bars |
 | Partials rebuild | `--partials-prefix` | stereo 44.1 kHz reconstruction WAV (adaptive long/short frames) |
 | Saved information | `--partials-data-prefix` | quantized `.ttp` file; `--decode-partials` rebuilds from it alone |
-| Split layers | `--split-prefix` | holding/hitting WAV layers that sum to the original |
+| Split layers | `--split-prefix` | holding/hitting WAV layers that sum to the mono 16 kHz analysis view, not the original stereo/full-band file |
 | Lattice layers | `--lattice-prefix` | geometric partial groupings (lattice-1, lattice-2, residual) |
+| Connections fields | `--connections[=all\|formant,independence,lattice,split,phase,stereo]` | opt-in `tinytunes.connections/v1`: formant/independence/lattice tracks, split spectra, picture phase, fine stereo; null = UNKNOWN (docs/connections-schema.md) |
 
 Naming is texture-level (voice-like, percussive, dense bass-heavy
 sound, tonal bed, noise-like, sparse events) with every name
@@ -88,12 +91,14 @@ ministries/
   partials.py partials_data.py           rebuild + saved .ttp
   lattice.py listening.py                layers + clean render
   naming.py stereo.py fingerprint.py     naming evidence
+  evidence.py proof_state.py             evidence channels + proof labels
   confidence.py eye.py discards.py       honesty + owner view
+  connections.py ml_export.py            opt-in connections fields + .ttml
   decoder.py + flac.py + mp3.py          owned WAV/FLAC/MP3/MP4-AAC
   mp4.py + aac.py + aac_tables.py        decode/
                                          probe/resample/render/report
 tests/                     unittest suite (full run ~4 min)
-research/                  83 prototypes + 50 evidence reports
+research/                  90 Python prototype/research scripts + 50 evidence reports
 docs/                      reconstruction bound, shipping decisions
 examples/                  agent integration example
 ```
@@ -155,8 +160,12 @@ MP4-AAC-LC still work and unowned formats refuse honestly.
 - Owner ear passes recorded for the partials reconstruction on
   real songs and test kinds (voice, adhan, fast rhythm, white
   noise, pad, stereo); the owner's ear is the final bar.
-- Naming matches defensible texture names on the tested kinds;
-  a blind test on new audio is still open.
+- Naming matches defensible texture names on the tested kinds.
+  Blind naming is NOT proven: the owner 6-clip pilot FAILED 2/6
+  strict (zero identity claims, clips burned), corpus-blind seed 7
+  FAILED 5/24 strict, and later fixes are tuned-on-known regression
+  only. A fresh blind test is still owed; proof_state stays
+  `tuned-on-known`, confidence `calibrated-on-fixtures`.
 - Reconstruction is close, not identical: residual noise is
   regenerated from stored band levels.
 - The D8 verification gate's picture bar is not passed whole;
@@ -204,7 +213,19 @@ Send one request per line:
 {"tool":"analyze_audio","audio_path":"/authorized/path/song.mp3","max_seconds":120}
 ```
 
-Each response contains `ok: true` and `result`, or `ok: false` and `error`. The result uses schema `tinytunes.audio-perception/v1` and contains `source`, `summary`, `timeline`, `picture`, `beats_sec`, `sections`, `arc`, `melody`, `separation`, `timbre`, `peakiness`, `self_check`, and `split` when `--split-prefix` is used, `unknowns`, `unknowns_timeline`, and `limitations`.
+Each response contains `ok: true` and `result`, or `ok: false` and `error`. The result uses schema `tinytunes.audio-perception/v2` (v1 files are historical; see below) and contains `source`, `summary`, `timeline`, `picture`, `beats_sec`, `sections`, `arc`, `melody`, `separation`, `timbre`, `peakiness`, `self_check`, and `split` when `--split-prefix` is used, `unknowns`, `unknowns_timeline`, and `limitations`.
+
+Schema v2 consumer impact: per-field `confidence` may be
+`null` with `level: "unknown"` and `proof_state: "unknown"`
+when evidence is absent; null is distinct from a measured
+`0.0` and must not be coerced to zero.  Results carry
+`proof_state_schema: "tinytunes.proof-state/v2"`; proof states
+gain `estimated`/`unknown`, so enum-validating consumers may
+need updating.  ML export is `tinytunes-ml/v3`: fixed-8
+`confidence` F32[8] plus `confidence_unknown_mask` F32[8]
+(mask 1 = null/absent/not-run, value 0.0; NaN forbidden).
+Old v1 JSON/.ttml stay readable as historical with
+mask-unknown, never reinterpreted as v2 honest UNKNOWN.
 
 Connector hosts can launch the command as a local stdio tool. The caller remains responsible for authorization to read and analyze the audio path.
 
@@ -269,7 +290,7 @@ The complete runnable integration is in `examples/agent_integration.py`. It perf
 ## Quick check
 
 ```bash
-tinytunes-audio-perception song.mp3 --split-prefix song | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['split'])"  # also writes song-holding.wav and song-hitting.wav (split ministry: HPSS holding/hitting layers, pure Python, layers sum to the original; split by behaviour, not instrument)
+tinytunes-audio-perception song.mp3 --split-prefix song | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['split'])"  # also writes song-holding.wav and song-hitting.wav (split ministry: HPSS holding/hitting layers, pure Python, layers sum to the mono 16 kHz analysis view (not the original stereo/full-band file); split by behaviour, not instrument)
 
 tinytunes-audio-perception song.mp3 | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['summary']); print('peakiness median', d['peakiness']['median'])"
 ```
@@ -298,8 +319,10 @@ Writes holding/hitting split layers, the holding layer as a
 clean listening render (volume 101%, safety limiter, no EQ —
 the default equalizer was removed 2026-12-12 by owner ear
 verdict), adaptive stereo partials + residual reconstruction
-(44.1 kHz, top-128 peaks/channel, long/short frame chosen
-per 1 s block, residual as shaped noise; owner ear pass on
+(44.1 kHz, long frame top-128 peaks/channel, short frame top-64,
+40–18000 Hz (not full band), residual stored as 48 log-band levels
+and regenerated as shaped noise; long/short frame chosen per 1 s
+block; owner ear pass on
 Weight of Reason, Kun, adhan, fast rhythm, and white noise), and geometric lattice
 layers (lattice-1, lattice-2, residual). All pure Python.
 Research prototypes and chronological evidence reports are in
@@ -313,11 +336,13 @@ Research prototypes and chronological evidence reports are in
   rebuild audio from only TinyTunes JSON? Measured bound included
 - `docs/shipping-decisions.md` — MIT/public rulings
 - `docs/ml-format.md` — .ttml v2 spec (independent-decoder complete)
+- `docs/connections-schema.md` — opt-in connections/v1 output fields, frozen constants, UNKNOWN/coverage rules
 - `docs/picture-phase-ruling.md` — picture phase sweep ruling (no channel, bar open)
 - `docs/size-knee.md` — .ttml/.ttp size-knee sweep tables and rulings
-- `docs/own-decoder-design.md` — design (not built): owning
-  the 1% of FFmpeg TinyTunes uses, QGRIM instruction-machine
-  logic moved in, discards reported
+- `docs/own-decoder-design.md` — design, steps 1–4 built
+  (owned WAV/FLAC/MP3/MP4-AAC-LC above), later steps not built:
+  owning the 1% of FFmpeg TinyTunes uses, QGRIM
+  instruction-machine logic moved in, discards reported
 - `docs/examination-2026-12-13.md` — eight-stage examination:
   architecture, FFmpeg boundary, mathematics, reconstruction,
   confidence/naming, tests vs evidence, API/security, limits
@@ -382,12 +407,13 @@ Local only, zero dependencies. See `app/README.md`.
 
 ## Android APK
 
-Installable offline APK (arm64 + armv7, minSdk 26) in GitHub
-Releases: `tinytunes-v0.28.0.apk`. Pick audio/video, Run, choose
-full file or constructed audio. Build instructions and honest
-bounds: `android/README.md`.
+APK code exists in this tree (arm64 + armv7, minSdk 26), but by
+owner ruling 2026-12-14 there is **no APK asset on GitHub**:
+the published v0.28.2.0 release is full zip + SHA only. Do not
+expect `tinytunes-v0.28.0.apk` (or any APK) in Releases.
+Build instructions and honest bounds: `android/README.md`.
 
-## ML export (virtual ear for AI)
+## ML export (toward a virtual ear — not earned yet)
 
 ```bash
 tinytunes-audio-perception song.mp3 --naming --stereo --fingerprint --ml-export-prefix song

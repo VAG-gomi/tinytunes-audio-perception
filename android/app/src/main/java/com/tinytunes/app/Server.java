@@ -193,7 +193,8 @@ final class Server {
             if (u2 != null) for (int i = 0; i < u2.length(); i++) unknowns.put(u2.get(i));
 
             JSONObject result = new JSONObject();
-            result.put("schema_version", "tinytunes.audio-perception/v1");
+            result.put("schema_version", "tinytunes.audio-perception/v2");
+            result.put("proof_state_schema", "tinytunes.proof-state/v2");
             result.put("engine", "rust+android app");
             result.put("source", new JSONObject()
                     .put("file_name", job.fileName)
@@ -211,6 +212,11 @@ final class Server {
             JSONObject rhythm = analysis.getJSONObject("rhythm");
             summary.put("estimated_tempo_bpm", rhythm.opt("tempo_bpm"));
             summary.put("tempo_window_sec", rhythm.opt("tempo_window"));
+            // Null support => tempo confidence UNKNOWN; never invent 1.0.
+            summary.put("tempo_support_fraction",
+                    rhythm.has("tempo_support_fraction")
+                            ? rhythm.opt("tempo_support_fraction")
+                            : JSONObject.NULL);
             summary.put("onset_count", rhythm.getJSONArray("beats_sec").length());
             result.put("summary", summary);
             result.put("timeline", timeline);
@@ -242,6 +248,10 @@ final class Server {
             writeFile(resultPath, result.toString());
             JSONObject confidence = stage(job, "confidence ministry",
                     () -> runCore("confidence", resultPath.getPath()));
+            // Join naming confidence; JSON null stays UNKNOWN.
+            if (naming.has("confidence")) {
+                confidence.put("naming", naming.opt("confidence"));
+            }
             result.put("confidence", confidence);
             writeFile(resultPath, result.toString());
             JSONObject eye = stage(job, "eye ministry",
@@ -410,6 +420,8 @@ final class Server {
                         body.put("stereo_windows",
                                 stereo.optJSONArray("windows").length());
                     }
+                    body.put("schema_version", r.opt("schema_version"));
+                    body.put("proof_state_schema", r.opt("proof_state_schema"));
                     body.put("confidence", r.opt("confidence"));
                     body.put("unknowns", r.opt("unknowns"));
                     body.put("discards", r.opt("discards"));

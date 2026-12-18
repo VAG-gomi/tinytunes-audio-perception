@@ -1,0 +1,56 @@
+recipe 1/20 done
+recipe 2/20 done
+recipe 3/20 done
+recipe 4/20 done
+recipe 5/20 done
+recipe 6/20 done
+recipe 7/20 done
+recipe 8/20 done
+recipe 9/20 done
+recipe 10/20 done
+recipe 11/20 done
+recipe 12/20 done
+recipe 13/20 done
+recipe 14/20 done
+recipe 15/20 done
+recipe 16/20 done
+recipe 17/20 done
+recipe 18/20 done
+recipe 19/20 done
+recipe 20/20 done
+
+Paired channel deltas (harvest ON - OFF), median [min, max]:
+
+melody:
+  picture   median -0.112 [-0.317, +0.004]
+  bands     median +0.000 [-0.723, +0.743]
+  flatness  median +0.000 [-0.385, +0.297]
+  yin       median +0.000 [-0.774, +0.795]
+  onsets    median +0.000 [-0.086, +0.483]
+  loudness  median +0.000 [-0.004, +0.004]
+
+separation:
+  picture   median +0.021 [-0.008, +0.062]
+  bands     median +0.000 [+0.000, +0.095]
+  flatness  median +0.000 [-0.012, +0.129]
+  yin       median +0.000 [-0.347, +0.367]
+  onsets    median +0.000 [-0.259, +0.000]
+  loudness  median +0.000 [-0.004, +0.004]
+
+envelope:
+  picture   median -0.104 [-0.204, +0.000]
+  bands     median +0.000 [-0.136, +0.147]
+  flatness  median +0.000 [-0.200, +0.303]
+  yin       median +0.000 [-0.549, +0.203]
+  onsets    median +1.000 [+0.431, +1.000]
+  loudness  median +0.000 [+0.000, +0.000]
+
+picture:
+  picture   median +0.521 [+0.346, +0.750]
+  bands     median +0.582 [+0.000, +0.861]
+  flatness  median +0.349 [+0.000, +0.940]
+  yin       median +0.593 [-0.027, +0.973]
+  onsets    median +0.026 [+0.000, +0.569]
+  loudness  median +0.000 [-0.004, +0.004]
+
+raw records: /home/hatch/workspace/tinytunes-work/attempt-v4-records-wor-segment.json

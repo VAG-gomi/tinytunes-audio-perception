@@ -23,7 +23,7 @@ h1{font-size:20px}h2{font-size:15px;color:#9cf;margin:18px 0 6px}
 canvas{width:100%;background:#000;border-radius:8px}
 .bar{height:14px;background:#333;border-radius:7px;overflow:hidden}
 .fill{height:100%;background:#4caf50}.low{background:#e53935}
-.medium{background:#fb8c00}
+.medium{background:#fb8c00}.unknown{background:#666}
 .row{display:grid;grid-template-columns:170px 1fr 130px;gap:8px;
 align-items:center;margin:4px 0;font-size:13px}
 .seg{display:flex;height:34px;border-radius:8px;overflow:hidden;
@@ -34,6 +34,7 @@ small{color:#aaa}</style></head><body>
 <h1>TinyTunes eye — __TITLE__</h1>
 <small>What TinyTunes provides Muse, made visible for the owner.</small>
 <div id="discards"><small>__DISCARDS__</small></div>
+<div id="schema"><small>__SCHEMA__</small></div>
 <h2>Picture (64 frequency bins over time, low at bottom)</h2>
 <canvas id="pic" width="900" height="320"></canvas>
 <h2>Loudness arc</h2><canvas id="arc" width="900" height="140"></canvas>
@@ -71,11 +72,22 @@ D.segments.forEach(s=>{const d=document.createElement('div');
 document.getElementById('seglist').innerHTML=D.segments.map(s=>
  `<div><small>${s.start_sec.toFixed(0)}–${s.end_sec.toFixed(0)}s</small> ${s.name}</div>`).join('')
  || '<small>Run with --naming to fill the naming timeline.</small>';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('conf').innerHTML=
- Object.entries(D.confidence).map(([k,v])=>
- `<div class="row"><span>${k}</span><div class="bar">`+
- `<div class="fill ${v.level}" style="width:${v.confidence*100}%"></div></div>`+
- `<span>${v.confidence} ${v.level}</span></div><small>${v.basis}</small>`).join('');
+ Object.entries(D.confidence||{}).map(([k,v])=>{
+  const entry=(v&&typeof v==='object')?v:{};
+  const known=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence);
+  const level=known?(entry.level||'unknown'):'unknown';
+  const width=known?Math.max(0,Math.min(100,entry.confidence*100)):0;
+  const label=known?`${entry.confidence} ${level}`:'UNKNOWN';
+  const proof=entry.proof_state?` (proof: ${esc(entry.proof_state)})`:'';
+  const content=('content_confidence' in entry)
+    ?` content: ${entry.content_confidence===null?'UNKNOWN':esc(entry.content_confidence)}`:'';
+  return `<div class="row"><span>${esc(k)}</span><div class="bar">`+
+   `<div class="fill ${esc(level)}" style="width:${width}%"></div></div>`+
+   `<span>${esc(label)}${content}</span></div>`+
+   `<small>${esc(entry.basis||'basis not stated')}${proof}</small>`;}).join('')
+ || '<small>Confidence not run.</small>';
 document.getElementById('sum').textContent=
  JSON.stringify(D.summary,null,1);
 </script></body></html>"""
@@ -94,9 +106,20 @@ def render_eye_html(result: dict) -> str:
                      for frame in result["timeline"][::2]],
     }
     title = result["source"].get("file_name", "audio")
-    return (_TEMPLATE.replace("__TITLE__", title)
+    schema = str(result.get("schema_version") or "schema not stated")
+    if schema == "tinytunes.audio-perception/v1":
+        schema_note = (f"{schema} — historical v1; numeric confidence "
+                       "floors are stored history, not v2 honest UNKNOWN")
+    elif schema == "tinytunes.audio-perception/v2":
+        schema_note = (f"{schema}; proof "
+                       f"{result.get('proof_state_schema') or 'tinytunes.proof-state/v2'}; "
+                       "null confidence = UNKNOWN (absent evidence)")
+    else:
+        schema_note = f"{schema}; confidence null = UNKNOWN"
+    return (_TEMPLATE.replace("__TITLE__", html.escape(str(title)))
             .replace("__DISCARDS__", html.escape(
                 discards_summary_line(result["source"])))
+            .replace("__SCHEMA__", html.escape(schema_note))
             .replace("__DATA__", json.dumps(data)))
 
 

@@ -1,0 +1,8162 @@
+[
+ {
+  "recipe": 0,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.26120698289933963,
+   "alpha_bass": 1.2752701718335795,
+   "alpha_treble": 0.8791690450606149,
+   "harm_width": 0.02330330944967337,
+   "gamma": 1.2335475121887538,
+   "envelope": 0.9623247851284489,
+   "phase_drift": 0.008393755366202682,
+   "sep_use": 0.892867247412287,
+   "fade_ms": 32.76729496286962,
+   "seed": 624.769491552893,
+   "ch_melody": 0.7873711759237255,
+   "ch_picture": 0.034148903528634866
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 0,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.26120698289933963,
+   "alpha_bass": 1.2752701718335795,
+   "alpha_treble": 0.8791690450606149,
+   "harm_width": 0.02330330944967337,
+   "gamma": 1.2335475121887538,
+   "envelope": 0.9623247851284489,
+   "phase_drift": 0.008393755366202682,
+   "sep_use": 0.892867247412287,
+   "fade_ms": 32.76729496286962,
+   "seed": 624.769491552893,
+   "ch_melody": 0.7873711759237255,
+   "ch_picture": 0.034148903528634866
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 0,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.26120698289933963,
+   "alpha_bass": 1.2752701718335795,
+   "alpha_treble": 0.8791690450606149,
+   "harm_width": 0.02330330944967337,
+   "gamma": 1.2335475121887538,
+   "envelope": 0.9623247851284489,
+   "phase_drift": 0.008393755366202682,
+   "sep_use": 0.892867247412287,
+   "fade_ms": 32.76729496286962,
+   "seed": 624.769491552893,
+   "ch_melody": 0.7873711759237255,
+   "ch_picture": 0.034148903528634866
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.9183673469387755,
+    "harvest": 0.08163265306122447,
+    "waste": 0.25,
+    "bleed": 0.6683673469387755
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.9183673469387755,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 0,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.26120698289933963,
+   "alpha_bass": 1.2752701718335795,
+   "alpha_treble": 0.8791690450606149,
+   "harm_width": 0.02330330944967337,
+   "gamma": 1.2335475121887538,
+   "envelope": 0.9623247851284489,
+   "phase_drift": 0.008393755366202682,
+   "sep_use": 0.892867247412287,
+   "fade_ms": 32.76729496286962,
+   "seed": 624.769491552893,
+   "ch_melody": 0.7873711759237255,
+   "ch_picture": 0.034148903528634866
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.85,
+    "harvest": 0.15000000000000002,
+    "waste": 0.01,
+    "bleed": 0.84
+   },
+   "bands": {
+    "error": 0.6084333333333333,
+    "harvest": 0.39156666666666673,
+    "waste": 0.5,
+    "bleed": 0.10843333333333327
+   },
+   "flatness": {
+    "error": 0.3911450543334158,
+    "harvest": 0.6088549456665842,
+    "waste": 0.3,
+    "bleed": 0.0911450543334158
+   },
+   "yin": {
+    "error": 0.13738933380793653,
+    "harvest": 0.8626106661920635,
+    "waste": 0.13738933380793653,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.15000000000000002,
+   "bands": 0.39156666666666673,
+   "flatness": 0.6088549456665842,
+   "yin": 0.8626106661920635,
+   "onsets": -0.1020408163265305,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 1,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.46368214626533744,
+   "alpha_bass": 1.5421453563406606,
+   "alpha_treble": 0.42649417409202006,
+   "harm_width": 0.0028394322561879136,
+   "gamma": 1.047957735131336,
+   "envelope": 0.9375596420635405,
+   "phase_drift": 0.6032698340575923,
+   "sep_use": 1.686627293507513,
+   "fade_ms": 17.14021156236925,
+   "seed": 627.7572555157099,
+   "ch_melody": 0.28242160463383426,
+   "ch_picture": 0.053087210125600914
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 1,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.46368214626533744,
+   "alpha_bass": 1.5421453563406606,
+   "alpha_treble": 0.42649417409202006,
+   "harm_width": 0.0028394322561879136,
+   "gamma": 1.047957735131336,
+   "envelope": 0.9375596420635405,
+   "phase_drift": 0.6032698340575923,
+   "sep_use": 1.686627293507513,
+   "fade_ms": 17.14021156236925,
+   "seed": 627.7572555157099,
+   "ch_melody": 0.28242160463383426,
+   "ch_picture": 0.053087210125600914
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 1,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.46368214626533744,
+   "alpha_bass": 1.5421453563406606,
+   "alpha_treble": 0.42649417409202006,
+   "harm_width": 0.0028394322561879136,
+   "gamma": 1.047957735131336,
+   "envelope": 0.9375596420635405,
+   "phase_drift": 0.6032698340575923,
+   "sep_use": 1.686627293507513,
+   "fade_ms": 17.14021156236925,
+   "seed": 627.7572555157099,
+   "ch_melody": 0.28242160463383426,
+   "ch_picture": 0.053087210125600914
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 1,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.46368214626533744,
+   "alpha_bass": 1.5421453563406606,
+   "alpha_treble": 0.42649417409202006,
+   "harm_width": 0.0028394322561879136,
+   "gamma": 1.047957735131336,
+   "envelope": 0.9375596420635405,
+   "phase_drift": 0.6032698340575923,
+   "sep_use": 1.686627293507513,
+   "fade_ms": 17.14021156236925,
+   "seed": 627.7572555157099,
+   "ch_melody": 0.28242160463383426,
+   "ch_picture": 0.053087210125600914
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6875,
+    "harvest": 0.3125,
+    "waste": 0.01,
+    "bleed": 0.6775
+   },
+   "bands": {
+    "error": 0.4532625000000001,
+    "harvest": 0.5467374999999999,
+    "waste": 0.4532625000000001,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.16235866024508813,
+    "harvest": 0.8376413397549118,
+    "waste": 0.16235866024508813,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.2157202972557125,
+    "harvest": 0.7842797027442875,
+    "waste": 0.2157202972557125,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.3125,
+   "bands": 0.5467374999999999,
+   "flatness": 0.8376413397549118,
+   "yin": 0.7842797027442875,
+   "onsets": 0.10204081632653061,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 2,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.1217108153285488,
+   "alpha_bass": 0.5548932871956092,
+   "alpha_treble": 1.303188703751708,
+   "harm_width": 0.008539974139946484,
+   "gamma": 1.0810761290302329,
+   "envelope": 0.9900006338745905,
+   "phase_drift": 0.7553770867095081,
+   "sep_use": 0.793728912888874,
+   "fade_ms": 18.56037445358823,
+   "seed": 187.8875264072939,
+   "ch_melody": 0.166766459686694,
+   "ch_picture": 0.33120229823529224
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 2,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.1217108153285488,
+   "alpha_bass": 0.5548932871956092,
+   "alpha_treble": 1.303188703751708,
+   "harm_width": 0.008539974139946484,
+   "gamma": 1.0810761290302329,
+   "envelope": 0.9900006338745905,
+   "phase_drift": 0.7553770867095081,
+   "sep_use": 0.793728912888874,
+   "fade_ms": 18.56037445358823,
+   "seed": 187.8875264072939,
+   "ch_melody": 0.166766459686694,
+   "ch_picture": 0.33120229823529224
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 2,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.1217108153285488,
+   "alpha_bass": 0.5548932871956092,
+   "alpha_treble": 1.303188703751708,
+   "harm_width": 0.008539974139946484,
+   "gamma": 1.0810761290302329,
+   "envelope": 0.9900006338745905,
+   "phase_drift": 0.7553770867095081,
+   "sep_use": 0.793728912888874,
+   "fade_ms": 18.56037445358823,
+   "seed": 187.8875264072939,
+   "ch_melody": 0.166766459686694,
+   "ch_picture": 0.33120229823529224
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 2,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.1217108153285488,
+   "alpha_bass": 0.5548932871956092,
+   "alpha_treble": 1.303188703751708,
+   "harm_width": 0.008539974139946484,
+   "gamma": 1.0810761290302329,
+   "envelope": 0.9900006338745905,
+   "phase_drift": 0.7553770867095081,
+   "sep_use": 0.793728912888874,
+   "fade_ms": 18.56037445358823,
+   "seed": 187.8875264072939,
+   "ch_melody": 0.166766459686694,
+   "ch_picture": 0.33120229823529224
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6875,
+    "harvest": 0.3125,
+    "waste": 0.01,
+    "bleed": 0.6775
+   },
+   "bands": {
+    "error": 0.1852666666666669,
+    "harvest": 0.8147333333333331,
+    "waste": 0.1852666666666669,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.2180021518137911,
+    "harvest": 0.7819978481862089,
+    "waste": 0.2180021518137911,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.6640933651563049,
+    "harvest": 0.3359066348436951,
+    "waste": 0.3,
+    "bleed": 0.3640933651563049
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.3125,
+   "bands": 0.8147333333333331,
+   "flatness": 0.7819978481862089,
+   "yin": 0.3359066348436951,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 3,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.14319866101378168,
+   "alpha_bass": 0.6552018976692358,
+   "alpha_treble": 1.0962047799729577,
+   "harm_width": 0.026989444628928924,
+   "gamma": 1.200645641700964,
+   "envelope": 0.5166496526410654,
+   "phase_drift": 0.38274534088587875,
+   "sep_use": 1.936855989031752,
+   "fade_ms": 36.16992191559518,
+   "seed": 606.7058372834746,
+   "ch_melody": 0.5122944042585705,
+   "ch_picture": 0.7098602587918865
+  },
+  "off": {
+   "picture": {
+    "error": 0.6583333333333333,
+    "harvest": 0.3416666666666667,
+    "waste": 0.01,
+    "bleed": 0.6483333333333333
+   },
+   "bands": {
+    "error": 0.5925208333333334,
+    "harvest": 0.4074791666666666,
+    "waste": 0.5,
+    "bleed": 0.09252083333333339
+   },
+   "flatness": {
+    "error": 0.9020877816961617,
+    "harvest": 0.09791221830383834,
+    "waste": 0.3,
+    "bleed": 0.6020877816961616
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.004166666666666652,
+    "harvest": 0.9958333333333333,
+    "waste": 0.004166666666666652,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.75,
+    "harvest": 0.25,
+    "waste": 0.01,
+    "bleed": 0.74
+   },
+   "bands": {
+    "error": 0.509775,
+    "harvest": 0.490225,
+    "waste": 0.5,
+    "bleed": 0.009774999999999978
+   },
+   "flatness": {
+    "error": 0.833466381238742,
+    "harvest": 0.16653361876125805,
+    "waste": 0.3,
+    "bleed": 0.5334663812387419
+   },
+   "yin": {
+    "error": 0.8588257485371665,
+    "harvest": 0.14117425146283347,
+    "waste": 0.3,
+    "bleed": 0.5588257485371666
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.004166666666666652,
+    "harvest": 0.9958333333333333,
+    "waste": 0.004166666666666652,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.09166666666666667,
+   "bands": 0.08274583333333341,
+   "flatness": 0.06862140045741971,
+   "yin": 0.14117425146283347,
+   "onsets": 0.10204081632653061,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 3,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.14319866101378168,
+   "alpha_bass": 0.6552018976692358,
+   "alpha_treble": 1.0962047799729577,
+   "harm_width": 0.026989444628928924,
+   "gamma": 1.200645641700964,
+   "envelope": 0.5166496526410654,
+   "phase_drift": 0.38274534088587875,
+   "sep_use": 1.936855989031752,
+   "fade_ms": 36.16992191559518,
+   "seed": 606.7058372834746,
+   "ch_melody": 0.5122944042585705,
+   "ch_picture": 0.7098602587918865
+  },
+  "off": {
+   "picture": {
+    "error": 0.7291666666666667,
+    "harvest": 0.27083333333333326,
+    "waste": 0.01,
+    "bleed": 0.7191666666666667
+   },
+   "bands": {
+    "error": 0.5324208333333333,
+    "harvest": 0.46757916666666666,
+    "waste": 0.5,
+    "bleed": 0.03242083333333334
+   },
+   "flatness": {
+    "error": 0.8810620399904113,
+    "harvest": 0.11893796000958867,
+    "waste": 0.3,
+    "bleed": 0.5810620399904114
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7333333333333334,
+    "harvest": 0.2666666666666666,
+    "waste": 0.01,
+    "bleed": 0.7233333333333334
+   },
+   "bands": {
+    "error": 0.5376375,
+    "harvest": 0.4623625,
+    "waste": 0.5,
+    "bleed": 0.03763749999999999
+   },
+   "flatness": {
+    "error": 0.9007865453381897,
+    "harvest": 0.09921345466181031,
+    "waste": 0.3,
+    "bleed": 0.6007865453381898
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.004166666666666652,
+   "bands": -0.005216666666666647,
+   "flatness": -0.019724505347778365,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 3,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.14319866101378168,
+   "alpha_bass": 0.6552018976692358,
+   "alpha_treble": 1.0962047799729577,
+   "harm_width": 0.026989444628928924,
+   "gamma": 1.200645641700964,
+   "envelope": 0.5166496526410654,
+   "phase_drift": 0.38274534088587875,
+   "sep_use": 1.936855989031752,
+   "fade_ms": 36.16992191559518,
+   "seed": 606.7058372834746,
+   "ch_melody": 0.5122944042585705,
+   "ch_picture": 0.7098602587918865
+  },
+  "off": {
+   "picture": {
+    "error": 0.65,
+    "harvest": 0.35,
+    "waste": 0.01,
+    "bleed": 0.64
+   },
+   "bands": {
+    "error": 0.512525,
+    "harvest": 0.487475,
+    "waste": 0.5,
+    "bleed": 0.012525000000000008
+   },
+   "flatness": {
+    "error": 0.8514102719402962,
+    "harvest": 0.14858972805970383,
+    "waste": 0.3,
+    "bleed": 0.5514102719402962
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8,
+    "harvest": 0.19999999999999996,
+    "waste": 0.01,
+    "bleed": 0.79
+   },
+   "bands": {
+    "error": 0.5683083333333333,
+    "harvest": 0.4316916666666667,
+    "waste": 0.5,
+    "bleed": 0.0683083333333333
+   },
+   "flatness": {
+    "error": 0.9552648663059305,
+    "harvest": 0.04473513369406945,
+    "waste": 0.3,
+    "bleed": 0.6552648663059306
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.15000000000000002,
+   "bands": -0.055783333333333296,
+   "flatness": -0.10385459436563438,
+   "yin": 0.0,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 3,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.14319866101378168,
+   "alpha_bass": 0.6552018976692358,
+   "alpha_treble": 1.0962047799729577,
+   "harm_width": 0.026989444628928924,
+   "gamma": 1.200645641700964,
+   "envelope": 0.5166496526410654,
+   "phase_drift": 0.38274534088587875,
+   "sep_use": 1.936855989031752,
+   "fade_ms": 36.16992191559518,
+   "seed": 606.7058372834746,
+   "ch_melody": 0.5122944042585705,
+   "ch_picture": 0.7098602587918865
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7583333333333333,
+    "harvest": 0.2416666666666667,
+    "waste": 0.01,
+    "bleed": 0.7483333333333333
+   },
+   "bands": {
+    "error": 0.283441666666667,
+    "harvest": 0.716558333333333,
+    "waste": 0.283441666666667,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.15950687902778332,
+    "harvest": 0.8404931209722166,
+    "waste": 0.15950687902778332,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.12565721414045303,
+    "harvest": 0.874342785859547,
+    "waste": 0.12565721414045303,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.01666666666666672,
+    "harvest": 0.9833333333333333,
+    "waste": 0.01,
+    "bleed": 0.006666666666666718
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.2416666666666667,
+   "bands": 0.716558333333333,
+   "flatness": 0.8404931209722166,
+   "yin": 0.874342785859547,
+   "onsets": 0.6122448979591836,
+   "loudness": -0.008333333333333415
+  }
+ },
+ {
+  "recipe": 4,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.14476675061978408,
+   "alpha_bass": 1.1381339000374588,
+   "alpha_treble": 1.092216563111927,
+   "harm_width": 0.0017529685501028903,
+   "gamma": 1.2636437386315957,
+   "envelope": 0.03327398443160823,
+   "phase_drift": 0.12350437886043542,
+   "sep_use": 1.3119397447587426,
+   "fade_ms": 15.151550637377731,
+   "seed": 598.7929269655642,
+   "ch_melody": 0.43068385581632007,
+   "ch_picture": 0.4263635140667864
+  },
+  "off": {
+   "picture": {
+    "error": 0.9125,
+    "harvest": 0.08750000000000002,
+    "waste": 0.01,
+    "bleed": 0.9025
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.7142857142857142,
+    "harvest": 0.2857142857142858,
+    "waste": 0.25,
+    "bleed": 0.4642857142857142
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.95,
+    "harvest": 0.050000000000000044,
+    "waste": 0.01,
+    "bleed": 0.94
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.03749999999999998,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.10204081632653061,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 4,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.14476675061978408,
+   "alpha_bass": 1.1381339000374588,
+   "alpha_treble": 1.092216563111927,
+   "harm_width": 0.0017529685501028903,
+   "gamma": 1.2636437386315957,
+   "envelope": 0.03327398443160823,
+   "phase_drift": 0.12350437886043542,
+   "sep_use": 1.3119397447587426,
+   "fade_ms": 15.151550637377731,
+   "seed": 598.7929269655642,
+   "ch_melody": 0.43068385581632007,
+   "ch_picture": 0.4263635140667864
+  },
+  "off": {
+   "picture": {
+    "error": 0.9416666666666667,
+    "harvest": 0.05833333333333335,
+    "waste": 0.01,
+    "bleed": 0.9316666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9416666666666667,
+    "harvest": 0.05833333333333335,
+    "waste": 0.01,
+    "bleed": 0.9316666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 4,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.14476675061978408,
+   "alpha_bass": 1.1381339000374588,
+   "alpha_treble": 1.092216563111927,
+   "harm_width": 0.0017529685501028903,
+   "gamma": 1.2636437386315957,
+   "envelope": 0.03327398443160823,
+   "phase_drift": 0.12350437886043542,
+   "sep_use": 1.3119397447587426,
+   "fade_ms": 15.151550637377731,
+   "seed": 598.7929269655642,
+   "ch_melody": 0.43068385581632007,
+   "ch_picture": 0.4263635140667864
+  },
+  "off": {
+   "picture": {
+    "error": 0.9333333333333333,
+    "harvest": 0.06666666666666665,
+    "waste": 0.01,
+    "bleed": 0.9233333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9625,
+    "harvest": 0.03749999999999998,
+    "waste": 0.01,
+    "bleed": 0.9525
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.029166666666666674,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.6122448979591836,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 4,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.14476675061978408,
+   "alpha_bass": 1.1381339000374588,
+   "alpha_treble": 1.092216563111927,
+   "harm_width": 0.0017529685501028903,
+   "gamma": 1.2636437386315957,
+   "envelope": 0.03327398443160823,
+   "phase_drift": 0.12350437886043542,
+   "sep_use": 1.3119397447587426,
+   "fade_ms": 15.151550637377731,
+   "seed": 598.7929269655642,
+   "ch_melody": 0.43068385581632007,
+   "ch_picture": 0.4263635140667864
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6666666666666667,
+    "harvest": 0.33333333333333326,
+    "waste": 0.01,
+    "bleed": 0.6566666666666667
+   },
+   "bands": {
+    "error": 0.5543791666666666,
+    "harvest": 0.44562083333333335,
+    "waste": 0.5,
+    "bleed": 0.054379166666666645
+   },
+   "flatness": {
+    "error": 0.7390568818640232,
+    "harvest": 0.2609431181359768,
+    "waste": 0.3,
+    "bleed": 0.4390568818640232
+   },
+   "yin": {
+    "error": 0.10033534773107562,
+    "harvest": 0.8996646522689243,
+    "waste": 0.10033534773107562,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.33333333333333326,
+   "bands": 0.44562083333333335,
+   "flatness": 0.2609431181359768,
+   "yin": 0.8996646522689243,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 5,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.42704543797146477,
+   "alpha_bass": 1.4744543829515755,
+   "alpha_treble": 0.6563492595499809,
+   "harm_width": 0.0181642340734866,
+   "gamma": 1.0447039480259672,
+   "envelope": 0.20155746644109718,
+   "phase_drift": 0.44050024639612617,
+   "sep_use": 1.5306192551257538,
+   "fade_ms": 20.96302827452898,
+   "seed": 449.1692402408035,
+   "ch_melody": 0.10913070447881179,
+   "ch_picture": 0.6695358258597907
+  },
+  "off": {
+   "picture": {
+    "error": 0.6625,
+    "harvest": 0.3375,
+    "waste": 0.01,
+    "bleed": 0.6525
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8708333333333333,
+    "harvest": 0.12916666666666665,
+    "waste": 0.01,
+    "bleed": 0.8608333333333333
+   },
+   "bands": {
+    "error": 0.9006124999999998,
+    "harvest": 0.09938750000000018,
+    "waste": 0.5,
+    "bleed": 0.4006124999999998
+   },
+   "flatness": {
+    "error": 0.9589571781930579,
+    "harvest": 0.041042821806942076,
+    "waste": 0.3,
+    "bleed": 0.6589571781930579
+   },
+   "yin": {
+    "error": 0.2938933324510595,
+    "harvest": 0.7061066675489405,
+    "waste": 0.2938933324510595,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.7142857142857142,
+    "harvest": 0.2857142857142858,
+    "waste": 0.25,
+    "bleed": 0.4642857142857142
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.20833333333333337,
+   "bands": 0.09938750000000018,
+   "flatness": 0.041042821806942076,
+   "yin": 0.7061066675489405,
+   "onsets": -0.6122448979591836,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 5,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.42704543797146477,
+   "alpha_bass": 1.4744543829515755,
+   "alpha_treble": 0.6563492595499809,
+   "harm_width": 0.0181642340734866,
+   "gamma": 1.0447039480259672,
+   "envelope": 0.20155746644109718,
+   "phase_drift": 0.44050024639612617,
+   "sep_use": 1.5306192551257538,
+   "fade_ms": 20.96302827452898,
+   "seed": 449.1692402408035,
+   "ch_melody": 0.10913070447881179,
+   "ch_picture": 0.6695358258597907
+  },
+  "off": {
+   "picture": {
+    "error": 0.7416666666666667,
+    "harvest": 0.2583333333333333,
+    "waste": 0.01,
+    "bleed": 0.7316666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7416666666666667,
+    "harvest": 0.2583333333333333,
+    "waste": 0.01,
+    "bleed": 0.7316666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 5,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.42704543797146477,
+   "alpha_bass": 1.4744543829515755,
+   "alpha_treble": 0.6563492595499809,
+   "harm_width": 0.0181642340734866,
+   "gamma": 1.0447039480259672,
+   "envelope": 0.20155746644109718,
+   "phase_drift": 0.44050024639612617,
+   "sep_use": 1.5306192551257538,
+   "fade_ms": 20.96302827452898,
+   "seed": 449.1692402408035,
+   "ch_melody": 0.10913070447881179,
+   "ch_picture": 0.6695358258597907
+  },
+  "off": {
+   "picture": {
+    "error": 0.6916666666666667,
+    "harvest": 0.30833333333333335,
+    "waste": 0.01,
+    "bleed": 0.6816666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8166666666666667,
+    "harvest": 0.18333333333333335,
+    "waste": 0.01,
+    "bleed": 0.8066666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.125,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.30612244897959173,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 5,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.42704543797146477,
+   "alpha_bass": 1.4744543829515755,
+   "alpha_treble": 0.6563492595499809,
+   "harm_width": 0.0181642340734866,
+   "gamma": 1.0447039480259672,
+   "envelope": 0.20155746644109718,
+   "phase_drift": 0.44050024639612617,
+   "sep_use": 1.5306192551257538,
+   "fade_ms": 20.96302827452898,
+   "seed": 449.1692402408035,
+   "ch_melody": 0.10913070447881179,
+   "ch_picture": 0.6695358258597907
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.525,
+    "harvest": 0.475,
+    "waste": 0.01,
+    "bleed": 0.515
+   },
+   "bands": {
+    "error": 0.4060750000000002,
+    "harvest": 0.5939249999999998,
+    "waste": 0.4060750000000002,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.025975486403260563,
+    "harvest": 0.9740245135967395,
+    "waste": 0.025975486403260563,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.36841112203130344,
+    "harvest": 0.6315888779686966,
+    "waste": 0.3,
+    "bleed": 0.06841112203130345
+   },
+   "onsets": {
+    "error": 0.9183673469387755,
+    "harvest": 0.08163265306122447,
+    "waste": 0.25,
+    "bleed": 0.6683673469387755
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.475,
+   "bands": 0.5939249999999998,
+   "flatness": 0.9740245135967395,
+   "yin": 0.6315888779686966,
+   "onsets": 0.08163265306122447,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 6,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.5986739805764156,
+   "alpha_bass": 1.1559694720997848,
+   "alpha_treble": 1.6403123727325828,
+   "harm_width": 0.010863284947405377,
+   "gamma": 1.148995176052932,
+   "envelope": 0.8973289452218303,
+   "phase_drift": 0.28215368799981666,
+   "sep_use": 0.20457803287853693,
+   "fade_ms": 19.755824127661416,
+   "seed": 194.4464514630895,
+   "ch_melody": 0.4070694849832093,
+   "ch_picture": 0.17118795941031628
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 6,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.5986739805764156,
+   "alpha_bass": 1.1559694720997848,
+   "alpha_treble": 1.6403123727325828,
+   "harm_width": 0.010863284947405377,
+   "gamma": 1.148995176052932,
+   "envelope": 0.8973289452218303,
+   "phase_drift": 0.28215368799981666,
+   "sep_use": 0.20457803287853693,
+   "fade_ms": 19.755824127661416,
+   "seed": 194.4464514630895,
+   "ch_melody": 0.4070694849832093,
+   "ch_picture": 0.17118795941031628
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 6,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.5986739805764156,
+   "alpha_bass": 1.1559694720997848,
+   "alpha_treble": 1.6403123727325828,
+   "harm_width": 0.010863284947405377,
+   "gamma": 1.148995176052932,
+   "envelope": 0.8973289452218303,
+   "phase_drift": 0.28215368799981666,
+   "sep_use": 0.20457803287853693,
+   "fade_ms": 19.755824127661416,
+   "seed": 194.4464514630895,
+   "ch_melody": 0.4070694849832093,
+   "ch_picture": 0.17118795941031628
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 6,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.5986739805764156,
+   "alpha_bass": 1.1559694720997848,
+   "alpha_treble": 1.6403123727325828,
+   "harm_width": 0.010863284947405377,
+   "gamma": 1.148995176052932,
+   "envelope": 0.8973289452218303,
+   "phase_drift": 0.28215368799981666,
+   "sep_use": 0.20457803287853693,
+   "fade_ms": 19.755824127661416,
+   "seed": 194.4464514630895,
+   "ch_melody": 0.4070694849832093,
+   "ch_picture": 0.17118795941031628
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8,
+    "harvest": 0.19999999999999996,
+    "waste": 0.01,
+    "bleed": 0.79
+   },
+   "bands": {
+    "error": 0.5851583333333332,
+    "harvest": 0.4148416666666668,
+    "waste": 0.5,
+    "bleed": 0.08515833333333322
+   },
+   "flatness": {
+    "error": 0.1670540846631662,
+    "harvest": 0.8329459153368338,
+    "waste": 0.1670540846631662,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.1779099388094995,
+    "harvest": 0.8220900611905004,
+    "waste": 0.1779099388094995,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.19999999999999996,
+   "bands": 0.4148416666666668,
+   "flatness": 0.8329459153368338,
+   "yin": 0.8220900611905004,
+   "onsets": 0.10204081632653061,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 7,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.12291031078842016,
+   "alpha_bass": 1.730982651796473,
+   "alpha_treble": 1.9353204187488142,
+   "harm_width": 0.011635231460747856,
+   "gamma": 0.7306726840767814,
+   "envelope": 0.6498824349944478,
+   "phase_drift": 0.24083376964630532,
+   "sep_use": 1.7348849955892633,
+   "fade_ms": 37.29768992338661,
+   "seed": 633.5685070998419,
+   "ch_melody": 0.032114812423400974,
+   "ch_picture": 0.9109373440856681
+  },
+  "off": {
+   "picture": {
+    "error": 0.8083333333333333,
+    "harvest": 0.19166666666666665,
+    "waste": 0.01,
+    "bleed": 0.7983333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9083333333333333,
+    "harvest": 0.09166666666666667,
+    "waste": 0.01,
+    "bleed": 0.8983333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.09999999999999998,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 7,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.12291031078842016,
+   "alpha_bass": 1.730982651796473,
+   "alpha_treble": 1.9353204187488142,
+   "harm_width": 0.011635231460747856,
+   "gamma": 0.7306726840767814,
+   "envelope": 0.6498824349944478,
+   "phase_drift": 0.24083376964630532,
+   "sep_use": 1.7348849955892633,
+   "fade_ms": 37.29768992338661,
+   "seed": 633.5685070998419,
+   "ch_melody": 0.032114812423400974,
+   "ch_picture": 0.9109373440856681
+  },
+  "off": {
+   "picture": {
+    "error": 0.8041666666666667,
+    "harvest": 0.1958333333333333,
+    "waste": 0.01,
+    "bleed": 0.7941666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.004166666666666652,
+    "harvest": 0.9958333333333333,
+    "waste": 0.004166666666666652,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7916666666666666,
+    "harvest": 0.20833333333333337,
+    "waste": 0.01,
+    "bleed": 0.7816666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.012500000000000067,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 7,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.12291031078842016,
+   "alpha_bass": 1.730982651796473,
+   "alpha_treble": 1.9353204187488142,
+   "harm_width": 0.011635231460747856,
+   "gamma": 0.7306726840767814,
+   "envelope": 0.6498824349944478,
+   "phase_drift": 0.24083376964630532,
+   "sep_use": 1.7348849955892633,
+   "fade_ms": 37.29768992338661,
+   "seed": 633.5685070998419,
+   "ch_melody": 0.032114812423400974,
+   "ch_picture": 0.9109373440856681
+  },
+  "off": {
+   "picture": {
+    "error": 0.7041666666666666,
+    "harvest": 0.2958333333333334,
+    "waste": 0.01,
+    "bleed": 0.6941666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.9183673469387755,
+    "harvest": 0.08163265306122447,
+    "waste": 0.25,
+    "bleed": 0.6683673469387755
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8791666666666667,
+    "harvest": 0.12083333333333335,
+    "waste": 0.01,
+    "bleed": 0.8691666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.17500000000000004,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.9183673469387755,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 7,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.12291031078842016,
+   "alpha_bass": 1.730982651796473,
+   "alpha_treble": 1.9353204187488142,
+   "harm_width": 0.011635231460747856,
+   "gamma": 0.7306726840767814,
+   "envelope": 0.6498824349944478,
+   "phase_drift": 0.24083376964630532,
+   "sep_use": 1.7348849955892633,
+   "fade_ms": 37.29768992338661,
+   "seed": 633.5685070998419,
+   "ch_melody": 0.032114812423400974,
+   "ch_picture": 0.9109373440856681
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7458333333333333,
+    "harvest": 0.25416666666666665,
+    "waste": 0.01,
+    "bleed": 0.7358333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.25416666666666665,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.20408163265306123,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 8,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.1719255821452874,
+   "alpha_bass": 0.14009612464732535,
+   "alpha_treble": 0.28948161057736344,
+   "harm_width": 0.005542558182771293,
+   "gamma": 1.2407750539978055,
+   "envelope": 0.3179370075529172,
+   "phase_drift": 0.3516760516045305,
+   "sep_use": 0.27436500635628236,
+   "fade_ms": 26.169221598902354,
+   "seed": 545.8806682292186,
+   "ch_melody": 0.5342046847925156,
+   "ch_picture": 0.8865891161215913
+  },
+  "off": {
+   "picture": {
+    "error": 0.5583333333333333,
+    "harvest": 0.44166666666666665,
+    "waste": 0.01,
+    "bleed": 0.5483333333333333
+   },
+   "bands": {
+    "error": 0.21855833333333408,
+    "harvest": 0.7814416666666659,
+    "waste": 0.21855833333333408,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.05264373348542191,
+    "harvest": 0.947356266514578,
+    "waste": 0.05264373348542191,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.44548646194493263,
+    "harvest": 0.5545135380550674,
+    "waste": 0.3,
+    "bleed": 0.14548646194493264
+   },
+   "onsets": {
+    "error": 0.9183673469387755,
+    "harvest": 0.08163265306122447,
+    "waste": 0.25,
+    "bleed": 0.6683673469387755
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6125,
+    "harvest": 0.38749999999999996,
+    "waste": 0.01,
+    "bleed": 0.6025
+   },
+   "bands": {
+    "error": 0.01794999999999991,
+    "harvest": 0.9820500000000001,
+    "waste": 0.01794999999999991,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.20173964265105623,
+    "harvest": 0.7982603573489437,
+    "waste": 0.20173964265105623,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.12565721414045303,
+    "harvest": 0.874342785859547,
+    "waste": 0.12565721414045303,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.054166666666666696,
+   "bands": 0.20060833333333417,
+   "flatness": -0.1490959091656343,
+   "yin": 0.3198292478044795,
+   "onsets": -0.08163265306122447,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 8,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.1719255821452874,
+   "alpha_bass": 0.14009612464732535,
+   "alpha_treble": 0.28948161057736344,
+   "harm_width": 0.005542558182771293,
+   "gamma": 1.2407750539978055,
+   "envelope": 0.3179370075529172,
+   "phase_drift": 0.3516760516045305,
+   "sep_use": 0.27436500635628236,
+   "fade_ms": 26.169221598902354,
+   "seed": 545.8806682292186,
+   "ch_melody": 0.5342046847925156,
+   "ch_picture": 0.8865891161215913
+  },
+  "off": {
+   "picture": {
+    "error": 0.6041666666666667,
+    "harvest": 0.39583333333333326,
+    "waste": 0.01,
+    "bleed": 0.5941666666666667
+   },
+   "bands": {
+    "error": 0.10301249999999929,
+    "harvest": 0.8969875000000007,
+    "waste": 0.10301249999999929,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.12260232209233227,
+    "harvest": 0.8773976779076678,
+    "waste": 0.12260232209233227,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.2157202972557125,
+    "harvest": 0.7842797027442875,
+    "waste": 0.2157202972557125,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6083333333333334,
+    "harvest": 0.3916666666666666,
+    "waste": 0.01,
+    "bleed": 0.5983333333333334
+   },
+   "bands": {
+    "error": 0.12339166666666679,
+    "harvest": 0.8766083333333332,
+    "waste": 0.12339166666666679,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.10109611687136875,
+    "harvest": 0.8989038831286312,
+    "waste": 0.10109611687136875,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.23585724682468248,
+    "harvest": 0.7641427531753175,
+    "waste": 0.23585724682468248,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.004166666666666652,
+   "bands": -0.020379166666667503,
+   "flatness": 0.02150620522096347,
+   "yin": -0.020136949568969942,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 8,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.1719255821452874,
+   "alpha_bass": 0.14009612464732535,
+   "alpha_treble": 0.28948161057736344,
+   "harm_width": 0.005542558182771293,
+   "gamma": 1.2407750539978055,
+   "envelope": 0.3179370075529172,
+   "phase_drift": 0.3516760516045305,
+   "sep_use": 0.27436500635628236,
+   "fade_ms": 26.169221598902354,
+   "seed": 545.8806682292186,
+   "ch_melody": 0.5342046847925156,
+   "ch_picture": 0.8865891161215913
+  },
+  "off": {
+   "picture": {
+    "error": 0.55,
+    "harvest": 0.44999999999999996,
+    "waste": 0.01,
+    "bleed": 0.54
+   },
+   "bands": {
+    "error": 0.12971666666666715,
+    "harvest": 0.8702833333333329,
+    "waste": 0.12971666666666715,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.22154226994723586,
+    "harvest": 0.7784577300527642,
+    "waste": 0.22154226994723586,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.1963630411653673,
+    "harvest": 0.8036369588346327,
+    "waste": 0.1963630411653673,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7,
+    "harvest": 0.30000000000000004,
+    "waste": 0.01,
+    "bleed": 0.69
+   },
+   "bands": {
+    "error": 0.06474583333333332,
+    "harvest": 0.9352541666666667,
+    "waste": 0.06474583333333332,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.09763846956391607,
+    "harvest": 0.9023615304360839,
+    "waste": 0.09763846956391607,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.31751977487633226,
+    "harvest": 0.6824802251236677,
+    "waste": 0.3,
+    "bleed": 0.017519774876332272
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.1499999999999999,
+   "bands": 0.06497083333333387,
+   "flatness": 0.12390380038331972,
+   "yin": -0.12115673371096503,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 8,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.1719255821452874,
+   "alpha_bass": 0.14009612464732535,
+   "alpha_treble": 0.28948161057736344,
+   "harm_width": 0.005542558182771293,
+   "gamma": 1.2407750539978055,
+   "envelope": 0.3179370075529172,
+   "phase_drift": 0.3516760516045305,
+   "sep_use": 0.27436500635628236,
+   "fade_ms": 26.169221598902354,
+   "seed": 545.8806682292186,
+   "ch_melody": 0.5342046847925156,
+   "ch_picture": 0.8865891161215913
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.8163265306122448,
+    "harvest": 0.1836734693877552,
+    "waste": 0.25,
+    "bleed": 0.5663265306122448
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7,
+    "harvest": 0.30000000000000004,
+    "waste": 0.01,
+    "bleed": 0.69
+   },
+   "bands": {
+    "error": 0.2373125000000001,
+    "harvest": 0.7626875,
+    "waste": 0.2373125000000001,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.4751450287461542,
+    "harvest": 0.5248549712538457,
+    "waste": 0.3,
+    "bleed": 0.17514502874615423
+   },
+   "yin": {
+    "error": 0.029053815403640378,
+    "harvest": 0.9709461845963596,
+    "waste": 0.029053815403640378,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.30000000000000004,
+   "bands": 0.7626875,
+   "flatness": 0.5248549712538457,
+   "yin": 0.9709461845963596,
+   "onsets": -0.1836734693877552,
+   "loudness": -0.012499999999999956
+  }
+ },
+ {
+  "recipe": 9,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.16762676861433176,
+   "alpha_bass": 0.15161261725771547,
+   "alpha_treble": 1.7669007261517802,
+   "harm_width": 0.02749338065845618,
+   "gamma": 1.1134718069093696,
+   "envelope": 0.6287294290275014,
+   "phase_drift": 0.55974663962183,
+   "sep_use": 0.39974008061187094,
+   "fade_ms": 15.627406683991122,
+   "seed": 720.7341845819285,
+   "ch_melody": 0.5280562027856397,
+   "ch_picture": 0.13845371076686108
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 9,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.16762676861433176,
+   "alpha_bass": 0.15161261725771547,
+   "alpha_treble": 1.7669007261517802,
+   "harm_width": 0.02749338065845618,
+   "gamma": 1.1134718069093696,
+   "envelope": 0.6287294290275014,
+   "phase_drift": 0.55974663962183,
+   "sep_use": 0.39974008061187094,
+   "fade_ms": 15.627406683991122,
+   "seed": 720.7341845819285,
+   "ch_melody": 0.5280562027856397,
+   "ch_picture": 0.13845371076686108
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 9,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.16762676861433176,
+   "alpha_bass": 0.15161261725771547,
+   "alpha_treble": 1.7669007261517802,
+   "harm_width": 0.02749338065845618,
+   "gamma": 1.1134718069093696,
+   "envelope": 0.6287294290275014,
+   "phase_drift": 0.55974663962183,
+   "sep_use": 0.39974008061187094,
+   "fade_ms": 15.627406683991122,
+   "seed": 720.7341845819285,
+   "ch_melody": 0.5280562027856397,
+   "ch_picture": 0.13845371076686108
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.0,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 9,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.16762676861433176,
+   "alpha_bass": 0.15161261725771547,
+   "alpha_treble": 1.7669007261517802,
+   "harm_width": 0.02749338065845618,
+   "gamma": 1.1134718069093696,
+   "envelope": 0.6287294290275014,
+   "phase_drift": 0.55974663962183,
+   "sep_use": 0.39974008061187094,
+   "fade_ms": 15.627406683991122,
+   "seed": 720.7341845819285,
+   "ch_melody": 0.5280562027856397,
+   "ch_picture": 0.13845371076686108
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6583333333333333,
+    "harvest": 0.3416666666666667,
+    "waste": 0.01,
+    "bleed": 0.6483333333333333
+   },
+   "bands": {
+    "error": 0.15380416666666674,
+    "harvest": 0.8461958333333333,
+    "waste": 0.15380416666666674,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.09763846956391607,
+    "harvest": 0.9023615304360839,
+    "waste": 0.09763846956391607,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.22234291063072278,
+    "harvest": 0.7776570893692772,
+    "waste": 0.22234291063072278,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.3416666666666667,
+   "bands": 0.8461958333333333,
+   "flatness": 0.9023615304360839,
+   "yin": 0.7776570893692772,
+   "onsets": 0.40816326530612246,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 10,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.5714175450151633,
+   "alpha_bass": 1.2473795274152006,
+   "alpha_treble": 0.06414568798514364,
+   "harm_width": 0.01724093524354384,
+   "gamma": 1.2860408499080367,
+   "envelope": 0.23011432423785816,
+   "phase_drift": 0.13170329495515942,
+   "sep_use": 0.10987789674403392,
+   "fade_ms": 34.8335814398592,
+   "seed": 188.77309869449854,
+   "ch_melody": 0.6690312586962457,
+   "ch_picture": 0.9567512546590415
+  },
+  "off": {
+   "picture": {
+    "error": 0.6625,
+    "harvest": 0.3375,
+    "waste": 0.01,
+    "bleed": 0.6525
+   },
+   "bands": {
+    "error": 0.28795833333333326,
+    "harvest": 0.7120416666666667,
+    "waste": 0.28795833333333326,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.48550781578170094,
+    "harvest": 0.514492184218299,
+    "waste": 0.3,
+    "bleed": 0.18550781578170095
+   },
+   "yin": {
+    "error": 0.08860322806359208,
+    "harvest": 0.9113967719364079,
+    "waste": 0.08860322806359208,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9125,
+    "harvest": 0.08750000000000002,
+    "waste": 0.01,
+    "bleed": 0.9025
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 0.5647351385140075,
+    "harvest": 0.4352648614859925,
+    "waste": 0.3,
+    "bleed": 0.2647351385140075
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.25,
+   "bands": -0.7120416666666667,
+   "flatness": -0.514492184218299,
+   "yin": -0.47613191045041536,
+   "onsets": 0.0,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 10,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.5714175450151633,
+   "alpha_bass": 1.2473795274152006,
+   "alpha_treble": 0.06414568798514364,
+   "harm_width": 0.01724093524354384,
+   "gamma": 1.2860408499080367,
+   "envelope": 0.23011432423785816,
+   "phase_drift": 0.13170329495515942,
+   "sep_use": 0.10987789674403392,
+   "fade_ms": 34.8335814398592,
+   "seed": 188.77309869449854,
+   "ch_melody": 0.6690312586962457,
+   "ch_picture": 0.9567512546590415
+  },
+  "off": {
+   "picture": {
+    "error": 0.8875,
+    "harvest": 0.11250000000000004,
+    "waste": 0.01,
+    "bleed": 0.8775
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 0.9472126422127413,
+    "harvest": 0.05278735778725874,
+    "waste": 0.3,
+    "bleed": 0.6472126422127413
+   },
+   "yin": {
+    "error": 0.4451576227354472,
+    "harvest": 0.5548423772645528,
+    "waste": 0.3,
+    "bleed": 0.1451576227354472
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8375,
+    "harvest": 0.16249999999999998,
+    "waste": 0.01,
+    "bleed": 0.8275
+   },
+   "bands": {
+    "error": 0.9384083333333334,
+    "harvest": 0.0615916666666666,
+    "waste": 0.5,
+    "bleed": 0.4384083333333334
+   },
+   "flatness": {
+    "error": 0.9146894505071812,
+    "harvest": 0.0853105494928188,
+    "waste": 0.3,
+    "bleed": 0.6146894505071812
+   },
+   "yin": {
+    "error": 0.3875801661103902,
+    "harvest": 0.6124198338896099,
+    "waste": 0.3,
+    "bleed": 0.08758016611039021
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.04999999999999993,
+   "bands": 0.0615916666666666,
+   "flatness": 0.03252319170556006,
+   "yin": 0.05757745662505709,
+   "onsets": 0.0,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 10,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.5714175450151633,
+   "alpha_bass": 1.2473795274152006,
+   "alpha_treble": 0.06414568798514364,
+   "harm_width": 0.01724093524354384,
+   "gamma": 1.2860408499080367,
+   "envelope": 0.23011432423785816,
+   "phase_drift": 0.13170329495515942,
+   "sep_use": 0.10987789674403392,
+   "fade_ms": 34.8335814398592,
+   "seed": 188.77309869449854,
+   "ch_melody": 0.6690312586962457,
+   "ch_picture": 0.9567512546590415
+  },
+  "off": {
+   "picture": {
+    "error": 0.8333333333333334,
+    "harvest": 0.16666666666666663,
+    "waste": 0.01,
+    "bleed": 0.8233333333333334
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 0.4434001516817249,
+    "harvest": 0.556599848318275,
+    "waste": 0.3,
+    "bleed": 0.14340015168172493
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9208333333333334,
+    "harvest": 0.07916666666666661,
+    "waste": 0.01,
+    "bleed": 0.9108333333333334
+   },
+   "bands": {
+    "error": 0.788033333333333,
+    "harvest": 0.21196666666666697,
+    "waste": 0.5,
+    "bleed": 0.28803333333333303
+   },
+   "flatness": {
+    "error": 0.5839478885949533,
+    "harvest": 0.4160521114050467,
+    "waste": 0.3,
+    "bleed": 0.2839478885949533
+   },
+   "yin": {
+    "error": 0.350828935113927,
+    "harvest": 0.649171064886073,
+    "waste": 0.3,
+    "bleed": 0.050828935113927
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.08750000000000002,
+   "bands": 0.21196666666666697,
+   "flatness": 0.4160521114050467,
+   "yin": 0.09257121656779799,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 10,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.5714175450151633,
+   "alpha_bass": 1.2473795274152006,
+   "alpha_treble": 0.06414568798514364,
+   "harm_width": 0.01724093524354384,
+   "gamma": 1.2860408499080367,
+   "envelope": 0.23011432423785816,
+   "phase_drift": 0.13170329495515942,
+   "sep_use": 0.10987789674403392,
+   "fade_ms": 34.8335814398592,
+   "seed": 188.77309869449854,
+   "ch_melody": 0.6690312586962457,
+   "ch_picture": 0.9567512546590415
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.7142857142857142,
+    "harvest": 0.2857142857142858,
+    "waste": 0.25,
+    "bleed": 0.4642857142857142
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9,
+    "harvest": 0.09999999999999998,
+    "waste": 0.01,
+    "bleed": 0.89
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 0.46240071077103184,
+    "harvest": 0.5375992892289682,
+    "waste": 0.3,
+    "bleed": 0.16240071077103185
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.09999999999999998,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.5375992892289682,
+   "onsets": -0.2857142857142858,
+   "loudness": -0.012499999999999956
+  }
+ },
+ {
+  "recipe": 11,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.42068836452004,
+   "alpha_bass": 0.396132697966427,
+   "alpha_treble": 1.8155308726279973,
+   "harm_width": 0.02618032686533898,
+   "gamma": 1.3532365129839687,
+   "envelope": 0.92704678112102,
+   "phase_drift": 0.3555212771085644,
+   "sep_use": 1.7322242791392115,
+   "fade_ms": 15.40099397533862,
+   "seed": 291.02328708557,
+   "ch_melody": 0.48968886625097674,
+   "ch_picture": 0.8729652673974396
+  },
+  "off": {
+   "picture": {
+    "error": 0.6791666666666667,
+    "harvest": 0.3208333333333333,
+    "waste": 0.01,
+    "bleed": 0.6691666666666667
+   },
+   "bands": {
+    "error": 0.1918708333333341,
+    "harvest": 0.8081291666666659,
+    "waste": 0.1918708333333341,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.059423420470800764,
+    "harvest": 0.9405765795291993,
+    "waste": 0.059423420470800764,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.27874065770339507,
+    "harvest": 0.7212593422966049,
+    "waste": 0.27874065770339507,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8375,
+    "harvest": 0.16249999999999998,
+    "waste": 0.01,
+    "bleed": 0.8275
+   },
+   "bands": {
+    "error": 0.17542500000000016,
+    "harvest": 0.8245749999999998,
+    "waste": 0.17542500000000016,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.11538207411884535,
+    "harvest": 0.8846179258811546,
+    "waste": 0.11538207411884535,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.06031399389430736,
+    "harvest": 0.9396860061056926,
+    "waste": 0.06031399389430736,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.15833333333333333,
+   "bands": 0.016445833333333937,
+   "flatness": -0.05595865364804464,
+   "yin": 0.2184266638090877,
+   "onsets": 0.10204081632653061,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 11,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.42068836452004,
+   "alpha_bass": 0.396132697966427,
+   "alpha_treble": 1.8155308726279973,
+   "harm_width": 0.02618032686533898,
+   "gamma": 1.3532365129839687,
+   "envelope": 0.92704678112102,
+   "phase_drift": 0.3555212771085644,
+   "sep_use": 1.7322242791392115,
+   "fade_ms": 15.40099397533862,
+   "seed": 291.02328708557,
+   "ch_melody": 0.48968886625097674,
+   "ch_picture": 0.8729652673974396
+  },
+  "off": {
+   "picture": {
+    "error": 0.8125,
+    "harvest": 0.1875,
+    "waste": 0.01,
+    "bleed": 0.8025
+   },
+   "bands": {
+    "error": 0.1862291666666671,
+    "harvest": 0.8137708333333329,
+    "waste": 0.1862291666666671,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.04255961441879589,
+    "harvest": 0.9574403855812041,
+    "waste": 0.04255961441879589,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.09373147814718662,
+    "harvest": 0.9062685218528134,
+    "waste": 0.09373147814718662,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8083333333333333,
+    "harvest": 0.19166666666666665,
+    "waste": 0.01,
+    "bleed": 0.7983333333333333
+   },
+   "bands": {
+    "error": 0.18519166666666642,
+    "harvest": 0.8148083333333336,
+    "waste": 0.18519166666666642,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.03922071315328127,
+    "harvest": 0.9607792868467188,
+    "waste": 0.03922071315328127,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.09373147814718662,
+    "harvest": 0.9062685218528134,
+    "waste": 0.09373147814718662,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.004166666666666652,
+   "bands": 0.0010375000000006906,
+   "flatness": 0.0033389012655146155,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 11,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.42068836452004,
+   "alpha_bass": 0.396132697966427,
+   "alpha_treble": 1.8155308726279973,
+   "harm_width": 0.02618032686533898,
+   "gamma": 1.3532365129839687,
+   "envelope": 0.92704678112102,
+   "phase_drift": 0.3555212771085644,
+   "sep_use": 1.7322242791392115,
+   "fade_ms": 15.40099397533862,
+   "seed": 291.02328708557,
+   "ch_melody": 0.48968886625097674,
+   "ch_picture": 0.8729652673974396
+  },
+  "off": {
+   "picture": {
+    "error": 0.7208333333333333,
+    "harvest": 0.2791666666666667,
+    "waste": 0.01,
+    "bleed": 0.7108333333333333
+   },
+   "bands": {
+    "error": 0.24295000000000067,
+    "harvest": 0.7570499999999993,
+    "waste": 0.24295000000000067,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.45473615711494697,
+    "harvest": 0.545263842885053,
+    "waste": 0.3,
+    "bleed": 0.15473615711494698
+   },
+   "yin": {
+    "error": 0.04492816456093057,
+    "harvest": 0.9550718354390695,
+    "waste": 0.04492816456093057,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7916666666666666,
+    "harvest": 0.20833333333333337,
+    "waste": 0.01,
+    "bleed": 0.7816666666666666
+   },
+   "bands": {
+    "error": 0.18479583333333327,
+    "harvest": 0.8152041666666667,
+    "waste": 0.18479583333333327,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.022691411202070765,
+    "harvest": 0.9773085887979293,
+    "waste": 0.022691411202070765,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.12019267887435792,
+    "harvest": 0.8798073211256421,
+    "waste": 0.12019267887435792,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.0708333333333333,
+   "bands": 0.058154166666667395,
+   "flatness": 0.4320447459128762,
+   "yin": -0.0752645143134274,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 11,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.42068836452004,
+   "alpha_bass": 0.396132697966427,
+   "alpha_treble": 1.8155308726279973,
+   "harm_width": 0.02618032686533898,
+   "gamma": 1.3532365129839687,
+   "envelope": 0.92704678112102,
+   "phase_drift": 0.3555212771085644,
+   "sep_use": 1.7322242791392115,
+   "fade_ms": 15.40099397533862,
+   "seed": 291.02328708557,
+   "ch_melody": 0.48968886625097674,
+   "ch_picture": 0.8729652673974396
+  },
+  "off": {
+   "picture": {
+    "error": 0.9958333333333333,
+    "harvest": 0.004166666666666652,
+    "waste": 0.01,
+    "bleed": 0.9858333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.85,
+    "harvest": 0.15000000000000002,
+    "waste": 0.01,
+    "bleed": 0.84
+   },
+   "bands": {
+    "error": 0.3006583333333332,
+    "harvest": 0.6993416666666668,
+    "waste": 0.3006583333333332,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.4751450287461542,
+    "harvest": 0.5248549712538457,
+    "waste": 0.3,
+    "bleed": 0.17514502874615423
+   },
+   "yin": {
+    "error": 0.11751916948317945,
+    "harvest": 0.8824808305168206,
+    "waste": 0.11751916948317945,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.14583333333333337,
+   "bands": 0.6993416666666668,
+   "flatness": 0.5248549712538457,
+   "yin": 0.8824808305168206,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 12,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.11477524496215644,
+   "alpha_bass": 1.3567565222774771,
+   "alpha_treble": 0.6993546296023032,
+   "harm_width": 0.026352612165872664,
+   "gamma": 0.8914872796039472,
+   "envelope": 0.9496536586008246,
+   "phase_drift": 0.7609083900093028,
+   "sep_use": 0.5252479180796594,
+   "fade_ms": 11.82115577185851,
+   "seed": 822.8523718293835,
+   "ch_melody": 0.1716137930248347,
+   "ch_picture": 0.8277092797808421
+  },
+  "off": {
+   "picture": {
+    "error": 0.6625,
+    "harvest": 0.3375,
+    "waste": 0.01,
+    "bleed": 0.6525
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7875,
+    "harvest": 0.21250000000000002,
+    "waste": 0.01,
+    "bleed": 0.7775
+   },
+   "bands": {
+    "error": 0.8425916666666663,
+    "harvest": 0.1574083333333337,
+    "waste": 0.5,
+    "bleed": 0.3425916666666663
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.125,
+   "bands": 0.1574083333333337,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 12,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.11477524496215644,
+   "alpha_bass": 1.3567565222774771,
+   "alpha_treble": 0.6993546296023032,
+   "harm_width": 0.026352612165872664,
+   "gamma": 0.8914872796039472,
+   "envelope": 0.9496536586008246,
+   "phase_drift": 0.7609083900093028,
+   "sep_use": 0.5252479180796594,
+   "fade_ms": 11.82115577185851,
+   "seed": 822.8523718293835,
+   "ch_melody": 0.1716137930248347,
+   "ch_picture": 0.8277092797808421
+  },
+  "off": {
+   "picture": {
+    "error": 0.7458333333333333,
+    "harvest": 0.25416666666666665,
+    "waste": 0.01,
+    "bleed": 0.7358333333333333
+   },
+   "bands": {
+    "error": 0.9930374999999999,
+    "harvest": 0.006962500000000094,
+    "waste": 0.5,
+    "bleed": 0.4930374999999999
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7416666666666667,
+    "harvest": 0.2583333333333333,
+    "waste": 0.01,
+    "bleed": 0.7316666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.004166666666666652,
+   "bands": -0.006962500000000094,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 12,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.11477524496215644,
+   "alpha_bass": 1.3567565222774771,
+   "alpha_treble": 0.6993546296023032,
+   "harm_width": 0.026352612165872664,
+   "gamma": 0.8914872796039472,
+   "envelope": 0.9496536586008246,
+   "phase_drift": 0.7609083900093028,
+   "sep_use": 0.5252479180796594,
+   "fade_ms": 11.82115577185851,
+   "seed": 822.8523718293835,
+   "ch_melody": 0.1716137930248347,
+   "ch_picture": 0.8277092797808421
+  },
+  "off": {
+   "picture": {
+    "error": 0.6166666666666667,
+    "harvest": 0.3833333333333333,
+    "waste": 0.01,
+    "bleed": 0.6066666666666667
+   },
+   "bands": {
+    "error": 0.9267041666666664,
+    "harvest": 0.07329583333333356,
+    "waste": 0.5,
+    "bleed": 0.42670416666666644
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7375,
+    "harvest": 0.26249999999999996,
+    "waste": 0.01,
+    "bleed": 0.7275
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.12083333333333335,
+   "bands": -0.07329583333333356,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.10204081632653061,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 12,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.11477524496215644,
+   "alpha_bass": 1.3567565222774771,
+   "alpha_treble": 0.6993546296023032,
+   "harm_width": 0.026352612165872664,
+   "gamma": 0.8914872796039472,
+   "envelope": 0.9496536586008246,
+   "phase_drift": 0.7609083900093028,
+   "sep_use": 0.5252479180796594,
+   "fade_ms": 11.82115577185851,
+   "seed": 822.8523718293835,
+   "ch_melody": 0.1716137930248347,
+   "ch_picture": 0.8277092797808421
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6291666666666667,
+    "harvest": 0.37083333333333335,
+    "waste": 0.01,
+    "bleed": 0.6191666666666666
+   },
+   "bands": {
+    "error": 0.48812916666666656,
+    "harvest": 0.5118708333333335,
+    "waste": 0.48812916666666656,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.7657659491621996,
+    "harvest": 0.23423405083780036,
+    "waste": 0.3,
+    "bleed": 0.46576594916219966
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.37083333333333335,
+   "bands": 0.5118708333333335,
+   "flatness": 0.23423405083780036,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 13,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.4411128736455555,
+   "alpha_bass": 0.5298371726534226,
+   "alpha_treble": 0.19277368643609227,
+   "harm_width": 0.02466129083050982,
+   "gamma": 1.0436604012131032,
+   "envelope": 0.17352408729599922,
+   "phase_drift": 0.8483349777727602,
+   "sep_use": 1.3894438287699267,
+   "fade_ms": 11.71575550245725,
+   "seed": 619.6034410494497,
+   "ch_melody": 0.7854583385477895,
+   "ch_picture": 0.6483715493803153
+  },
+  "off": {
+   "picture": {
+    "error": 0.6416666666666666,
+    "harvest": 0.3583333333333334,
+    "waste": 0.01,
+    "bleed": 0.6316666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.9183673469387755,
+    "harvest": 0.08163265306122447,
+    "waste": 0.25,
+    "bleed": 0.6683673469387755
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8333333333333334,
+    "harvest": 0.16666666666666663,
+    "waste": 0.01,
+    "bleed": 0.8233333333333334
+   },
+   "bands": {
+    "error": 0.6849083333333333,
+    "harvest": 0.31509166666666666,
+    "waste": 0.5,
+    "bleed": 0.18490833333333334
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 0.7331685343967135,
+    "harvest": 0.2668314656032865,
+    "waste": 0.3,
+    "bleed": 0.4331685343967135
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.19166666666666676,
+   "bands": 0.31509166666666666,
+   "flatness": 0.0,
+   "yin": 0.2668314656032865,
+   "onsets": 0.9183673469387755,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 13,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.4411128736455555,
+   "alpha_bass": 0.5298371726534226,
+   "alpha_treble": 0.19277368643609227,
+   "harm_width": 0.02466129083050982,
+   "gamma": 1.0436604012131032,
+   "envelope": 0.17352408729599922,
+   "phase_drift": 0.8483349777727602,
+   "sep_use": 1.3894438287699267,
+   "fade_ms": 11.71575550245725,
+   "seed": 619.6034410494497,
+   "ch_melody": 0.7854583385477895,
+   "ch_picture": 0.6483715493803153
+  },
+  "off": {
+   "picture": {
+    "error": 0.85,
+    "harvest": 0.15000000000000002,
+    "waste": 0.01,
+    "bleed": 0.84
+   },
+   "bands": {
+    "error": 0.6930708333333332,
+    "harvest": 0.3069291666666668,
+    "waste": 0.5,
+    "bleed": 0.1930708333333332
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 0.8588257485371665,
+    "harvest": 0.14117425146283347,
+    "waste": 0.3,
+    "bleed": 0.5588257485371666
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8208333333333333,
+    "harvest": 0.1791666666666667,
+    "waste": 0.01,
+    "bleed": 0.8108333333333333
+   },
+   "bands": {
+    "error": 0.7705416666666667,
+    "harvest": 0.22945833333333332,
+    "waste": 0.5,
+    "bleed": 0.2705416666666667
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 0.96448029537077,
+    "harvest": 0.03551970462923004,
+    "waste": 0.3,
+    "bleed": 0.66448029537077
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.029166666666666674,
+   "bands": -0.07747083333333349,
+   "flatness": 0.0,
+   "yin": -0.10565454683360342,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 13,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.4411128736455555,
+   "alpha_bass": 0.5298371726534226,
+   "alpha_treble": 0.19277368643609227,
+   "harm_width": 0.02466129083050982,
+   "gamma": 1.0436604012131032,
+   "envelope": 0.17352408729599922,
+   "phase_drift": 0.8483349777727602,
+   "sep_use": 1.3894438287699267,
+   "fade_ms": 11.71575550245725,
+   "seed": 619.6034410494497,
+   "ch_melody": 0.7854583385477895,
+   "ch_picture": 0.6483715493803153
+  },
+  "off": {
+   "picture": {
+    "error": 0.7875,
+    "harvest": 0.21250000000000002,
+    "waste": 0.01,
+    "bleed": 0.7775
+   },
+   "bands": {
+    "error": 0.7790333333333332,
+    "harvest": 0.22096666666666676,
+    "waste": 0.5,
+    "bleed": 0.27903333333333324
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 0.96448029537077,
+    "harvest": 0.03551970462923004,
+    "waste": 0.3,
+    "bleed": 0.66448029537077
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8708333333333333,
+    "harvest": 0.12916666666666665,
+    "waste": 0.01,
+    "bleed": 0.8608333333333333
+   },
+   "bands": {
+    "error": 0.8634083333333331,
+    "harvest": 0.1365916666666669,
+    "waste": 0.5,
+    "bleed": 0.3634083333333331
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.08333333333333337,
+   "bands": -0.08437499999999987,
+   "flatness": 0.0,
+   "yin": -0.03551970462923004,
+   "onsets": 0.40816326530612246,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 13,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.4411128736455555,
+   "alpha_bass": 0.5298371726534226,
+   "alpha_treble": 0.19277368643609227,
+   "harm_width": 0.02466129083050982,
+   "gamma": 1.0436604012131032,
+   "envelope": 0.17352408729599922,
+   "phase_drift": 0.8483349777727602,
+   "sep_use": 1.3894438287699267,
+   "fade_ms": 11.71575550245725,
+   "seed": 619.6034410494497,
+   "ch_melody": 0.7854583385477895,
+   "ch_picture": 0.6483715493803153
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6291666666666667,
+    "harvest": 0.37083333333333335,
+    "waste": 0.01,
+    "bleed": 0.6191666666666666
+   },
+   "bands": {
+    "error": 0.09472916666666692,
+    "harvest": 0.905270833333333,
+    "waste": 0.09472916666666692,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.14088436692978143,
+    "harvest": 0.8591156330702185,
+    "waste": 0.14088436692978143,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.01739305804270777,
+    "harvest": 0.9826069419572923,
+    "waste": 0.01739305804270777,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.37083333333333335,
+   "bands": 0.905270833333333,
+   "flatness": 0.8591156330702185,
+   "yin": 0.9826069419572923,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 14,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.2006067393740176,
+   "alpha_bass": 0.7492872166524369,
+   "alpha_treble": 1.8046563618312574,
+   "harm_width": 0.010059313231036583,
+   "gamma": 1.1986444680900794,
+   "envelope": 0.6077492799700495,
+   "phase_drift": 0.8651947217545277,
+   "sep_use": 1.659086425553652,
+   "fade_ms": 38.78407913582284,
+   "seed": 731.836037299646,
+   "ch_melody": 0.44003742986363215,
+   "ch_picture": 0.5352192965932948
+  },
+  "off": {
+   "picture": {
+    "error": 0.9166666666666666,
+    "harvest": 0.08333333333333337,
+    "waste": 0.01,
+    "bleed": 0.9066666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9583333333333334,
+    "harvest": 0.04166666666666663,
+    "waste": 0.01,
+    "bleed": 0.9483333333333334
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.04166666666666674,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": -0.10204081632653061,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 14,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.2006067393740176,
+   "alpha_bass": 0.7492872166524369,
+   "alpha_treble": 1.8046563618312574,
+   "harm_width": 0.010059313231036583,
+   "gamma": 1.1986444680900794,
+   "envelope": 0.6077492799700495,
+   "phase_drift": 0.8651947217545277,
+   "sep_use": 1.659086425553652,
+   "fade_ms": 38.78407913582284,
+   "seed": 731.836037299646,
+   "ch_melody": 0.44003742986363215,
+   "ch_picture": 0.5352192965932948
+  },
+  "off": {
+   "picture": {
+    "error": 0.9333333333333333,
+    "harvest": 0.06666666666666665,
+    "waste": 0.01,
+    "bleed": 0.9233333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9291666666666667,
+    "harvest": 0.0708333333333333,
+    "waste": 0.01,
+    "bleed": 0.9191666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.004166666666666652,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 14,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.2006067393740176,
+   "alpha_bass": 0.7492872166524369,
+   "alpha_treble": 1.8046563618312574,
+   "harm_width": 0.010059313231036583,
+   "gamma": 1.1986444680900794,
+   "envelope": 0.6077492799700495,
+   "phase_drift": 0.8651947217545277,
+   "sep_use": 1.659086425553652,
+   "fade_ms": 38.78407913582284,
+   "seed": 731.836037299646,
+   "ch_melody": 0.44003742986363215,
+   "ch_picture": 0.5352192965932948
+  },
+  "off": {
+   "picture": {
+    "error": 0.9166666666666666,
+    "harvest": 0.08333333333333337,
+    "waste": 0.01,
+    "bleed": 0.9066666666666666
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9458333333333333,
+    "harvest": 0.054166666666666696,
+    "waste": 0.01,
+    "bleed": 0.9358333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.029166666666666674,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.40816326530612246,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 14,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.2006067393740176,
+   "alpha_bass": 0.7492872166524369,
+   "alpha_treble": 1.8046563618312574,
+   "harm_width": 0.010059313231036583,
+   "gamma": 1.1986444680900794,
+   "envelope": 0.6077492799700495,
+   "phase_drift": 0.8651947217545277,
+   "sep_use": 1.659086425553652,
+   "fade_ms": 38.78407913582284,
+   "seed": 731.836037299646,
+   "ch_melody": 0.44003742986363215,
+   "ch_picture": 0.5352192965932948
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8041666666666667,
+    "harvest": 0.1958333333333333,
+    "waste": 0.01,
+    "bleed": 0.7941666666666667
+   },
+   "bands": {
+    "error": 0.3366458333333333,
+    "harvest": 0.6633541666666667,
+    "waste": 0.3366458333333333,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.23767165187711944,
+    "harvest": 0.7623283481228805,
+    "waste": 0.23767165187711944,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.049367420342844484,
+    "harvest": 0.9506325796571555,
+    "waste": 0.049367420342844484,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.1958333333333333,
+   "bands": 0.6633541666666667,
+   "flatness": 0.7623283481228805,
+   "yin": 0.9506325796571555,
+   "onsets": 0.40816326530612246,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 15,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.25061152381622775,
+   "alpha_bass": 0.7787118220557658,
+   "alpha_treble": 1.5120699401182147,
+   "harm_width": 0.02360023955274878,
+   "gamma": 0.7319110922433264,
+   "envelope": 0.47543530896437114,
+   "phase_drift": 0.5733918814187234,
+   "sep_use": 0.6663988492505961,
+   "fade_ms": 15.418885494992237,
+   "seed": 67.28647417325185,
+   "ch_melody": 0.7842898076972596,
+   "ch_picture": 0.6782977443737733
+  },
+  "off": {
+   "picture": {
+    "error": 0.9666666666666667,
+    "harvest": 0.033333333333333326,
+    "waste": 0.01,
+    "bleed": 0.9566666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9833333333333333,
+    "harvest": 0.01666666666666672,
+    "waste": 0.01,
+    "bleed": 0.9733333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.8163265306122448,
+    "harvest": 0.1836734693877552,
+    "waste": 0.25,
+    "bleed": 0.5663265306122448
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.016666666666666607,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.1836734693877552,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 15,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.25061152381622775,
+   "alpha_bass": 0.7787118220557658,
+   "alpha_treble": 1.5120699401182147,
+   "harm_width": 0.02360023955274878,
+   "gamma": 0.7319110922433264,
+   "envelope": 0.47543530896437114,
+   "phase_drift": 0.5733918814187234,
+   "sep_use": 0.6663988492505961,
+   "fade_ms": 15.418885494992237,
+   "seed": 67.28647417325185,
+   "ch_melody": 0.7842898076972596,
+   "ch_picture": 0.6782977443737733
+  },
+  "off": {
+   "picture": {
+    "error": 0.9875,
+    "harvest": 0.012499999999999956,
+    "waste": 0.01,
+    "bleed": 0.9775
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.8163265306122448,
+    "harvest": 0.1836734693877552,
+    "waste": 0.25,
+    "bleed": 0.5663265306122448
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.975,
+    "harvest": 0.025000000000000022,
+    "waste": 0.01,
+    "bleed": 0.965
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.8163265306122448,
+    "harvest": 0.1836734693877552,
+    "waste": 0.25,
+    "bleed": 0.5663265306122448
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.012500000000000067,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 15,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.25061152381622775,
+   "alpha_bass": 0.7787118220557658,
+   "alpha_treble": 1.5120699401182147,
+   "harm_width": 0.02360023955274878,
+   "gamma": 0.7319110922433264,
+   "envelope": 0.47543530896437114,
+   "phase_drift": 0.5733918814187234,
+   "sep_use": 0.6663988492505961,
+   "fade_ms": 15.418885494992237,
+   "seed": 67.28647417325185,
+   "ch_melody": 0.7842898076972596,
+   "ch_picture": 0.6782977443737733
+  },
+  "off": {
+   "picture": {
+    "error": 0.975,
+    "harvest": 0.025000000000000022,
+    "waste": 0.01,
+    "bleed": 0.965
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9875,
+    "harvest": 0.012499999999999956,
+    "waste": 0.01,
+    "bleed": 0.9775
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.012500000000000067,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 15,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.25061152381622775,
+   "alpha_bass": 0.7787118220557658,
+   "alpha_treble": 1.5120699401182147,
+   "harm_width": 0.02360023955274878,
+   "gamma": 0.7319110922433264,
+   "envelope": 0.47543530896437114,
+   "phase_drift": 0.5733918814187234,
+   "sep_use": 0.6663988492505961,
+   "fade_ms": 15.418885494992237,
+   "seed": 67.28647417325185,
+   "ch_melody": 0.7842898076972596,
+   "ch_picture": 0.6782977443737733
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.75,
+    "harvest": 0.25,
+    "waste": 0.01,
+    "bleed": 0.74
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.004166666666666652,
+    "harvest": 0.9958333333333333,
+    "waste": 0.004166666666666652,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.25,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.3877551020408164,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 16,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.2934839673712478,
+   "alpha_bass": 0.4599312590831319,
+   "alpha_treble": 1.6311702420184049,
+   "harm_width": 0.013775619401502912,
+   "gamma": 1.2454472685449172,
+   "envelope": 0.47591840219657167,
+   "phase_drift": 0.523020955005915,
+   "sep_use": 1.5062110208620643,
+   "fade_ms": 25.744661995602133,
+   "seed": 339.1105136643381,
+   "ch_melody": 0.8060240256045077,
+   "ch_picture": 0.7699196627494578
+  },
+  "off": {
+   "picture": {
+    "error": 0.5333333333333333,
+    "harvest": 0.4666666666666667,
+    "waste": 0.01,
+    "bleed": 0.5233333333333333
+   },
+   "bands": {
+    "error": 0.33246666666666663,
+    "harvest": 0.6675333333333333,
+    "waste": 0.33246666666666663,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.4534409399850382,
+    "harvest": 0.5465590600149618,
+    "waste": 0.3,
+    "bleed": 0.15344093998503822
+   },
+   "yin": {
+    "error": 0.9359010884507957,
+    "harvest": 0.06409891154920433,
+    "waste": 0.3,
+    "bleed": 0.6359010884507956
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.75,
+    "harvest": 0.25,
+    "waste": 0.01,
+    "bleed": 0.74
+   },
+   "bands": {
+    "error": 0.37007500000000004,
+    "harvest": 0.629925,
+    "waste": 0.37007500000000004,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.3346390555395521,
+    "harvest": 0.6653609444604479,
+    "waste": 0.3,
+    "bleed": 0.0346390555395521
+   },
+   "yin": {
+    "error": 0.22234291063072278,
+    "harvest": 0.7776570893692772,
+    "waste": 0.22234291063072278,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.21666666666666667,
+   "bands": -0.037608333333333355,
+   "flatness": 0.11880188444548612,
+   "yin": 0.7135581778200729,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 16,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.2934839673712478,
+   "alpha_bass": 0.4599312590831319,
+   "alpha_treble": 1.6311702420184049,
+   "harm_width": 0.013775619401502912,
+   "gamma": 1.2454472685449172,
+   "envelope": 0.47591840219657167,
+   "phase_drift": 0.523020955005915,
+   "sep_use": 1.5062110208620643,
+   "fade_ms": 25.744661995602133,
+   "seed": 339.1105136643381,
+   "ch_melody": 0.8060240256045077,
+   "ch_picture": 0.7699196627494578
+  },
+  "off": {
+   "picture": {
+    "error": 0.7666666666666666,
+    "harvest": 0.2333333333333334,
+    "waste": 0.01,
+    "bleed": 0.7566666666666666
+   },
+   "bands": {
+    "error": 0.3832166666666666,
+    "harvest": 0.6167833333333335,
+    "waste": 0.3832166666666666,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.3794896217049038,
+    "harvest": 0.6205103782950963,
+    "waste": 0.3,
+    "bleed": 0.07948962170490381
+   },
+   "yin": {
+    "error": 0.27133311481082467,
+    "harvest": 0.7286668851891753,
+    "waste": 0.27133311481082467,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.3061224489795918,
+    "harvest": 0.6938775510204083,
+    "waste": 0.25,
+    "bleed": 0.05612244897959179
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7458333333333333,
+    "harvest": 0.25416666666666665,
+    "waste": 0.01,
+    "bleed": 0.7358333333333333
+   },
+   "bands": {
+    "error": 0.3624166666666666,
+    "harvest": 0.6375833333333334,
+    "waste": 0.3624166666666666,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.3838659963047027,
+    "harvest": 0.6161340036952974,
+    "waste": 0.3,
+    "bleed": 0.0838659963047027
+   },
+   "yin": {
+    "error": 0.2938933324510595,
+    "harvest": 0.7061066675489405,
+    "waste": 0.2938933324510595,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.02083333333333326,
+   "bands": 0.02079999999999993,
+   "flatness": -0.004376374599798893,
+   "yin": -0.02256021764023486,
+   "onsets": 0.1020408163265305,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 16,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.2934839673712478,
+   "alpha_bass": 0.4599312590831319,
+   "alpha_treble": 1.6311702420184049,
+   "harm_width": 0.013775619401502912,
+   "gamma": 1.2454472685449172,
+   "envelope": 0.47591840219657167,
+   "phase_drift": 0.523020955005915,
+   "sep_use": 1.5062110208620643,
+   "fade_ms": 25.744661995602133,
+   "seed": 339.1105136643381,
+   "ch_melody": 0.8060240256045077,
+   "ch_picture": 0.7699196627494578
+  },
+  "off": {
+   "picture": {
+    "error": 0.6583333333333333,
+    "harvest": 0.3416666666666667,
+    "waste": 0.01,
+    "bleed": 0.6483333333333333
+   },
+   "bands": {
+    "error": 0.30826666666666674,
+    "harvest": 0.6917333333333333,
+    "waste": 0.30826666666666674,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.21024014647830191,
+    "harvest": 0.7897598535216981,
+    "waste": 0.21024014647830191,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.2497470288782204,
+    "harvest": 0.7502529711217796,
+    "waste": 0.2497470288782204,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7916666666666666,
+    "harvest": 0.20833333333333337,
+    "waste": 0.01,
+    "bleed": 0.7816666666666666
+   },
+   "bands": {
+    "error": 0.4105916666666665,
+    "harvest": 0.5894083333333335,
+    "waste": 0.4105916666666665,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.493366402394222,
+    "harvest": 0.506633597605778,
+    "waste": 0.3,
+    "bleed": 0.19336640239422204
+   },
+   "yin": {
+    "error": 0.359561333481603,
+    "harvest": 0.640438666518397,
+    "waste": 0.3,
+    "bleed": 0.05956133348160303
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.1333333333333333,
+   "bands": -0.10232499999999978,
+   "flatness": -0.2831262559159201,
+   "yin": -0.1098143046033826,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 16,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.2934839673712478,
+   "alpha_bass": 0.4599312590831319,
+   "alpha_treble": 1.6311702420184049,
+   "harm_width": 0.013775619401502912,
+   "gamma": 1.2454472685449172,
+   "envelope": 0.47591840219657167,
+   "phase_drift": 0.523020955005915,
+   "sep_use": 1.5062110208620643,
+   "fade_ms": 25.744661995602133,
+   "seed": 339.1105136643381,
+   "ch_melody": 0.8060240256045077,
+   "ch_picture": 0.7699196627494578
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8041666666666667,
+    "harvest": 0.1958333333333333,
+    "waste": 0.01,
+    "bleed": 0.7941666666666667
+   },
+   "bands": {
+    "error": 0.29845833333333377,
+    "harvest": 0.7015416666666663,
+    "waste": 0.29845833333333377,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.4700036292457356,
+    "harvest": 0.5299963707542644,
+    "waste": 0.3,
+    "bleed": 0.1700036292457356
+   },
+   "yin": {
+    "error": 0.17188576955141227,
+    "harvest": 0.8281142304485878,
+    "waste": 0.17188576955141227,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.01666666666666672,
+    "harvest": 0.9833333333333333,
+    "waste": 0.01,
+    "bleed": 0.006666666666666718
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.1958333333333333,
+   "bands": 0.7015416666666663,
+   "flatness": 0.5299963707542644,
+   "yin": 0.8281142304485878,
+   "onsets": 0.0,
+   "loudness": -0.008333333333333415
+  }
+ },
+ {
+  "recipe": 17,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.28677526035290213,
+   "alpha_bass": 0.8992835122995431,
+   "alpha_treble": 0.6508379637561561,
+   "harm_width": 0.011483653581830927,
+   "gamma": 1.39564683503757,
+   "envelope": 0.3717104561268294,
+   "phase_drift": 0.9783933345551957,
+   "sep_use": 0.6530162111537965,
+   "fade_ms": 27.11747569599728,
+   "seed": 546.3050227507518,
+   "ch_melody": 0.6333372943812394,
+   "ch_picture": 0.7779063895246545
+  },
+  "off": {
+   "picture": {
+    "error": 0.6375,
+    "harvest": 0.36250000000000004,
+    "waste": 0.01,
+    "bleed": 0.6275
+   },
+   "bands": {
+    "error": 0.2096124999999993,
+    "harvest": 0.7903875000000007,
+    "waste": 0.2096124999999993,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.022187914975362138,
+    "harvest": 0.9778120850246379,
+    "waste": 0.022187914975362138,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.4054651081081644,
+    "harvest": 0.5945348918918356,
+    "waste": 0.3,
+    "bleed": 0.1054651081081644
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7708333333333334,
+    "harvest": 0.22916666666666663,
+    "waste": 0.01,
+    "bleed": 0.7608333333333334
+   },
+   "bands": {
+    "error": 0.3489291666666669,
+    "harvest": 0.651070833333333,
+    "waste": 0.3489291666666669,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.2919647342437816,
+    "harvest": 0.7080352657562183,
+    "waste": 0.2919647342437816,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.11751916948317945,
+    "harvest": 0.8824808305168206,
+    "waste": 0.11751916948317945,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.13333333333333341,
+   "bands": -0.13931666666666764,
+   "flatness": -0.26977681926841957,
+   "yin": 0.28794593862498497,
+   "onsets": -0.5918367346938775,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 17,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.28677526035290213,
+   "alpha_bass": 0.8992835122995431,
+   "alpha_treble": 0.6508379637561561,
+   "harm_width": 0.011483653581830927,
+   "gamma": 1.39564683503757,
+   "envelope": 0.3717104561268294,
+   "phase_drift": 0.9783933345551957,
+   "sep_use": 0.6530162111537965,
+   "fade_ms": 27.11747569599728,
+   "seed": 546.3050227507518,
+   "ch_melody": 0.6333372943812394,
+   "ch_picture": 0.7779063895246545
+  },
+  "off": {
+   "picture": {
+    "error": 0.7416666666666667,
+    "harvest": 0.2583333333333333,
+    "waste": 0.01,
+    "bleed": 0.7316666666666667
+   },
+   "bands": {
+    "error": 0.3120166666666671,
+    "harvest": 0.687983333333333,
+    "waste": 0.3120166666666671,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.2749430466743512,
+    "harvest": 0.7250569533256488,
+    "waste": 0.2749430466743512,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.012658903992144893,
+    "harvest": 0.9873410960078551,
+    "waste": 0.012658903992144893,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7208333333333333,
+    "harvest": 0.2791666666666667,
+    "waste": 0.01,
+    "bleed": 0.7108333333333333
+   },
+   "bands": {
+    "error": 0.27972500000000067,
+    "harvest": 0.7202749999999993,
+    "waste": 0.27972500000000067,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.18617512610994455,
+    "harvest": 0.8138248738900554,
+    "waste": 0.18617512610994455,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.021837531751330765,
+    "harvest": 0.9781624682486693,
+    "waste": 0.021837531751330765,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.02083333333333337,
+   "bands": 0.032291666666666385,
+   "flatness": 0.08876792056440663,
+   "yin": -0.009178627759185876,
+   "onsets": 0.0,
+   "loudness": -0.004166666666666652
+  }
+ },
+ {
+  "recipe": 17,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.28677526035290213,
+   "alpha_bass": 0.8992835122995431,
+   "alpha_treble": 0.6508379637561561,
+   "harm_width": 0.011483653581830927,
+   "gamma": 1.39564683503757,
+   "envelope": 0.3717104561268294,
+   "phase_drift": 0.9783933345551957,
+   "sep_use": 0.6530162111537965,
+   "fade_ms": 27.11747569599728,
+   "seed": 546.3050227507518,
+   "ch_melody": 0.6333372943812394,
+   "ch_picture": 0.7779063895246545
+  },
+  "off": {
+   "picture": {
+    "error": 0.6708333333333334,
+    "harvest": 0.3291666666666666,
+    "waste": 0.01,
+    "bleed": 0.6608333333333334
+   },
+   "bands": {
+    "error": 0.32915,
+    "harvest": 0.67085,
+    "waste": 0.32915,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.2791713827838723,
+    "harvest": 0.7208286172161277,
+    "waste": 0.2791713827838723,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.004291871845695721,
+    "harvest": 0.9957081281543043,
+    "waste": 0.004291871845695721,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8,
+    "harvest": 0.19999999999999996,
+    "waste": 0.01,
+    "bleed": 0.79
+   },
+   "bands": {
+    "error": 0.24162083333333362,
+    "harvest": 0.7583791666666664,
+    "waste": 0.24162083333333362,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.012903404835907841,
+    "harvest": 0.9870965951640922,
+    "waste": 0.012903404835907841,
+    "bleed": 0.0
+   },
+   "yin": {
+    "error": 0.10943957626387608,
+    "harvest": 0.8905604237361239,
+    "waste": 0.10943957626387608,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.12916666666666665,
+   "bands": 0.08752916666666644,
+   "flatness": 0.26626797794796453,
+   "yin": -0.10514770441818044,
+   "onsets": 1.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 17,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.28677526035290213,
+   "alpha_bass": 0.8992835122995431,
+   "alpha_treble": 0.6508379637561561,
+   "harm_width": 0.011483653581830927,
+   "gamma": 1.39564683503757,
+   "envelope": 0.3717104561268294,
+   "phase_drift": 0.9783933345551957,
+   "sep_use": 0.6530162111537965,
+   "fade_ms": 27.11747569599728,
+   "seed": 546.3050227507518,
+   "ch_melody": 0.6333372943812394,
+   "ch_picture": 0.7779063895246545
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.8625,
+    "harvest": 0.13749999999999996,
+    "waste": 0.01,
+    "bleed": 0.8525
+   },
+   "bands": {
+    "error": 0.5986041666666666,
+    "harvest": 0.4013958333333334,
+    "waste": 0.5,
+    "bleed": 0.0986041666666666
+   },
+   "flatness": {
+    "error": 0.9389821430762256,
+    "harvest": 0.06101785692377437,
+    "waste": 0.3,
+    "bleed": 0.6389821430762257
+   },
+   "yin": {
+    "error": 0.3042320466649533,
+    "harvest": 0.6957679533350467,
+    "waste": 0.3,
+    "bleed": 0.004232046664953304
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.01666666666666672,
+    "harvest": 0.9833333333333333,
+    "waste": 0.01,
+    "bleed": 0.006666666666666718
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.13749999999999996,
+   "bands": 0.4013958333333334,
+   "flatness": 0.06101785692377437,
+   "yin": 0.6957679533350467,
+   "onsets": -0.4897959183673469,
+   "loudness": -0.004166666666666763
+  }
+ },
+ {
+  "recipe": 18,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.15972261932385243,
+   "alpha_bass": 0.3776919443458826,
+   "alpha_treble": 1.6184952998332653,
+   "harm_width": 0.024401520382992196,
+   "gamma": 1.2845498844141816,
+   "envelope": 0.366775707748775,
+   "phase_drift": 0.2995574083779815,
+   "sep_use": 0.647297485990801,
+   "fade_ms": 4.71757075538709,
+   "seed": 0.26464199493092533,
+   "ch_melody": 0.4965015558650281,
+   "ch_picture": 0.6301283492755722
+  },
+  "off": {
+   "picture": {
+    "error": 0.41666666666666663,
+    "harvest": 0.5833333333333334,
+    "waste": 0.01,
+    "bleed": 0.4066666666666666
+   },
+   "bands": {
+    "error": 0.7216249999999998,
+    "harvest": 0.27837500000000015,
+    "waste": 0.5,
+    "bleed": 0.22162499999999985
+   },
+   "flatness": {
+    "error": 0.9340802734376534,
+    "harvest": 0.06591972656234657,
+    "waste": 0.3,
+    "bleed": 0.6340802734376534
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6791666666666667,
+    "harvest": 0.3208333333333333,
+    "waste": 0.01,
+    "bleed": 0.6691666666666667
+   },
+   "bands": {
+    "error": 0.7824749999999999,
+    "harvest": 0.21752500000000008,
+    "waste": 0.5,
+    "bleed": 0.2824749999999999
+   },
+   "flatness": {
+    "error": 0.8595847043798542,
+    "harvest": 0.14041529562014576,
+    "waste": 0.3,
+    "bleed": 0.5595847043798543
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.26250000000000007,
+   "bands": -0.06085000000000007,
+   "flatness": 0.0744955690577992,
+   "yin": 0.0,
+   "onsets": 0.30612244897959184,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 18,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.15972261932385243,
+   "alpha_bass": 0.3776919443458826,
+   "alpha_treble": 1.6184952998332653,
+   "harm_width": 0.024401520382992196,
+   "gamma": 1.2845498844141816,
+   "envelope": 0.366775707748775,
+   "phase_drift": 0.2995574083779815,
+   "sep_use": 0.647297485990801,
+   "fade_ms": 4.71757075538709,
+   "seed": 0.26464199493092533,
+   "ch_melody": 0.4965015558650281,
+   "ch_picture": 0.6301283492755722
+  },
+  "off": {
+   "picture": {
+    "error": 0.575,
+    "harvest": 0.42500000000000004,
+    "waste": 0.01,
+    "bleed": 0.565
+   },
+   "bands": {
+    "error": 0.7577541666666665,
+    "harvest": 0.2422458333333335,
+    "waste": 0.5,
+    "bleed": 0.2577541666666665
+   },
+   "flatness": {
+    "error": 0.8810620399904113,
+    "harvest": 0.11893796000958867,
+    "waste": 0.3,
+    "bleed": 0.5810620399904114
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.5583333333333333,
+    "harvest": 0.44166666666666665,
+    "waste": 0.01,
+    "bleed": 0.5483333333333333
+   },
+   "bands": {
+    "error": 0.7481083333333333,
+    "harvest": 0.25189166666666674,
+    "waste": 0.5,
+    "bleed": 0.24810833333333326
+   },
+   "flatness": {
+    "error": 0.8810620399904113,
+    "harvest": 0.11893796000958867,
+    "waste": 0.3,
+    "bleed": 0.5810620399904114
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.4081632653061224,
+    "harvest": 0.5918367346938775,
+    "waste": 0.25,
+    "bleed": 0.1581632653061224
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.016666666666666607,
+   "bands": 0.009645833333333242,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 18,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.15972261932385243,
+   "alpha_bass": 0.3776919443458826,
+   "alpha_treble": 1.6184952998332653,
+   "harm_width": 0.024401520382992196,
+   "gamma": 1.2845498844141816,
+   "envelope": 0.366775707748775,
+   "phase_drift": 0.2995574083779815,
+   "sep_use": 0.647297485990801,
+   "fade_ms": 4.71757075538709,
+   "seed": 0.26464199493092533,
+   "ch_melody": 0.4965015558650281,
+   "ch_picture": 0.6301283492755722
+  },
+  "off": {
+   "picture": {
+    "error": 0.5166666666666666,
+    "harvest": 0.4833333333333334,
+    "waste": 0.01,
+    "bleed": 0.5066666666666666
+   },
+   "bands": {
+    "error": 0.7221708333333332,
+    "harvest": 0.2778291666666668,
+    "waste": 0.5,
+    "bleed": 0.2221708333333332
+   },
+   "flatness": {
+    "error": 0.8486705441991759,
+    "harvest": 0.15132945580082413,
+    "waste": 0.3,
+    "bleed": 0.5486705441991759
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.7142857142857142,
+    "harvest": 0.2857142857142858,
+    "waste": 0.25,
+    "bleed": 0.4642857142857142
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6916666666666667,
+    "harvest": 0.30833333333333335,
+    "waste": 0.01,
+    "bleed": 0.6816666666666666
+   },
+   "bands": {
+    "error": 0.8025291666666664,
+    "harvest": 0.1974708333333336,
+    "waste": 0.5,
+    "bleed": 0.3025291666666664
+   },
+   "flatness": {
+    "error": 0.9416085398584451,
+    "harvest": 0.05839146014155494,
+    "waste": 0.3,
+    "bleed": 0.641608539858445
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.17500000000000004,
+   "bands": -0.0803583333333332,
+   "flatness": -0.09293799565926919,
+   "yin": 0.0,
+   "onsets": 0.7142857142857142,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 18,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.15972261932385243,
+   "alpha_bass": 0.3776919443458826,
+   "alpha_treble": 1.6184952998332653,
+   "harm_width": 0.024401520382992196,
+   "gamma": 1.2845498844141816,
+   "envelope": 0.366775707748775,
+   "phase_drift": 0.2995574083779815,
+   "sep_use": 0.647297485990801,
+   "fade_ms": 4.71757075538709,
+   "seed": 0.26464199493092533,
+   "ch_melody": 0.4965015558650281,
+   "ch_picture": 0.6301283492755722
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.25,
+    "bleed": 0.75
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.6875,
+    "harvest": 0.3125,
+    "waste": 0.01,
+    "bleed": 0.6775
+   },
+   "bands": {
+    "error": 0.29314583333333394,
+    "harvest": 0.7068541666666661,
+    "waste": 0.29314583333333394,
+    "bleed": 0.0
+   },
+   "flatness": {
+    "error": 0.712565266417047,
+    "harvest": 0.287434733582953,
+    "waste": 0.3,
+    "bleed": 0.412565266417047
+   },
+   "yin": {
+    "error": 0.04492816456093057,
+    "harvest": 0.9550718354390695,
+    "waste": 0.04492816456093057,
+    "bleed": 0.0
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.004166666666666652,
+    "harvest": 0.9958333333333333,
+    "waste": 0.004166666666666652,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.3125,
+   "bands": 0.7068541666666661,
+   "flatness": 0.287434733582953,
+   "yin": 0.9550718354390695,
+   "onsets": 0.3877551020408164,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 19,
+  "channel": "melody",
+  "genes": {
+   "alpha": 0.31246032632430554,
+   "alpha_bass": 1.2784247357284677,
+   "alpha_treble": 1.721351988656276,
+   "harm_width": 0.024279056339730716,
+   "gamma": 0.8766536514703925,
+   "envelope": 0.5231971240694322,
+   "phase_drift": 0.8281962498937634,
+   "sep_use": 0.8237831851798512,
+   "fade_ms": 14.035420699334225,
+   "seed": 327.6224804716291,
+   "ch_melody": 0.8156968628943577,
+   "ch_picture": 0.6927058808682794
+  },
+  "off": {
+   "picture": {
+    "error": 0.8,
+    "harvest": 0.19999999999999996,
+    "waste": 0.01,
+    "bleed": 0.79
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9666666666666667,
+    "harvest": 0.033333333333333326,
+    "waste": 0.01,
+    "bleed": 0.9566666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.16666666666666663,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.0,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 19,
+  "channel": "separation",
+  "genes": {
+   "alpha": 0.31246032632430554,
+   "alpha_bass": 1.2784247357284677,
+   "alpha_treble": 1.721351988656276,
+   "harm_width": 0.024279056339730716,
+   "gamma": 0.8766536514703925,
+   "envelope": 0.5231971240694322,
+   "phase_drift": 0.8281962498937634,
+   "sep_use": 0.8237831851798512,
+   "fade_ms": 14.035420699334225,
+   "seed": 327.6224804716291,
+   "ch_melody": 0.8156968628943577,
+   "ch_picture": 0.6927058808682794
+  },
+  "off": {
+   "picture": {
+    "error": 0.975,
+    "harvest": 0.025000000000000022,
+    "waste": 0.01,
+    "bleed": 0.965
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.5102040816326531,
+    "harvest": 0.4897959183673469,
+    "waste": 0.25,
+    "bleed": 0.2602040816326531
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9541666666666667,
+    "harvest": 0.04583333333333328,
+    "waste": 0.01,
+    "bleed": 0.9441666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.6122448979591836,
+    "harvest": 0.3877551020408164,
+    "waste": 0.25,
+    "bleed": 0.3622448979591836
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.02083333333333326,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": -0.1020408163265305,
+   "loudness": 0.004166666666666652
+  }
+ },
+ {
+  "recipe": 19,
+  "channel": "envelope",
+  "genes": {
+   "alpha": 0.31246032632430554,
+   "alpha_bass": 1.2784247357284677,
+   "alpha_treble": 1.721351988656276,
+   "harm_width": 0.024279056339730716,
+   "gamma": 0.8766536514703925,
+   "envelope": 0.5231971240694322,
+   "phase_drift": 0.8281962498937634,
+   "sep_use": 0.8237831851798512,
+   "fade_ms": 14.035420699334225,
+   "seed": 327.6224804716291,
+   "ch_melody": 0.8156968628943577,
+   "ch_picture": 0.6927058808682794
+  },
+  "off": {
+   "picture": {
+    "error": 0.9458333333333333,
+    "harvest": 0.054166666666666696,
+    "waste": 0.01,
+    "bleed": 0.9358333333333333
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.2040816326530612,
+    "harvest": 0.7959183673469388,
+    "waste": 0.2040816326530612,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.9666666666666667,
+    "harvest": 0.033333333333333326,
+    "waste": 0.01,
+    "bleed": 0.9566666666666667
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.0,
+    "harvest": 1.0,
+    "waste": 0.0,
+    "bleed": 0.0
+   }
+  },
+  "delta_harvest": {
+   "picture": -0.02083333333333337,
+   "bands": 0.0,
+   "flatness": 0.0,
+   "yin": 0.0,
+   "onsets": 0.20408163265306123,
+   "loudness": 0.0
+  }
+ },
+ {
+  "recipe": 19,
+  "channel": "picture",
+  "genes": {
+   "alpha": 0.31246032632430554,
+   "alpha_bass": 1.2784247357284677,
+   "alpha_treble": 1.721351988656276,
+   "harm_width": 0.024279056339730716,
+   "gamma": 0.8766536514703925,
+   "envelope": 0.5231971240694322,
+   "phase_drift": 0.8281962498937634,
+   "sep_use": 0.8237831851798512,
+   "fade_ms": 14.035420699334225,
+   "seed": 327.6224804716291,
+   "ch_melody": 0.8156968628943577,
+   "ch_picture": 0.6927058808682794
+  },
+  "off": {
+   "picture": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.01,
+    "bleed": 0.99
+   },
+   "bands": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.5,
+    "bleed": 0.5
+   },
+   "flatness": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "yin": {
+    "error": 1.0,
+    "harvest": 0.0,
+    "waste": 0.3,
+    "bleed": 0.7
+   },
+   "onsets": {
+    "error": 0.8163265306122448,
+    "harvest": 0.1836734693877552,
+    "waste": 0.25,
+    "bleed": 0.5663265306122448
+   },
+   "loudness": {
+    "error": 0.008333333333333304,
+    "harvest": 0.9916666666666667,
+    "waste": 0.008333333333333304,
+    "bleed": 0.0
+   }
+  },
+  "on": {
+   "picture": {
+    "error": 0.7875,
+    "harvest": 0.21250000000000002,
+    "waste": 0.01,
+    "bleed": 0.7775
+   },
+   "bands": {
+    "error": 0.8008249999999995,
+    "harvest": 0.19917500000000055,
+    "waste": 0.5,
+    "bleed": 0.30082499999999945
+   },
+   "flatness": {
+    "error": 0.4992200776456828,
+    "harvest": 0.5007799223543172,
+    "waste": 0.3,
+    "bleed": 0.19922007764568284
+   },
+   "yin": {
+    "error": 0.3256500353122224,
+    "harvest": 0.6743499646877775,
+    "waste": 0.3,
+    "bleed": 0.02565003531222243
+   },
+   "onsets": {
+    "error": 0.1020408163265306,
+    "harvest": 0.8979591836734694,
+    "waste": 0.1020408163265306,
+    "bleed": 0.0
+   },
+   "loudness": {
+    "error": 0.012499999999999956,
+    "harvest": 0.9875,
+    "waste": 0.01,
+    "bleed": 0.0024999999999999554
+   }
+  },
+  "delta_harvest": {
+   "picture": 0.21250000000000002,
+   "bands": 0.19917500000000055,
+   "flatness": 0.5007799223543172,
+   "yin": 0.6743499646877775,
+   "onsets": 0.7142857142857142,
+   "loudness": -0.004166666666666652
+  }
+ }
+]

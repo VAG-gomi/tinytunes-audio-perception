@@ -41,7 +41,7 @@ class AudioPerceptionTests(unittest.TestCase):
                 text=True,
             )
             payload = json.loads(result.stdout)
-            self.assertEqual(payload["schema_version"], "tinytunes.audio-perception/v1")
+            self.assertEqual(payload["schema_version"], "tinytunes.audio-perception/v2")
             self.assertGreater(payload["source"]["duration_sec"], 0)
             self.assertGreater(len(payload["timeline"]), 0)
 
@@ -1088,11 +1088,16 @@ class AudioPerceptionTests(unittest.TestCase):
         # Confidence ministry: weak tempo exposed, loudness high.
         from ministries.confidence import build_confidence
         fake = {
-            "source": {"duration_sec": 100.0},
+            "source": {"duration_sec": 100.0,
+                       "decoder": "tinytunes-wav", "discards": [],
+                       "decoder_report": {"decoder": "tinytunes-wav",
+                                          "channels": 2,
+                                          "discards": []}},
             "summary": {"estimated_tempo_bpm": 60,
-                        "tempo_window_sec": [80.0, 100.0]},
-            "melody": {"yin_frames": 10, "ac_only_frames": 90,
-                       "interp_frames": 0},
+                        "tempo_window_sec": [80.0, 100.0],
+                        "tempo_support_fraction": 1.0},
+            "melody": {"pitch_hz": [440.0] * 10,
+                       "source": ["yin"] * 10},
             "timeline": [{"end_sec": 50.0, "rms_db": -20.0},
                          {"end_sec": 100.0, "rms_db": -10.0}],
             "sections": [{"start_sec": 0.0}, {"start_sec": 50.0}],
@@ -1134,7 +1139,7 @@ class AudioPerceptionTests(unittest.TestCase):
             )
             payload = json.loads(result.stdout)
             self.assertTrue(payload["ok"])
-            self.assertEqual(payload["result"]["schema_version"], "tinytunes.audio-perception/v1")
+            self.assertEqual(payload["result"]["schema_version"], "tinytunes.audio-perception/v2")
 
 
     def test_tempo_sweep_fast_and_sections_story(self):
@@ -1171,7 +1176,7 @@ class AudioPerceptionTests(unittest.TestCase):
             "flatness": 0.85})
         self.assertIn("confidence", named)
         self.assertEqual(named["confidence"]["proof_state"],
-                         "calibrated-on-fixtures")
+                         "uncalibrated")
 
 
 if __name__ == "__main__":

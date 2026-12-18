@@ -62,7 +62,7 @@ class ApiServerTests(unittest.TestCase):
             status, payload = self.request("POST", "/v1/analyze", {"audio_path": str(fixture), "max_seconds": 1})
             self.assertEqual(status, 200)
             self.assertTrue(payload["ok"])
-            self.assertEqual(payload["result"]["schema_version"], "tinytunes.audio-perception/v1")
+            self.assertEqual(payload["result"]["schema_version"], "tinytunes.audio-perception/v2")
 
     def test_capabilities_list_options_with_defaults(self):
         _, capabilities = self.request("GET", "/v1/capabilities")

@@ -88,6 +88,11 @@ def main() -> int:
         header = json.loads(downloads["ml"][8:8 + header_len])
         assert isinstance(header, dict) and header, header
         analysis = json.loads(downloads["analysis"])
+        assert analysis["schema_version"] == "tinytunes.audio-perception/v2", analysis.get("schema_version")
+        assert analysis["proof_state_schema"] == "tinytunes.proof-state/v2"
+        assert header["confidence_unknown_mask"]["shape"] == [8], header.get("confidence_unknown_mask")
+        assert header["confidence"]["shape"] == [8]
+        assert header["__metadata__"]["confidence_mask_state"] == "present"
         assert analysis["ml_export"]["file_bytes"] == len(downloads["ml"])
         if evidence_stage["state"] == "done":
             assert ("instrument_evidence" in analysis

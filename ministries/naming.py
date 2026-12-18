@@ -21,8 +21,12 @@ from pathlib import Path
 
 from ministries.decoder import decode_audio
 from ministries.discards import encoder_shaped_note
-from ministries.proof_state import (NAMING_PROOF_DETAIL,
-                                     NAMING_PROOF_STATE)
+from ministries.proof_state import (NAMING_CONFIDENCE_PROOF_DETAIL,
+                                     NAMING_CONFIDENCE_PROOF_STATE,
+                                     NAMING_PROOF_DETAIL,
+                                     NAMING_PROOF_STATE,
+                                     UNKNOWN_PROOF_DETAIL,
+                                     confidence_level)
 from ministries.split import _fft
 
 NAMING_SR = 44100
@@ -258,7 +262,303 @@ def naming_features(samples: list[float]) -> dict:
     }
 
 
-def name_from_features(f: dict) -> dict:
+# Stage-2 naming margin law (2026-12-17): every name's
+# confidence is margin-aware -- at the deciding threshold
+# (edge) it is <= 0.75, and a decisive margin earns at least
+# edge + 0.10 after 2-dp rounding. No 0.95 from a constant
+# alone. Basis names the route that actually fired and
+# admits own-threshold-only margin (precedence/rival margin
+# is not scored). Gate names (silence/too-short/DC/
+# ultrasonic/antiphase) carry gate confidence beside a
+# null/unknown content_confidence: no borrowed high gate
+# number for UNKNOWN content.
+#
+# Fixture-expansion recalibration (2026-12-17, plan hashed
+# before fitting): NAMING_EDGE_SHIFT is the single fitted
+# parameter, chosen on the fit half only by the predeclared
+# rule in FIXTURE-EXPANSION-PLAN.md section 3 (smallest
+# delta in {0.00..0.05} with fit stated mean >= fit measured
+# - 0.10). It shifts every scaled() edge and cap (cap
+# capped at 0.95; mixed-generic fixed 0.50 unchanged), so
+# edge <= 0.75 and decisive gap >= 0.10 hold for any
+# delta <= 0.05. Score rows were not used to choose it.
+# Fitted 2026-12-17: fit n=45, measured 0.9778, stated
+# 0.7669 at delta 0; no delta reached measured-0.10, cap
+# bound at 0.05 (fit stated 0.8160, still outside +-0.15).
+NAMING_EDGE_SHIFT = 0.05
+_CONTENT_UNKNOWN_NAMES = {
+    "silence / below audibility gate",
+    "too short to name, content UNKNOWN",
+    "DC offset, no audible oscillation",
+    "ultrasonic content above audibility gate",
+    "antiphase stereo, mono content UNKNOWN",
+}
+_HF_NAMES = {
+    "ultrasonic content above audibility gate",
+    "high-frequency tonal sound above core bound",
+    "high-frequency noise-like sound above core bound",
+}
+
+
+def _clamp01(value: float) -> float:
+    return min(1.0, max(0.0, value))
+
+
+def _margin_confidence(name: str, f: dict):
+    """(value, basis_token, margin_note) for a decided name.
+
+    Margin 0 = sitting on the deciding threshold, 1 =
+    decisive. Value = edge + (cap - edge) * margin, with
+    cap - edge >= 0.10 for every name except the generic
+    mixed bucket (fixed 0.50, no texture claimed).
+    """
+    def scaled(edge, cap, margin, token, note):
+        edge = edge + NAMING_EDGE_SHIFT
+        cap = min(cap + NAMING_EDGE_SHIFT, 0.95)
+        value = round(edge + (cap - edge) * _clamp01(margin), 2)
+        return value, token, note
+
+    peak_db = f.get("peak_db")
+    rms_db = f.get("rms_db")
+    if name == "silence / below audibility gate":
+        if peak_db is not None and peak_db <= AUDIBILITY_PEAK_DB:
+            return scaled(
+                0.70, 0.95, (AUDIBILITY_PEAK_DB - peak_db) / 40.0,
+                "margin:silence-peak-gate",
+                f"peak-gate route: peak {peak_db} dBFS margin "
+                f"below {AUDIBILITY_PEAK_DB:.0f} dBFS gate")
+        return scaled(
+            0.70, 0.95,
+            ((QUIET_RMS_DB - rms_db) / 40.0 if rms_db is not None
+             else 0.0),
+            "margin:silence-rms-gate",
+            f"RMS-gate route: RMS {rms_db} dBFS margin below "
+            f"{QUIET_RMS_DB:.0f} dBFS gate, crest {f.get('crest')}")
+    if name == "too short to name, content UNKNOWN":
+        duration = f.get("duration_sec") or 0.0
+        return scaled(
+            0.70, 0.95, (NAMING_MIN_SEC - duration) / NAMING_MIN_SEC,
+            "margin:too-short",
+            f"duration {duration} s reversed-distance margin "
+            f"under one naming frame ({NAMING_MIN_SEC:.3f} s)")
+    if name == "DC offset, no audible oscillation":
+        share01 = _clamp01((f.get("dc_share", 0.0) - DC_SHARE)
+                           / (1.0 - DC_SHARE))
+        offset = abs(f.get("dc_offset", 0.0))
+        offset01 = _clamp01(
+            math.log10(offset / DC_MIN_OFFSET) / 2.0
+            if offset > 0 else 0.0)
+        return scaled(
+            0.70, 0.95, min(share01, offset01), "margin:dc-dual",
+            f"DC dual margin: dc_share {f.get('dc_share')} over "
+            f"{DC_SHARE} and |dc_offset| {offset} over "
+            f"{DC_MIN_OFFSET}")
+    if name == "ultrasonic content above audibility gate":
+        share = f.get("ultrasonic_share", 0.0)
+        return scaled(
+            0.70, 0.90, (share - ULTRASONIC_SHARE)
+            / (1.0 - ULTRASONIC_SHARE),
+            "margin:ultrasonic-share",
+            f"ultrasonic share {share} margin over "
+            f"{ULTRASONIC_SHARE} gate")
+    if name == "sparse events in silence":
+        qf = f.get("quiet_fraction", 0.0)
+        margin = min(
+            _clamp01((qf - SPARSE_MIN_QUIET_FRACTION) / 0.4),
+            _clamp01((3.0 - f["onset_rate_per_sec"]) / 3.0),
+            _clamp01((f["env_cv"] - 1.0) / 1.0))
+        return scaled(
+            0.70, 0.90, margin, "margin:sparse-duty-cycle",
+            f"quiet fraction {qf} margin over duty-cycle gate, "
+            f"onset rate {f['onset_rate_per_sec']}/s, envelope "
+            f"variation {f['env_cv']}")
+    if name in ("high-frequency tonal sound above core bound",
+                "high-frequency noise-like sound above core bound"):
+        share = f.get("above_core_share", 0.0)
+        centroid = f.get("centroid_hz") or 0
+        routes = []
+        margins = []
+        if share >= ABOVE_CORE_SHARE:
+            routes.append(f"above-core share {share:.1%}")
+            margins.append(_clamp01(
+                (share - ABOVE_CORE_SHARE) / (1.0 - ABOVE_CORE_SHARE)))
+        if centroid >= CORE_NYQUIST_HZ:
+            routes.append(f"centroid {centroid} Hz")
+            margins.append(_clamp01(
+                (centroid - CORE_NYQUIST_HZ) / CORE_NYQUIST_HZ))
+        tonal = name.startswith("high-frequency tonal")
+        partial = f["partial_frac"]
+        partial01 = (_clamp01((partial - 0.88) / 0.12) if tonal
+                     else _clamp01((0.88 - partial) / 0.88))
+        cap = 0.85 if tonal else 0.80
+        return scaled(
+            0.70, cap,
+            min(max(margins) if margins else 0.0, partial01),
+            "margin:hf-core-bound",
+            "core-bound route(s) fired: " + ", ".join(routes)
+            + f"; partial fraction {partial} "
+            + ("over" if tonal else "at/under") + " 0.88 tonal split")
+    if name == "noise-like sound, no stable pitch":
+        flat = f.get("flatness") or 0.0
+        routes = []
+        margins = []
+        if f["partial_frac"] < 0.82 and f["pitch_confidence"] < 0.5:
+            routes.append(
+                f"partial route (partials {f['partial_frac']} "
+                f"under 0.82, pitch confidence "
+                f"{f['pitch_confidence']} under 0.5)")
+            margins.append(min(
+                _clamp01((0.82 - f["partial_frac"]) / 0.82),
+                _clamp01((0.5 - f["pitch_confidence"]) / 0.5)))
+        if flat >= 0.30 and f["pitch_confidence"] <= 0.75:
+            routes.append(
+                f"flatness route (flatness {flat} over 0.30, "
+                f"pitch confidence {f['pitch_confidence']} "
+                "at/under 0.75)")
+            margins.append(min(
+                _clamp01((flat - 0.30) / 0.30),
+                _clamp01((0.75 - f["pitch_confidence"]) / 0.75)))
+        return scaled(
+            0.70, 0.90, max(margins) if margins else 0.0,
+            "margin:noise-route",
+            "noise route(s) fired: " + "; ".join(routes))
+    if name == "percussive / rhythmic hits":
+        legs = []
+        margins = []
+        if f["onset_rate_per_sec"] >= 2.5 and f["env_cv"] > 0.8:
+            legs.append("leg 1 (onset >= 2.5/s, env_cv > 0.8)")
+            margins.append(min(
+                _clamp01((f["onset_rate_per_sec"] - 2.5) / 2.5),
+                _clamp01((f["env_cv"] - 0.8) / 0.4)))
+        if f["onset_rate_per_sec"] >= 4.0 and f["env_cv"] >= 0.62:
+            legs.append("leg 2 (onset >= 4/s, env_cv >= 0.62)")
+            margins.append(min(
+                _clamp01((f["onset_rate_per_sec"] - 4.0) / 4.0),
+                _clamp01((f["env_cv"] - 0.62) / 0.38)))
+        return scaled(
+            0.70, 0.85, max(margins) if margins else 0.0,
+            "margin:percussive-legs",
+            "percussive " + ", ".join(legs)
+            + f" fired: {f['onset_rate_per_sec']} onsets/s, "
+            f"envelope variation {f['env_cv']}")
+    if name == "sustained pitched source, voice-like":
+        margin = min(
+            _clamp01((f["pitch_confidence"] - 0.8) / 0.2),
+            _clamp01((200 - (f["pitch_median_hz"] or 200)) / 140.0),
+            _clamp01((f["partial_frac"] - 0.9) / 0.1),
+            _clamp01((2.0 - f["onset_rate_per_sec"]) / 2.0))
+        return scaled(
+            0.70, 0.95, margin, "margin:voice-like",
+            f"pitch {f['pitch_median_hz']} Hz (bound 200), pitch "
+            f"confidence {f['pitch_confidence']} over 0.8, "
+            f"partials {f['partial_frac']} over 0.9, onsets "
+            f"{f['onset_rate_per_sec']}/s under 2")
+    if name == "sustained tonal bed / pad, no single pitch":
+        margin = min(
+            _clamp01((f["partial_frac"] - 0.98) / 0.02),
+            _clamp01((0.6 - f["pitch_confidence"]) / 0.6))
+        return scaled(
+            0.70, 0.85, margin, "margin:tonal-bed",
+            f"partials {f['partial_frac']} over 0.98, pitch "
+            f"confidence {f['pitch_confidence']} under 0.6")
+    if name == "sustained pitched source, voice-like range":
+        pitch = f["pitch_median_hz"] or 70
+        margin = min(
+            _clamp01((f["pitch_confidence"] - 0.6) / 0.4),
+            _clamp01(min(pitch - 70, 500 - pitch) / 215.0),
+            _clamp01((f["partial_frac"] - 0.9) / 0.1),
+            _clamp01((1.0 - f["onset_rate_per_sec"]) / 1.0))
+        return scaled(
+            0.70, 0.90, margin, "margin:voice-like-range",
+            f"pitch {pitch} Hz inside 70-500 bounds, pitch "
+            f"confidence {f['pitch_confidence']} over 0.6, "
+            f"partials {f['partial_frac']} over 0.9, onsets "
+            f"{f['onset_rate_per_sec']}/s under 1")
+    if name == "dense bass-heavy sound":
+        bass = f["bands"]["bass"]
+        margin = min(_clamp01((f["partial_frac"] - 0.88) / 0.10),
+                     _clamp01((bass - 0.35) / 0.50))
+        return scaled(
+            0.65, 0.75, margin, "margin:dense-bass",
+            f"bass share {bass} over 0.35, partials "
+            f"{f['partial_frac']} over 0.88")
+    if name == "tonal layered sound with rhythmic layer":
+        return scaled(
+            0.70, 0.80, (f["partial_frac"] - 0.88) / 0.10,
+            "margin:tonal-layered",
+            f"partials {f['partial_frac']} over 0.88")
+    # Generic bucket: no specific texture claimed.
+    return 0.50, "margin:mixed-generic", \
+        "generic bucket; no specific texture claimed"
+
+
+def _confidence_entry(name: str, f: dict,
+                      unknown_discards: bool = False) -> dict:
+    """Gate confidence entry + content_confidence (scalar).
+
+    content_confidence is null where content is UNKNOWN,
+    with the unknown claim spelled out in
+    content_confidence_detail; otherwise it equals the
+    margin value (texture actually named). Unknown discards
+    cap HF/ultrasonic names at 0.75 and other names at 0.85
+    (indirect dependence), basis token named.
+    """
+    value, token, note = _margin_confidence(name, f)
+    basis = (f"[{token}] margin-aware rule evidence strength "
+             f"({note}); own-threshold margin only, precedence/"
+             "rival margin not scored; edge shift "
+             f"+{NAMING_EDGE_SHIFT:.2f} fitted on fit half of "
+             "fixture-expansion calibration; proof uncalibrated, "
+             "blind test owed")
+    if unknown_discards:
+        cap = 0.75 if name in _HF_NAMES else 0.85
+        discard_token = ("unknown-discards-hf-cap"
+                         if name in _HF_NAMES
+                         else "unknown-discards-indirect")
+        if value > cap:
+            value = cap
+        basis += (f"; [{discard_token}] unknown discards: "
+                  f"naming confidence capped at {cap}")
+        token = discard_token
+    if name in _CONTENT_UNKNOWN_NAMES:
+        content_value = None
+        content_detail = {
+            "confidence": None,
+            "level": "unknown",
+            "basis": ("[content-unknown] gate certainty is not "
+                      "content certainty: what is sounding "
+                      "behind this gate is UNKNOWN"),
+            "basis_token": "content-unknown",
+            "proof_state": "unknown",
+            "proof_detail": UNKNOWN_PROOF_DETAIL,
+        }
+    else:
+        content_value = value
+        content_detail = {
+            "confidence": value,
+            "level": confidence_level(value),
+            "basis": ("[content-named] texture content named "
+                      "from present deciding evidence; identity "
+                      "stays UNKNOWN where evidence does not "
+                      "separate it"),
+            "basis_token": "content-named",
+            "proof_state": NAMING_CONFIDENCE_PROOF_STATE,
+            "proof_detail": NAMING_CONFIDENCE_PROOF_DETAIL,
+        }
+    return {
+        "confidence": value,
+        "level": confidence_level(value),
+        "basis": basis,
+        "basis_token": token,
+        "proof_state": NAMING_CONFIDENCE_PROOF_STATE,
+        "proof_detail": NAMING_CONFIDENCE_PROOF_DETAIL,
+        "content_confidence": content_value,
+        "content_confidence_detail": content_detail,
+    }
+
+
+def name_from_features(f: dict,
+                       unknown_discards: bool = False) -> dict:
     """Transparent rules; name is INFERRED, evidence OBSERVED.
 
     Audibility/DC gates run first (B4/B5): silence, DC offset
@@ -390,61 +690,15 @@ def name_from_features(f: dict) -> dict:
     else:
         name, unknown = "mixed sound, texture only", "source identity"
         evidence = f"partials {f['partial_frac']}, flatness {f['flatness']}"
-    # Confidence calibrated on known-truth fixtures 2026-12-14
-    # (research/tools/confidence_calibration.py); texture only.
-    # Margin-aware since the blind-pilot fix: the per-name base
-    # is adjusted by distance from the deciding boundary, so a
-    # call sitting on a threshold cannot report the full base.
-    # Sparse confidence is earned by quiet fraction (duty-cycle
-    # confirmation in evidence); mixed stays at 0.50.
-    conf_value = {
-        "silence / below audibility gate": 0.95,
-        "too short to name, content UNKNOWN": 0.95,
-        "DC offset, no audible oscillation": 0.95,
-        "ultrasonic content above audibility gate": 0.90,
-        "antiphase stereo, mono content UNKNOWN": 0.95,
-        "sparse events in silence": 0.90,
-        "noise-like sound, no stable pitch": 0.90,
-        "percussive / rhythmic hits": 0.85,
-        "sustained pitched source, voice-like": 0.95,
-        "sustained tonal bed / pad, no single pitch": 0.85,
-        "sustained pitched source, voice-like range": 0.90,
-        "dense bass-heavy sound": 0.75,
-        "tonal layered sound with rhythmic layer": 0.80,
-        "mixed sound, texture only": 0.50,
-        "high-frequency tonal sound above core bound": 0.85,
-        "high-frequency noise-like sound above core bound": 0.80,
-    }.get(name, 0.50)
-    margin_note = "base rule confidence"
-    if name == "sparse events in silence":
-        qf = f.get("quiet_fraction", 0.0)
-        conf_value = round(0.65 + 0.30 * min(
-            1.0, max(0.0, (qf - SPARSE_MIN_QUIET_FRACTION) / 0.4)), 2)
-        margin_note = f"quiet fraction {qf} margin over duty-cycle gate"
-    elif name == "noise-like sound, no stable pitch":
-        flat = f.get("flatness") or 0.0
-        conf_value = round(0.72 + 0.18 * min(
-            1.0, max(0.0, (flat - 0.30) / 0.30)), 2)
-        margin_note = f"flatness {flat} margin over noise gate"
-    elif name == "percussive / rhythmic hits":
-        conf_value = round(0.68 + 0.17 * min(
-            1.0, max(0.0, (f["env_cv"] - 0.62) / 0.38)), 2)
-        margin_note = f"envelope variation {f['env_cv']} margin"
-    elif name == "dense bass-heavy sound":
-        bass = f["bands"]["bass"]
-        conf_value = round(0.65 + 0.20 * min(
-            1.0, max(0.0, (bass - 0.35) / 0.50)), 2)
-        margin_note = f"bass share {bass} margin"
-    elif name == "mixed sound, texture only":
-        conf_value = 0.50
-        margin_note = "generic bucket; no specific texture claimed"
+    # Stage-2 margin confidence: edge <= 0.75, decisive
+    # >= edge + 0.10, route-true basis, content_confidence
+    # null/unknown behind gates (see _confidence_entry).
+    confidence = _confidence_entry(name, f, unknown_discards)
     result = {
-        "confidence": {"confidence": conf_value,
-                       "level": "high" if conf_value >= 0.75 else "medium" if conf_value >= 0.4 else "low",
-                       "basis": ("margin-aware rule evidence strength ("
-                                 + margin_note + "); calibrated-on-"
-                                 "fixtures 2026-12-14, blind test owed"),
-                       "proof_state": "calibrated-on-fixtures"},
+        "confidence": confidence,
+        "content_confidence": confidence["content_confidence"],
+        "content_confidence_detail":
+            confidence["content_confidence_detail"],
         "name": name,
         "name_label": "INFERRED",
         "evidence": evidence,
@@ -467,7 +721,8 @@ def name_from_features(f: dict) -> dict:
 
 
 def naming_timeline(samples: list[float],
-                    window_sec: float = 5.0) -> dict:
+                    window_sec: float = 5.0,
+                    unknown_discards: bool = False) -> dict:
     """Name each window; merge neighbours with the same name.
 
     Information-gap 1 (owner, 2026-12-13): one whole-file name
@@ -480,7 +735,8 @@ def naming_timeline(samples: list[float],
         segment = samples[start:start + width]
         if len(segment) < NAMING_SR:
             break
-        named = name_from_features(naming_features(segment))
+        named = name_from_features(naming_features(segment),
+                                   unknown_discards)
         windows.append({
             "start_sec": round(start / NAMING_SR, 3),
             "end_sec": round((start + len(segment)) / NAMING_SR, 3),
@@ -492,6 +748,9 @@ def naming_timeline(samples: list[float],
             "unknown_label": "UNKNOWN",
             "proof_state": NAMING_PROOF_STATE,
             "confidence": named["confidence"],
+            "content_confidence": named["content_confidence"],
+            "content_confidence_detail":
+                named["content_confidence_detail"],
             **({"core_bound": named["core_bound"]}
                if "core_bound" in named else {}),
         })
@@ -523,7 +782,16 @@ def naming_audio_file(audio_path: str,
     if not path.is_file():
         raise FileNotFoundError(f"Audio file does not exist: {path}")
     samples, report = _decode_mono_report(path, max_seconds)
-    result = name_from_features(naming_features(samples))
+    # Unknown discards (FFmpeg fallback / owned-decoder
+    # fallback): naming is indirect evidence, capped 0.85;
+    # HF/ultrasonic names capped 0.75 (stage-2 plan §2).
+    unknown_discards = bool(
+        report.get("discards") is None
+        or report.get("decoder") == "ffmpeg"
+        or any(d.get("kind") == "owned-decoder-fallback"
+               for d in (report.get("discards") or [])))
+    result = name_from_features(naming_features(samples),
+                                unknown_discards)
     # B4/G8: antiphase stereo cancels in this mono decode.
     # The decoder names the bound in its discards; naming
     # must surface it as UNKNOWN content, not name the
@@ -536,12 +804,45 @@ def naming_audio_file(audio_path: str,
         result["evidence"] = antiphase["detail"]
         result["unknown"] = ("what is sounding in either channel; "
                              "mono hearing cancels it")
+        # Gate margin from measured correlation: -0.9 is the
+        # edge (0.70 + fitted edge shift), -1.0 decisive
+        # (0.95). Content stays null/unknown; no borrowed
+        # gate number.
+        corr = antiphase.get("correlation")
+        margin = (_clamp01((-corr - 0.9) / 0.1)
+                  if isinstance(corr, (int, float)) else 0.0)
+        edge = 0.70 + NAMING_EDGE_SHIFT
+        value = round(edge + (0.95 - edge) * margin, 2)
+        if unknown_discards:
+            value = min(value, 0.85)
         result["confidence"] = {
-            "confidence": 0.95, "level": "high",
-            "basis": "measured channel correlation near -1 with "
-                     "both channels sounding; mono bound, not a "
-                     "texture guess",
-            "proof_state": "calibrated-on-fixtures"}
+            "confidence": value,
+            "level": confidence_level(value),
+            "basis": ("[margin:antiphase-correlation] measured "
+                      f"channel correlation {corr} with both "
+                      "channels sounding; mono bound, not a "
+                      "texture guess; own-threshold margin only"
+                      + ("; [unknown-discards-indirect] unknown "
+                         "discards: capped at 0.85"
+                         if unknown_discards else "")),
+            "basis_token": ("unknown-discards-indirect"
+                            if unknown_discards
+                            else "margin:antiphase-correlation"),
+            "proof_state": NAMING_CONFIDENCE_PROOF_STATE,
+            "proof_detail": NAMING_CONFIDENCE_PROOF_DETAIL,
+            "content_confidence": None,
+            "content_confidence_detail": {
+                "confidence": None,
+                "level": "unknown",
+                "basis": ("[content-unknown] antiphase stereo: "
+                          "mono content UNKNOWN"),
+                "basis_token": "content-unknown",
+                "proof_state": "unknown",
+                "proof_detail": UNKNOWN_PROOF_DETAIL,
+            }}
+        result["content_confidence"] = None
+        result["content_confidence_detail"] = \
+            result["confidence"]["content_confidence_detail"]
         result["stereo_cancellation"] = antiphase
     # REPORT integration: name unchanged; evidence carries the
     # encoder-shaped bound when discards say it applies.
@@ -552,7 +853,8 @@ def naming_audio_file(audio_path: str,
     if note:
         result["evidence"] = result["evidence"] + "; " + note
         result["encoder_bound"] = note
-    result["timeline"] = naming_timeline(samples)
+    result["timeline"] = naming_timeline(samples,
+                                         unknown_discards=unknown_discards)
     if antiphase is not None:
         # Whole-file bound: every timeline window heard the
         # same cancelled mono, so no window keeps a texture
@@ -562,6 +864,9 @@ def naming_audio_file(audio_path: str,
             win["evidence"] = antiphase["detail"]
             win["unknown"] = result["unknown"]
             win["confidence"] = result["confidence"]
+            win["content_confidence"] = None
+            win["content_confidence_detail"] = \
+                result["content_confidence_detail"]
         for seg in result["timeline"]["segments"]:
             seg["name"] = result["name"]
     result["method"] = ("naming ministry: transparent rules on partials/"
