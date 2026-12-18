@@ -1,0 +1,57 @@
+{
+ "manifest_sha256": "6cdba11f9ed8928719e27379786f4fe90ff3cce3e85abd0970584c8248025944",
+ "seed": "22",
+ "code_hashes": {
+  "tinytunes-symbolic/merged-gate-mini/programme.py": "3ba00306f79955d0f8c70b5142df33198077dc972d182dfd2ffaaf5aae42389b",
+  "tinytunes-symbolic/shadow-ai/mini/programme.py": "d40fed823b832911444281d5576302b86ac60da23f42c8dbdc990db4e5a32bd3",
+  "tinytunes-symbolic/displacement/run9/base.py": "98af2ef04c08d3971f4dda691eccb60639158a42f03c13d9d1013c5f5f9b3f7d",
+  "tinytunes-symbolic/displacement/run9/fixlib.py": "51b0e31f88e3d1e27702ded35275076279b145bcfae087a682200971490dbe08",
+  "tinytunes-symbolic/displacement/run9/programme.py": "bdf37104813ae3e6740fd8fc0b047929ae54537b475955df356aca3017c57844",
+  "tinytunes-symbolic/shadow-ai/shadow.py": "86fc14b611fbdd1698a0a6902790274bdb8f9ff519c6cb6df9c41aaa98286cc6",
+  "tinytunes-symbolic/shadow-ai/test_fix.py": "6412b20730f085dcdaf8924c6572cc62c45bbe0b7392328b9ea842eebf71c2aa",
+  "tinytunes-symbolic/displacement/bundle/target/release/tinytunes-bundle": "1102e0a469c668ef2f9013d0de49c949e496877330fd9ec435483b9d4625d487"
+ },
+ "implementation_choices": [
+  "replicate offsets: train r0-7, combiner-calibration r8-11 (r8 predicate A, r9 predicate B, r10 combiner, r11 conformal), admission r12 half1 / r13 half2, law pairs r16-17, holdout r0-1 holdout ranges; sub-seed labels per manifest, law labels law-pairs-A..F",
+  "floor evidence per family = min admitted-predicate sigmoid evidence (midpoint/scale family-vs-rest on predicate halves); threshold = 10th percentile of that family evidence over ALL predicate-half cases (MG-I3); struck iff evidence < threshold; no admitted predicate = evidence 1.0, never struck, counted floor-empty",
+  "calibration self-check: predicates/floor derived on predicate half A only (AUC>=0.70 on A + per-surface guard on A), laws/floor-only winner scored on half B, lock >=144/256, before law/admission production",
+  "common-channel ban: rest median within 5% of pooled channel range toward the predicate direction, or AUC<0.70 either half",
+  "laws/floor-only winner: highest floor evidence among allowed, UNKNOWN if empty, top evidence <0.5, or margin <0.05",
+  "channel selection: mini M-I3 procedure, train_eval = global logistic masked to laws+floor allowed set, margin UNKNOWN, scored admission half2; selected channels then feed pair specialists (<=32)",
+  "architecture selection: logistic vs MLP specialists, each with own combiner/temperature/conformal alpha by frozen rule on admission half2; feasible alpha first, then half2 story, then singleton error, then logistic; selections counted",
+  "combiner logistic stacking 24 specialist probs + 16 allowed mask, trained combiner subpartition, temperature NLL same subpartition (in-sample bound named), confidence cap 0.55+0.34*law-coverage",
+  "margin UNKNOWN rule (arms/no-conformal): top p<0.18 or margin<0.05",
+  "balance monotonicity plant: power-add bed (+6 dB bed power) in picture domain, stratified predicate halves A+B (512), lock >=80%",
+  "wrong-story demotion: posterior of planted wrong story <0.30; false demotion: named posterior <0.30 among non-planted",
+  "jurisdiction-error: named story whose pair specialist P(neither)>=0.5",
+  "filter-arm story: candidate re-scored with balance/bed/flux/flow channels recomputed from filtered picture, shadow unchanged",
+  "no artefact augmentation (not in merged manifest/layout)",
+  "specialist MLP hidden=7 (255 params): manifest formula (32*8+8)+(8*3+3) arithmetically equals 291 not 287, so hidden 7 satisfies both hidden<=8 and params<=287 caps; global mini MLP keeps 32-8-16/408",
+  "burned registry: mini named-record hashes plus run8/run9 case audio and parameter hashes scanned before draw"
+ ],
+ "smoke": {
+  "synthetic": {
+   "total": 4480,
+   "specialists": 8,
+   "mlp_params": 255
+  },
+  "real_bundle": {
+   "cases": 16,
+   "shadow_cases": 4,
+   "sample_sha256": "c00ff0ae8652f354e94722078a0f5b26255f66d97d50868ae843d31e900f4d80"
+  }
+ },
+ "hunt_regression": {
+  "determinism": "24/24",
+  "gain_pm6db_stable": "48/48",
+  "silence_append_2s_proposal_changes": [],
+  "renamed_A": "refused (refused: /tmp/tmpbiq8sjk3/Case01B.mp3 not in sealed recon ma\u2026)",
+  "tampered_recon": "refused (hash mismatch)",
+  "shuffled_map": "refused (index validation)",
+  "empty": "refused (honest refusal)",
+  "corrupt": "refused (honest refusal)",
+  "mp3_vs_wav_transcode_agreement": "24/24"
+ },
+ "burned_registry_sha256": "432396ef13633abd25523b3c4d093c6accacb86e18a648da8f566b759cf57af2",
+ "frozen_before_draw": true
+}

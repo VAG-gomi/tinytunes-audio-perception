@@ -1,0 +1,72 @@
+{
+ "admission_score": 230,
+ "admission_denominator": 256,
+ "inseparable_families": 0,
+ "planted_inversion_rate": 0.3125,
+ "channel_admission": {
+  "balance": {
+   "mean_family_auc": 0.7764973958333333,
+   "max_family_auc": 0.9794270833333333,
+   "adm_score_with": 230,
+   "adm_score_without": 119,
+   "admitted": true
+  },
+  "movement": {
+   "mean_family_auc": 0.8189453125,
+   "max_family_auc": 0.9864583333333333,
+   "adm_score_with": 230,
+   "adm_score_without": 208,
+   "admitted": true
+  },
+  "onset": {
+   "mean_family_auc": 0.8151611328125,
+   "max_family_auc": 1.0,
+   "adm_score_with": 230,
+   "adm_score_without": 190,
+   "admitted": true
+  },
+  "formant": {
+   "mean_family_auc": 0.79951171875,
+   "max_family_auc": 0.9989583333333334,
+   "adm_score_with": 230,
+   "adm_score_without": 225,
+   "admitted": true
+  },
+  "independence": {
+   "mean_family_auc": 0.7969482421875,
+   "max_family_auc": 0.975,
+   "adm_score_with": 230,
+   "adm_score_without": 140,
+   "admitted": true
+  },
+  "split": {
+   "mean_family_auc": 0.8006917317708333,
+   "max_family_auc": 0.9783854166666667,
+   "adm_score_with": 230,
+   "adm_score_without": 220,
+   "admitted": true
+  },
+  "phase": {
+   "mean_family_auc": 0.7374348958333332,
+   "max_family_auc": 0.9858072916666667,
+   "adm_score_with": 230,
+   "adm_score_without": 219,
+   "admitted": true
+  },
+  "stereo": {
+   "mean_family_auc": 0.7149088541666667,
+   "max_family_auc": 0.9565104166666667,
+   "adm_score_with": 230,
+   "adm_score_without": 203,
+   "admitted": true
+  },
+  "spectral": {
+   "mean_family_auc": 0.9049723307291666,
+   "max_family_auc": 1.0,
+   "adm_score_with": 230,
+   "adm_score_without": 37,
+   "admitted": true
+  }
+ },
+ "temperature": 0.5
+}

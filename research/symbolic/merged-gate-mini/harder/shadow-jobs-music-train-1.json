@@ -1,0 +1,1752 @@
+[
+ {
+  "case_id": "music-train-piano-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r1/music-train-piano-r1-C-npc-rebuilt.wav",
+  "sha256": "0854f9c3734ea10570a0b254ebfa62595e14bbc31c08bb1e16ef74fba505bcfc"
+ },
+ {
+  "case_id": "music-train-piano-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r3/music-train-piano-r3-C-npc-rebuilt.wav",
+  "sha256": "b045210a235041bdd8aa18dee09dbaa2ce708cecf58115f630cd58499f62ab15"
+ },
+ {
+  "case_id": "music-train-piano-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r5/music-train-piano-r5-C-npc-rebuilt.wav",
+  "sha256": "be3da87bdf3ecbef213fe68be964b2a544ca2414b274a1077de44d508ac3739b"
+ },
+ {
+  "case_id": "music-train-piano-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r7/music-train-piano-r7-C-npc-rebuilt.wav",
+  "sha256": "84795852d3705a9a3737f95c770b77bb90de7f9b9eae015a062ca5d8c5858c24"
+ },
+ {
+  "case_id": "music-train-piano-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r9/music-train-piano-r9-C-npc-rebuilt.wav",
+  "sha256": "6cb57a10bea512e74dcf7f023e70c329cc69a6d4690412c69d8c5bd7def8ec4f"
+ },
+ {
+  "case_id": "music-train-piano-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r11/music-train-piano-r11-C-npc-rebuilt.wav",
+  "sha256": "93f27d484167dce1000d550da72a245b0c4a1e359b98f7672a5a021141639bc5"
+ },
+ {
+  "case_id": "music-train-piano-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r13/music-train-piano-r13-C-npc-rebuilt.wav",
+  "sha256": "4b97988551b53d51313609907e3feaac534211bf161d125a78320c808d3cd053"
+ },
+ {
+  "case_id": "music-train-piano-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r15/music-train-piano-r15-C-npc-rebuilt.wav",
+  "sha256": "b2fbc8a308992f2b458aab3029adfcbecd1e3cb06386dae08d00c5efc0eb573a"
+ },
+ {
+  "case_id": "music-train-piano-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r17/music-train-piano-r17-C-npc-rebuilt.wav",
+  "sha256": "48bd0bf668bfce1093d5ce02932ecb205cd25469ca4c025603800933a12176ce"
+ },
+ {
+  "case_id": "music-train-piano-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r19/music-train-piano-r19-C-npc-rebuilt.wav",
+  "sha256": "a2c6176f2b5e7fd6082889a966a4cf7aef181ca9f04f8f457e01edaf4c4f2d39"
+ },
+ {
+  "case_id": "music-train-piano-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r21/music-train-piano-r21-C-npc-rebuilt.wav",
+  "sha256": "9a3e939e0318e8d995e0263f00574791806ddb7814dbea8ffb89d0d00632cfba"
+ },
+ {
+  "case_id": "music-train-piano-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r23/music-train-piano-r23-C-npc-rebuilt.wav",
+  "sha256": "b5cf8668f810172fb4b1682ccaa34ae08f03e47f9488a1e2073ad8b165b61765"
+ },
+ {
+  "case_id": "music-train-piano-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r25/music-train-piano-r25-C-npc-rebuilt.wav",
+  "sha256": "049d48cfebd95dc989807c678cbaeb9cfeecffb499edda545081d90d1fe81976"
+ },
+ {
+  "case_id": "music-train-piano-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r27/music-train-piano-r27-C-npc-rebuilt.wav",
+  "sha256": "29c54bcc7532150e81954971b5382c79cf937e61c17922f22527557cdee4d21e"
+ },
+ {
+  "case_id": "music-train-piano-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r29/music-train-piano-r29-C-npc-rebuilt.wav",
+  "sha256": "517fe5082d489eba749ff7c72e408769651b9ac2f52e1d8bd22e1f2094ec26bf"
+ },
+ {
+  "case_id": "music-train-piano-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r31/music-train-piano-r31-C-npc-rebuilt.wav",
+  "sha256": "36030604f79fc462cd4cc89ce44c30eeac4c2d2d684c9833b618fb7a5f94438f"
+ },
+ {
+  "case_id": "music-train-piano-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r33/music-train-piano-r33-C-npc-rebuilt.wav",
+  "sha256": "38b12d4fe26d8ca0ce2ebebe67ab07546ac3359269af32346cad64ad03da50c4"
+ },
+ {
+  "case_id": "music-train-piano-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r35/music-train-piano-r35-C-npc-rebuilt.wav",
+  "sha256": "59194112920638f6bb94b582ef9e4f52aa0519e7157e4208a245d16e6a0c2737"
+ },
+ {
+  "case_id": "music-train-piano-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r37/music-train-piano-r37-C-npc-rebuilt.wav",
+  "sha256": "aaa8385c60c33adf1587f9da54b681208d1e4af664e1e76f8b29a530581c8c1b"
+ },
+ {
+  "case_id": "music-train-piano-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r39/music-train-piano-r39-C-npc-rebuilt.wav",
+  "sha256": "41049b9e63475a2527010611ff515c63fd56938638fd2e6bf81df696a0089e37"
+ },
+ {
+  "case_id": "music-train-piano-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r41/music-train-piano-r41-C-npc-rebuilt.wav",
+  "sha256": "0861459891c659ad10ee3fa71efba0270af95084094211b7f646dc36036bdc5f"
+ },
+ {
+  "case_id": "music-train-piano-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r43/music-train-piano-r43-C-npc-rebuilt.wav",
+  "sha256": "db320ffa0218a8fbc87bd336567e084718c57dc618291ae92e31fc3a228b0f98"
+ },
+ {
+  "case_id": "music-train-piano-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r45/music-train-piano-r45-C-npc-rebuilt.wav",
+  "sha256": "133de7d91f053415ab3de0f7146b1d79539b2d83f654bfc7c49ec2e6ab06a069"
+ },
+ {
+  "case_id": "music-train-piano-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r47/music-train-piano-r47-C-npc-rebuilt.wav",
+  "sha256": "888d4a3a0e20c96bc70aa782c5d397e2d1512f09bb76c0d4e68339e0bfe95e1c"
+ },
+ {
+  "case_id": "music-train-piano-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-piano-r49/music-train-piano-r49-C-npc-rebuilt.wav",
+  "sha256": "0628746ab496f9cafb6f8f5e787d07342e65b5703d887339c9038464579f838c"
+ },
+ {
+  "case_id": "music-train-guitar-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r1/music-train-guitar-r1-C-npc-rebuilt.wav",
+  "sha256": "598b8be5ba255c6583bd5f4100a166fdd27e265f700cff0156ab5d312290068e"
+ },
+ {
+  "case_id": "music-train-guitar-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r3/music-train-guitar-r3-C-npc-rebuilt.wav",
+  "sha256": "201f84e9bb75d07fbc692e9755bdfdff938974f922ce0714dff8485b0826b31a"
+ },
+ {
+  "case_id": "music-train-guitar-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r5/music-train-guitar-r5-C-npc-rebuilt.wav",
+  "sha256": "f4ebd1a530f38789d60331d88334fd15d93302966e58e3f417951cebb092439f"
+ },
+ {
+  "case_id": "music-train-guitar-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r7/music-train-guitar-r7-C-npc-rebuilt.wav",
+  "sha256": "3183497f469acddb18cc548d61c6edd31a12b934c1d55bcccbbda6e76f063cda"
+ },
+ {
+  "case_id": "music-train-guitar-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r9/music-train-guitar-r9-C-npc-rebuilt.wav",
+  "sha256": "8455155ff4bc5da4bc609ca30b6eda256bc902947d58daba8a655a1941c3f3bf"
+ },
+ {
+  "case_id": "music-train-guitar-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r11/music-train-guitar-r11-C-npc-rebuilt.wav",
+  "sha256": "297c66080ae015835d4d2f6b6d4e0ad9e040112119c53d4cdc3c2916a231f445"
+ },
+ {
+  "case_id": "music-train-guitar-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r13/music-train-guitar-r13-C-npc-rebuilt.wav",
+  "sha256": "8b54ebd1cfdd98fd9c0ac5d58c099159e29c451c51b9c5c2677a2061d314a441"
+ },
+ {
+  "case_id": "music-train-guitar-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r15/music-train-guitar-r15-C-npc-rebuilt.wav",
+  "sha256": "1751b3e39d14b53e1b62b9b1e7d89e9ae4400d8cca44cb56dc3d85ee58edde34"
+ },
+ {
+  "case_id": "music-train-guitar-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r17/music-train-guitar-r17-C-npc-rebuilt.wav",
+  "sha256": "0da789b1c088e2a0901094c4defccd0b7cbcc0368e684f2624d842b43ca9f9f4"
+ },
+ {
+  "case_id": "music-train-guitar-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r19/music-train-guitar-r19-C-npc-rebuilt.wav",
+  "sha256": "edce5351e26aded9bca96bef12a7fc823ba810447a760126691073514d9b2f3c"
+ },
+ {
+  "case_id": "music-train-guitar-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r21/music-train-guitar-r21-C-npc-rebuilt.wav",
+  "sha256": "ff8d5b0cdbc2634c2183bc3a92a41254532ef1cbc59fbae685b37bc4b5ec6c49"
+ },
+ {
+  "case_id": "music-train-guitar-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r23/music-train-guitar-r23-C-npc-rebuilt.wav",
+  "sha256": "36febee5e4d85615bfeb3fefcc57059e02a6b303c5719b714e3ccaf0eb975beb"
+ },
+ {
+  "case_id": "music-train-guitar-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r25/music-train-guitar-r25-C-npc-rebuilt.wav",
+  "sha256": "d2aaca3c44c1c97f814fd7d5697318f7b83105cc253fefecc519e1c36c84da82"
+ },
+ {
+  "case_id": "music-train-guitar-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r27/music-train-guitar-r27-C-npc-rebuilt.wav",
+  "sha256": "e01ad6adafd15222a26f312e1e894dd8adb4a422de7b187437d10fd08a61df36"
+ },
+ {
+  "case_id": "music-train-guitar-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r29/music-train-guitar-r29-C-npc-rebuilt.wav",
+  "sha256": "2263cec9db8c6049c92e5e54cdef171354b180cba4770e99bc36f8be3b28a1b2"
+ },
+ {
+  "case_id": "music-train-guitar-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r31/music-train-guitar-r31-C-npc-rebuilt.wav",
+  "sha256": "4ad98e89bc915066544e7fd3d83c0afffc5c272220428b576f594ba361466c9c"
+ },
+ {
+  "case_id": "music-train-guitar-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r33/music-train-guitar-r33-C-npc-rebuilt.wav",
+  "sha256": "21a90aa2a6cf78b5acad876836d99767b999c1ceb64f749d901950c3075ef8b0"
+ },
+ {
+  "case_id": "music-train-guitar-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r35/music-train-guitar-r35-C-npc-rebuilt.wav",
+  "sha256": "8309b67b5db7879f9eb127548711e6fe0889251f5127c95bcdf4df5212943585"
+ },
+ {
+  "case_id": "music-train-guitar-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r37/music-train-guitar-r37-C-npc-rebuilt.wav",
+  "sha256": "294a4fe67e2dfdcfa6bc4c2de191c9f38ea08387ad3a9a47e9b8ccebbd191677"
+ },
+ {
+  "case_id": "music-train-guitar-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r39/music-train-guitar-r39-C-npc-rebuilt.wav",
+  "sha256": "d1050bfde900bc89987e043c2494a48a2a175a1eb73a32c348284c2b210b3877"
+ },
+ {
+  "case_id": "music-train-guitar-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r41/music-train-guitar-r41-C-npc-rebuilt.wav",
+  "sha256": "a3d15bb05627ce92576f6531905b4a21165884826c32ce2631db9187cb113d03"
+ },
+ {
+  "case_id": "music-train-guitar-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r43/music-train-guitar-r43-C-npc-rebuilt.wav",
+  "sha256": "17d7fb5870de52003d85bc7635f820e16ac0bad2d1ca92cc366625e73c15e5cd"
+ },
+ {
+  "case_id": "music-train-guitar-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r45/music-train-guitar-r45-C-npc-rebuilt.wav",
+  "sha256": "ce7f2c5d9ac796599fa2da720e77d89f5e356a694a6edc652adc73d751fea47d"
+ },
+ {
+  "case_id": "music-train-guitar-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r47/music-train-guitar-r47-C-npc-rebuilt.wav",
+  "sha256": "1c2993268f3b916a7161b621289f9cdd60b995a5aa85e485973ff820e4d5e3bd"
+ },
+ {
+  "case_id": "music-train-guitar-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-guitar-r49/music-train-guitar-r49-C-npc-rebuilt.wav",
+  "sha256": "c8d2f5feccb71c03cb3e2c5a2ced495fab9413940a9bf797077303f0780b249b"
+ },
+ {
+  "case_id": "music-train-violin-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r1/music-train-violin-r1-C-npc-rebuilt.wav",
+  "sha256": "2754069f9319868beff9c5a2e7698a98ed951505fb7f96861b3786169d5c7ed1"
+ },
+ {
+  "case_id": "music-train-violin-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r3/music-train-violin-r3-C-npc-rebuilt.wav",
+  "sha256": "de8b0dc9fa2d20a9ca7820a387e4a2aaaba5bdb6a37c2e0cb63b02f7ff917c73"
+ },
+ {
+  "case_id": "music-train-violin-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r5/music-train-violin-r5-C-npc-rebuilt.wav",
+  "sha256": "257ea1c713ff8884c8b2180f4b6d1abbaa36d08221b78475ef75473a41307d52"
+ },
+ {
+  "case_id": "music-train-violin-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r7/music-train-violin-r7-C-npc-rebuilt.wav",
+  "sha256": "e87b59dc2d6cf07316126778b18520e0da9be984fa46abfa5ef16015acfc2fc6"
+ },
+ {
+  "case_id": "music-train-violin-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r9/music-train-violin-r9-C-npc-rebuilt.wav",
+  "sha256": "08671f83b72f8b92c040ba4239564f1957b21cfd91f81aae9bd4ada380a1e1ed"
+ },
+ {
+  "case_id": "music-train-violin-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r11/music-train-violin-r11-C-npc-rebuilt.wav",
+  "sha256": "663b9d571d70e44b909c0f3d3aa9e76476f87d69d7b8016a95f7b67fefb39178"
+ },
+ {
+  "case_id": "music-train-violin-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r13/music-train-violin-r13-C-npc-rebuilt.wav",
+  "sha256": "cef423e0f0bbabfc7cdcc2184ff352914db7c89cdfea6379bc2f57959c4ecf5d"
+ },
+ {
+  "case_id": "music-train-violin-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r15/music-train-violin-r15-C-npc-rebuilt.wav",
+  "sha256": "9dbf75a5e3ce847db0f44933a57620e53d0edb5c3b447617c74f6272212641b5"
+ },
+ {
+  "case_id": "music-train-violin-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r17/music-train-violin-r17-C-npc-rebuilt.wav",
+  "sha256": "a0aec8b00360bda9740fd06c21582508dddd5c8d91346ef3fb178b66002e46be"
+ },
+ {
+  "case_id": "music-train-violin-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r19/music-train-violin-r19-C-npc-rebuilt.wav",
+  "sha256": "67137ee7624962750b71e8da3c848171c04f41a06b1659e5a672fd16acfcc4ce"
+ },
+ {
+  "case_id": "music-train-violin-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r21/music-train-violin-r21-C-npc-rebuilt.wav",
+  "sha256": "11b68c93d7fcb4fa954af5a2fe33625b829ddfc9028b92a5cbf3a1036877b509"
+ },
+ {
+  "case_id": "music-train-violin-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r23/music-train-violin-r23-C-npc-rebuilt.wav",
+  "sha256": "61c5323fda3fed7d057f68c7ec481dd8e5a2f17fca82c8834ea12608045c9780"
+ },
+ {
+  "case_id": "music-train-violin-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r25/music-train-violin-r25-C-npc-rebuilt.wav",
+  "sha256": "7a5fe4ca61cef1a9f0c4d5607321a5ee0bd08dc895c4b6ed9e48291576da8eca"
+ },
+ {
+  "case_id": "music-train-violin-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r27/music-train-violin-r27-C-npc-rebuilt.wav",
+  "sha256": "f56f9387504c3b39ff3504cf526d1c73e6b4a21f43d2e736e6f310161be05247"
+ },
+ {
+  "case_id": "music-train-violin-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r29/music-train-violin-r29-C-npc-rebuilt.wav",
+  "sha256": "d24e20ee77ae5dfb96aa7d0f50f73dddd56620684256e5bb645f7a9e39c982bf"
+ },
+ {
+  "case_id": "music-train-violin-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r31/music-train-violin-r31-C-npc-rebuilt.wav",
+  "sha256": "58bf18552e2270657287e6d346711889e13707a652fa15fc1e1760b57024e132"
+ },
+ {
+  "case_id": "music-train-violin-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r33/music-train-violin-r33-C-npc-rebuilt.wav",
+  "sha256": "9374ed18b11e2060c911c30b40d97b0a9ebc553e6a2c15803bda4b1cfc8064f8"
+ },
+ {
+  "case_id": "music-train-violin-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r35/music-train-violin-r35-C-npc-rebuilt.wav",
+  "sha256": "752eb49496d49bbcbe27feb95b6636543dfb623d26793d5646a95c710e607cf0"
+ },
+ {
+  "case_id": "music-train-violin-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r37/music-train-violin-r37-C-npc-rebuilt.wav",
+  "sha256": "dc5e92c73f37dcaea6157329386fab44ee115e8dd0c454e95bde438d6f042cda"
+ },
+ {
+  "case_id": "music-train-violin-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r39/music-train-violin-r39-C-npc-rebuilt.wav",
+  "sha256": "9d1007dda0ee64ae2739953e6fc1719ff4326174c471dd2f9dff50da479dc29c"
+ },
+ {
+  "case_id": "music-train-violin-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r41/music-train-violin-r41-C-npc-rebuilt.wav",
+  "sha256": "62beef9dd7874e95c1143ac5db0455e033d5bbbc66c9924c95e27072f17f6ddd"
+ },
+ {
+  "case_id": "music-train-violin-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r43/music-train-violin-r43-C-npc-rebuilt.wav",
+  "sha256": "d193d7d537e42d3d139d6926254bde268e4a181c97ba310288702c095a43fbfe"
+ },
+ {
+  "case_id": "music-train-violin-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r45/music-train-violin-r45-C-npc-rebuilt.wav",
+  "sha256": "5b5f6351fdb11322bb13ebd6533dac595718a6e68b42cc62d5443cbc896813da"
+ },
+ {
+  "case_id": "music-train-violin-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r47/music-train-violin-r47-C-npc-rebuilt.wav",
+  "sha256": "ff98e88adc089cd564d9c6bbe2a50e20410e2675c3be41019b31df6ff0c6ce27"
+ },
+ {
+  "case_id": "music-train-violin-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-violin-r49/music-train-violin-r49-C-npc-rebuilt.wav",
+  "sha256": "01dfd2f9453e9ec5a7f34c583e63eb905dd24784f2e0c7ec3f1873fa42a6823d"
+ },
+ {
+  "case_id": "music-train-flute-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r1/music-train-flute-r1-C-npc-rebuilt.wav",
+  "sha256": "320bab645586edc75503f2df24bad018d90c4577aa9b65d05326aff624d210cf"
+ },
+ {
+  "case_id": "music-train-flute-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r3/music-train-flute-r3-C-npc-rebuilt.wav",
+  "sha256": "60d3e5f17b95f38eea32c6d76b3b7c392963f3265a7742c2de927352acf207a7"
+ },
+ {
+  "case_id": "music-train-flute-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r5/music-train-flute-r5-C-npc-rebuilt.wav",
+  "sha256": "f6d0ca8fb8bda0ec7119e8ff5b06e730828c62d77e7fa26ec457d7bd601d50e5"
+ },
+ {
+  "case_id": "music-train-flute-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r7/music-train-flute-r7-C-npc-rebuilt.wav",
+  "sha256": "39a062765a9f54fe89b60e8d294b41d744ab0be79af2b9859c188b3c27e03839"
+ },
+ {
+  "case_id": "music-train-flute-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r9/music-train-flute-r9-C-npc-rebuilt.wav",
+  "sha256": "620476242e0f728259e35eaccad0d80eebbba51515c49e5e6f67f6719935b3cd"
+ },
+ {
+  "case_id": "music-train-flute-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r11/music-train-flute-r11-C-npc-rebuilt.wav",
+  "sha256": "80d525ee3d7964276c2a6b730e97e3553fac253b2c219a04ae6ce96b938ba958"
+ },
+ {
+  "case_id": "music-train-flute-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r13/music-train-flute-r13-C-npc-rebuilt.wav",
+  "sha256": "624e1a45d58835b7d5b30d5257082c4d4d21c4cec456aec8f4133c835ede29d2"
+ },
+ {
+  "case_id": "music-train-flute-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r15/music-train-flute-r15-C-npc-rebuilt.wav",
+  "sha256": "c53492f5c55ef17de20a879b30419b947dd4b723f54b77df7158ee247afd87c6"
+ },
+ {
+  "case_id": "music-train-flute-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r17/music-train-flute-r17-C-npc-rebuilt.wav",
+  "sha256": "12cd866b0b294938b33c6504c309fbd216b844f36c966ce106373110b5f99fe6"
+ },
+ {
+  "case_id": "music-train-flute-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r19/music-train-flute-r19-C-npc-rebuilt.wav",
+  "sha256": "2d0f7f53921236f79cba8638743f57965b305929c27ec28a4b0c5eb1e83492ba"
+ },
+ {
+  "case_id": "music-train-flute-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r21/music-train-flute-r21-C-npc-rebuilt.wav",
+  "sha256": "4a6a5e3f02d7347eaa18c85bb71f8ac694d55518c01b7c53ac07bb664ad63c69"
+ },
+ {
+  "case_id": "music-train-flute-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r23/music-train-flute-r23-C-npc-rebuilt.wav",
+  "sha256": "21f270b6c1efe5b05f307fb567c357e3dacf29f4ab17fe3119a4add54d91ca5a"
+ },
+ {
+  "case_id": "music-train-flute-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r25/music-train-flute-r25-C-npc-rebuilt.wav",
+  "sha256": "fbc00c606cc07233b4f281fe1e148620895b1fecb2faec105d018dc3b8324e80"
+ },
+ {
+  "case_id": "music-train-flute-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r27/music-train-flute-r27-C-npc-rebuilt.wav",
+  "sha256": "6921e861f2104b32362649ec55a42b2fcbe2e37771c1c582f265c38011ce172c"
+ },
+ {
+  "case_id": "music-train-flute-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r29/music-train-flute-r29-C-npc-rebuilt.wav",
+  "sha256": "1495560c6b7fbb8f337304a28b2fd04fa63a659665d287a7f931a2a6ef4cdfde"
+ },
+ {
+  "case_id": "music-train-flute-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r31/music-train-flute-r31-C-npc-rebuilt.wav",
+  "sha256": "707f18f0311bdc3a4cc2b7378f10289ba2e4089d0360d18a4426be1744b429c3"
+ },
+ {
+  "case_id": "music-train-flute-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r33/music-train-flute-r33-C-npc-rebuilt.wav",
+  "sha256": "58bdf933355ad5b58fcd4b78ed72f2d67cf150f5a9c772b128dee648a080fcda"
+ },
+ {
+  "case_id": "music-train-flute-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r35/music-train-flute-r35-C-npc-rebuilt.wav",
+  "sha256": "0610903439c976430aad162657e77a322073a0e52ec3873027ac540bd86c513d"
+ },
+ {
+  "case_id": "music-train-flute-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r37/music-train-flute-r37-C-npc-rebuilt.wav",
+  "sha256": "9168eb2c5315031999ab32efcad84709defcade11dc089e5f73c69adff664211"
+ },
+ {
+  "case_id": "music-train-flute-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r39/music-train-flute-r39-C-npc-rebuilt.wav",
+  "sha256": "3aa0e1712cfb5335d85dbc27a784f6210e6532ca3a5e1f4fd3466a1c08a26f71"
+ },
+ {
+  "case_id": "music-train-flute-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r41/music-train-flute-r41-C-npc-rebuilt.wav",
+  "sha256": "7b76d95e40b592d7e0af5d14fb4de66e09974a1a1fb12c402e2862b8e9868834"
+ },
+ {
+  "case_id": "music-train-flute-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r43/music-train-flute-r43-C-npc-rebuilt.wav",
+  "sha256": "cac0350f978b8997534f96bf97bd3c8dfed8200c0ef2fafd07448624c5235f26"
+ },
+ {
+  "case_id": "music-train-flute-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r45/music-train-flute-r45-C-npc-rebuilt.wav",
+  "sha256": "4f08146ec366fae630366283f09524288782a1b33671a9a670ab59d1b3fb77ea"
+ },
+ {
+  "case_id": "music-train-flute-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r47/music-train-flute-r47-C-npc-rebuilt.wav",
+  "sha256": "dea8898e6e262edeb8865ac67cda94a38caaaab162f5c32cce493937195ddd91"
+ },
+ {
+  "case_id": "music-train-flute-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-flute-r49/music-train-flute-r49-C-npc-rebuilt.wav",
+  "sha256": "374999a5dde184f37b0be705592b8818f2e4728447bb42d56df6fd9e43904875"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r1/music-train-drums-percussion-r1-C-npc-rebuilt.wav",
+  "sha256": "56d0a1e293497c401c272d814b943a962db05f26303524daf95dcd8229e6af90"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r3/music-train-drums-percussion-r3-C-npc-rebuilt.wav",
+  "sha256": "cd6648eb190fd0090a0c2b58a41d4f31d89371f52e2dea05caeb1ad6d17b4e23"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r5/music-train-drums-percussion-r5-C-npc-rebuilt.wav",
+  "sha256": "be1edaace86a4695099309ee7ae29293f0060dc787c5adcab267859758e9d218"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r7/music-train-drums-percussion-r7-C-npc-rebuilt.wav",
+  "sha256": "1a97996263c5dec50e163c9bd5d7852620372bf9022a72686dd1f19f255794f9"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r9/music-train-drums-percussion-r9-C-npc-rebuilt.wav",
+  "sha256": "0fdc358c67d203f4bcab7fb185868b08c11525f0fe4709414a9b85cff0d2887e"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r11/music-train-drums-percussion-r11-C-npc-rebuilt.wav",
+  "sha256": "021ce04776bbbd28da3ab3595422572b0517510e440d71c0d7e3596b6b04d215"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r13/music-train-drums-percussion-r13-C-npc-rebuilt.wav",
+  "sha256": "f97c2f785dd5ce66d5d9b70fc56e8d7e095e3b6141b25a411eac1e6bbaf3e247"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r15/music-train-drums-percussion-r15-C-npc-rebuilt.wav",
+  "sha256": "4cf5614ab53c5280ac1d0d43ff2b1e457e0c4d9c85f364ca5fc72df6d8239c9f"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r17/music-train-drums-percussion-r17-C-npc-rebuilt.wav",
+  "sha256": "5263c0022e65bc164973e755ea487a81cf2399b51c1cc763161868148f53ae34"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r19/music-train-drums-percussion-r19-C-npc-rebuilt.wav",
+  "sha256": "17b41f2bee8c9fe2c07ca94cf6aa40d1fb18c87bdd74e356d7f2ac1867dab789"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r21/music-train-drums-percussion-r21-C-npc-rebuilt.wav",
+  "sha256": "cc73f8a28704823dc5585497f04dd74094875e3ac6baeeaa4ec4a8a7adba4e99"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r23/music-train-drums-percussion-r23-C-npc-rebuilt.wav",
+  "sha256": "44f5b5261b036d7e440c7d9d66c9cd8ca9502d9fb3c5163293903beb698c3303"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r25/music-train-drums-percussion-r25-C-npc-rebuilt.wav",
+  "sha256": "2cbd01bd1e3523b100ce9c71cb2a240b15e154f0e75d4115f23a8a7e5505f5c9"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r27/music-train-drums-percussion-r27-C-npc-rebuilt.wav",
+  "sha256": "79d5903df5f33b0a3d46ce82e1e0d96746e2eb4488053af52d4158d1fce7be30"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r29/music-train-drums-percussion-r29-C-npc-rebuilt.wav",
+  "sha256": "0ef11374df5e25d0b88aed54e0eff1b5502592fbfe9e9e12ba9a630f9f2dad19"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r31/music-train-drums-percussion-r31-C-npc-rebuilt.wav",
+  "sha256": "beb433fbfcfe4f2964537179e475d808beac0d0895360d0d72d2a1a2fe638969"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r33/music-train-drums-percussion-r33-C-npc-rebuilt.wav",
+  "sha256": "e1da19e7fbbd149079f035d8f77daf417ceeb6433dfdadc54549c23ae23bc765"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r35/music-train-drums-percussion-r35-C-npc-rebuilt.wav",
+  "sha256": "09d015e67cf5414fa6b8c26977c561d2f0ef777cdee8caee0babbb56be3a4843"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r37/music-train-drums-percussion-r37-C-npc-rebuilt.wav",
+  "sha256": "1188764ad8698d3e96db07b76eb5fa53de2316b5a373efaab596b110a37f554e"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r39/music-train-drums-percussion-r39-C-npc-rebuilt.wav",
+  "sha256": "3c4dcb4382dc8301d72727eaefe0bd504df330efc21cfd84bb01cf1b349b2309"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r41/music-train-drums-percussion-r41-C-npc-rebuilt.wav",
+  "sha256": "4887f0dba8cf53eb1d7310b7f60a17e1942af1ecf3321204efc541f78d17a35a"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r43/music-train-drums-percussion-r43-C-npc-rebuilt.wav",
+  "sha256": "726f93659eea1b8dd1abc7edaa435c8170524a16a84a15e874ca11f28068c1be"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r45/music-train-drums-percussion-r45-C-npc-rebuilt.wav",
+  "sha256": "e7aadc1a6f82816136209c66c0d8b27b6fce6785aa4f19317f99ed2e66f3de65"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r47/music-train-drums-percussion-r47-C-npc-rebuilt.wav",
+  "sha256": "126b8ff1f1062a342db488cfbd17d8605bf59312a99987a1a265f81579d33f41"
+ },
+ {
+  "case_id": "music-train-drums-percussion-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-drums-percussion-r49/music-train-drums-percussion-r49-C-npc-rebuilt.wav",
+  "sha256": "4569b26d64c24d022bf3f792f76b2bcf465317b634bf1fae54fd46895e4f9089"
+ },
+ {
+  "case_id": "music-train-bass-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r1/music-train-bass-r1-C-npc-rebuilt.wav",
+  "sha256": "62e7d328d268b42f15ccf3a2dfd2391baf30100eb39947974ce70c6f075d765d"
+ },
+ {
+  "case_id": "music-train-bass-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r3/music-train-bass-r3-C-npc-rebuilt.wav",
+  "sha256": "234a954f01b3d234b80802af26e93ceec0c03e980c0cc1e7383f99af497312aa"
+ },
+ {
+  "case_id": "music-train-bass-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r5/music-train-bass-r5-C-npc-rebuilt.wav",
+  "sha256": "ad854724c144a0530c9b6d4fd6ae088244feb26c9911825bd0084f1a6ef9a929"
+ },
+ {
+  "case_id": "music-train-bass-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r7/music-train-bass-r7-C-npc-rebuilt.wav",
+  "sha256": "160850db96fbde9c9fdd3572660c677b639621047c0c0d904247f5fe664189cf"
+ },
+ {
+  "case_id": "music-train-bass-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r9/music-train-bass-r9-C-npc-rebuilt.wav",
+  "sha256": "ed54a01820a2b2fd61b467035d4a0ce74262742098bb5043d9c1e063b650afbf"
+ },
+ {
+  "case_id": "music-train-bass-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r11/music-train-bass-r11-C-npc-rebuilt.wav",
+  "sha256": "428787c9866bba1f471b45655bd0fc1cc06b6ce95766cfd2f6f0970e8608b40a"
+ },
+ {
+  "case_id": "music-train-bass-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r13/music-train-bass-r13-C-npc-rebuilt.wav",
+  "sha256": "524450f987461ee948677bb068f91a24c5ffc12e18258e8b1fb3df774d165acd"
+ },
+ {
+  "case_id": "music-train-bass-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r15/music-train-bass-r15-C-npc-rebuilt.wav",
+  "sha256": "4e4dd760bee16b590d6b982fae5c52c683a32e2cac29737e331f560a16fba382"
+ },
+ {
+  "case_id": "music-train-bass-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r17/music-train-bass-r17-C-npc-rebuilt.wav",
+  "sha256": "2ccdfe82eff44f46b37385e4dbae9dfb62a3a10efd9079ae7714d77de47deaae"
+ },
+ {
+  "case_id": "music-train-bass-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r19/music-train-bass-r19-C-npc-rebuilt.wav",
+  "sha256": "2dab4a6738dc3946e0890a96167869652330720b3c77df35f12ecb09a5baf99b"
+ },
+ {
+  "case_id": "music-train-bass-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r21/music-train-bass-r21-C-npc-rebuilt.wav",
+  "sha256": "12a7ece6cbedf4d5e6a2a8afba2264e99ec1d8ec0bdf694927722fb12f111d43"
+ },
+ {
+  "case_id": "music-train-bass-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r23/music-train-bass-r23-C-npc-rebuilt.wav",
+  "sha256": "ca5286cfca25e48b5a45cb74725bb7d4980c8d82c5a3c666ad685d03292fa902"
+ },
+ {
+  "case_id": "music-train-bass-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r25/music-train-bass-r25-C-npc-rebuilt.wav",
+  "sha256": "1696234f0bcbbb013520534c4c5180eefe3911353143a63ba4fbdcb8a6099bc0"
+ },
+ {
+  "case_id": "music-train-bass-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r27/music-train-bass-r27-C-npc-rebuilt.wav",
+  "sha256": "e5a26800b05f2387a31be0c9a3e26fbc99d142066357f42060830b7418736cc4"
+ },
+ {
+  "case_id": "music-train-bass-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r29/music-train-bass-r29-C-npc-rebuilt.wav",
+  "sha256": "83da5047a57ad75bd82d73f2c0fe7ee168ebadfe4da2e721472904d990b35a37"
+ },
+ {
+  "case_id": "music-train-bass-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r31/music-train-bass-r31-C-npc-rebuilt.wav",
+  "sha256": "e44e7229d584c48216bfafd52855e8a627db4291587d22fb2819d4ba9c39851d"
+ },
+ {
+  "case_id": "music-train-bass-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r33/music-train-bass-r33-C-npc-rebuilt.wav",
+  "sha256": "6a4bd8af9706f69d24c70af4808180765ae5594ad462e2faba504a85f24582f6"
+ },
+ {
+  "case_id": "music-train-bass-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r35/music-train-bass-r35-C-npc-rebuilt.wav",
+  "sha256": "886a39f56df32af6c480156a5240ea00cbbacde35017ace60d4402c2262bd99f"
+ },
+ {
+  "case_id": "music-train-bass-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r37/music-train-bass-r37-C-npc-rebuilt.wav",
+  "sha256": "f998891344cde9cbbc71d0c16a7c2be10a768db018a441732c505d095f1ad982"
+ },
+ {
+  "case_id": "music-train-bass-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r39/music-train-bass-r39-C-npc-rebuilt.wav",
+  "sha256": "e4324789e84466262d0a91255bb0a28a42a7aef426f33741cdc1982d93bf6638"
+ },
+ {
+  "case_id": "music-train-bass-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r41/music-train-bass-r41-C-npc-rebuilt.wav",
+  "sha256": "9fb15b3544aec7b74237e63aebf9eaf7e19a8facecdc7044a2f607e9fe0bba6e"
+ },
+ {
+  "case_id": "music-train-bass-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r43/music-train-bass-r43-C-npc-rebuilt.wav",
+  "sha256": "62defe5b433d5b57a8231629665371c7131dbe7c5e2188e613aa45fb8854660f"
+ },
+ {
+  "case_id": "music-train-bass-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r45/music-train-bass-r45-C-npc-rebuilt.wav",
+  "sha256": "6e302e7540b46284e0a3687d52f3c4266550b9feefeb8658af5964d45e11aa48"
+ },
+ {
+  "case_id": "music-train-bass-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r47/music-train-bass-r47-C-npc-rebuilt.wav",
+  "sha256": "c610f5415ea7d7e53e7631e19d7f226fbe712bb109af59b1eb4a6646fa10cb08"
+ },
+ {
+  "case_id": "music-train-bass-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-bass-r49/music-train-bass-r49-C-npc-rebuilt.wav",
+  "sha256": "cea9e037885282b314e6414b2f240e323b518995f8b63577bc95bd2e057fb4cf"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r1/music-train-synth-keyboard-r1-C-npc-rebuilt.wav",
+  "sha256": "9b94e1cb22462dc69f55c8c3c397eb2c8d3e44bec27c4514e7a28168d0c74935"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r3/music-train-synth-keyboard-r3-C-npc-rebuilt.wav",
+  "sha256": "06d7ec324463c583b1bd6f350708d6bf87098de6d467debd5aadd89ddf55cda9"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r5/music-train-synth-keyboard-r5-C-npc-rebuilt.wav",
+  "sha256": "a78b5acfa9cf6e9499313bb46d5a2e7af211ace1a6ab6be43d95d8fa2cdcd748"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r7/music-train-synth-keyboard-r7-C-npc-rebuilt.wav",
+  "sha256": "a2560c0898c919f47e81bfeb70468c6418fe2460be6c301b6444c0e8bb4c0697"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r9/music-train-synth-keyboard-r9-C-npc-rebuilt.wav",
+  "sha256": "307f488c6544bfc052f85561486baa9c37bc378b4944c06cd4aa770b0eecbbc7"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r11/music-train-synth-keyboard-r11-C-npc-rebuilt.wav",
+  "sha256": "a3a9eae1febb0b97b742b097a1bcab2898abe359f2622901309fe0a8bd3f9795"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r13/music-train-synth-keyboard-r13-C-npc-rebuilt.wav",
+  "sha256": "87fd49d66edad2c0364dee9cd9f49412f85e4bcc0cd3784f78b2bd57602d635c"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r15/music-train-synth-keyboard-r15-C-npc-rebuilt.wav",
+  "sha256": "a4a361238fdb37c25c36686854234ce661fe9c043c1961fce412b465fff9d396"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r17/music-train-synth-keyboard-r17-C-npc-rebuilt.wav",
+  "sha256": "89f294ebc25197bb8406fd73b751976ad29861e19ba09ef1cb7bab1ca6c9551a"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r19/music-train-synth-keyboard-r19-C-npc-rebuilt.wav",
+  "sha256": "3a99112ea8ea28686295b81138d7a71ddc5ba406d76081b9a3f87666f2f91713"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r21/music-train-synth-keyboard-r21-C-npc-rebuilt.wav",
+  "sha256": "f64f73c28fb6597d4d1727d063a92f56399b4e7e979370a738983c6a54f88c75"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r23/music-train-synth-keyboard-r23-C-npc-rebuilt.wav",
+  "sha256": "38d0e30b203524b12db92bd6bf1fadae6cfeb2d269ce6143774dce8457556ddc"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r25/music-train-synth-keyboard-r25-C-npc-rebuilt.wav",
+  "sha256": "077378d0a2824bb2dda14c401580e8dd7e54f06c881cb08fc7f9800b5d1b445e"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r27/music-train-synth-keyboard-r27-C-npc-rebuilt.wav",
+  "sha256": "609a30277eb3d24bc4b08f0bc381aaa426ec6864591e9c5303de9d5ff33219b3"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r29/music-train-synth-keyboard-r29-C-npc-rebuilt.wav",
+  "sha256": "31d3669bbf3404ed7b6322f7788c57b1462dd603416af6ad3bfd451d0ce50ae6"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r31/music-train-synth-keyboard-r31-C-npc-rebuilt.wav",
+  "sha256": "6b5ef8ce45ce45eb606a7694e421bf98c8c5b97192d19f7e8d292f532851c59d"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r33/music-train-synth-keyboard-r33-C-npc-rebuilt.wav",
+  "sha256": "cc1f2d54a211f755b131de836a0d3e15092a1421a215dde7b8a996365fc490b1"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r35/music-train-synth-keyboard-r35-C-npc-rebuilt.wav",
+  "sha256": "021fdfc96df5841063a55dda14085a4cd08d3960c5df418af25ccbea7bd4c928"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r37/music-train-synth-keyboard-r37-C-npc-rebuilt.wav",
+  "sha256": "05027c54cf671ead287dd3701ef03d94c97e6d43534071803bad1da6c436a370"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r39/music-train-synth-keyboard-r39-C-npc-rebuilt.wav",
+  "sha256": "34537f623e41e88235909f92cd3d4dda92a1d8d44955ed6bc3510b2de49e3f38"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r41/music-train-synth-keyboard-r41-C-npc-rebuilt.wav",
+  "sha256": "a232108c127fb61731a670b4385142dfb8ea7ac6a0c7a0d50282c2cdbf3d3983"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r43/music-train-synth-keyboard-r43-C-npc-rebuilt.wav",
+  "sha256": "35d8700cdc1dbb43c8d5fdf5531341c5fc12dbd65948392a6924cf4067c36de0"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r45/music-train-synth-keyboard-r45-C-npc-rebuilt.wav",
+  "sha256": "c4d48ab644deba83ed595e1cdbe0d842f04a8a1e1c0d053523730c3adeda5a03"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r47/music-train-synth-keyboard-r47-C-npc-rebuilt.wav",
+  "sha256": "f222d749e626fbc8991ca9c5309d9f24a0974b74849570f3f4d52047299f27ca"
+ },
+ {
+  "case_id": "music-train-synth-keyboard-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-synth-keyboard-r49/music-train-synth-keyboard-r49-C-npc-rebuilt.wav",
+  "sha256": "280ec171bf85fba0a465b4bb8713681f1af180f37d39290657f80b57fdd17ac0"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r1/music-train-human-singing-voice-r1-C-npc-rebuilt.wav",
+  "sha256": "b0c400444754188f25ad227a145172ab2d1adf493599dc92b08a09219c924b10"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r3/music-train-human-singing-voice-r3-C-npc-rebuilt.wav",
+  "sha256": "74c17aa524c10b3152e0afa68eb9b21791adb52dcdc5953fd7feefd0cae0c139"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r5/music-train-human-singing-voice-r5-C-npc-rebuilt.wav",
+  "sha256": "39b2dd8c1fbfe417a8d58ae9b0a33ef010fef5c80a2e915b2c9d4ad8173cdc6b"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r7/music-train-human-singing-voice-r7-C-npc-rebuilt.wav",
+  "sha256": "423f4a23a420fc4a6d9ce1384f952149dba7a90e551486af744f37bf0d9aa23e"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r9/music-train-human-singing-voice-r9-C-npc-rebuilt.wav",
+  "sha256": "5d934731e635f9782b7fd3fc439c91095e52c8535ee850885ab79f265e249acf"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r11/music-train-human-singing-voice-r11-C-npc-rebuilt.wav",
+  "sha256": "22a95ca7aa2a65ffed932ae09165813fb74017128bb8f3d99ba42cf380d16a81"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r13/music-train-human-singing-voice-r13-C-npc-rebuilt.wav",
+  "sha256": "c155d5d6586b6cdb11d133ac124a35ed62e6bda1ff3cec2d8a2f98793ea23daf"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r15/music-train-human-singing-voice-r15-C-npc-rebuilt.wav",
+  "sha256": "877795d4d6278377544a8a4d44ec4d00f860777fe16cbf0d57a2d867581b6858"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r17/music-train-human-singing-voice-r17-C-npc-rebuilt.wav",
+  "sha256": "038f912bad0ce5880858af8a2f641251673c525d817a43b0a68b9f74b3bb6066"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r19/music-train-human-singing-voice-r19-C-npc-rebuilt.wav",
+  "sha256": "f2ff7bac8f5b6c680737e1b9ffdaaf963e9616c18bc844bfcac79f7e73e294a8"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r21/music-train-human-singing-voice-r21-C-npc-rebuilt.wav",
+  "sha256": "7aa9b80054485e27096f42d7c5cea0779aef679b6a7ea8ef59bc5e8fd73261bd"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r23/music-train-human-singing-voice-r23-C-npc-rebuilt.wav",
+  "sha256": "e3871dede7f2a5036d7e15c9780d2b3936e8e33e0543f21cf00259019007a3ab"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r25/music-train-human-singing-voice-r25-C-npc-rebuilt.wav",
+  "sha256": "9811df9deeecfa43f289b77dd812c2da03d4bd6128e6f9a0b9a76c24557c31b8"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r27/music-train-human-singing-voice-r27-C-npc-rebuilt.wav",
+  "sha256": "ee313baa4a7a56a996ded9419ca96cb8fbf156d94473e2fd955522e488b19649"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r29/music-train-human-singing-voice-r29-C-npc-rebuilt.wav",
+  "sha256": "d531f2ced3f119a5dbe4ebc6ac78d5d22c2e5ec2b367fb83193746db2926ef47"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r31/music-train-human-singing-voice-r31-C-npc-rebuilt.wav",
+  "sha256": "ec59451ab0a3e09019071622581d1f64740b6ee1ce4c0d05214d98b078994f1d"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r33/music-train-human-singing-voice-r33-C-npc-rebuilt.wav",
+  "sha256": "8cda65f732ad1a6dc535697e12d5ca5751d396162fc31f89ecd83e479ec10c0f"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r35/music-train-human-singing-voice-r35-C-npc-rebuilt.wav",
+  "sha256": "339d35dd2b6e008cb4407aeed1f8eaf66b724c88de53c0b8b6e40b7578d1bede"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r37/music-train-human-singing-voice-r37-C-npc-rebuilt.wav",
+  "sha256": "d174921098a1dd0dc7e141dc07493c92efc33985ea17207a7c01e65f68ae605d"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r39/music-train-human-singing-voice-r39-C-npc-rebuilt.wav",
+  "sha256": "6aab2aadb32ff0c0d2171f8eaa552e99e56da38193492be4e781e4fb2bba6a9b"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r41/music-train-human-singing-voice-r41-C-npc-rebuilt.wav",
+  "sha256": "48e5b21a373bfb947654266b90e24fc5b7c33fe42885704a6f504dbe4da62ab1"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r43/music-train-human-singing-voice-r43-C-npc-rebuilt.wav",
+  "sha256": "ba59bbc71417505e1b488627d5bb5729e064989c7e80024be217968ee8002f19"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r45/music-train-human-singing-voice-r45-C-npc-rebuilt.wav",
+  "sha256": "b15ddb243ac4399ce35ace526bc68d11ab347501b9f21f88911dd4c06e2536a2"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r47/music-train-human-singing-voice-r47-C-npc-rebuilt.wav",
+  "sha256": "3bdb97b116e27b6eba790d287dfbdc7e8d5c13fcabdb946455745dbd7dd07abd"
+ },
+ {
+  "case_id": "music-train-human-singing-voice-r49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-human-singing-voice-r49/music-train-human-singing-voice-r49-C-npc-rebuilt.wav",
+  "sha256": "6d14bf37a0d05ed04e504d2eda1d44f2f3746db55f2b8fd87f326cf9f1ac0352"
+ },
+ {
+  "case_id": "music-train-oov1-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov1-cello/music-train-oov1-cello-C-npc-rebuilt.wav",
+  "sha256": "e7fcc473e425d65ddd2a7781c67f336c29c1b0657b21f1d05ec4625a14f06dff"
+ },
+ {
+  "case_id": "music-train-oov3-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov3-tabla/music-train-oov3-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov5-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov5-trumpet/music-train-oov5-trumpet-C-npc-rebuilt.wav",
+  "sha256": "afd12ad5fe778207bfe26915d63185c70c4699b2bac78e7f74f87cd226ba8c90"
+ },
+ {
+  "case_id": "music-train-oov7-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov7-harmonium/music-train-oov7-harmonium-C-npc-rebuilt.wav",
+  "sha256": "000d3e9e6aaed92428634fbb6383552018cabb886f1a444155fecbd8d8d47f1c"
+ },
+ {
+  "case_id": "music-train-oov9-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov9-non-music/music-train-oov9-non-music-C-npc-rebuilt.wav",
+  "sha256": "14fd13f785548f9f5a9e017c60961a30c2adfabd4d4f5f63dff1f05678070a5f"
+ },
+ {
+  "case_id": "music-train-oov11-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov11-cello/music-train-oov11-cello-C-npc-rebuilt.wav",
+  "sha256": "3f0fedfc070d931b206cb04c379800f09b2ceb6abd2d906e6460850a21187e77"
+ },
+ {
+  "case_id": "music-train-oov13-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov13-tabla/music-train-oov13-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov15-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov15-trumpet/music-train-oov15-trumpet-C-npc-rebuilt.wav",
+  "sha256": "3c4b7727e04cd146f16b9251fa0251bcbf4601739af69ad3d053ce9f85cee085"
+ },
+ {
+  "case_id": "music-train-oov17-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov17-harmonium/music-train-oov17-harmonium-C-npc-rebuilt.wav",
+  "sha256": "8367f80964dedda0cee1e9b5edd95003169e3569e298d95121a27c0b15795a4d"
+ },
+ {
+  "case_id": "music-train-oov19-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov19-non-music/music-train-oov19-non-music-C-npc-rebuilt.wav",
+  "sha256": "e916ea1ea4b7a3b671111b30b394dfc461edb91238ceba1dc24c0dac42588e2c"
+ },
+ {
+  "case_id": "music-train-oov21-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov21-cello/music-train-oov21-cello-C-npc-rebuilt.wav",
+  "sha256": "210431e2500bdf7be660e5218d35ce68ce22da5e3d047dc93bd4bebbb2c42f8c"
+ },
+ {
+  "case_id": "music-train-oov23-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov23-tabla/music-train-oov23-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov25-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov25-trumpet/music-train-oov25-trumpet-C-npc-rebuilt.wav",
+  "sha256": "b182e37be4c0ac4278fc95ed8cde6018105deeac1e2b4076ec3b106d12254df7"
+ },
+ {
+  "case_id": "music-train-oov27-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov27-harmonium/music-train-oov27-harmonium-C-npc-rebuilt.wav",
+  "sha256": "314e712d3745228f3f7a653bbd02d0cf0d43719fb5dc22b5e4818ea9aadaa74b"
+ },
+ {
+  "case_id": "music-train-oov29-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov29-non-music/music-train-oov29-non-music-C-npc-rebuilt.wav",
+  "sha256": "77845d4a9c63e37906b83be3d922f2a2b91de306abbdd87cd6c182ce1fc839dd"
+ },
+ {
+  "case_id": "music-train-oov31-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov31-cello/music-train-oov31-cello-C-npc-rebuilt.wav",
+  "sha256": "e972cea4d07c7ea6231826375d681e377d5cbb9d1250c3af1abaa9144ddeaa8b"
+ },
+ {
+  "case_id": "music-train-oov33-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov33-tabla/music-train-oov33-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov35-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov35-trumpet/music-train-oov35-trumpet-C-npc-rebuilt.wav",
+  "sha256": "7a23f4454801cf11d99d0fba94409c1a6dcf251519e2ff7f307c632fb205c960"
+ },
+ {
+  "case_id": "music-train-oov37-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov37-harmonium/music-train-oov37-harmonium-C-npc-rebuilt.wav",
+  "sha256": "f9786c8caa13028a3fcbb3e54da5836c74d6eeb443198edc432e07f0dcb26fee"
+ },
+ {
+  "case_id": "music-train-oov39-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov39-non-music/music-train-oov39-non-music-C-npc-rebuilt.wav",
+  "sha256": "1a570fdf3115a68c2a21085b337f65b5b4187ef554f313e08e8cf8b1371249b2"
+ },
+ {
+  "case_id": "music-train-oov41-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov41-cello/music-train-oov41-cello-C-npc-rebuilt.wav",
+  "sha256": "1656babb30c36f3e04701b6ebe1759be5078b5c8f025ba0dd66a9f5aaba53eb6"
+ },
+ {
+  "case_id": "music-train-oov43-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov43-tabla/music-train-oov43-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov45-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov45-trumpet/music-train-oov45-trumpet-C-npc-rebuilt.wav",
+  "sha256": "a23132a126a74999d1bcf14043667254ae16c8d0c17f3e751c4e9d46c8ac1836"
+ },
+ {
+  "case_id": "music-train-oov47-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov47-harmonium/music-train-oov47-harmonium-C-npc-rebuilt.wav",
+  "sha256": "883bfa3af85eb2807422682cd57ccd5d4fde19e735ef845cf6a02c0fa0dffe3a"
+ },
+ {
+  "case_id": "music-train-oov49-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov49-non-music/music-train-oov49-non-music-C-npc-rebuilt.wav",
+  "sha256": "e5f64c7374e6d12f45bc364130a0864a2b32d7ac029d97edd18d16c67a4dd14f"
+ },
+ {
+  "case_id": "music-train-oov51-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov51-cello/music-train-oov51-cello-C-npc-rebuilt.wav",
+  "sha256": "c556ef3df18417cf97135139e52e79a0d41997f78e9cf0c175e42281703b2d8e"
+ },
+ {
+  "case_id": "music-train-oov53-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov53-tabla/music-train-oov53-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov55-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov55-trumpet/music-train-oov55-trumpet-C-npc-rebuilt.wav",
+  "sha256": "75dab2839c0095b75487eec6de3fc6052504b84ddd75140755d3bdd9e0b8f904"
+ },
+ {
+  "case_id": "music-train-oov57-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov57-harmonium/music-train-oov57-harmonium-C-npc-rebuilt.wav",
+  "sha256": "a143a1a238061c922307921a548baecd6e4fa3884da888ee65e01196ef6e9e39"
+ },
+ {
+  "case_id": "music-train-oov59-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov59-non-music/music-train-oov59-non-music-C-npc-rebuilt.wav",
+  "sha256": "5a714c8ad8486ba1fd107f13d795916a34b1fa76304b949a39cbca82c3abcc31"
+ },
+ {
+  "case_id": "music-train-oov61-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov61-cello/music-train-oov61-cello-C-npc-rebuilt.wav",
+  "sha256": "26e37862e6b5a9aecbb18235fa85cda4ac92ef80d7b27433c8db46759b0d5ef7"
+ },
+ {
+  "case_id": "music-train-oov63-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov63-tabla/music-train-oov63-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov65-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov65-trumpet/music-train-oov65-trumpet-C-npc-rebuilt.wav",
+  "sha256": "56a73150312c17ae9f67bf8c1bd7054ac9e96665e4b9dbc977e8b8fc5852f70f"
+ },
+ {
+  "case_id": "music-train-oov67-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov67-harmonium/music-train-oov67-harmonium-C-npc-rebuilt.wav",
+  "sha256": "b0bde44496a25fb36caf1fc520a74cd046e297c54d2d7ed0f86ca8c52497ef96"
+ },
+ {
+  "case_id": "music-train-oov69-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov69-non-music/music-train-oov69-non-music-C-npc-rebuilt.wav",
+  "sha256": "4bd924bb436ac78dbc17ac5213c0f9245445729658b366aaea8c579b9d056169"
+ },
+ {
+  "case_id": "music-train-oov71-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov71-cello/music-train-oov71-cello-C-npc-rebuilt.wav",
+  "sha256": "81bebde0eac1e02c7550168f32a238c8015e942b13e4b915c4a690c4cdb221bd"
+ },
+ {
+  "case_id": "music-train-oov73-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov73-tabla/music-train-oov73-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov75-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov75-trumpet/music-train-oov75-trumpet-C-npc-rebuilt.wav",
+  "sha256": "d1b2414fe0fe8bd89b9c23f7d090b0626366789af529f32d0935cbf2b8701a38"
+ },
+ {
+  "case_id": "music-train-oov77-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov77-harmonium/music-train-oov77-harmonium-C-npc-rebuilt.wav",
+  "sha256": "e260b9aa0e3c24788ca7e3d72f0e228a4595297c27bef3201e8963d0cf41248e"
+ },
+ {
+  "case_id": "music-train-oov79-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov79-non-music/music-train-oov79-non-music-C-npc-rebuilt.wav",
+  "sha256": "042cbb8163b4fe5519c2d4d263b347e00101b102307b7de1d0d473b1a0d1c5fa"
+ },
+ {
+  "case_id": "music-train-oov81-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov81-cello/music-train-oov81-cello-C-npc-rebuilt.wav",
+  "sha256": "32d92f3e9292b26ead4c3cd7f333bd9e04de1fbae4981e4a029ca9fb457bcf65"
+ },
+ {
+  "case_id": "music-train-oov83-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov83-tabla/music-train-oov83-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov85-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov85-trumpet/music-train-oov85-trumpet-C-npc-rebuilt.wav",
+  "sha256": "daa6270ec62929668c39ed12364b58f78ac067d69c5564faf931dc5b7a5ca6af"
+ },
+ {
+  "case_id": "music-train-oov87-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov87-harmonium/music-train-oov87-harmonium-C-npc-rebuilt.wav",
+  "sha256": "81e939a8223e1e9674b98dcc7bcd1fafe9d922ceb590b5f82610973635a7d1bc"
+ },
+ {
+  "case_id": "music-train-oov89-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov89-non-music/music-train-oov89-non-music-C-npc-rebuilt.wav",
+  "sha256": "ca40628791ae1c605a5bb2f5f632683523ae04f643ef52d0cfd8dd8ff56704f4"
+ },
+ {
+  "case_id": "music-train-oov91-cello",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov91-cello/music-train-oov91-cello-C-npc-rebuilt.wav",
+  "sha256": "f683229b89a76612b243a60f5a76cbdd40594e93f1841dbd846e7977c5e076eb"
+ },
+ {
+  "case_id": "music-train-oov93-tabla",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov93-tabla/music-train-oov93-tabla-C-npc-rebuilt.wav",
+  "sha256": "c56825efc62d9ddba1141bd9b1dae0d34bb29906950cd2eb899658f9a603ae45"
+ },
+ {
+  "case_id": "music-train-oov95-trumpet",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov95-trumpet/music-train-oov95-trumpet-C-npc-rebuilt.wav",
+  "sha256": "b052dd74352842fca69810b0eb1bc099548f6deb2809615aa840251101b620f8"
+ },
+ {
+  "case_id": "music-train-oov97-harmonium",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov97-harmonium/music-train-oov97-harmonium-C-npc-rebuilt.wav",
+  "sha256": "6586dcf3e17350cdfce2ec3439e8922cdc60cc39cdc5a94151f4bd063f40ea8a"
+ },
+ {
+  "case_id": "music-train-oov99-non-music",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-oov99-non-music/music-train-oov99-non-music-C-npc-rebuilt.wav",
+  "sha256": "61082bbc672e4b6d77e6dceb20922af15931dfa6e38df2ef41809e8693839fba"
+ },
+ {
+  "case_id": "music-train-mix1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix1/music-train-mix1-C-npc-rebuilt.wav",
+  "sha256": "f8cb26e707f0e5f0de4284c19b6f45d2fc591b9d7a9ba7c777b1ed6a677dc8f5"
+ },
+ {
+  "case_id": "music-train-mix3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix3/music-train-mix3-C-npc-rebuilt.wav",
+  "sha256": "eaedc7292b707469b247370c2934ff3820b6910eb59321b6d0c3a05caa58398c"
+ },
+ {
+  "case_id": "music-train-mix5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix5/music-train-mix5-C-npc-rebuilt.wav",
+  "sha256": "9fbb5919034695ab4d4a500edfb4cfac3cc910cfbb6d83808c442cea74ab5306"
+ },
+ {
+  "case_id": "music-train-mix7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix7/music-train-mix7-C-npc-rebuilt.wav",
+  "sha256": "38fbc1170ad8707c5497c0b2f76990dad6d72d838e75da386f5d09377f445308"
+ },
+ {
+  "case_id": "music-train-mix9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix9/music-train-mix9-C-npc-rebuilt.wav",
+  "sha256": "44707a9b1aca2246570d8007e6441a379feefb01a448f175ac17d34f20666a66"
+ },
+ {
+  "case_id": "music-train-mix11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix11/music-train-mix11-C-npc-rebuilt.wav",
+  "sha256": "126ad8ffc682515ba3244c1d4ecdb5b6fdaaad6376fd4ba38e46e04a83ea808a"
+ },
+ {
+  "case_id": "music-train-mix13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix13/music-train-mix13-C-npc-rebuilt.wav",
+  "sha256": "7f1d97ef00e5bc3360401ab99d1edf8d3af027c9b0eeac8e1d01269d96c4713f"
+ },
+ {
+  "case_id": "music-train-mix15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix15/music-train-mix15-C-npc-rebuilt.wav",
+  "sha256": "ce9f231a6f67b8d20ccb4917535a7dfb112e2ddad22e8ee56bcbe36821579c6c"
+ },
+ {
+  "case_id": "music-train-mix17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix17/music-train-mix17-C-npc-rebuilt.wav",
+  "sha256": "f29a9113733c51cc779275338d2312d7d4bbc33fb2aa4e3f7828e4c963260a2a"
+ },
+ {
+  "case_id": "music-train-mix19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix19/music-train-mix19-C-npc-rebuilt.wav",
+  "sha256": "dcaa21b10aeaa085f156f60f16e73e4031935d952e9ded51fec20e53106863e3"
+ },
+ {
+  "case_id": "music-train-mix21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix21/music-train-mix21-C-npc-rebuilt.wav",
+  "sha256": "6e77a88d7b5dff7b4f92207d42607e57b0e8de13f51280e43be5d24c99236baa"
+ },
+ {
+  "case_id": "music-train-mix23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix23/music-train-mix23-C-npc-rebuilt.wav",
+  "sha256": "4472c22b06da1a0856630ca3bf32959a99ffcfed6151d04ef9bf927ac3ab1702"
+ },
+ {
+  "case_id": "music-train-mix25",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix25/music-train-mix25-C-npc-rebuilt.wav",
+  "sha256": "70b0db15e9b059573d2be487374525c627e4d956e059cc0c8a137bb2e3ecfd82"
+ },
+ {
+  "case_id": "music-train-mix27",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix27/music-train-mix27-C-npc-rebuilt.wav",
+  "sha256": "2d27cb9a7ca67aeed5c0ac1992fc3fba6a28574db7bb76c908a4c8d105f86f68"
+ },
+ {
+  "case_id": "music-train-mix29",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix29/music-train-mix29-C-npc-rebuilt.wav",
+  "sha256": "1ec87e5d93cf92d3fcc2239cf4aeb8195e0277d8ec7cf42f94f2175dec0ca5d0"
+ },
+ {
+  "case_id": "music-train-mix31",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix31/music-train-mix31-C-npc-rebuilt.wav",
+  "sha256": "07905f90c9512e9b7a21a449bd4497845aa231a08fdeff84fdcdf77d9d3fbd75"
+ },
+ {
+  "case_id": "music-train-mix33",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix33/music-train-mix33-C-npc-rebuilt.wav",
+  "sha256": "6301a3ab5ab641613eddb165445b86fbcd4b0c8b331e313ceb82e206e30f1264"
+ },
+ {
+  "case_id": "music-train-mix35",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix35/music-train-mix35-C-npc-rebuilt.wav",
+  "sha256": "84f6ce830db9645f5aa2a03c311b4725b1e14b0e0d4f4334337eb55a4c028c63"
+ },
+ {
+  "case_id": "music-train-mix37",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix37/music-train-mix37-C-npc-rebuilt.wav",
+  "sha256": "02a995663132ccd48ca89c2cb961d684c7dc061cdcc18ab4031f29e4291e5d73"
+ },
+ {
+  "case_id": "music-train-mix39",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix39/music-train-mix39-C-npc-rebuilt.wav",
+  "sha256": "b13d87485729bb567fee6b2e05f8c3df9f08202b6bd543cb3587f93de2db392d"
+ },
+ {
+  "case_id": "music-train-mix41",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix41/music-train-mix41-C-npc-rebuilt.wav",
+  "sha256": "6b9d1806d5588af3a6b69d42aa0cb5e71eb91339893065da7735a58714e80003"
+ },
+ {
+  "case_id": "music-train-mix43",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix43/music-train-mix43-C-npc-rebuilt.wav",
+  "sha256": "2dbc4af0ba0df8f729489cee6f1066f4d6cac99291c5e8590cadaefc5eb8425c"
+ },
+ {
+  "case_id": "music-train-mix45",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix45/music-train-mix45-C-npc-rebuilt.wav",
+  "sha256": "284403c09315bdbfc7506642890b7dcf73b3f7e14ba7917124488b8ae1c3b1db"
+ },
+ {
+  "case_id": "music-train-mix47",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix47/music-train-mix47-C-npc-rebuilt.wav",
+  "sha256": "ed7eaa0bce20666076fd68d86d1cbd0b583f8e64e0ccce72645e1e086bf892cd"
+ },
+ {
+  "case_id": "music-train-mix49",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix49/music-train-mix49-C-npc-rebuilt.wav",
+  "sha256": "7aec18d067073eb4ff0d761c266aa9cc6fd96ed5091a4012741c8f6d364dec6f"
+ },
+ {
+  "case_id": "music-train-mix51",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix51/music-train-mix51-C-npc-rebuilt.wav",
+  "sha256": "3bdd8b9fad6bdd04043ab01a2eb506dcc30352b25483a1939a7515d5c08d67fc"
+ },
+ {
+  "case_id": "music-train-mix53",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix53/music-train-mix53-C-npc-rebuilt.wav",
+  "sha256": "2a1e31fb0e4597d76299973297e3a538b7a22c9536c4f1c85cfb09336744c9df"
+ },
+ {
+  "case_id": "music-train-mix55",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix55/music-train-mix55-C-npc-rebuilt.wav",
+  "sha256": "94a06bdd0b14d9f0b7e6513703ca0d22c1434c82eecbfbcc0424e26f9528fbf8"
+ },
+ {
+  "case_id": "music-train-mix57",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix57/music-train-mix57-C-npc-rebuilt.wav",
+  "sha256": "f8cc4284df4d3da5dcc6ce40fc9afb89edcf86d53657e7158243470315b77f78"
+ },
+ {
+  "case_id": "music-train-mix59",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix59/music-train-mix59-C-npc-rebuilt.wav",
+  "sha256": "cbbc19f92b5634dbf820c12b3302130830e011aa3896c23955642f3df882a713"
+ },
+ {
+  "case_id": "music-train-mix61",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix61/music-train-mix61-C-npc-rebuilt.wav",
+  "sha256": "3d69b959e7f51456d897abb7d35585e3b613a6217cb419c1f059a3c339f4ddb9"
+ },
+ {
+  "case_id": "music-train-mix63",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix63/music-train-mix63-C-npc-rebuilt.wav",
+  "sha256": "b8e6ee426132497aa2b8342bac985b0fd3a8ee60da719aa50214d0ee3babcb4d"
+ },
+ {
+  "case_id": "music-train-mix65",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix65/music-train-mix65-C-npc-rebuilt.wav",
+  "sha256": "de8e8e56e8e49b0e60ece7574b5463cc46788ffd693f41cc08f09d2693270250"
+ },
+ {
+  "case_id": "music-train-mix67",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix67/music-train-mix67-C-npc-rebuilt.wav",
+  "sha256": "97fc3fc51df008bea41d2cbd3bbc813a959e9320153f2052ddc1ffcda6a16e2f"
+ },
+ {
+  "case_id": "music-train-mix69",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix69/music-train-mix69-C-npc-rebuilt.wav",
+  "sha256": "b37dfbfe649d742fdc25de500fb2faf36920b6c935fd5bffd031c281a5efb585"
+ },
+ {
+  "case_id": "music-train-mix71",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix71/music-train-mix71-C-npc-rebuilt.wav",
+  "sha256": "07e0124675e35e101544d851866d14d5a2fde9166c4eec0bc6e41bcea9bacb4f"
+ },
+ {
+  "case_id": "music-train-mix73",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix73/music-train-mix73-C-npc-rebuilt.wav",
+  "sha256": "edf56830ebd72d9503f4a1f7ce1ec4ddd6bcb1f19fbb82406416979894f4a3bc"
+ },
+ {
+  "case_id": "music-train-mix75",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix75/music-train-mix75-C-npc-rebuilt.wav",
+  "sha256": "efc39902af2cf6b2d4e1abb62e1d05be4a482a73cb509c780c2dd2775d598e56"
+ },
+ {
+  "case_id": "music-train-mix77",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix77/music-train-mix77-C-npc-rebuilt.wav",
+  "sha256": "d467eafa131fe0309b47713d75525bbf1d5378d63fdd59e82ed9fb8af12ddfd6"
+ },
+ {
+  "case_id": "music-train-mix79",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix79/music-train-mix79-C-npc-rebuilt.wav",
+  "sha256": "b3f40c1503da0a0d97295c1bdd554a98255c0e385992f1261a4bc2e1d3dde844"
+ },
+ {
+  "case_id": "music-train-mix81",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix81/music-train-mix81-C-npc-rebuilt.wav",
+  "sha256": "ecf6c9c3f2c3ca2db14cc313cd67fc7853b624ddd4c881b524e91494774f0d49"
+ },
+ {
+  "case_id": "music-train-mix83",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix83/music-train-mix83-C-npc-rebuilt.wav",
+  "sha256": "0139469ae2569dd6bdc9b296cf38c5dff02a8c9d3e7d6849572485266ddf5829"
+ },
+ {
+  "case_id": "music-train-mix85",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix85/music-train-mix85-C-npc-rebuilt.wav",
+  "sha256": "8a9cc192d07ed87c047851aab314a29edafdddd0992909545d62f30851060809"
+ },
+ {
+  "case_id": "music-train-mix87",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix87/music-train-mix87-C-npc-rebuilt.wav",
+  "sha256": "9a782a74312a288aa71a470a8b2fc9a60eb603c82f236f03b257cadb0ffcb10b"
+ },
+ {
+  "case_id": "music-train-mix89",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix89/music-train-mix89-C-npc-rebuilt.wav",
+  "sha256": "a3a1b3a0c05fa21fc28879eadca662918d49eac29f18b7769c73981c38c021fe"
+ },
+ {
+  "case_id": "music-train-mix91",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix91/music-train-mix91-C-npc-rebuilt.wav",
+  "sha256": "445261b57dc205b59429254236d575db097e6bd0914be19059fcef1d1e389397"
+ },
+ {
+  "case_id": "music-train-mix93",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix93/music-train-mix93-C-npc-rebuilt.wav",
+  "sha256": "3d95b1c32b1a448c18c3ded8581b9ef53f4848aa226bb1fe8929435190733811"
+ },
+ {
+  "case_id": "music-train-mix95",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix95/music-train-mix95-C-npc-rebuilt.wav",
+  "sha256": "5c28664f6679e05788c129e51ae82b1e5e2c3f7bc720446b9db60ac4b6bc202f"
+ },
+ {
+  "case_id": "music-train-mix97",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix97/music-train-mix97-C-npc-rebuilt.wav",
+  "sha256": "41d6b58ee0b0737cf995b1b8c05e0bc94f65a0ef89be3231d2ef7641304e5be8"
+ },
+ {
+  "case_id": "music-train-mix99",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix99/music-train-mix99-C-npc-rebuilt.wav",
+  "sha256": "cf52ede631d8ec44b128026f2127887a32fb2efb7aebfc1c86323d3f04717855"
+ },
+ {
+  "case_id": "music-train-mix101",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix101/music-train-mix101-C-npc-rebuilt.wav",
+  "sha256": "d8b6dacd745926d6b0cd03904c6c414a5f859c8770f47df7ea2450e0c80ae748"
+ },
+ {
+  "case_id": "music-train-mix103",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix103/music-train-mix103-C-npc-rebuilt.wav",
+  "sha256": "18bcfe02c45d86a9f04a9ffe6f8f52d4983e80fafa3530c8558e59d39190eb72"
+ },
+ {
+  "case_id": "music-train-mix105",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix105/music-train-mix105-C-npc-rebuilt.wav",
+  "sha256": "0e9acccb3ba8be65db62e2147f683fb8188f4771b8dc0c908c62c948f196b82c"
+ },
+ {
+  "case_id": "music-train-mix107",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix107/music-train-mix107-C-npc-rebuilt.wav",
+  "sha256": "10fdcd02dbbf4c44e1f078b1aa788a56989519831ddfed0ff2efa1def993823e"
+ },
+ {
+  "case_id": "music-train-mix109",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix109/music-train-mix109-C-npc-rebuilt.wav",
+  "sha256": "e0c0c8a94eb0618ac06f5f0527802080d1683f0e5c070cd1f66ec22592f6ea6c"
+ },
+ {
+  "case_id": "music-train-mix111",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix111/music-train-mix111-C-npc-rebuilt.wav",
+  "sha256": "3fcc26fc38532cfe461191915cbe3e6774c7feeb3c141ad6276872f7cbb2f3b1"
+ },
+ {
+  "case_id": "music-train-mix113",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix113/music-train-mix113-C-npc-rebuilt.wav",
+  "sha256": "0564d4ad05187806933553dea36169cbb18105cbfe001a276139c1b3b3859332"
+ },
+ {
+  "case_id": "music-train-mix115",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix115/music-train-mix115-C-npc-rebuilt.wav",
+  "sha256": "40a764fffe7e191c6715002ce2853f4f7fa28ef5360c1ef72f948990daf86f0b"
+ },
+ {
+  "case_id": "music-train-mix117",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix117/music-train-mix117-C-npc-rebuilt.wav",
+  "sha256": "b4be8da653e1cc98fab9d4ff3ab839c1c39e94995b1bc233fee9ee3d712dadb5"
+ },
+ {
+  "case_id": "music-train-mix119",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix119/music-train-mix119-C-npc-rebuilt.wav",
+  "sha256": "42215928fbad3290e4d469a6572872e49f30b71f439d1a0d1b3db9acebd67be1"
+ },
+ {
+  "case_id": "music-train-mix121",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix121/music-train-mix121-C-npc-rebuilt.wav",
+  "sha256": "6ae6214a47a51dfe0f043bc7d39d97c76ddc6314760a22f379ab47e03e96fff7"
+ },
+ {
+  "case_id": "music-train-mix123",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix123/music-train-mix123-C-npc-rebuilt.wav",
+  "sha256": "798da6a5aefa26eceb2d0080570b241c13bd4cc3b1396d345c0127fd528e5c63"
+ },
+ {
+  "case_id": "music-train-mix125",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix125/music-train-mix125-C-npc-rebuilt.wav",
+  "sha256": "b4abeb665eb411b169699f01bbd3703dd489aa89b1f56e00b9430a8fb24178fa"
+ },
+ {
+  "case_id": "music-train-mix127",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix127/music-train-mix127-C-npc-rebuilt.wav",
+  "sha256": "7af4fe4acc91b7f9db0c99b43b7925b379d146adc221501693da6419472a083f"
+ },
+ {
+  "case_id": "music-train-mix129",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix129/music-train-mix129-C-npc-rebuilt.wav",
+  "sha256": "3077f717664ee6ca5d5717d3d8419f6ff2e7f9ddff4d6a5ebd1acdd52458bcb1"
+ },
+ {
+  "case_id": "music-train-mix131",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix131/music-train-mix131-C-npc-rebuilt.wav",
+  "sha256": "d0eb163326d2a1b7998c08950c5eb5e980af0f20c37fd539ea711c7531ab1294"
+ },
+ {
+  "case_id": "music-train-mix133",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix133/music-train-mix133-C-npc-rebuilt.wav",
+  "sha256": "e45f5017bbfe503b8762910dab5a82f2c4b0fdc76bc2cad2effc878be251bfdc"
+ },
+ {
+  "case_id": "music-train-mix135",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix135/music-train-mix135-C-npc-rebuilt.wav",
+  "sha256": "ae4cbcc051d6cf5497e434de0601d2e7ea29e4fe3b9c7bd6cbfc1fb270e1ded9"
+ },
+ {
+  "case_id": "music-train-mix137",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix137/music-train-mix137-C-npc-rebuilt.wav",
+  "sha256": "5693e2507b60dfcde7d88a47eafe1c008537d570f0c863d2f7cca17a1b522fb8"
+ },
+ {
+  "case_id": "music-train-mix139",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix139/music-train-mix139-C-npc-rebuilt.wav",
+  "sha256": "4bd6301ebd5e2e36d8bed21346f7812324dc306f4854a54eec824c46d7decfea"
+ },
+ {
+  "case_id": "music-train-mix141",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix141/music-train-mix141-C-npc-rebuilt.wav",
+  "sha256": "48ad4d06eb3341c07648578fed14505ea325e3a0be8d174e6d499205f3c4a55a"
+ },
+ {
+  "case_id": "music-train-mix143",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix143/music-train-mix143-C-npc-rebuilt.wav",
+  "sha256": "6a33cf2fbdfdfe8bb427242c50f07f4b1221ade1f43df679491c33e03ec86370"
+ },
+ {
+  "case_id": "music-train-mix145",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix145/music-train-mix145-C-npc-rebuilt.wav",
+  "sha256": "5cb72b91b2c91db0cff1ec25fd3677cda33eb90b2eebf3cdf97ec8cb5b91bd60"
+ },
+ {
+  "case_id": "music-train-mix147",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix147/music-train-mix147-C-npc-rebuilt.wav",
+  "sha256": "474a6c90985d137a861b6bdf9913326c4aefccd641444b818223f537b017ccf7"
+ },
+ {
+  "case_id": "music-train-mix149",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix149/music-train-mix149-C-npc-rebuilt.wav",
+  "sha256": "bf56b3349831b1e17b824e0e64412d01be982fa755d1054ab63bd91fc2aafc2d"
+ },
+ {
+  "case_id": "music-train-mix151",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix151/music-train-mix151-C-npc-rebuilt.wav",
+  "sha256": "6626ac800fa776a2eae0bfb1a6469719861ec33deae48e91aaf051d061bb4432"
+ },
+ {
+  "case_id": "music-train-mix153",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix153/music-train-mix153-C-npc-rebuilt.wav",
+  "sha256": "22c397704202c52cd09cea63aed079827b9a5b035c82bf9ed4448d08486f845a"
+ },
+ {
+  "case_id": "music-train-mix155",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix155/music-train-mix155-C-npc-rebuilt.wav",
+  "sha256": "1c536261e56b27cc8a788a456b54bbf7dadd48d67ed172ff991d138a847f2720"
+ },
+ {
+  "case_id": "music-train-mix157",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix157/music-train-mix157-C-npc-rebuilt.wav",
+  "sha256": "6e2597bdf9f8b1f63c9fa9de0b8334ee374483021dead58b8fe96f21d366734c"
+ },
+ {
+  "case_id": "music-train-mix159",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix159/music-train-mix159-C-npc-rebuilt.wav",
+  "sha256": "834459b0adf4776f81e66609b7a5b05f44434bfbe1870a2e2d536546c8a170f2"
+ },
+ {
+  "case_id": "music-train-mix161",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix161/music-train-mix161-C-npc-rebuilt.wav",
+  "sha256": "f3ebe1a65ede126592ce74c2c8bddffc063cfe5a96f3653f8e2376c35f7bdabc"
+ },
+ {
+  "case_id": "music-train-mix163",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix163/music-train-mix163-C-npc-rebuilt.wav",
+  "sha256": "94004d28c348acae773169431f2aa1c1a0d380b03fe063a2ab36dad617d3b117"
+ },
+ {
+  "case_id": "music-train-mix165",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix165/music-train-mix165-C-npc-rebuilt.wav",
+  "sha256": "7811e2c35d1f977db4c0d9c71564443766fef3744fb41435fcc5dd1b6dbfdf8b"
+ },
+ {
+  "case_id": "music-train-mix167",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix167/music-train-mix167-C-npc-rebuilt.wav",
+  "sha256": "2b1335b6dd941dcc970d7c3b7142b7a4a92c946a6773fb1f7eb41f5ae0dbe24b"
+ },
+ {
+  "case_id": "music-train-mix169",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix169/music-train-mix169-C-npc-rebuilt.wav",
+  "sha256": "aee2733ebd30feb0b3c03e0d17ff6b10955a11d8893e6ccace5b19c3a50b46d5"
+ },
+ {
+  "case_id": "music-train-mix171",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix171/music-train-mix171-C-npc-rebuilt.wav",
+  "sha256": "866e98fff0b5c7aaceda6326766d4f38c070b2a1bd0359e880545be56e97d2b6"
+ },
+ {
+  "case_id": "music-train-mix173",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix173/music-train-mix173-C-npc-rebuilt.wav",
+  "sha256": "41d9a36753c1d185ba5600781de1c697ffee968bb9b100b7f7d77e9968f91b01"
+ },
+ {
+  "case_id": "music-train-mix175",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix175/music-train-mix175-C-npc-rebuilt.wav",
+  "sha256": "8ec147199a8b4ceaff6049f9bf671279bca5f854bf22004c0dce3f507c57d4eb"
+ },
+ {
+  "case_id": "music-train-mix177",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix177/music-train-mix177-C-npc-rebuilt.wav",
+  "sha256": "842242a284f6df8dff22596be77a820ad30e7f1eb0ac8e173e64b31a3247d9e6"
+ },
+ {
+  "case_id": "music-train-mix179",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix179/music-train-mix179-C-npc-rebuilt.wav",
+  "sha256": "23e39a10277d364e477876447105c88d55379ffec715096d03168de60094adbf"
+ },
+ {
+  "case_id": "music-train-mix181",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix181/music-train-mix181-C-npc-rebuilt.wav",
+  "sha256": "afb3309a8547bcde42018d35e079c837f85ab4c71d49edfda7e2245ed6f01306"
+ },
+ {
+  "case_id": "music-train-mix183",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix183/music-train-mix183-C-npc-rebuilt.wav",
+  "sha256": "11debe9a3f3993c460fa616a159732003dfba905735a12b2ffe75ec740ec6881"
+ },
+ {
+  "case_id": "music-train-mix185",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix185/music-train-mix185-C-npc-rebuilt.wav",
+  "sha256": "a2fb2aa993f0e6203ecbdabfebab8a18427c2e84357e201ba8a842de534ce442"
+ },
+ {
+  "case_id": "music-train-mix187",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix187/music-train-mix187-C-npc-rebuilt.wav",
+  "sha256": "0cd02cdc3bc190bf421785f6c15e671665926d241b367318d66937940782dab7"
+ },
+ {
+  "case_id": "music-train-mix189",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix189/music-train-mix189-C-npc-rebuilt.wav",
+  "sha256": "1ab347c1cb82d9fc011c317dc62ac9eb0e60d07c7a2054da7e33fe2d34f2eac0"
+ },
+ {
+  "case_id": "music-train-mix191",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix191/music-train-mix191-C-npc-rebuilt.wav",
+  "sha256": "f9c541021c9680e518aaaa446aaed80e0035cb690c9e23064c612d200c5a4b34"
+ },
+ {
+  "case_id": "music-train-mix193",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix193/music-train-mix193-C-npc-rebuilt.wav",
+  "sha256": "59337dc3944b736dd38e39640dd2d878a24e9d3108a6d12821dceab8b28d7113"
+ },
+ {
+  "case_id": "music-train-mix195",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix195/music-train-mix195-C-npc-rebuilt.wav",
+  "sha256": "b95b20e2754dc152f4f1d021a5095cd5d8b9c0a0ce21b1b09ae4e91782f6a05d"
+ },
+ {
+  "case_id": "music-train-mix197",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix197/music-train-mix197-C-npc-rebuilt.wav",
+  "sha256": "c7fe523fdfccfd139ca3bf1a82cad96fadc8467efe207929269db16f544fbdee"
+ },
+ {
+  "case_id": "music-train-mix199",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-music-train/cases/music-train-mix199/music-train-mix199-C-npc-rebuilt.wav",
+  "sha256": "89820b49f423d023280ec19f331d13543699fb820272e08b389d4cae035011dd"
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "case_id": "sweep-f04-clean-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-clean-s1r16/sweep-f04-clean-s1r16-C-npc-rebuilt.wav",
+  "sha256": "0c29660ebd7f675ad4f268b0b57c892f275b4901c09eb41b7375f4b3302db313"
+ },
+ {
+  "case_id": "sweep-f04-room-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-room-s1r16/sweep-f04-room-s1r16-C-npc-rebuilt.wav",
+  "sha256": "524fe8af28f23fb7999667e6660492e9306d8c79683cdccc2900c67e2dd96e93"
+ },
+ {
+  "case_id": "sweep-f04-padded-codec-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-padded-codec-s1r16/sweep-f04-padded-codec-s1r16-C-npc-rebuilt.wav",
+  "sha256": "380b5dcd64f1e8b5a82c1f0375b1efd741dffd4ae2c786243cd21638b4a2d799"
+ },
+ {
+  "case_id": "sweep-f04-lossy-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-lossy-s1r16/sweep-f04-lossy-s1r16-C-npc-rebuilt.wav",
+  "sha256": "d10c24a45b0c11de636f45251a95dedb6b9041b13e65e656e8c4e4f822a3f470"
+ },
+ {
+  "case_id": "sweep-f14-clean-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-clean-s1r16/sweep-f14-clean-s1r16-C-npc-rebuilt.wav",
+  "sha256": "a73d45b00a2b695319f978dd7ab28e2e1cb2b43dfcb39feea9dda497a123efbf"
+ },
+ {
+  "case_id": "sweep-f14-room-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-room-s1r16/sweep-f14-room-s1r16-C-npc-rebuilt.wav",
+  "sha256": "553406d04748d516ebec0ae675a309cbc107dcfc5a64116f469baae86532930c"
+ },
+ {
+  "case_id": "sweep-f14-padded-codec-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-padded-codec-s1r16/sweep-f14-padded-codec-s1r16-C-npc-rebuilt.wav",
+  "sha256": "ba3d627c43c2b20f48ee17d6790a3dd15ac39c73d7afaa4917369033ef2adb70"
+ },
+ {
+  "case_id": "sweep-f14-lossy-s1r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-lossy-s1r16/sweep-f14-lossy-s1r16-C-npc-rebuilt.wav",
+  "sha256": "bc10818a1fe12df38d2a1f33bc8a7be04cbdea636421782437511abdf06a9e9c"
+ },
+ {
+  "case_id": "sweep-f04-clean-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-clean-s1r17/sweep-f04-clean-s1r17-C-npc-rebuilt.wav",
+  "sha256": "041502ae047c81c16bb36f9d9aec3d5a19fb625b094e91c7b74e9e7eeb7d1cfa"
+ },
+ {
+  "case_id": "sweep-f04-room-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-room-s1r17/sweep-f04-room-s1r17-C-npc-rebuilt.wav",
+  "sha256": "8d6aa0035bdd4476f97d250f90be3b26cb81b13923127e72816ff43349376c68"
+ },
+ {
+  "case_id": "sweep-f04-padded-codec-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-padded-codec-s1r17/sweep-f04-padded-codec-s1r17-C-npc-rebuilt.wav",
+  "sha256": "ebd784213ca9d876ad1668533e886d5a69c9f25ccea07a30421bee335ba4d6c6"
+ },
+ {
+  "case_id": "sweep-f04-lossy-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f04-lossy-s1r17/sweep-f04-lossy-s1r17-C-npc-rebuilt.wav",
+  "sha256": "2f41150fa8825aaa7731e49fceedf5235bfc6398db4445e103cfab9d9d055f85"
+ },
+ {
+  "case_id": "sweep-f14-clean-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-clean-s1r17/sweep-f14-clean-s1r17-C-npc-rebuilt.wav",
+  "sha256": "8e53d89bf1abe4200e4ffbecf709757be08e1c1931b9d0675a8f553d6130e90c"
+ },
+ {
+  "case_id": "sweep-f14-room-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-room-s1r17/sweep-f14-room-s1r17-C-npc-rebuilt.wav",
+  "sha256": "6c0310b6d5245af8090aaa50ce3e5a364b74fcaad6a1d70cb159e58a05eeb1da"
+ },
+ {
+  "case_id": "sweep-f14-padded-codec-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-padded-codec-s1r17/sweep-f14-padded-codec-s1r17-C-npc-rebuilt.wav",
+  "sha256": "d057ea9e10ff12f55159ccd817cf71f0365a6b97ac2dcca5691625899b232ab6"
+ },
+ {
+  "case_id": "sweep-f14-lossy-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f14-lossy-s1r17/sweep-f14-lossy-s1r17-C-npc-rebuilt.wav",
+  "sha256": "5658216764f5104e1d312ca3b19ea1b3d8462c58df0e5c71554edcee11b882d8"
+ },
+ {
+  "case_id": "sweep-f11-clean-s0r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-clean-s0r17/sweep-f11-clean-s0r17-C-npc-rebuilt.wav",
+  "sha256": "4d2399a780baba3d0926151d6c0ca36646689c8059c816fcf2749df7621a3788"
+ },
+ {
+  "case_id": "sweep-f11-clean-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-clean-s1r17/sweep-f11-clean-s1r17-C-npc-rebuilt.wav",
+  "sha256": "2028b4a8d52e5780bc1029f5ebb351512be8d84031adf3c7bde8354f4e061818"
+ },
+ {
+  "case_id": "sweep-f11-clean-s2r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-clean-s2r17/sweep-f11-clean-s2r17-C-npc-rebuilt.wav",
+  "sha256": "c6de95cd66bc6639085a785be53c57437e1aaed3618bbb1b87da4493629235e8"
+ },
+ {
+  "case_id": "sweep-f11-clean-s3r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-clean-s3r17/sweep-f11-clean-s3r17-C-npc-rebuilt.wav",
+  "sha256": "cb5bd69da61e7fc2d3a52d3622a56046e5867afa2212d84a1cff8be7cf1947b4"
+ },
+ {
+  "case_id": "sweep-f11-room-s0r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-room-s0r17/sweep-f11-room-s0r17-C-npc-rebuilt.wav",
+  "sha256": "0ace684d93d93da2fb92fa5ed5daafd8d9bfb6b3376f60ee1b0a633cee911bd3"
+ },
+ {
+  "case_id": "sweep-f11-room-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-room-s1r17/sweep-f11-room-s1r17-C-npc-rebuilt.wav",
+  "sha256": "589371e9e6a95dcd102cf9a19d3392463633f3293a82cf6f30d8b7c8a4e7abab"
+ },
+ {
+  "case_id": "sweep-f11-room-s2r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-room-s2r17/sweep-f11-room-s2r17-C-npc-rebuilt.wav",
+  "sha256": "bd66eb68f9d3577cea139f8e47bf6f0072ad6abdfc834aff61b844c61dbe3d28"
+ },
+ {
+  "case_id": "sweep-f11-room-s3r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-room-s3r17/sweep-f11-room-s3r17-C-npc-rebuilt.wav",
+  "sha256": "eec26febd4e60bce79cc8259c9ad6d9a75a9a7fd349c9dbf47fb23a4d2637f98"
+ },
+ {
+  "case_id": "sweep-f11-padded-codec-s0r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-padded-codec-s0r17/sweep-f11-padded-codec-s0r17-C-npc-rebuilt.wav",
+  "sha256": "6a553e85ff425d31b17c97cdb06870964cea62d3f8c7ba9e704a8b5775e1d8b5"
+ },
+ {
+  "case_id": "sweep-f11-padded-codec-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-padded-codec-s1r17/sweep-f11-padded-codec-s1r17-C-npc-rebuilt.wav",
+  "sha256": "f62a5c87c05a5c98520db4c5798f492c679b3dd03dae43f461619a3507bab324"
+ },
+ {
+  "case_id": "sweep-f11-padded-codec-s2r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-padded-codec-s2r17/sweep-f11-padded-codec-s2r17-C-npc-rebuilt.wav",
+  "sha256": "867833a228be97af57d583b36745e64ddd9d525d2cad7f05d8ad893f7afd71d8"
+ },
+ {
+  "case_id": "sweep-f11-padded-codec-s3r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-padded-codec-s3r17/sweep-f11-padded-codec-s3r17-C-npc-rebuilt.wav",
+  "sha256": "9b09cb921c5bef632c3c3bbc672cd62876d0a784b98af82d3111cd4cf4dd9640"
+ },
+ {
+  "case_id": "sweep-f11-lossy-s0r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-lossy-s0r17/sweep-f11-lossy-s0r17-C-npc-rebuilt.wav",
+  "sha256": "ec6e5ff6dca49bb289f197812452c013e7f3328c601a662a265b4745f6f4f47c"
+ },
+ {
+  "case_id": "sweep-f11-lossy-s1r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-lossy-s1r17/sweep-f11-lossy-s1r17-C-npc-rebuilt.wav",
+  "sha256": "dcb753f4292eeaeb9bb6356e5f306dcb777ddd1554bb1b38d27302492959304e"
+ },
+ {
+  "case_id": "sweep-f11-lossy-s2r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-lossy-s2r17/sweep-f11-lossy-s2r17-C-npc-rebuilt.wav",
+  "sha256": "8223283b1ddd5de9cef9b5ea657a12fa8ef5309af25a393673f350b2a2232469"
+ },
+ {
+  "case_id": "sweep-f11-lossy-s3r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/run-law-F/cases/sweep-f11-lossy-s3r17/sweep-f11-lossy-s3r17-C-npc-rebuilt.wav",
+  "sha256": "1df7242d2c354a2c0716e8be94fd4a175ff66da5bfda0c2e73e40b12b996e6c6"
+ }
+]

@@ -1,0 +1,69 @@
+candidate summary {'arch': 'mlp', 'alpha': 0.02, 'dominance': 0.5, 'temperature': 1.5, 'qhat': {'0.02': 0.9750942195467129, '0.05': 0.6968797672910143, '0.1': 0.26519712145978847}, 'global_params': 408, 'specialist_params': [255, 255, 255, 255, 255, 255, 255, 255]}
+candidate 198 unk 26
+ fam 5 pred Counter({0: 7, 5: 4, 6: 4, 15: 1}) top prob truth med 0.1577 conf med 0.522 set sizes Counter({2: 7, 1: 3, 15: 2, 16: 2, 14: 1, 3: 1})
+ fam 12 pred Counter({6: 7, 1: 5, 0: 4}) top prob truth med 0.0075 conf med 0.744 set sizes Counter({1: 6, 4: 3, 2: 2, 14: 2, 3: 1, 15: 1, 16: 1})
+ensonly 205 unk 6
+ fam 5 pred Counter({5: 8, 6: 6, 15: 1, 0: 1}) top prob truth med 0.2263 conf med 0.712 set sizes Counter({0: 16})
+ fam 12 pred Counter({6: 8, 1: 6, 0: 2}) top prob truth med 0.0031 conf med 0.841 set sizes Counter({0: 16})
+floor-noconf 203 unk 6
+ fam 5 pred Counter({6: 7, 5: 6, 0: 2, 15: 1}) top prob truth med 0.1577 conf med 0.522 set sizes Counter({0: 16})
+ fam 12 pred Counter({6: 8, 1: 7, 0: 1}) top prob truth med 0.0075 conf med 0.744 set sizes Counter({0: 16})
+conf-nofloor 200 unk 19
+ fam 5 pred Counter({5: 6, 6: 5, 0: 4, 15: 1}) top prob truth med 0.2263 conf med 0.712 set sizes Counter({2: 7, 16: 5, 1: 2, 3: 2})
+ fam 12 pred Counter({6: 7, 1: 5, 0: 4}) top prob truth med 0.0031 conf med 0.841 set sizes Counter({1: 6, 16: 4, 4: 2, 2: 2, 5: 1, 14: 1})
+global 195 unk 0
+ fam 5 pred Counter({5: 9, 6: 5, 15: 1, 1: 1}) top prob truth med 0.45 conf med 0.776 set sizes Counter({0: 16})
+ fam 12 pred Counter({1: 6, 6: 6, 2: 3, 4: 1}) top prob truth med 0.0074 conf med 0.755 set sizes Counter({0: 16})
+pair 203 unk 11
+ fam 5 pred Counter({6: 7, 5: 5, 0: 3, 15: 1}) top prob truth med 0.064 conf med 0.785 set sizes Counter({0: 16})
+ fam 12 pred Counter({6: 8, 1: 7, 16: 1}) top prob truth med 0.002 conf med 0.836 set sizes Counter({0: 16})
+candidate fam 5 argmax Counter({5: 7, 6: 7, 15: 1, 1: 1}) truth rank Counter({1: 7, 2: 6, 16: 1, 10: 1, 15: 1}) p truth median/max 0.1577 0.8827
+candidate fam 12 argmax Counter({1: 8, 6: 8}) truth rank Counter({16: 4, 13: 3, 5: 2, 2: 2, 9: 2, 7: 1, 14: 1, 4: 1}) p truth median/max 0.0075 0.1899
+ensonly fam 5 argmax Counter({5: 8, 6: 6, 15: 1, 1: 1}) truth rank Counter({1: 8, 2: 5, 16: 1, 3: 1, 5: 1}) p truth median/max 0.2263 0.9788
+ensonly fam 12 argmax Counter({1: 8, 6: 8}) truth rank Counter({16: 8, 2: 2, 15: 2, 13: 1, 7: 1, 5: 1, 6: 1}) p truth median/max 0.0031 0.198
+global fam 5 argmax Counter({5: 9, 6: 5, 15: 1, 1: 1}) p med 0.5146
+pair fam 5 probs median A/B/neither [0.093 0.385 0.006] argmax Counter({1: 7, 0: 5, 2: 4}) claims 
+global fam 12 argmax Counter({6: 6, 1: 4, 2: 4, 15: 1, 4: 1}) p med 0.0059
+pair fam 12 probs median A/B/neither [0.    0.002 0.996] argmax Counter({2: 16}) claims 
+candidate 5 surface {'clean': (1, 4), 'lossy': (0, 4), 'padded-codec': (0, 4), 'room': (3, 4)}
+candidate 5 shape {0: (2, 4), 1: (1, 4), 2: (0, 4), 3: (1, 4)}
+candidate 5 mixture {False: (4, 12), True: (0, 4)}
+candidate 12 surface {'clean': (0, 4), 'lossy': (0, 4), 'padded-codec': (0, 4), 'room': (0, 4)}
+candidate 12 shape {0: (0, 4), 1: (0, 4), 2: (0, 4), 3: (0, 4)}
+candidate 12 mixture {False: (0, 12), True: (0, 4)}
+ensonly 5 surface {'clean': (4, 4), 'lossy': (0, 4), 'padded-codec': (1, 4), 'room': (3, 4)}
+ensonly 5 shape {0: (2, 4), 1: (2, 4), 2: (2, 4), 3: (2, 4)}
+ensonly 5 mixture {False: (7, 12), True: (1, 4)}
+ensonly 12 surface {'clean': (0, 4), 'lossy': (0, 4), 'padded-codec': (0, 4), 'room': (0, 4)}
+ensonly 12 shape {0: (0, 4), 1: (0, 4), 2: (0, 4), 3: (0, 4)}
+ensonly 12 mixture {False: (0, 12), True: (0, 4)}
+confbin 0 0.5 0 acc 0
+confbin 0.5 0.8 40 acc 25
+confbin 0.8 0.89 32 acc 26
+confbin 0.89 1.01 158 acc 147
+cap exact .89 named 158 named 230
+alpha/dom 0.02 0.5 198 26 [4, 0]
+alpha/dom 0.02 0.6 192 39 [3, 0]
+alpha/dom 0.02 0.7 182 54 [3, 0]
+alpha/dom 0.02 0.8 173 66 [1, 0]
+alpha/dom 0.02 0.9 154 89 [1, 0]
+alpha/dom 0.05 0.5 201 15 [6, 0]
+alpha/dom 0.05 0.6 201 15 [6, 0]
+alpha/dom 0.05 0.7 201 15 [6, 0]
+alpha/dom 0.05 0.8 201 15 [6, 0]
+alpha/dom 0.05 0.9 201 15 [6, 0]
+alpha/dom 0.1 0.5 177 61 [2, 0]
+alpha/dom 0.1 0.6 177 61 [2, 0]
+alpha/dom 0.1 0.7 177 61 [2, 0]
+alpha/dom 0.1 0.8 177 61 [2, 0]
+alpha/dom 0.1 0.9 177 61 [2, 0]
+
+CHANNEL SUBSET GLOBAL diagnostic burned
+selected32 logistic story 202 bark 4 bass 1 p12med 0.0797
+selected32 mlp story 196 bark 9 bass 0 p12med 0.0059
+no-embedding logistic story 195 bark 2 bass 5 p12med 0.2223
+no-embedding mlp story 186 bark 5 bass 8 p12med 0.3369
+no-abs-surface-emb logistic story 193 bark 4 bass 5 p12med 0.217
+no-abs-surface-emb mlp story 190 bark 7 bass 6 p12med 0.1719
+defining logistic story 185 bark 2 bass 8 p12med 0.3883
+defining mlp story 180 bark 3 bass 7 p12med 0.1109

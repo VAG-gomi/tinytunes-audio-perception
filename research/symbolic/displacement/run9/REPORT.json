@@ -1,0 +1,35 @@
+{
+ "verdict": "STOP probe (holdout unspent)",
+ "probe": {
+  "admission_score": 48,
+  "admission_denominator": 256,
+  "admission_per_family": {
+   "1": 0,
+   "2": 9,
+   "3": 3,
+   "4": 4,
+   "5": 5,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0,
+   "10": 0,
+   "11": 0,
+   "12": 16,
+   "13": 4,
+   "14": 7,
+   "15": 0,
+   "16": 0
+  },
+  "admission_padded_codec": 15,
+  "inseparable_families": 0,
+  "balance_monotonicity_rate": 0.765625,
+  "monotonicity_n": 64,
+  "trained_comparator_admission": 244,
+  "temperature": 0.2,
+  "calibration_nll": 2.0964630388852834
+ },
+ "timing": {
+  "sweep_produce_sec": 544.8783819675446
+ }
+}

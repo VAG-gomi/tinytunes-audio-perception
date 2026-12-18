@@ -1,0 +1,752 @@
+[
+ {
+  "case_id": "words-english-train-love-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r0/words-english-train-love-r0-C-npc-rebuilt.wav",
+  "sha256": "1bb5e5b4fda1750f860660248bbb8dcbcd80edb4e71389ba70b7ff203e1b848c"
+ },
+ {
+  "case_id": "words-english-train-love-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r2/words-english-train-love-r2-C-npc-rebuilt.wav",
+  "sha256": "956c0f58799d09b99727678210411a3da6f7d0ed06854fdaecbbce2b727667d8"
+ },
+ {
+  "case_id": "words-english-train-love-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r4/words-english-train-love-r4-C-npc-rebuilt.wav",
+  "sha256": "180d93d46a09eb207dff18e69f0eff831edcfeccb254056cd99fc09e9039ce0b"
+ },
+ {
+  "case_id": "words-english-train-love-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r6/words-english-train-love-r6-C-npc-rebuilt.wav",
+  "sha256": "c5b6621310e575b061740598bb009301fe69847dc56a63d3ad021778b1cb35eb"
+ },
+ {
+  "case_id": "words-english-train-love-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r8/words-english-train-love-r8-C-npc-rebuilt.wav",
+  "sha256": "87256b67f7d2fe9d1d050dc177678cd35cc690d378d4f0c936cd0763fbaa1b9d"
+ },
+ {
+  "case_id": "words-english-train-love-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r10/words-english-train-love-r10-C-npc-rebuilt.wav",
+  "sha256": "7b0018ed94be8b45bc8f7aa9c4ca524320061c81446603650652416dc3355090"
+ },
+ {
+  "case_id": "words-english-train-love-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r12/words-english-train-love-r12-C-npc-rebuilt.wav",
+  "sha256": "03815f51a10e15438f1ec78a2fe6e22e2f1fcc3e9f212cfb518dcbd3523b600a"
+ },
+ {
+  "case_id": "words-english-train-love-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r14/words-english-train-love-r14-C-npc-rebuilt.wav",
+  "sha256": "5c666f5d22f689ec773608cf8dd2df53faafbacf83d1371493c713838890e4df"
+ },
+ {
+  "case_id": "words-english-train-love-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r16/words-english-train-love-r16-C-npc-rebuilt.wav",
+  "sha256": "a4692bbc52939c847ac42185e3f961b9cd18b3d74c895d5ac20ddada25066dd2"
+ },
+ {
+  "case_id": "words-english-train-love-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r18/words-english-train-love-r18-C-npc-rebuilt.wav",
+  "sha256": "c8bd6d78ef65fb212adf72cff25687ad208b480c106c2ab77f4c043d566fc81b"
+ },
+ {
+  "case_id": "words-english-train-love-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r20/words-english-train-love-r20-C-npc-rebuilt.wav",
+  "sha256": "b3ce1dd342631ab9c6442c109fe732e13cacef225120626f35f10700bf58baa2"
+ },
+ {
+  "case_id": "words-english-train-love-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r22/words-english-train-love-r22-C-npc-rebuilt.wav",
+  "sha256": "34ea6565eee3b9d1acc093594fda70fcdfe38511ce466a1344ba7e3e88f919c1"
+ },
+ {
+  "case_id": "words-english-train-love-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-love-r24/words-english-train-love-r24-C-npc-rebuilt.wav",
+  "sha256": "ba0135ffc26fb092054bfb5a387d0c2ab39a2d2c165966a287c36eaf76711c39"
+ },
+ {
+  "case_id": "words-english-train-night-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r1/words-english-train-night-r1-C-npc-rebuilt.wav",
+  "sha256": "e3d97178d307ce5136aa89f98d396b56f11919f20484ec738e93e316aaaee759"
+ },
+ {
+  "case_id": "words-english-train-night-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r3/words-english-train-night-r3-C-npc-rebuilt.wav",
+  "sha256": "88d27d330344b5c974aa1a973d46a1e3076fbd6addddb2c8536260a9f5defbee"
+ },
+ {
+  "case_id": "words-english-train-night-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r5/words-english-train-night-r5-C-npc-rebuilt.wav",
+  "sha256": "1034be684e0493852f3463527f034c3b650df07f91d08261742e1fc05b4b2e56"
+ },
+ {
+  "case_id": "words-english-train-night-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r7/words-english-train-night-r7-C-npc-rebuilt.wav",
+  "sha256": "f769fb0ef29891e28053dd879d0f202556b377e177c821e3898ac06b0773fc6b"
+ },
+ {
+  "case_id": "words-english-train-night-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r9/words-english-train-night-r9-C-npc-rebuilt.wav",
+  "sha256": "c6ce7a1edf9a9cd5f9e12e07b04a2354686b5ee3686b32955746c56065a364e5"
+ },
+ {
+  "case_id": "words-english-train-night-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r11/words-english-train-night-r11-C-npc-rebuilt.wav",
+  "sha256": "735469faec1009f3b54f5d522a108c3ed0c7b9c521d7fdac74620ed98748c9db"
+ },
+ {
+  "case_id": "words-english-train-night-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r13/words-english-train-night-r13-C-npc-rebuilt.wav",
+  "sha256": "bd5ae26329c81b6f43502fc039c0a89f4cd58c720d67aadde42269ec29d54830"
+ },
+ {
+  "case_id": "words-english-train-night-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r15/words-english-train-night-r15-C-npc-rebuilt.wav",
+  "sha256": "2ab96a44dd7655ebe1655024ca4ec6a1ee5354ebe7f346444cf1f6e0c1ef6300"
+ },
+ {
+  "case_id": "words-english-train-night-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r17/words-english-train-night-r17-C-npc-rebuilt.wav",
+  "sha256": "c6f6930f86f0b81e95de7d246b36f883ce8c8a71757f284c5fac735278139db9"
+ },
+ {
+  "case_id": "words-english-train-night-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r19/words-english-train-night-r19-C-npc-rebuilt.wav",
+  "sha256": "dd6e07ecdad2f1a45da2c33b328279870b55c614dca0c158ea583d5b417b03b0"
+ },
+ {
+  "case_id": "words-english-train-night-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r21/words-english-train-night-r21-C-npc-rebuilt.wav",
+  "sha256": "44edeaeaed44277ad27138554d4a24d3b21163107daca32bfaddf46bc87e8dd9"
+ },
+ {
+  "case_id": "words-english-train-night-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-night-r23/words-english-train-night-r23-C-npc-rebuilt.wav",
+  "sha256": "9b5ea8f8a7ab027da4adc605398a9990a887e65a3e5f8b7f9c4f16f335a9e39e"
+ },
+ {
+  "case_id": "words-english-train-heart-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r0/words-english-train-heart-r0-C-npc-rebuilt.wav",
+  "sha256": "9d2fd5a2f139e83feed5f3d284ce97097e8bfb10a494cbb85815f9b702137a36"
+ },
+ {
+  "case_id": "words-english-train-heart-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r2/words-english-train-heart-r2-C-npc-rebuilt.wav",
+  "sha256": "a82024b494285cbe8bb7046cbebd158cc8de6aadbaeb4865ee2b1222e6f06741"
+ },
+ {
+  "case_id": "words-english-train-heart-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r4/words-english-train-heart-r4-C-npc-rebuilt.wav",
+  "sha256": "61fe9709583f5ecb324c559057851a4c25195dd980fcde5a982fd9f15e2c4e83"
+ },
+ {
+  "case_id": "words-english-train-heart-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r6/words-english-train-heart-r6-C-npc-rebuilt.wav",
+  "sha256": "9b1a4cc9c6f71afd8995f55cc94635c83fbdf87c030a25169341421949cb196c"
+ },
+ {
+  "case_id": "words-english-train-heart-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r8/words-english-train-heart-r8-C-npc-rebuilt.wav",
+  "sha256": "4af7d701525ae8f4342c1b29e0ced0904ef90eb73e8b3562f28143995f79d013"
+ },
+ {
+  "case_id": "words-english-train-heart-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r10/words-english-train-heart-r10-C-npc-rebuilt.wav",
+  "sha256": "bcb32222df9943fb2b661d672273b6fc2aaf7700ff99c48709464950c23fc5a5"
+ },
+ {
+  "case_id": "words-english-train-heart-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r12/words-english-train-heart-r12-C-npc-rebuilt.wav",
+  "sha256": "c2ad82ef09bffdf52ab0f56c8e3eca07ee53d8176c9be805ad474b4b53fe6a98"
+ },
+ {
+  "case_id": "words-english-train-heart-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r14/words-english-train-heart-r14-C-npc-rebuilt.wav",
+  "sha256": "780c3acd6b75d07aebb8d2a2cd4056feb052ff3da2e09c72b6dd3573954f4e74"
+ },
+ {
+  "case_id": "words-english-train-heart-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r16/words-english-train-heart-r16-C-npc-rebuilt.wav",
+  "sha256": "2f674fb97161deb9bf1ea0ee60a6ff4be857192888c4c0dd1ecef1d39a703a68"
+ },
+ {
+  "case_id": "words-english-train-heart-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r18/words-english-train-heart-r18-C-npc-rebuilt.wav",
+  "sha256": "34e57b24a944bb2f3b29064127b83b452165a4550a7e2a6a381d79ca741f4667"
+ },
+ {
+  "case_id": "words-english-train-heart-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r20/words-english-train-heart-r20-C-npc-rebuilt.wav",
+  "sha256": "6512fc9c9714d8c4b6757f9feb92ddbbfd3c457a183b57013c73e5e0ca8ed6af"
+ },
+ {
+  "case_id": "words-english-train-heart-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r22/words-english-train-heart-r22-C-npc-rebuilt.wav",
+  "sha256": "c4536618930d768e5ab790263e7863b5528899c021962c0dd34ffd9b94ec52c9"
+ },
+ {
+  "case_id": "words-english-train-heart-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-heart-r24/words-english-train-heart-r24-C-npc-rebuilt.wav",
+  "sha256": "5959267614d2edd7801b5978e95907b3ac681e99baefe080afb3ca699ae34948"
+ },
+ {
+  "case_id": "words-english-train-light-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r1/words-english-train-light-r1-C-npc-rebuilt.wav",
+  "sha256": "84b6adb62e8e5522e6975f61518e1cb59227dd00a4341f2746f917b303068fee"
+ },
+ {
+  "case_id": "words-english-train-light-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r3/words-english-train-light-r3-C-npc-rebuilt.wav",
+  "sha256": "c142eb35e0bb03aa610d7aa8931e82d6734c3e68fb1fb7f175866bba772745eb"
+ },
+ {
+  "case_id": "words-english-train-light-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r5/words-english-train-light-r5-C-npc-rebuilt.wav",
+  "sha256": "59ac654cb1f3c3f7ad615cc993c932f0abf10e8b1fc015f53846f9ad3b394252"
+ },
+ {
+  "case_id": "words-english-train-light-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r7/words-english-train-light-r7-C-npc-rebuilt.wav",
+  "sha256": "58b66659a3a173dd7f440a6186eb7693b743b87f9d752ca2fbeffd423709c598"
+ },
+ {
+  "case_id": "words-english-train-light-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r9/words-english-train-light-r9-C-npc-rebuilt.wav",
+  "sha256": "8c8eec0c43b732f4d9721604f7c9175cef8447860f02858ea8050d51056a8682"
+ },
+ {
+  "case_id": "words-english-train-light-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r11/words-english-train-light-r11-C-npc-rebuilt.wav",
+  "sha256": "4d39ccfd3d5f4b383bfcb768708f1f455424fd005c4bf34679c55258dd7fddd5"
+ },
+ {
+  "case_id": "words-english-train-light-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r13/words-english-train-light-r13-C-npc-rebuilt.wav",
+  "sha256": "66456680076b0ebca8526ed8219b03ec2601fa74793e2b381552b3d0660edc78"
+ },
+ {
+  "case_id": "words-english-train-light-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r15/words-english-train-light-r15-C-npc-rebuilt.wav",
+  "sha256": "4e7afb4296dd5b0f6713790a953a55faacdab2e9edc9ac14bea9a89090f3d958"
+ },
+ {
+  "case_id": "words-english-train-light-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r17/words-english-train-light-r17-C-npc-rebuilt.wav",
+  "sha256": "e2b7bb5f4479d0dae5daf673720f3aa19669a6287de3f5c7ce44679fb10fbea9"
+ },
+ {
+  "case_id": "words-english-train-light-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r19/words-english-train-light-r19-C-npc-rebuilt.wav",
+  "sha256": "05d587e0ffaa22cb5d5e0bfbcf60c5cfe631f51771109fa3c5d7a26c3d3e44ce"
+ },
+ {
+  "case_id": "words-english-train-light-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r21/words-english-train-light-r21-C-npc-rebuilt.wav",
+  "sha256": "ecef732e9818cb58f3c0a5a1a44f53b69a2babc89863bfb3090af93c2a8b4584"
+ },
+ {
+  "case_id": "words-english-train-light-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-light-r23/words-english-train-light-r23-C-npc-rebuilt.wav",
+  "sha256": "4f89599bf2e69b35f6c48408dd5f1aae6989c1fbeb8a211668e18498dc03800b"
+ },
+ {
+  "case_id": "words-english-train-home-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r0/words-english-train-home-r0-C-npc-rebuilt.wav",
+  "sha256": "262e02e98b527e0c8ae8749831fec46381f8fe5c5263d03ee642699d0d5f5e14"
+ },
+ {
+  "case_id": "words-english-train-home-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r2/words-english-train-home-r2-C-npc-rebuilt.wav",
+  "sha256": "4bdb3d2a599b986882c8f8403ca33662c9a9d2d0afc69c61cb4bb4ce8ebdd0fd"
+ },
+ {
+  "case_id": "words-english-train-home-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r4/words-english-train-home-r4-C-npc-rebuilt.wav",
+  "sha256": "a7e67690e57aa2c5f6c13095e85349b2f20c5c47368e74a431aaa19790729059"
+ },
+ {
+  "case_id": "words-english-train-home-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r6/words-english-train-home-r6-C-npc-rebuilt.wav",
+  "sha256": "5c7af3166cf486639de4aaa14b8f46ecb714aeec1abe772a54d210ccb7cce8e3"
+ },
+ {
+  "case_id": "words-english-train-home-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r8/words-english-train-home-r8-C-npc-rebuilt.wav",
+  "sha256": "b5e96c038cbbf68fee3e63772ad64d48138a61af47d9fd04f3b68425c347b932"
+ },
+ {
+  "case_id": "words-english-train-home-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r10/words-english-train-home-r10-C-npc-rebuilt.wav",
+  "sha256": "7e1abfb29e83574fe5748b5534eeddb3ca13f4872103fe3c98611485acdbd6d9"
+ },
+ {
+  "case_id": "words-english-train-home-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r12/words-english-train-home-r12-C-npc-rebuilt.wav",
+  "sha256": "7c967afdb7f76273869cd9ac2c2138b6a266ae7ff90c2aa0219699b6f7ce3514"
+ },
+ {
+  "case_id": "words-english-train-home-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r14/words-english-train-home-r14-C-npc-rebuilt.wav",
+  "sha256": "a1cf41a9dc1a507b252053150866e00fe675bc1ae69a87170a3cfa76a387970a"
+ },
+ {
+  "case_id": "words-english-train-home-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r16/words-english-train-home-r16-C-npc-rebuilt.wav",
+  "sha256": "a2546accc68e07b5d73c5b21522bdb8f823439b3390074f89c792039c130b761"
+ },
+ {
+  "case_id": "words-english-train-home-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r18/words-english-train-home-r18-C-npc-rebuilt.wav",
+  "sha256": "c487f608887cb6cf9aaef3deb13aaecbe039413449610c1163c115fd26d2caa6"
+ },
+ {
+  "case_id": "words-english-train-home-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r20/words-english-train-home-r20-C-npc-rebuilt.wav",
+  "sha256": "7b96e89165a3fbd8d410a4c3ece393f2f82f4416e4065edf4397b79cac657d81"
+ },
+ {
+  "case_id": "words-english-train-home-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r22/words-english-train-home-r22-C-npc-rebuilt.wav",
+  "sha256": "c19166e19e47267e6d4eb9b32161b7d3a661d0f42f3545f86c87e593b207cb70"
+ },
+ {
+  "case_id": "words-english-train-home-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-home-r24/words-english-train-home-r24-C-npc-rebuilt.wav",
+  "sha256": "9dc90932adf464362be9071e8bc1ddfde1319660da27702ae06b8e33b7049782"
+ },
+ {
+  "case_id": "words-english-train-river-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r1/words-english-train-river-r1-C-npc-rebuilt.wav",
+  "sha256": "29c7709c0e46efbd5fe4b8605a813a2c4382b5c3e2eb37ebb32a7da85c605dfc"
+ },
+ {
+  "case_id": "words-english-train-river-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r3/words-english-train-river-r3-C-npc-rebuilt.wav",
+  "sha256": "018690a8c217f7d616d18d35412fa23cc4f90875146902d149440dd46207cb77"
+ },
+ {
+  "case_id": "words-english-train-river-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r5/words-english-train-river-r5-C-npc-rebuilt.wav",
+  "sha256": "5d1feb1538696192f7f90d7252d5cf1f0bc2af6fc810217ff98ba0d458d5d344"
+ },
+ {
+  "case_id": "words-english-train-river-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r7/words-english-train-river-r7-C-npc-rebuilt.wav",
+  "sha256": "83c985d576a78a59130a4275e8fb6110926f0fbe5b9588729e74e2d40eb72e26"
+ },
+ {
+  "case_id": "words-english-train-river-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r9/words-english-train-river-r9-C-npc-rebuilt.wav",
+  "sha256": "a7e4ba19ee83de6c9f3eb5c6cf088beba0db02ffdc55e1ab24508401b216add7"
+ },
+ {
+  "case_id": "words-english-train-river-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r11/words-english-train-river-r11-C-npc-rebuilt.wav",
+  "sha256": "53bb12c611815df2fb92bbade872e7c6f9fd0216069b24079f03e1995907211e"
+ },
+ {
+  "case_id": "words-english-train-river-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r13/words-english-train-river-r13-C-npc-rebuilt.wav",
+  "sha256": "38cbc9a8465affddde38ae75bc11a69ce3b504684f4a01e7872ee2574cbd2b5d"
+ },
+ {
+  "case_id": "words-english-train-river-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r15/words-english-train-river-r15-C-npc-rebuilt.wav",
+  "sha256": "29675c00aaa7bf0b10f8799a30a6b3680ed44b23912f4ea462c6f02846c0f298"
+ },
+ {
+  "case_id": "words-english-train-river-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r17/words-english-train-river-r17-C-npc-rebuilt.wav",
+  "sha256": "65f626ad8610d0aaa6c34620b96f2733aac112bb650e1f98911060654830cd40"
+ },
+ {
+  "case_id": "words-english-train-river-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r19/words-english-train-river-r19-C-npc-rebuilt.wav",
+  "sha256": "d6a58a02ef37a357e873bf3984bac8b3872f41414a3e72495966f259c0b8ee5c"
+ },
+ {
+  "case_id": "words-english-train-river-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r21/words-english-train-river-r21-C-npc-rebuilt.wav",
+  "sha256": "4cc14e148343631734c0030efc84779f5e9b1c3308c65c80f2f818585e13effa"
+ },
+ {
+  "case_id": "words-english-train-river-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-river-r23/words-english-train-river-r23-C-npc-rebuilt.wav",
+  "sha256": "7bda8ea6812e26c99ee774311e7ff02e6fa5edd6f7a9a59780c39b25afd3406c"
+ },
+ {
+  "case_id": "words-english-train-sky-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r0/words-english-train-sky-r0-C-npc-rebuilt.wav",
+  "sha256": "cf4f3cc64f91a27151535fc65605e709272ec5987313db03759ba082b83e0b0d"
+ },
+ {
+  "case_id": "words-english-train-sky-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r2/words-english-train-sky-r2-C-npc-rebuilt.wav",
+  "sha256": "26f265adbc33ec48c5ca28b1fbc7b0416ef99869e587cf962794b7cb3b6f4fcc"
+ },
+ {
+  "case_id": "words-english-train-sky-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r4/words-english-train-sky-r4-C-npc-rebuilt.wav",
+  "sha256": "a13b7391c7c639605dd148fa133aad69b6858a00bd7f39b3f6c75f667b7caf04"
+ },
+ {
+  "case_id": "words-english-train-sky-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r6/words-english-train-sky-r6-C-npc-rebuilt.wav",
+  "sha256": "68b6c928cb4f2c28bfb3fdba197db4a6718f38cf2b8180117a7530ed47a27034"
+ },
+ {
+  "case_id": "words-english-train-sky-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r8/words-english-train-sky-r8-C-npc-rebuilt.wav",
+  "sha256": "619695f5547bea381cd0d79c9a7026cf039e81878a546e8094d42122bd9ee11b"
+ },
+ {
+  "case_id": "words-english-train-sky-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r10/words-english-train-sky-r10-C-npc-rebuilt.wav",
+  "sha256": "c906dd2432a1cae2464534fdd4bfe5d3a0d2e6dadc8de145709e2605c3870819"
+ },
+ {
+  "case_id": "words-english-train-sky-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r12/words-english-train-sky-r12-C-npc-rebuilt.wav",
+  "sha256": "5089970f1c4a70fbc33ee9e4bfa0f47e2ce12486cb48a93bd674bdddf336cac2"
+ },
+ {
+  "case_id": "words-english-train-sky-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r14/words-english-train-sky-r14-C-npc-rebuilt.wav",
+  "sha256": "597bbacc75d82d5b68c11305ffc51d09986dc3db0daed31a128990b4897b0daa"
+ },
+ {
+  "case_id": "words-english-train-sky-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r16/words-english-train-sky-r16-C-npc-rebuilt.wav",
+  "sha256": "ed81720fe2c6cd8edbe2450469db15976d5e608b5d4abf3f6482a8c5eea201f7"
+ },
+ {
+  "case_id": "words-english-train-sky-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r18/words-english-train-sky-r18-C-npc-rebuilt.wav",
+  "sha256": "ecac6c838f64b675d1e5c98274ed477cbd05d16f6856b7481b7b6d55cff8855c"
+ },
+ {
+  "case_id": "words-english-train-sky-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r20/words-english-train-sky-r20-C-npc-rebuilt.wav",
+  "sha256": "3b2e7a69441152a1a7fbd987183e044e3c8b99f05cc8884b6404016b30f4693a"
+ },
+ {
+  "case_id": "words-english-train-sky-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r22/words-english-train-sky-r22-C-npc-rebuilt.wav",
+  "sha256": "51d9e2b68b46088411a6665d72ada4c48a645e2ddec74289c6f02bbc3b0265da"
+ },
+ {
+  "case_id": "words-english-train-sky-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-sky-r24/words-english-train-sky-r24-C-npc-rebuilt.wav",
+  "sha256": "ad5fa8ce23ae6f725700bc1fb28506a746f829a2b4701df912bda24c188c0552"
+ },
+ {
+  "case_id": "words-english-train-dream-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r1/words-english-train-dream-r1-C-npc-rebuilt.wav",
+  "sha256": "0a8219f97c6ee5f60c1ad9eab2510f21bb1ee56ec96930f5f6a28809a71cf6c8"
+ },
+ {
+  "case_id": "words-english-train-dream-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r3/words-english-train-dream-r3-C-npc-rebuilt.wav",
+  "sha256": "fd584b2518d062913b1c15b01cb7e2a929afebd0ef95b65a820c6a549dd86bab"
+ },
+ {
+  "case_id": "words-english-train-dream-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r5/words-english-train-dream-r5-C-npc-rebuilt.wav",
+  "sha256": "adf523f0f79c90cc3729e3400835e3a296a5302c2d76b70b756aa090980cb33d"
+ },
+ {
+  "case_id": "words-english-train-dream-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r7/words-english-train-dream-r7-C-npc-rebuilt.wav",
+  "sha256": "e4c0ecf496fd5771cd5bfbe803fc6708689ccfd977c2113334f813a56088d6df"
+ },
+ {
+  "case_id": "words-english-train-dream-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r9/words-english-train-dream-r9-C-npc-rebuilt.wav",
+  "sha256": "9b31cbfb9b2603ee91082ac3e45f2f12f7d31fd1e478b70677ef8843d6b63131"
+ },
+ {
+  "case_id": "words-english-train-dream-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r11/words-english-train-dream-r11-C-npc-rebuilt.wav",
+  "sha256": "9b7bb1c43a6cbf4e24439d5cff2795136fcfb5a984d8e2e3532957e4416e977a"
+ },
+ {
+  "case_id": "words-english-train-dream-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r13/words-english-train-dream-r13-C-npc-rebuilt.wav",
+  "sha256": "14f068d33ccd560b7135c3395ee341de137578a895aab5ded111425b5f8518ad"
+ },
+ {
+  "case_id": "words-english-train-dream-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r15/words-english-train-dream-r15-C-npc-rebuilt.wav",
+  "sha256": "7a5c2efeafa5e3adeb73acdc5719e91b7ce334c9c93f9e673ca174cbcf933386"
+ },
+ {
+  "case_id": "words-english-train-dream-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r17/words-english-train-dream-r17-C-npc-rebuilt.wav",
+  "sha256": "a34597a6b50361a4552c0535e9e25088c0891bb94fe0d52ea1483d991aa07a23"
+ },
+ {
+  "case_id": "words-english-train-dream-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r19/words-english-train-dream-r19-C-npc-rebuilt.wav",
+  "sha256": "c4603c12405e32fbef475c741e9068647e8a01b781c8e44d47db3eae176bab13"
+ },
+ {
+  "case_id": "words-english-train-dream-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r21/words-english-train-dream-r21-C-npc-rebuilt.wav",
+  "sha256": "bd24a263098dd10f3a360c045f936250957f5edeaef78411d2caab48dac3ccb4"
+ },
+ {
+  "case_id": "words-english-train-dream-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-dream-r23/words-english-train-dream-r23-C-npc-rebuilt.wav",
+  "sha256": "589bc5aba58e1fd36c833593a1e24f3101a088e6c0cd0117119979603f334e53"
+ },
+ {
+  "case_id": "words-english-train-song-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r0/words-english-train-song-r0-C-npc-rebuilt.wav",
+  "sha256": "6269031489f1f109e9078b9c32c6ee8122caf572ac021615160730391c74c692"
+ },
+ {
+  "case_id": "words-english-train-song-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r2/words-english-train-song-r2-C-npc-rebuilt.wav",
+  "sha256": "15e0b882bf6798894b3077d90b2d6a91cb9d52c25949e9019928e5467948e0e8"
+ },
+ {
+  "case_id": "words-english-train-song-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r4/words-english-train-song-r4-C-npc-rebuilt.wav",
+  "sha256": "44af79a211aa32e172f6c416eeec052063e98fbf23043e5520cfc1bebacb1326"
+ },
+ {
+  "case_id": "words-english-train-song-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r6/words-english-train-song-r6-C-npc-rebuilt.wav",
+  "sha256": "c366ea14a4ec24404edf3046b6706ec73e66b9423b36f508154de18c06e2db78"
+ },
+ {
+  "case_id": "words-english-train-song-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r8/words-english-train-song-r8-C-npc-rebuilt.wav",
+  "sha256": "3aa0d0a9edee572f0faa97850ca0ca8327773a1198efd677e457ac9a6b1bf220"
+ },
+ {
+  "case_id": "words-english-train-song-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r10/words-english-train-song-r10-C-npc-rebuilt.wav",
+  "sha256": "bb0f177482d71796577b76c29ab6118892f0f73b232de1d098c63dceada5edf1"
+ },
+ {
+  "case_id": "words-english-train-song-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r12/words-english-train-song-r12-C-npc-rebuilt.wav",
+  "sha256": "d79ffaf1be5d9144d7d449540f3f5060f53c1a2ff0efb9ad991931f712015a95"
+ },
+ {
+  "case_id": "words-english-train-song-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r14/words-english-train-song-r14-C-npc-rebuilt.wav",
+  "sha256": "687333b29eccd326e685cc8db591cf338ca8eb68a4f7fc1cfea7a3cbb2a9112d"
+ },
+ {
+  "case_id": "words-english-train-song-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r16/words-english-train-song-r16-C-npc-rebuilt.wav",
+  "sha256": "0e4792189f1f7c38bcce8e470b4236788b0eb18e5bfcb6b2ab504eafe8ac00e6"
+ },
+ {
+  "case_id": "words-english-train-song-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r18/words-english-train-song-r18-C-npc-rebuilt.wav",
+  "sha256": "77731ebe09112d6c49ec7988ab34306d8d793302b36c3c349e1580a3df8ff1dc"
+ },
+ {
+  "case_id": "words-english-train-song-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r20/words-english-train-song-r20-C-npc-rebuilt.wav",
+  "sha256": "094916514e338ba46017a2259edfcbbcc28c4c66910a51a2fcd0ee66d5fe22ab"
+ },
+ {
+  "case_id": "words-english-train-song-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r22/words-english-train-song-r22-C-npc-rebuilt.wav",
+  "sha256": "f568cd777f22198c4cbd41708b1035972e872f6ac54053fd89d011d7c3764540"
+ },
+ {
+  "case_id": "words-english-train-song-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-song-r24/words-english-train-song-r24-C-npc-rebuilt.wav",
+  "sha256": "220622b629871744ddc6dbf4db04a35684da2a760c12a435e1d0cf3f1af1ed69"
+ },
+ {
+  "case_id": "words-english-train-forever-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r1/words-english-train-forever-r1-C-npc-rebuilt.wav",
+  "sha256": "5fb847e56bab03b7f17f15b300d2793022b611726a91ec87e9215c27fc9d2e3f"
+ },
+ {
+  "case_id": "words-english-train-forever-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r3/words-english-train-forever-r3-C-npc-rebuilt.wav",
+  "sha256": "2cc0886499104dc9cfde85bd086438b31084ae5584ca26112966b946ea5f795c"
+ },
+ {
+  "case_id": "words-english-train-forever-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r5/words-english-train-forever-r5-C-npc-rebuilt.wav",
+  "sha256": "5e41b0c6bd3b56a841b434b6dd2bc0a454dd2c57f82634e75f705cefcce84a0f"
+ },
+ {
+  "case_id": "words-english-train-forever-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r7/words-english-train-forever-r7-C-npc-rebuilt.wav",
+  "sha256": "bf8545cc1a4455b0fbb1877353fbab87060ae679efe709a924200b081decdb9b"
+ },
+ {
+  "case_id": "words-english-train-forever-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r9/words-english-train-forever-r9-C-npc-rebuilt.wav",
+  "sha256": "f0c7219c4147605a8c8e7c92c9c1df7cd647b7fe0c37a16e3539a294b61ba33d"
+ },
+ {
+  "case_id": "words-english-train-forever-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r11/words-english-train-forever-r11-C-npc-rebuilt.wav",
+  "sha256": "ac94705cbe0eaeb8e5da1c787dd212ff5e5c29ce48acd7c13fd82bd4d7ac8cd2"
+ },
+ {
+  "case_id": "words-english-train-forever-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r13/words-english-train-forever-r13-C-npc-rebuilt.wav",
+  "sha256": "fc3cd1f2eef81517b24ae93159ed037438e08e146df42c4465bec44afcb3049a"
+ },
+ {
+  "case_id": "words-english-train-forever-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r15/words-english-train-forever-r15-C-npc-rebuilt.wav",
+  "sha256": "89a57fc2deb7ab2354a9cc508a0876b639a6c74a3b28d9df79d037d80b4dcae8"
+ },
+ {
+  "case_id": "words-english-train-forever-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r17/words-english-train-forever-r17-C-npc-rebuilt.wav",
+  "sha256": "6f9e76adfcd0e703ac6ea347401de49597bba9f08a6b346bd07dd683da320314"
+ },
+ {
+  "case_id": "words-english-train-forever-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r19/words-english-train-forever-r19-C-npc-rebuilt.wav",
+  "sha256": "e2d62ede6599d7333bb95ad9e04470e0f9d542258e8a6fafea5bbf507f1535ae"
+ },
+ {
+  "case_id": "words-english-train-forever-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r21/words-english-train-forever-r21-C-npc-rebuilt.wav",
+  "sha256": "64cc6af0ffeeeedd4ea211ab5392cb6ca0da41c6aaa48b264ae2551017341958"
+ },
+ {
+  "case_id": "words-english-train-forever-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-forever-r23/words-english-train-forever-r23-C-npc-rebuilt.wav",
+  "sha256": "3f98053cae16e2246f423916b9456e27a4d6b26ca116b20555eaa74413e50e65"
+ },
+ {
+  "case_id": "words-english-train-oov0-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov0-humming/words-english-train-oov0-humming-C-npc-rebuilt.wav",
+  "sha256": "218df4f3f069471576d7d445eee0e1769e03ae07129be3c924ab71888f32cafb"
+ },
+ {
+  "case_id": "words-english-train-oov2-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov2-spoken-untaught/words-english-train-oov2-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "8688ec3d8fcb31d87cd526c71e22042679c414e3f7092f25fb4040740c3e480d"
+ },
+ {
+  "case_id": "words-english-train-oov4-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov4-humming/words-english-train-oov4-humming-C-npc-rebuilt.wav",
+  "sha256": "52e58cf0cd4aac6fc53efbf838ba105356f508616ca3eb2022d37db009d735e0"
+ },
+ {
+  "case_id": "words-english-train-oov6-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov6-spoken-untaught/words-english-train-oov6-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "1153e595254b3766734820650b75e9b0b3f8b7d9f8be634756377cee3b174702"
+ },
+ {
+  "case_id": "words-english-train-oov8-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov8-humming/words-english-train-oov8-humming-C-npc-rebuilt.wav",
+  "sha256": "4cf0f86ee9c30d02c539731bff1736ad767d7faf753927515c5b91035a25cf2c"
+ },
+ {
+  "case_id": "words-english-train-oov10-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov10-spoken-untaught/words-english-train-oov10-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "d50f8b61f9984624d09573e671f06c20ebbd7836a174af6d7ce01a1ad812a876"
+ },
+ {
+  "case_id": "words-english-train-oov12-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov12-humming/words-english-train-oov12-humming-C-npc-rebuilt.wav",
+  "sha256": "b5473985324f3ba2a0c086d0ddcd8329f75bd4550daeeca4eec686b3d0322144"
+ },
+ {
+  "case_id": "words-english-train-oov14-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov14-spoken-untaught/words-english-train-oov14-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "e34041a4302b7b4a7cd145299681eb501212100508edbf648fe29f5aca927d0c"
+ },
+ {
+  "case_id": "words-english-train-oov16-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov16-humming/words-english-train-oov16-humming-C-npc-rebuilt.wav",
+  "sha256": "c0b268dcfb02b851662cf2e56b766b328101e2c4c708018bec9b7a3cad6cf4f2"
+ },
+ {
+  "case_id": "words-english-train-oov18-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov18-spoken-untaught/words-english-train-oov18-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "02c1c729d35e08860554587fd2ac831f146da3634991741b6ac0a562d4080e42"
+ },
+ {
+  "case_id": "words-english-train-oov20-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov20-humming/words-english-train-oov20-humming-C-npc-rebuilt.wav",
+  "sha256": "24296bc2baa9b41a76fb7b0ceb97a3fe3982a75c62857027f93229f0d12a1acd"
+ },
+ {
+  "case_id": "words-english-train-oov22-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov22-spoken-untaught/words-english-train-oov22-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "2df2279d6972c83c619478688d624ed6cb65d435fc775d685884714f893358f0"
+ },
+ {
+  "case_id": "words-english-train-oov24-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov24-humming/words-english-train-oov24-humming-C-npc-rebuilt.wav",
+  "sha256": "f8c3dd390edfd64b4317d82bb4befe6999303392fe27ee4e3c166c04ae6b7b4d"
+ },
+ {
+  "case_id": "words-english-train-oov26-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov26-spoken-untaught/words-english-train-oov26-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "2988a11bc99a9e57dd0a10192ebaff0dbeed1989a1d930fc5f301d56fd8a6fbb"
+ },
+ {
+  "case_id": "words-english-train-oov28-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov28-humming/words-english-train-oov28-humming-C-npc-rebuilt.wav",
+  "sha256": "9df494b6d9123a51af43047c5b77e545a0550f4bd56d366501c35d09ebb13d88"
+ },
+ {
+  "case_id": "words-english-train-oov30-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov30-spoken-untaught/words-english-train-oov30-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "04adfb0ab0aedc52f0a1769f24f151bf3ba3570a960f50e1880321a2b219144c"
+ },
+ {
+  "case_id": "words-english-train-oov32-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov32-humming/words-english-train-oov32-humming-C-npc-rebuilt.wav",
+  "sha256": "ec4c45d2af066b3baa33219dfc29685b66f53681d920acb325765a005a49994f"
+ },
+ {
+  "case_id": "words-english-train-oov34-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov34-spoken-untaught/words-english-train-oov34-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "04f0ba14f106b31bb281d2d4c2ad05679c9c98b63851b3cf5764e59885103754"
+ },
+ {
+  "case_id": "words-english-train-oov36-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov36-humming/words-english-train-oov36-humming-C-npc-rebuilt.wav",
+  "sha256": "d146ca683e401435a2f885138eed6cdcafdb17938321e5d4594c48e4e505dcef"
+ },
+ {
+  "case_id": "words-english-train-oov38-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov38-spoken-untaught/words-english-train-oov38-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "c3340f2b5620930b99c0bd89a12252db229b6f0f63cf3862ce2883df1d86f9c6"
+ },
+ {
+  "case_id": "words-english-train-oov40-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov40-humming/words-english-train-oov40-humming-C-npc-rebuilt.wav",
+  "sha256": "a907ffb79cd75481f315f857022ed8ca9c467cdb408d4b369c04c88bf970cc73"
+ },
+ {
+  "case_id": "words-english-train-oov42-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov42-spoken-untaught/words-english-train-oov42-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "1dde55e60752570489c8bd0a2f410f42c441faeb36029419315691265455c1d0"
+ },
+ {
+  "case_id": "words-english-train-oov44-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov44-humming/words-english-train-oov44-humming-C-npc-rebuilt.wav",
+  "sha256": "4df3c86d50f4258dc98a09ef135bafc9d9b6aac8354adc1ffaaa8a2e55b19231"
+ },
+ {
+  "case_id": "words-english-train-oov46-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov46-spoken-untaught/words-english-train-oov46-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "ecf1be6eba5a82aac1b3e6466925bcf551a7d072db4612595155efe04e697ee9"
+ },
+ {
+  "case_id": "words-english-train-oov48-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-train/cases/words-english-train-oov48-humming/words-english-train-oov48-humming-C-npc-rebuilt.wav",
+  "sha256": "f7b129d113deddad6e8c35d124c891a8e2b96cef81cf28797506a451a8a0d048"
+ }
+]

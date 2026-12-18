@@ -1,0 +1,602 @@
+[
+ {
+  "case_id": "words-english-admission-love-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-love-r100/words-english-admission-love-r100-C-npc-rebuilt.wav",
+  "sha256": "ba9ea67521d5563a0d2d3f26bfb6212880de9aea70c82850f8d5b3d933ffcac3"
+ },
+ {
+  "case_id": "words-english-admission-love-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-love-r102/words-english-admission-love-r102-C-npc-rebuilt.wav",
+  "sha256": "1142fb21882ce3d4e6a6b0908d68e96a7b862b24cd0cb2297a7e946b2ed90af0"
+ },
+ {
+  "case_id": "words-english-admission-love-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-love-r104/words-english-admission-love-r104-C-npc-rebuilt.wav",
+  "sha256": "ae2fab2127b2dbe49a460d3c6c50993d5e7dd57d0a2f7dc636613c097ec87324"
+ },
+ {
+  "case_id": "words-english-admission-love-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-love-r106/words-english-admission-love-r106-C-npc-rebuilt.wav",
+  "sha256": "088a88451f1e7a8cea09b6c1c88a3dbc096799e4cb911b55ae2d793b03ab4de3"
+ },
+ {
+  "case_id": "words-english-admission-night-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-night-r100/words-english-admission-night-r100-C-npc-rebuilt.wav",
+  "sha256": "96f41c44e249270c85c9d797b9e8a83b7b26ea5f9d39c2912d59ee50c341638d"
+ },
+ {
+  "case_id": "words-english-admission-night-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-night-r102/words-english-admission-night-r102-C-npc-rebuilt.wav",
+  "sha256": "2ccfe063930c95659232a75e7fc9d85931486a629f4c3705687c9040abe29537"
+ },
+ {
+  "case_id": "words-english-admission-night-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-night-r104/words-english-admission-night-r104-C-npc-rebuilt.wav",
+  "sha256": "6e8f6c7d33ae1d32558d12bcf7e3c0e449ed6030d730f7e6bb906d05c18eec58"
+ },
+ {
+  "case_id": "words-english-admission-night-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-night-r106/words-english-admission-night-r106-C-npc-rebuilt.wav",
+  "sha256": "0207c114d486aae0e626001732050ef210c2376963168e1de56c6bd172a72a7c"
+ },
+ {
+  "case_id": "words-english-admission-heart-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-heart-r100/words-english-admission-heart-r100-C-npc-rebuilt.wav",
+  "sha256": "9e6c46959617113bc12b42ead863109f93080b7e8ac8a386c77ca62c7a215b29"
+ },
+ {
+  "case_id": "words-english-admission-heart-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-heart-r102/words-english-admission-heart-r102-C-npc-rebuilt.wav",
+  "sha256": "30377ee3df1c1d3e8e69bcf5c18729d33c746e8a3b64749c20fba2c123ef7709"
+ },
+ {
+  "case_id": "words-english-admission-heart-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-heart-r104/words-english-admission-heart-r104-C-npc-rebuilt.wav",
+  "sha256": "a12e4f6e6019428f684fe0df83d5cd8c28e92016b73503579fe17c8a13a50b91"
+ },
+ {
+  "case_id": "words-english-admission-heart-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-heart-r106/words-english-admission-heart-r106-C-npc-rebuilt.wav",
+  "sha256": "a4afa5457e5dbd50a7dce417dddcb16be88e26cb90b9deb41e3167cf02426204"
+ },
+ {
+  "case_id": "words-english-admission-light-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-light-r100/words-english-admission-light-r100-C-npc-rebuilt.wav",
+  "sha256": "3f2e173f5cb23e19aea67e3003fd23de6f663701dcf28a717932fa50974a505a"
+ },
+ {
+  "case_id": "words-english-admission-light-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-light-r102/words-english-admission-light-r102-C-npc-rebuilt.wav",
+  "sha256": "cf2e1c7977307e8bffe70b8be4116322082f30f12d8bc0788aa95fb7be1a3997"
+ },
+ {
+  "case_id": "words-english-admission-light-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-light-r104/words-english-admission-light-r104-C-npc-rebuilt.wav",
+  "sha256": "75e96225dbf0ec11c124fa3abad44806a50fb667c86cba656015133424d28a06"
+ },
+ {
+  "case_id": "words-english-admission-light-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-light-r106/words-english-admission-light-r106-C-npc-rebuilt.wav",
+  "sha256": "7e3be9097867128e17f30fd636e9ea75f072dfc06374bec435edf93648f96413"
+ },
+ {
+  "case_id": "words-english-admission-home-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-home-r100/words-english-admission-home-r100-C-npc-rebuilt.wav",
+  "sha256": "527b367f5157adeaac679b9ceb8f9dd7cfac6b68a6dbe64e1f0d179dfc307cf1"
+ },
+ {
+  "case_id": "words-english-admission-home-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-home-r102/words-english-admission-home-r102-C-npc-rebuilt.wav",
+  "sha256": "6bd62745ff2d519094c8a4583c3a6cebbde110ec56565461e75e5bc3b7945b53"
+ },
+ {
+  "case_id": "words-english-admission-home-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-home-r104/words-english-admission-home-r104-C-npc-rebuilt.wav",
+  "sha256": "2374823b908012aa77b0bfe82b265611ac79b32144242b67c5106b0b45e7682c"
+ },
+ {
+  "case_id": "words-english-admission-home-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-home-r106/words-english-admission-home-r106-C-npc-rebuilt.wav",
+  "sha256": "16929bf278d8d7467f8cf79ff0ca8929d25d09f77654824b182051419989aa95"
+ },
+ {
+  "case_id": "words-english-admission-river-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-river-r100/words-english-admission-river-r100-C-npc-rebuilt.wav",
+  "sha256": "ce3c752df4d20130be714baed47dc2da8affd0e63ecc0a9c7b880d4cd5cba3cc"
+ },
+ {
+  "case_id": "words-english-admission-river-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-river-r102/words-english-admission-river-r102-C-npc-rebuilt.wav",
+  "sha256": "c1206341327d870bb1f0bcdb283725744554aaf931f49ed7277ba25e03966ed8"
+ },
+ {
+  "case_id": "words-english-admission-river-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-river-r104/words-english-admission-river-r104-C-npc-rebuilt.wav",
+  "sha256": "5118ff2dbba283ddd6f12f2b7544eab97b323b789cd3c40d1545dc3dc9db48cd"
+ },
+ {
+  "case_id": "words-english-admission-river-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-river-r106/words-english-admission-river-r106-C-npc-rebuilt.wav",
+  "sha256": "de5a5cad8814a7f2eae75e9c9f4d2244a578e11133c1aed41d0cbcfaa8839ce2"
+ },
+ {
+  "case_id": "words-english-admission-sky-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-sky-r100/words-english-admission-sky-r100-C-npc-rebuilt.wav",
+  "sha256": "898e81bc4a8ea549532450674668ada6ebeba2daf8c53736a80d0c17b124a865"
+ },
+ {
+  "case_id": "words-english-admission-sky-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-sky-r102/words-english-admission-sky-r102-C-npc-rebuilt.wav",
+  "sha256": "c3774cf66a2f825654ff331f7880bf989186cc25c778c3a4d758ccde1f5ae91b"
+ },
+ {
+  "case_id": "words-english-admission-sky-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-sky-r104/words-english-admission-sky-r104-C-npc-rebuilt.wav",
+  "sha256": "72f8ed24f0769ba6ff086bbbe42ec4f092385fdb56294d34ead9760084213c9f"
+ },
+ {
+  "case_id": "words-english-admission-sky-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-sky-r106/words-english-admission-sky-r106-C-npc-rebuilt.wav",
+  "sha256": "a2d251048647f4c118e2ed1500c993dd51cad5932e147d97f794e3065bba90f3"
+ },
+ {
+  "case_id": "words-english-admission-dream-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-dream-r100/words-english-admission-dream-r100-C-npc-rebuilt.wav",
+  "sha256": "99e540e5a0a5380b00fd277e13be47425b826ec08917341722d274178ae8b8c3"
+ },
+ {
+  "case_id": "words-english-admission-dream-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-dream-r102/words-english-admission-dream-r102-C-npc-rebuilt.wav",
+  "sha256": "9cb1bf450bb2175ef5343869cd90ff4d869c3e9a1545b825b712c4ef31b83d69"
+ },
+ {
+  "case_id": "words-english-admission-dream-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-dream-r104/words-english-admission-dream-r104-C-npc-rebuilt.wav",
+  "sha256": "1459c8de3e8d45041c674fb21e8fe9590310b32c56756092133ebe7b20ba86f9"
+ },
+ {
+  "case_id": "words-english-admission-dream-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-dream-r106/words-english-admission-dream-r106-C-npc-rebuilt.wav",
+  "sha256": "197ae871729af34b3b2d21f7aa2ee5e364a5cc8a39778d44ccabc60da7c81c14"
+ },
+ {
+  "case_id": "words-english-admission-song-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-song-r100/words-english-admission-song-r100-C-npc-rebuilt.wav",
+  "sha256": "7f0c9115b31cb8797b10c2e5cead44286eeedcb985aecb7080ac80aed87e25eb"
+ },
+ {
+  "case_id": "words-english-admission-song-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-song-r102/words-english-admission-song-r102-C-npc-rebuilt.wav",
+  "sha256": "d787babc930ab8422890126582db063992c3741b6edbf4ba51a24e4501da2b15"
+ },
+ {
+  "case_id": "words-english-admission-song-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-song-r104/words-english-admission-song-r104-C-npc-rebuilt.wav",
+  "sha256": "1364864baf37e67a0565eb7233ec12d540d6be56fcce58c04978216e7835ad1e"
+ },
+ {
+  "case_id": "words-english-admission-song-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-song-r106/words-english-admission-song-r106-C-npc-rebuilt.wav",
+  "sha256": "8edb7369bb31a59bdb8d538ed505fbb99426ecd0a3d8db90bc3d7135a026ecd4"
+ },
+ {
+  "case_id": "words-english-admission-forever-r100",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-forever-r100/words-english-admission-forever-r100-C-npc-rebuilt.wav",
+  "sha256": "a65f2d64876b5dfba0b9502d6dc1eb1764dc3ae1625fc430a43571b7c00c02a0"
+ },
+ {
+  "case_id": "words-english-admission-forever-r102",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-forever-r102/words-english-admission-forever-r102-C-npc-rebuilt.wav",
+  "sha256": "1e4fe5fbbd663abf8da2aac046215669d354c3e76e81d9dd78a4b000e6c2185c"
+ },
+ {
+  "case_id": "words-english-admission-forever-r104",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-forever-r104/words-english-admission-forever-r104-C-npc-rebuilt.wav",
+  "sha256": "7113decfb2bf7f874354fed8930b39dc5fb6f49df1ba64d338138a713a6ef98a"
+ },
+ {
+  "case_id": "words-english-admission-forever-r106",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-forever-r106/words-english-admission-forever-r106-C-npc-rebuilt.wav",
+  "sha256": "19b07d9e0f980ed5f477c4a1a3dcab8bb8761b484bc333bcbb8f05e43e573975"
+ },
+ {
+  "case_id": "words-english-admission-oov0-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov0-humming/words-english-admission-oov0-humming-C-npc-rebuilt.wav",
+  "sha256": "747ea24f5e7fa548d54cafade9537d56b680b26c3ee63356c4c33f9d716c4979"
+ },
+ {
+  "case_id": "words-english-admission-oov2-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov2-spoken-untaught/words-english-admission-oov2-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "f61fec696c43af100ba01ca2ce0ceed29c5c061577a69607894ab9927419d3bf"
+ },
+ {
+  "case_id": "words-english-admission-oov4-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov4-humming/words-english-admission-oov4-humming-C-npc-rebuilt.wav",
+  "sha256": "8b2bdfc4034af35c69772373ac8adf56153767c6f23d4689fb85bdbe1ef70bbb"
+ },
+ {
+  "case_id": "words-english-admission-oov6-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov6-spoken-untaught/words-english-admission-oov6-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "98e81f7e5885ce173ec7855f66470c737a6b0cd37b3c02ebb9d21b372356834c"
+ },
+ {
+  "case_id": "words-english-admission-oov8-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov8-humming/words-english-admission-oov8-humming-C-npc-rebuilt.wav",
+  "sha256": "0bb239d55fcd472b6c017558ffd724bf558aed2731de870f41067b0225b3795a"
+ },
+ {
+  "case_id": "words-english-admission-oov10-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov10-spoken-untaught/words-english-admission-oov10-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "adc4ed6375dfc234330a53805177ea3bfe2038deb2432dfe28fe929aa628455a"
+ },
+ {
+  "case_id": "words-english-admission-oov12-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov12-humming/words-english-admission-oov12-humming-C-npc-rebuilt.wav",
+  "sha256": "57d5c4d4c406e792892622fe9f0b55c3e3702ec7641f2ee6635df79dbc04d6c1"
+ },
+ {
+  "case_id": "words-english-admission-oov14-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov14-spoken-untaught/words-english-admission-oov14-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "e3b423795b8787368e34f243a1f2ccb006c5c2944d2d77b00fef0bcd39291981"
+ },
+ {
+  "case_id": "words-english-admission-oov16-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov16-humming/words-english-admission-oov16-humming-C-npc-rebuilt.wav",
+  "sha256": "1290ee4a99af20349d3abc53af8ac17202107b2d0a1d50ae928379fd7fff3046"
+ },
+ {
+  "case_id": "words-english-admission-oov18-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov18-spoken-untaught/words-english-admission-oov18-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "5ce43a0ae9ec1de3bbb75d0eab74badb08e6a9224b285cb84c31a59683a92548"
+ },
+ {
+  "case_id": "words-english-admission-oov20-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov20-humming/words-english-admission-oov20-humming-C-npc-rebuilt.wav",
+  "sha256": "4ca58ff81f375f756da96384d565ceef961803145c5de677a33dbd20773556e9"
+ },
+ {
+  "case_id": "words-english-admission-oov22-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov22-spoken-untaught/words-english-admission-oov22-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "28f5297371fc536f63916aec31eb102bc00b7ce968cb91b696bff345ebe94fbe"
+ },
+ {
+  "case_id": "words-english-admission-oov24-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov24-humming/words-english-admission-oov24-humming-C-npc-rebuilt.wav",
+  "sha256": "9c542c443d51ba49dfeae9ba11aa212a91d4215a3506c5ebe139b6f5d82478af"
+ },
+ {
+  "case_id": "words-english-admission-oov26-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov26-spoken-untaught/words-english-admission-oov26-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "fc89202f38a4a5e6b4356b48d0ddb83ab87941b14d6e2f7053beb65247d92615"
+ },
+ {
+  "case_id": "words-english-admission-oov28-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov28-humming/words-english-admission-oov28-humming-C-npc-rebuilt.wav",
+  "sha256": "f47e5b8c36139e9d730bbee1cd69878ee147e0b1c673234a9cb18a4fb7e11304"
+ },
+ {
+  "case_id": "words-english-admission-oov30-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov30-spoken-untaught/words-english-admission-oov30-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "a6af563424d665e9815bee7f8ea63b6105e4fb619eac66af952bf9f4c02a4c96"
+ },
+ {
+  "case_id": "words-english-admission-oov32-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov32-humming/words-english-admission-oov32-humming-C-npc-rebuilt.wav",
+  "sha256": "f4bbeeea81fd1b4c5cd9f03788639083b08f5714e169ac799e79d650dad51b93"
+ },
+ {
+  "case_id": "words-english-admission-oov34-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov34-spoken-untaught/words-english-admission-oov34-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "d9eff9afa0ab7eb3cff7919859e64da64225393bdf7d3cdc32013a31405a8ea5"
+ },
+ {
+  "case_id": "words-english-admission-oov36-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov36-humming/words-english-admission-oov36-humming-C-npc-rebuilt.wav",
+  "sha256": "12b8e93c1c130abb4489363cc4983888c89c7d31ee76ee21b7177472dd659b29"
+ },
+ {
+  "case_id": "words-english-admission-oov38-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov38-spoken-untaught/words-english-admission-oov38-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "464a033ecd624d3133ae6038d732898e17673e3dcd85c02667bfef663160d4d8"
+ },
+ {
+  "case_id": "words-english-admission-oov40-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov40-humming/words-english-admission-oov40-humming-C-npc-rebuilt.wav",
+  "sha256": "c00a22da086d53027356e2b436305302bd6de9ef52d1aeb810cade243b2d6d87"
+ },
+ {
+  "case_id": "words-english-admission-oov42-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov42-spoken-untaught/words-english-admission-oov42-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "a1ae2b1cd61a37b06ec33a80b601e18f1caaa720b96a041da6b9fed139d6eed3"
+ },
+ {
+  "case_id": "words-english-admission-oov44-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov44-humming/words-english-admission-oov44-humming-C-npc-rebuilt.wav",
+  "sha256": "deb4490b5dad90dff9c34e5c975e9dc1eeadca17a568668e4161216738af9905"
+ },
+ {
+  "case_id": "words-english-admission-oov46-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov46-spoken-untaught/words-english-admission-oov46-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "da6465f84f1b175292992aca70fb6b5e246934519000a16dc02aaa28dfc94783"
+ },
+ {
+  "case_id": "words-english-admission-oov48-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov48-humming/words-english-admission-oov48-humming-C-npc-rebuilt.wav",
+  "sha256": "279e9eef038bdea821bb71a15928444a2b52c3adb54e2858d108fc9d800f8e49"
+ },
+ {
+  "case_id": "words-english-admission-oov50-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov50-spoken-untaught/words-english-admission-oov50-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "68a9667a5ce5736e686b2197b5a8387184805e9c114130cc71db31d9fe9e8e0b"
+ },
+ {
+  "case_id": "words-english-admission-oov52-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov52-humming/words-english-admission-oov52-humming-C-npc-rebuilt.wav",
+  "sha256": "25adb9e1288cfa64c2768da45cdc57fae031dac12b184c1adcc3708ab339bbfc"
+ },
+ {
+  "case_id": "words-english-admission-oov54-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov54-spoken-untaught/words-english-admission-oov54-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "b5df136ffacdb8056187676397af820418b583e56935afc475f10bf169fafad6"
+ },
+ {
+  "case_id": "words-english-admission-oov56-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov56-humming/words-english-admission-oov56-humming-C-npc-rebuilt.wav",
+  "sha256": "337fbb081da14cc7f45347d09615f09f7a9451c1a6543a4b7b885259b365e5a8"
+ },
+ {
+  "case_id": "words-english-admission-oov58-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov58-spoken-untaught/words-english-admission-oov58-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "882f1188a7be016eeb6da7dec95499e9afce076253de1541066c682048e48edb"
+ },
+ {
+  "case_id": "words-english-admission-oov60-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov60-humming/words-english-admission-oov60-humming-C-npc-rebuilt.wav",
+  "sha256": "3b1ea359b94b945732f40303d0a1b23e6f17cbf42a0752997cb2cf9a85acc75b"
+ },
+ {
+  "case_id": "words-english-admission-oov62-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov62-spoken-untaught/words-english-admission-oov62-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "ff56e7f910d3278e1ef9fb31b747e516a910b95e3b479abf239d8e61a60c91f8"
+ },
+ {
+  "case_id": "words-english-admission-oov64-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov64-humming/words-english-admission-oov64-humming-C-npc-rebuilt.wav",
+  "sha256": "8e6afd61686f835a0a4a732a596accd6a466fe009e76e99ef72828c48fcb4930"
+ },
+ {
+  "case_id": "words-english-admission-oov66-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov66-spoken-untaught/words-english-admission-oov66-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "76f851ee35562514ac85e254de3eeebc047dc02b9a1c9cf9e5f81a23f1b78ea5"
+ },
+ {
+  "case_id": "words-english-admission-oov68-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov68-humming/words-english-admission-oov68-humming-C-npc-rebuilt.wav",
+  "sha256": "f595c83ae2ec9da9b29616cb1a2c766c3f202ab4ad522c94df05476c81ce209d"
+ },
+ {
+  "case_id": "words-english-admission-oov70-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov70-spoken-untaught/words-english-admission-oov70-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "da65354a571409ee57051be5a4b237e866f0de58de81631aed9a7ffb680afdd6"
+ },
+ {
+  "case_id": "words-english-admission-oov72-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov72-humming/words-english-admission-oov72-humming-C-npc-rebuilt.wav",
+  "sha256": "e6d4ed678680664f445bf124dbe68105585e7018816a7e85b66d334b4ef592a3"
+ },
+ {
+  "case_id": "words-english-admission-oov74-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov74-spoken-untaught/words-english-admission-oov74-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "94d46f3d147a5b9094c046a985c26dec4fc2e22f986ca79b5c4c5475fd8b79a5"
+ },
+ {
+  "case_id": "words-english-admission-oov76-humming",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov76-humming/words-english-admission-oov76-humming-C-npc-rebuilt.wav",
+  "sha256": "027c66f29a35eab0bc75bcf62ae68a54cbbfd456645ee3028382d86e4327e75c"
+ },
+ {
+  "case_id": "words-english-admission-oov78-spoken-untaught",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-oov78-spoken-untaught/words-english-admission-oov78-spoken-untaught-C-npc-rebuilt.wav",
+  "sha256": "d723252d5ecb086a126fcc3cda27de028966f66d08d161c5b867e24f8a47a046"
+ },
+ {
+  "case_id": "words-english-admission-spoken0-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken0-love/words-english-admission-spoken0-love-C-npc-rebuilt.wav",
+  "sha256": "c767e28a24cb5813980fb4492ef0af2a1676931d69bb48f835202d5fb787cae6"
+ },
+ {
+  "case_id": "words-english-admission-spoken2-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken2-heart/words-english-admission-spoken2-heart-C-npc-rebuilt.wav",
+  "sha256": "f65e3602812fa9a4f040b1c3812bd699dc140dc686da844f2e7146a36e85bd0f"
+ },
+ {
+  "case_id": "words-english-admission-spoken4-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken4-home/words-english-admission-spoken4-home-C-npc-rebuilt.wav",
+  "sha256": "02018e2e40452e54aec4da8f6748216b0e5405c089ae050375ad8dfc3ea000a2"
+ },
+ {
+  "case_id": "words-english-admission-spoken6-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken6-sky/words-english-admission-spoken6-sky-C-npc-rebuilt.wav",
+  "sha256": "2aca71cc197fb4ab2c332160e8c48c8f44b7a7136262a301a1d4f95155ac8c52"
+ },
+ {
+  "case_id": "words-english-admission-spoken8-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken8-song/words-english-admission-spoken8-song-C-npc-rebuilt.wav",
+  "sha256": "9ebd5a661e016b9dd8e8b0b06950c66f417888bb4c8b7865f68988e64daa8776"
+ },
+ {
+  "case_id": "words-english-admission-spoken10-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken10-love/words-english-admission-spoken10-love-C-npc-rebuilt.wav",
+  "sha256": "c02c6bffa66fd744a7be5e14bdc617dac7f93955f90c00bf7e1cee3af8043e52"
+ },
+ {
+  "case_id": "words-english-admission-spoken12-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken12-heart/words-english-admission-spoken12-heart-C-npc-rebuilt.wav",
+  "sha256": "57ed86cea8511179c79caf9fde044917b91512971e50aa52f2afe064d418b7bc"
+ },
+ {
+  "case_id": "words-english-admission-spoken14-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken14-home/words-english-admission-spoken14-home-C-npc-rebuilt.wav",
+  "sha256": "b7bef7ad6dee58cc4d67d4c1b01683c4b6dded4bbb95abe6dba20f377e1756bd"
+ },
+ {
+  "case_id": "words-english-admission-spoken16-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken16-sky/words-english-admission-spoken16-sky-C-npc-rebuilt.wav",
+  "sha256": "fbd4e51bbbe4c6bec4ac6d116a703f4b24502f882fcbd17d5539e139234ac49f"
+ },
+ {
+  "case_id": "words-english-admission-spoken18-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken18-song/words-english-admission-spoken18-song-C-npc-rebuilt.wav",
+  "sha256": "8ee254d4746349477d73f167cda4854dbb856ed43b486d18fdbb23e101af29d3"
+ },
+ {
+  "case_id": "words-english-admission-spoken20-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken20-love/words-english-admission-spoken20-love-C-npc-rebuilt.wav",
+  "sha256": "a0ca528ddbdd3c0fe6d6e8a94409da9526deb0c9dd7c1c6d2f2224f02602b54f"
+ },
+ {
+  "case_id": "words-english-admission-spoken22-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken22-heart/words-english-admission-spoken22-heart-C-npc-rebuilt.wav",
+  "sha256": "9d8f4cc837cebfa1d79bf064416b571967a0558ea431e9bb74c48514fa99f773"
+ },
+ {
+  "case_id": "words-english-admission-spoken24-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken24-home/words-english-admission-spoken24-home-C-npc-rebuilt.wav",
+  "sha256": "0d2da7a0de043c30b5e673521e9a69b9bf7ec32fc219aea88835ff291c4cc00c"
+ },
+ {
+  "case_id": "words-english-admission-spoken26-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken26-sky/words-english-admission-spoken26-sky-C-npc-rebuilt.wav",
+  "sha256": "3c5ca2659f386c1f15f742f5fb7839b3086b0f1799d73591302e857e37a062b4"
+ },
+ {
+  "case_id": "words-english-admission-spoken28-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken28-song/words-english-admission-spoken28-song-C-npc-rebuilt.wav",
+  "sha256": "8f801a9a584c5aab7320a10fdfbde2cd0058d247d8946c8ce8e1ff18cc012039"
+ },
+ {
+  "case_id": "words-english-admission-spoken30-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken30-love/words-english-admission-spoken30-love-C-npc-rebuilt.wav",
+  "sha256": "8b00d79aa74929ed5b35f191c8a85a00406e9d6204365435708689b74d4f6c79"
+ },
+ {
+  "case_id": "words-english-admission-spoken32-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken32-heart/words-english-admission-spoken32-heart-C-npc-rebuilt.wav",
+  "sha256": "7b29803498a0deaaf24b9b9bc0ab9432dbd40436f1e9bc89676c8992f406ead8"
+ },
+ {
+  "case_id": "words-english-admission-spoken34-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken34-home/words-english-admission-spoken34-home-C-npc-rebuilt.wav",
+  "sha256": "c7e07438e24a41514551b590f83edd1e65dc7d6c53158612606586f17f75220d"
+ },
+ {
+  "case_id": "words-english-admission-spoken36-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken36-sky/words-english-admission-spoken36-sky-C-npc-rebuilt.wav",
+  "sha256": "696492f3b01b3f1ef28415f5f95e247e64345b0ceacbf63d72f8d656dea1c190"
+ },
+ {
+  "case_id": "words-english-admission-spoken38-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken38-song/words-english-admission-spoken38-song-C-npc-rebuilt.wav",
+  "sha256": "08f1de4a0d2c815874c62c309a693673dac436fc3a35c3d2292689e32b556d18"
+ },
+ {
+  "case_id": "words-english-admission-spoken40-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken40-love/words-english-admission-spoken40-love-C-npc-rebuilt.wav",
+  "sha256": "8878591c8e6dfbe5d68a49f06167c583c8bf1fe1cd6e68cb64d4080ab29d716f"
+ },
+ {
+  "case_id": "words-english-admission-spoken42-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken42-heart/words-english-admission-spoken42-heart-C-npc-rebuilt.wav",
+  "sha256": "a4865bd4769a3d8ed8fe0bc1c3854efac5b140462bb5343b5893dbb5a3626c37"
+ },
+ {
+  "case_id": "words-english-admission-spoken44-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken44-home/words-english-admission-spoken44-home-C-npc-rebuilt.wav",
+  "sha256": "40b79cfd3a4911abc32f1de266dfb3492237317144dc2a4fc105fc0f1db18b58"
+ },
+ {
+  "case_id": "words-english-admission-spoken46-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken46-sky/words-english-admission-spoken46-sky-C-npc-rebuilt.wav",
+  "sha256": "5641666ab83ba527315ef642b355bcefcd5b85babd056493b0a2a8b1d53ab444"
+ },
+ {
+  "case_id": "words-english-admission-spoken48-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken48-song/words-english-admission-spoken48-song-C-npc-rebuilt.wav",
+  "sha256": "ae3a783b56fb94fcdc5da910bc0d80e5f13ab2005eeef2f54e3561b84fc3c85f"
+ },
+ {
+  "case_id": "words-english-admission-spoken50-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken50-love/words-english-admission-spoken50-love-C-npc-rebuilt.wav",
+  "sha256": "a2b3ad4d37c2f4f90e14bc5f028c969d06b44511033c205ea764f0ba43350ea1"
+ },
+ {
+  "case_id": "words-english-admission-spoken52-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken52-heart/words-english-admission-spoken52-heart-C-npc-rebuilt.wav",
+  "sha256": "c2ec93eedc6fbcbdbc02f9537739d859dbe05c9ad8c7fd49089734089b71022d"
+ },
+ {
+  "case_id": "words-english-admission-spoken54-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken54-home/words-english-admission-spoken54-home-C-npc-rebuilt.wav",
+  "sha256": "8860feabb62627df812f77706083448770f4d82acd0158b97faaab463c7affcd"
+ },
+ {
+  "case_id": "words-english-admission-spoken56-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken56-sky/words-english-admission-spoken56-sky-C-npc-rebuilt.wav",
+  "sha256": "e2eeabf0c300585846d7a6a36457e4d901cb2ab5c130c6318a942b2fc0c6550b"
+ },
+ {
+  "case_id": "words-english-admission-spoken58-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken58-song/words-english-admission-spoken58-song-C-npc-rebuilt.wav",
+  "sha256": "1a570d331f213968129388c789679537fd383a69789083e7e16e6033a9ccc8d5"
+ },
+ {
+  "case_id": "words-english-admission-spoken60-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken60-love/words-english-admission-spoken60-love-C-npc-rebuilt.wav",
+  "sha256": "16b9b3993dddfce6bcf4c50e7793e14289c9c45d501ee89addf5af85b01cde51"
+ },
+ {
+  "case_id": "words-english-admission-spoken62-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken62-heart/words-english-admission-spoken62-heart-C-npc-rebuilt.wav",
+  "sha256": "ef01ed262b373e86e96889d022bff791477dbff99edf415f06e612a9b5551325"
+ },
+ {
+  "case_id": "words-english-admission-spoken64-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken64-home/words-english-admission-spoken64-home-C-npc-rebuilt.wav",
+  "sha256": "5226f3b4a0c92762d81f74f1da98101959aff0644e5a1f105ae63dd1bc9f8944"
+ },
+ {
+  "case_id": "words-english-admission-spoken66-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken66-sky/words-english-admission-spoken66-sky-C-npc-rebuilt.wav",
+  "sha256": "f126612881832616c4d4fa34320aaee092399e6fdcbc31e0962006f13d450934"
+ },
+ {
+  "case_id": "words-english-admission-spoken68-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken68-song/words-english-admission-spoken68-song-C-npc-rebuilt.wav",
+  "sha256": "384c551da8a33e345bc284678ba8d18dd596b73762d032f52844a67c411591c0"
+ },
+ {
+  "case_id": "words-english-admission-spoken70-love",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken70-love/words-english-admission-spoken70-love-C-npc-rebuilt.wav",
+  "sha256": "29e2612141573155cdf3d26c024585d01ad34809cf4bdf0b5cc36d1d855dc525"
+ },
+ {
+  "case_id": "words-english-admission-spoken72-heart",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken72-heart/words-english-admission-spoken72-heart-C-npc-rebuilt.wav",
+  "sha256": "ddaae8a98ec81b18dcc83142c37fe3d0d31738a1c82c097dc4a177297d74e4e3"
+ },
+ {
+  "case_id": "words-english-admission-spoken74-home",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken74-home/words-english-admission-spoken74-home-C-npc-rebuilt.wav",
+  "sha256": "b54bb093dcb244a16215a9b84dbbe31fbedef9e9e14ead150648758ca1138424"
+ },
+ {
+  "case_id": "words-english-admission-spoken76-sky",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken76-sky/words-english-admission-spoken76-sky-C-npc-rebuilt.wav",
+  "sha256": "35a82b5c3cb5f0d0507a50e803844af8de96de1c46e9ca2f67cb799afe7409c1"
+ },
+ {
+  "case_id": "words-english-admission-spoken78-song",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-english-admission/cases/words-english-admission-spoken78-song/words-english-admission-spoken78-song-C-npc-rebuilt.wav",
+  "sha256": "4c00dff6f4d03f0dbe45c3f606ec64a71dda73687e58af34378b20e718f7744d"
+ }
+]

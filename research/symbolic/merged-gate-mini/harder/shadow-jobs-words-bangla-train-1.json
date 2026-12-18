@@ -1,0 +1,752 @@
+[
+ {
+  "case_id": "words-bangla-train-bhalobasa-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r1/words-bangla-train-bhalobasa-r1-C-npc-rebuilt.wav",
+  "sha256": "0b802bd0163ecb61d207a686f16345cd1f0cf4c8cd965bffe4871fb9315fd73b"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r3/words-bangla-train-bhalobasa-r3-C-npc-rebuilt.wav",
+  "sha256": "596c4b2e071ecc9ffbc9acfe5cb2dd6a6de97d18dfeb77e986baaa0a8f246aab"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r5/words-bangla-train-bhalobasa-r5-C-npc-rebuilt.wav",
+  "sha256": "e098c211777f1f90aa99f9334eeefc23525f12a3fab52077f683379d5e20669e"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r7/words-bangla-train-bhalobasa-r7-C-npc-rebuilt.wav",
+  "sha256": "27ec5e350cd0483ee636d68df7da1bc41d5bd40a6ea1642cd31b5317196a550c"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r9/words-bangla-train-bhalobasa-r9-C-npc-rebuilt.wav",
+  "sha256": "7863eea0719479ff9b720c2cf2395f98fac8f16084b5a76a8250f0e40d155f1b"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r11/words-bangla-train-bhalobasa-r11-C-npc-rebuilt.wav",
+  "sha256": "6e9b2c1fb215433636ec2f8932ed080b30646fe353cc6de97a20b9203738789d"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r13/words-bangla-train-bhalobasa-r13-C-npc-rebuilt.wav",
+  "sha256": "6e049906552f77fba12fada2a8eb972d1701edd0d4ad644e35b02f3581869549"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r15/words-bangla-train-bhalobasa-r15-C-npc-rebuilt.wav",
+  "sha256": "1c571bbd74a9eae43d78418daeac9982e00d5f50bcc43731de3e584c7110bccc"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r17/words-bangla-train-bhalobasa-r17-C-npc-rebuilt.wav",
+  "sha256": "a1720d686a6da75c66c9409edd13b706ce96a149b7736735af9554e38088cb8a"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r19/words-bangla-train-bhalobasa-r19-C-npc-rebuilt.wav",
+  "sha256": "36a684d917eafde5b2fde96e4127c6a8b00559d7f0e2aa7d90167905e9bdda8d"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r21/words-bangla-train-bhalobasa-r21-C-npc-rebuilt.wav",
+  "sha256": "242d379fc91580984ff24855c60305bba605215ffb45ad00f2962da23d293486"
+ },
+ {
+  "case_id": "words-bangla-train-bhalobasa-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-bhalobasa-r23/words-bangla-train-bhalobasa-r23-C-npc-rebuilt.wav",
+  "sha256": "d9f8b8483e3232d19e80067be247e186a14ac2274235d944d9d36dd6fc1d5470"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r0/words-bangla-train-raat-r0-C-npc-rebuilt.wav",
+  "sha256": "5884b54bd14d81d52032bd70132a97cd4a86f88dd7706ed857d574e26b774634"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r2/words-bangla-train-raat-r2-C-npc-rebuilt.wav",
+  "sha256": "bcbf1d7df2f33d1b88f5f1770aeccee3765b19ce92eb86921eb4a8e3793aa754"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r4/words-bangla-train-raat-r4-C-npc-rebuilt.wav",
+  "sha256": "4606af0dc640b9f6cbbdb7d747e32aa39c7f30ef053c24ce8d608e7c464fa8dd"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r6/words-bangla-train-raat-r6-C-npc-rebuilt.wav",
+  "sha256": "977134d8f5d273f35da16cfe66b33f28eb81fca8fba1bb3e1887417794869339"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r8/words-bangla-train-raat-r8-C-npc-rebuilt.wav",
+  "sha256": "b818112df5f981f9bc34fe676ab91f411a185604dbf1b4562fc5e865259cbdf1"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r10/words-bangla-train-raat-r10-C-npc-rebuilt.wav",
+  "sha256": "129b133e7e61c79c11ec11d987e7fefef48572602bbf24674be5c7fbd082e960"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r12/words-bangla-train-raat-r12-C-npc-rebuilt.wav",
+  "sha256": "9e1b7d5eed434f36bd67d54cb5c567b4946629d8dfc24d8cc396c92dca726c83"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r14/words-bangla-train-raat-r14-C-npc-rebuilt.wav",
+  "sha256": "d786f35b78c8533066630770ded74c753a3ec2d4814b30788ec6257d3be5e1e4"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r16/words-bangla-train-raat-r16-C-npc-rebuilt.wav",
+  "sha256": "2014d2790f23ab9ceb368d7a7f33540dab4c893e8d2a2f06a09477a466f48ce7"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r18/words-bangla-train-raat-r18-C-npc-rebuilt.wav",
+  "sha256": "ce4f3b20e1f941b90fc4e5d6ff013a067305f6077e84fb38c3a7a859cd9e33bc"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r20/words-bangla-train-raat-r20-C-npc-rebuilt.wav",
+  "sha256": "f8d1f2e8e33608bd808dcf55a21bd61e343b0d98e839f54154320301b1a869b0"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r22/words-bangla-train-raat-r22-C-npc-rebuilt.wav",
+  "sha256": "178d1372bc2922d114ccc71e882ef9a8729be531a5aeef397164f64df44e3405"
+ },
+ {
+  "case_id": "words-bangla-train-raat-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-raat-r24/words-bangla-train-raat-r24-C-npc-rebuilt.wav",
+  "sha256": "6313285bbe1d39205dd37eb936c66e840c098f097e59ba847209323d56c71137"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r1/words-bangla-train-hridoy-r1-C-npc-rebuilt.wav",
+  "sha256": "cb106ad2a2b87a90aa35799cff167a508b6273d4a67dac4830bc67e19158fa96"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r3/words-bangla-train-hridoy-r3-C-npc-rebuilt.wav",
+  "sha256": "d5ae6ec2af541c543cc94cbc4b018345517f79b4b00605b72224e0487d186d8c"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r5/words-bangla-train-hridoy-r5-C-npc-rebuilt.wav",
+  "sha256": "b39918b04907622bdb50716ced71e4635451c564169470e525934abb7dd0a32a"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r7/words-bangla-train-hridoy-r7-C-npc-rebuilt.wav",
+  "sha256": "e8601f71a64643e561750e7b9600bcbc4e9a3064e80be035f961435d9fd9a684"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r9/words-bangla-train-hridoy-r9-C-npc-rebuilt.wav",
+  "sha256": "46bba201c55b99d8dcc045f903152afbaa65e5d1090846f3f2bce02d31d91766"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r11/words-bangla-train-hridoy-r11-C-npc-rebuilt.wav",
+  "sha256": "76e143dae2e8d2bf9780b3c4c2d56fdb04bb05d9720f88b7c0e181d19b0a8d80"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r13/words-bangla-train-hridoy-r13-C-npc-rebuilt.wav",
+  "sha256": "6f8c6616fcef1394e4f9a8184876b635f0fae672b59d522da39e995ddab8ada5"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r15/words-bangla-train-hridoy-r15-C-npc-rebuilt.wav",
+  "sha256": "422ab084c9bd2f7a7e7885bb29059549afd7adbd5e5339bb3ac98bf1a52bc631"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r17/words-bangla-train-hridoy-r17-C-npc-rebuilt.wav",
+  "sha256": "bedf88cf11d3f1726412b23707a7e52b60f14907b1df2f7919e8abed52887c1a"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r19/words-bangla-train-hridoy-r19-C-npc-rebuilt.wav",
+  "sha256": "b204014403445a4989b450020218c121980995af41c884e6ea7411addc7eaaa3"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r21/words-bangla-train-hridoy-r21-C-npc-rebuilt.wav",
+  "sha256": "8d211e0a553224fe001cc31c2aa1af5d16f3ec6b910dc9df959c19c25b877409"
+ },
+ {
+  "case_id": "words-bangla-train-hridoy-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-hridoy-r23/words-bangla-train-hridoy-r23-C-npc-rebuilt.wav",
+  "sha256": "141fe5cd22ec9753cb9860fca3a2623e8fe8ccc847d4f24e35e5070ef9e347b0"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r0/words-bangla-train-alo-r0-C-npc-rebuilt.wav",
+  "sha256": "59cc2f1fa666261ff78ac8473654795a5ce9657f87d8d8fa523ecead32465e01"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r2/words-bangla-train-alo-r2-C-npc-rebuilt.wav",
+  "sha256": "606752bea7655142b57919a2dfe3101ca2fc5e9409de500c0189f50e091fb5ef"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r4/words-bangla-train-alo-r4-C-npc-rebuilt.wav",
+  "sha256": "71346695669b93994d47173f810e41716f188d007a6cdc4c969cc26adc0565db"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r6/words-bangla-train-alo-r6-C-npc-rebuilt.wav",
+  "sha256": "a846b65c22f3ebc02e52a66c8e2c36e81e2b8e546814f528ebed790af8d05151"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r8/words-bangla-train-alo-r8-C-npc-rebuilt.wav",
+  "sha256": "d6b9607cff75b59e0f3be70dc5fe5a0a9eb096b14d5026a13f1b7335914ce3fe"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r10/words-bangla-train-alo-r10-C-npc-rebuilt.wav",
+  "sha256": "eb832711bee793db43f38d4728600e4d1120443b5b9b43966218e472c15437ae"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r12/words-bangla-train-alo-r12-C-npc-rebuilt.wav",
+  "sha256": "b4506f0d61fbb5103c27fb6bcd7b6cc3caabf4c954bb08ec7e0c8aad9ba2083f"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r14/words-bangla-train-alo-r14-C-npc-rebuilt.wav",
+  "sha256": "1407f430fb39565ae848b5140fe758ffc2aa19cb2b64b4e21468820e20bd2630"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r16/words-bangla-train-alo-r16-C-npc-rebuilt.wav",
+  "sha256": "9f4343d9f54ab369b4c0d28cba417bed0ba3e448e668556a420df37c61ec9700"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r18/words-bangla-train-alo-r18-C-npc-rebuilt.wav",
+  "sha256": "84b93cc40de5677925152d633fd41a9cd47a827e666cfb313752ab61c773c4b8"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r20/words-bangla-train-alo-r20-C-npc-rebuilt.wav",
+  "sha256": "cfdd16ac2d298a1ec35075af5b8b7036b1efdb1cc4c948077d8c4b8558d4b1d1"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r22/words-bangla-train-alo-r22-C-npc-rebuilt.wav",
+  "sha256": "c21223216f4239e07a077dfb8d13d2f41f245b3948d6690a4f0a59e7c9df9c0d"
+ },
+ {
+  "case_id": "words-bangla-train-alo-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-alo-r24/words-bangla-train-alo-r24-C-npc-rebuilt.wav",
+  "sha256": "d202c251a6fc648cf5dbcdf1c0b0225d53a608842445106214a3e57345e6b0b9"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r1/words-bangla-train-ghar-r1-C-npc-rebuilt.wav",
+  "sha256": "e551015e35a1d0750004af34b7da6d8d287096f5cb61b78e6b400225b1766715"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r3/words-bangla-train-ghar-r3-C-npc-rebuilt.wav",
+  "sha256": "426c7452306788c3687968903216307ffa3b4eb27306a9b0c3f02a68f6e19ce5"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r5/words-bangla-train-ghar-r5-C-npc-rebuilt.wav",
+  "sha256": "636c62ce7f130229f4578cb9f40b1d1bcd85d8fe839ae375fc2f1e140a226261"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r7/words-bangla-train-ghar-r7-C-npc-rebuilt.wav",
+  "sha256": "65c6079d29a78f7d48b62eb12dc8449684746c3f032b2e88d692722d0e723693"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r9/words-bangla-train-ghar-r9-C-npc-rebuilt.wav",
+  "sha256": "33a80d7754b6d0ca72b50e8329d57ab78d9ce34f0dd1233d7a2e008e6ba68373"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r11/words-bangla-train-ghar-r11-C-npc-rebuilt.wav",
+  "sha256": "74ad15c42cbb17d6b381a4f26bc2fb9a8c126b82615f6c666614c3d07ccb4f8b"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r13/words-bangla-train-ghar-r13-C-npc-rebuilt.wav",
+  "sha256": "6d500cc83905b84d81284f166a0dde3fc07386297a793e516435ca6550171e3b"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r15/words-bangla-train-ghar-r15-C-npc-rebuilt.wav",
+  "sha256": "cd099eb90bf1fa3f122db907ea981d668e01ce291bfe115f73c8d16a4428cb9d"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r17/words-bangla-train-ghar-r17-C-npc-rebuilt.wav",
+  "sha256": "ba4c80d1d0351b88e91561444196f284260e0077e72d1953e8d71b69afb424d8"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r19/words-bangla-train-ghar-r19-C-npc-rebuilt.wav",
+  "sha256": "6a811e58c6b5e63ba2d8eb1ca01891735a140f216eaaf399f8eaf4a216a38c20"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r21/words-bangla-train-ghar-r21-C-npc-rebuilt.wav",
+  "sha256": "7ef4b0fe3915bb0bb3637fae743e584e1d26aefe822349f890b3fd5ae139b87b"
+ },
+ {
+  "case_id": "words-bangla-train-ghar-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-ghar-r23/words-bangla-train-ghar-r23-C-npc-rebuilt.wav",
+  "sha256": "3dc6b0dbb43bcf03f9b1dd6d80f941edfba83a768fc0d1ecd0b54fe0df7d192e"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r0/words-bangla-train-nodi-r0-C-npc-rebuilt.wav",
+  "sha256": "4caf76fc0f5b91ba63e48e41f604581718651a4d62fe458cd4f182c3a0d2ae7e"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r2/words-bangla-train-nodi-r2-C-npc-rebuilt.wav",
+  "sha256": "f80f263484092c5c49ad33f4182afd85be6fbaee52a312dbdbf3eb47120456b7"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r4/words-bangla-train-nodi-r4-C-npc-rebuilt.wav",
+  "sha256": "b8e0026b587f93b953ebb91baf9951da4957f04caa9a7f61e0675f064d0fe9a9"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r6/words-bangla-train-nodi-r6-C-npc-rebuilt.wav",
+  "sha256": "e9ad33667fb2475d401dedad90a560cff0d41967499ab74614c15a5f9a7a284d"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r8/words-bangla-train-nodi-r8-C-npc-rebuilt.wav",
+  "sha256": "7f53b8a9a7bef36053fbceb7ee9aff65c6c3514ff673d22c398c14f19a002a3a"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r10/words-bangla-train-nodi-r10-C-npc-rebuilt.wav",
+  "sha256": "477bda21ca1395e49a37b151af0c9e7ec88edb236ba8b1355ccdd71dbb0c9c39"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r12/words-bangla-train-nodi-r12-C-npc-rebuilt.wav",
+  "sha256": "6a01de0a31035f241a1fe53ac73c113521b7ef7cc4229f2a24b0ad47a0428982"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r14/words-bangla-train-nodi-r14-C-npc-rebuilt.wav",
+  "sha256": "49dcb8681962dcafec6ecd0a163fcc71d77438e3d5586f5088ff8bfc48176cdb"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r16/words-bangla-train-nodi-r16-C-npc-rebuilt.wav",
+  "sha256": "5ee5b9465ecfe5fa4ba8a79119a0e9f3a68be1d42850b98874ae2d4954ec89be"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r18/words-bangla-train-nodi-r18-C-npc-rebuilt.wav",
+  "sha256": "e0753aadaefb56ba9d5a48e0d659e887209cb29115d0046257e964f4625e5131"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r20/words-bangla-train-nodi-r20-C-npc-rebuilt.wav",
+  "sha256": "8032cb6e4f9a23a4553c347b832294837e6e15f9a24ddea34d83456af7cbfa89"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r22/words-bangla-train-nodi-r22-C-npc-rebuilt.wav",
+  "sha256": "65c60060d316d34aa0beaffcc164eee252a60d639ce376ba9d5dc380888f1ec2"
+ },
+ {
+  "case_id": "words-bangla-train-nodi-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-nodi-r24/words-bangla-train-nodi-r24-C-npc-rebuilt.wav",
+  "sha256": "037da76f3c77774bc71cb25ff4c361c5afed0299984b950538e838e9a15a5e04"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r1/words-bangla-train-akash-r1-C-npc-rebuilt.wav",
+  "sha256": "e8f0bd6ef19125ab3bbc1faa05dc1c2e6753e875035094c7c0f9003f3d131e43"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r3/words-bangla-train-akash-r3-C-npc-rebuilt.wav",
+  "sha256": "fee44460b89e4de72812944e7dd1b5a39579e90856d78a54c64172dd01f27830"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r5/words-bangla-train-akash-r5-C-npc-rebuilt.wav",
+  "sha256": "b8ff3ba00407a43a23d4b53f03eac7db98c8540b059e873a584c181c759b1564"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r7/words-bangla-train-akash-r7-C-npc-rebuilt.wav",
+  "sha256": "da066f18244188ca83e89077f3223da0b37856f66949f84daa6f38d4d28bdc5a"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r9/words-bangla-train-akash-r9-C-npc-rebuilt.wav",
+  "sha256": "f50d75e7e74004a7e3161059ccaf63d3db505109b47b17ed4f73ce9763574bb3"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r11/words-bangla-train-akash-r11-C-npc-rebuilt.wav",
+  "sha256": "7c136b6036b9c17bb0bfe110b14925e2f3c58ffb99866479f56cf89afc94b781"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r13/words-bangla-train-akash-r13-C-npc-rebuilt.wav",
+  "sha256": "3105c6b64753e4d381e400add3420223cd13fc02b935c0421abd5a8033863289"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r15/words-bangla-train-akash-r15-C-npc-rebuilt.wav",
+  "sha256": "8ecb1c2042dd0fecc10bce06541a54af811c23307cc36cbac0cced6f15ba1c93"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r17/words-bangla-train-akash-r17-C-npc-rebuilt.wav",
+  "sha256": "80fbc52d26d51b6787338bffa804674debb2fd57e215f0ac3795637acf4018ac"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r19/words-bangla-train-akash-r19-C-npc-rebuilt.wav",
+  "sha256": "bee96309a4aba174ef9ebdff536cacd3b9b30cd90a54ca15b0e5e7a738d64a0e"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r21/words-bangla-train-akash-r21-C-npc-rebuilt.wav",
+  "sha256": "9ef3f0eb54e48501006cc354abc4a6105cb281fe69b0362f356f55623191c061"
+ },
+ {
+  "case_id": "words-bangla-train-akash-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-akash-r23/words-bangla-train-akash-r23-C-npc-rebuilt.wav",
+  "sha256": "dd04c71b4aa0a34f2fa6602f975f08647dcf6ffefe9e7b47415f181c3b6c0e49"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r0/words-bangla-train-shopno-r0-C-npc-rebuilt.wav",
+  "sha256": "2b079563cdd5d2d2de6d52eaa3bdfb05d3ba6f350b1db2a0474eb7f7612a0f84"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r2/words-bangla-train-shopno-r2-C-npc-rebuilt.wav",
+  "sha256": "028312614451893338fefd1c989635668777c56439c65f9f61860ace8653a40d"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r4/words-bangla-train-shopno-r4-C-npc-rebuilt.wav",
+  "sha256": "af08dafe01f65d7b73347ceaff3b5e2d3b677de0c220e472c2f561203216f53c"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r6/words-bangla-train-shopno-r6-C-npc-rebuilt.wav",
+  "sha256": "9fe1d6f80c3d6bac9d483a88bf9abe7a97b48dac8f65228d015b092cb09a719b"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r8/words-bangla-train-shopno-r8-C-npc-rebuilt.wav",
+  "sha256": "f39344b7f304ae96c9c1267d42f6d2d93a053d3abaccdbd2d72374160abd86b2"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r10/words-bangla-train-shopno-r10-C-npc-rebuilt.wav",
+  "sha256": "bd079752b1755811cd81a028df20694d1e47a54b8a8ed60e2446ade1f597464b"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r12/words-bangla-train-shopno-r12-C-npc-rebuilt.wav",
+  "sha256": "819cf62efdced82b7c27afa7827bf7a0ca627a253294ada6dcec4c17ea5d6eea"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r14/words-bangla-train-shopno-r14-C-npc-rebuilt.wav",
+  "sha256": "4d2cdb429733a3178a0f287085f06d6be227a467ae809950d6eefa46ba087f53"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r16/words-bangla-train-shopno-r16-C-npc-rebuilt.wav",
+  "sha256": "fab489e9f7943ce178ebde8e1816f99d23234af30d81ebbb53fa0c6b5bbdfb48"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r18/words-bangla-train-shopno-r18-C-npc-rebuilt.wav",
+  "sha256": "05f38c158291ca86d9ae09c50d4f0e110ebe1820898abc09d9c67bedea5fbb75"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r20/words-bangla-train-shopno-r20-C-npc-rebuilt.wav",
+  "sha256": "2e19d8057a37b78589d67f333939cb8bef87d49cb306036dda26a068214f68c1"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r22/words-bangla-train-shopno-r22-C-npc-rebuilt.wav",
+  "sha256": "f1834fb20880e0a706217cf3d21444704e25b0eea0b95b45fabb02af36a4125f"
+ },
+ {
+  "case_id": "words-bangla-train-shopno-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-shopno-r24/words-bangla-train-shopno-r24-C-npc-rebuilt.wav",
+  "sha256": "b55be659d571a1c3f8c76143ddc25d9760c7824eda4ca377a12653fa6bb3c3d5"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r1",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r1/words-bangla-train-gaan-r1-C-npc-rebuilt.wav",
+  "sha256": "487576a5477be6a8f355a6f8a1cf02c6960b1d5e7bd1b7dd78fd251ce884d92b"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r3",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r3/words-bangla-train-gaan-r3-C-npc-rebuilt.wav",
+  "sha256": "d4dbb8713763471ccc22a3833bf337c0346277e9c03838dd781f622700a14f08"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r5",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r5/words-bangla-train-gaan-r5-C-npc-rebuilt.wav",
+  "sha256": "549372e01614838cc941ce8ebab7de648b29697cfe3b4d474e8747d5e111ad96"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r7",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r7/words-bangla-train-gaan-r7-C-npc-rebuilt.wav",
+  "sha256": "5e5646fac24eaf0f87e2ad4d9e0aeb7ecb7dbe57bdf0b41a90c475f763a563fc"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r9",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r9/words-bangla-train-gaan-r9-C-npc-rebuilt.wav",
+  "sha256": "e5724bc20c959d6f0301ff288caaa4f399521650437dc77d2d74f4135d273589"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r11",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r11/words-bangla-train-gaan-r11-C-npc-rebuilt.wav",
+  "sha256": "db1a0ce4fb57fe62454d59290b608715bbb15efb3bd176fa6f83441ce5c51949"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r13",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r13/words-bangla-train-gaan-r13-C-npc-rebuilt.wav",
+  "sha256": "893ec521583b87794d8a12f5c3e47b592c9177565e7d9f5008cf1d4495fe08f6"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r15",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r15/words-bangla-train-gaan-r15-C-npc-rebuilt.wav",
+  "sha256": "2c0f29378903d3056dfe6da07b64aebe58ee6cdfc2d25962ec569cee788d4160"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r17",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r17/words-bangla-train-gaan-r17-C-npc-rebuilt.wav",
+  "sha256": "42e0a612cea6b2d9ecae1b5d2308b708d0a69364667aba11a6f03f2814db9686"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r19",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r19/words-bangla-train-gaan-r19-C-npc-rebuilt.wav",
+  "sha256": "17bc5bccbda74b0a418c74ed237ba1645fcf8d173a89720fc5c37c92ed596f20"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r21",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r21/words-bangla-train-gaan-r21-C-npc-rebuilt.wav",
+  "sha256": "12407217d7c9f88520ee1c91013801b173372f11fe916b950499728c8b331530"
+ },
+ {
+  "case_id": "words-bangla-train-gaan-r23",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-gaan-r23/words-bangla-train-gaan-r23-C-npc-rebuilt.wav",
+  "sha256": "8f893c7f3e011a7d237e0b514e9c5ff9cd93aa652c0fdba2a363c7cc9efe4ea1"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r0",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r0/words-bangla-train-chirodin-r0-C-npc-rebuilt.wav",
+  "sha256": "49591ef039b7b8318a208e5fa167279ab5d44113da3aecd369c3ef03e3c33abb"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r2",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r2/words-bangla-train-chirodin-r2-C-npc-rebuilt.wav",
+  "sha256": "a21cc1ec08473d18b7eb1aeb6191ccfb4fa5678c2818d21bd8549e4340bcb6dd"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r4",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r4/words-bangla-train-chirodin-r4-C-npc-rebuilt.wav",
+  "sha256": "64e31e9f859402e4b538db7d19c8326e64d7a2d430feeb85d983ca009604cf5a"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r6",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r6/words-bangla-train-chirodin-r6-C-npc-rebuilt.wav",
+  "sha256": "d0dcf5f6a35a297fbd2bf1e2decb76c75d357dfffb32b9ea5af479969214acf8"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r8",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r8/words-bangla-train-chirodin-r8-C-npc-rebuilt.wav",
+  "sha256": "ace40552b247fc94287b2a3f395c7770106d9142d498fedb56b63446dd026fe8"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r10",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r10/words-bangla-train-chirodin-r10-C-npc-rebuilt.wav",
+  "sha256": "2371db09be026611e909122f0fb16d61b92e91afc62838295b3b537265da1d6a"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r12",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r12/words-bangla-train-chirodin-r12-C-npc-rebuilt.wav",
+  "sha256": "7422ca4b76bc62b304736d6395d969dd117d0fa7081702da8f2d82ea5c82f4cf"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r14",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r14/words-bangla-train-chirodin-r14-C-npc-rebuilt.wav",
+  "sha256": "5c9142ff6303357d8bcb43c2c0a446246253a2bf69ccac738f21ceaba5835d9f"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r16",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r16/words-bangla-train-chirodin-r16-C-npc-rebuilt.wav",
+  "sha256": "f975177880308667cd3943413dacb9a75fddc0d1f3ff9f8fd1cccee51456e07c"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r18",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r18/words-bangla-train-chirodin-r18-C-npc-rebuilt.wav",
+  "sha256": "70cd84fe258c66d4873c593dd00d922ddc4098c45ced61798d69102629891035"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r20",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r20/words-bangla-train-chirodin-r20-C-npc-rebuilt.wav",
+  "sha256": "d9387a5c34610eab462f4298c1605cc5f88188fe439dfe8e67936b29cabcf69b"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r22",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r22/words-bangla-train-chirodin-r22-C-npc-rebuilt.wav",
+  "sha256": "a9c0958c5cc1a45d673c2866e2e8f4d4bdf395d9334ae6dedc88bf2d34ac5f76"
+ },
+ {
+  "case_id": "words-bangla-train-chirodin-r24",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-chirodin-r24/words-bangla-train-chirodin-r24-C-npc-rebuilt.wav",
+  "sha256": "1c74226c6265b444e1a99998f489cb2e49a0ce5edac38b77970135d2f0a6a1f3"
+ },
+ {
+  "case_id": "words-bangla-train-oov1-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov1-instrumental/words-bangla-train-oov1-instrumental-C-npc-rebuilt.wav",
+  "sha256": "5d2cfb7f93c183302cca2166ad1aad027c46bb2f92cde9db7c1934f6f73bd215"
+ },
+ {
+  "case_id": "words-bangla-train-oov3-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov3-noise/words-bangla-train-oov3-noise-C-npc-rebuilt.wav",
+  "sha256": "7f01d8d3394720886cfa07e1b104e2cbb2764cdec0e2c30ee36a11524b1b709d"
+ },
+ {
+  "case_id": "words-bangla-train-oov5-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov5-instrumental/words-bangla-train-oov5-instrumental-C-npc-rebuilt.wav",
+  "sha256": "c03a9003a0bf9be8c40fe71f3019dc0a14190fcd4b72504512722997e62aa490"
+ },
+ {
+  "case_id": "words-bangla-train-oov7-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov7-noise/words-bangla-train-oov7-noise-C-npc-rebuilt.wav",
+  "sha256": "1ff6fca749fa55d7df5387e4097f64e48cb35c26de8f250f92e01deee4b4bfe4"
+ },
+ {
+  "case_id": "words-bangla-train-oov9-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov9-instrumental/words-bangla-train-oov9-instrumental-C-npc-rebuilt.wav",
+  "sha256": "5f93aea408fe9753190244bdf99a0a0d1f23dfc04d9fc31a1085ae7c05b268a8"
+ },
+ {
+  "case_id": "words-bangla-train-oov11-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov11-noise/words-bangla-train-oov11-noise-C-npc-rebuilt.wav",
+  "sha256": "52f80aef77fc2013e71102273cd08320055fd1088c069c3f0ed7c9c12d4fe012"
+ },
+ {
+  "case_id": "words-bangla-train-oov13-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov13-instrumental/words-bangla-train-oov13-instrumental-C-npc-rebuilt.wav",
+  "sha256": "d7010612a0d7cd8ccc3cc0236d0f5a90830ac2a8ffcfc95d24c2f000b71e7d6f"
+ },
+ {
+  "case_id": "words-bangla-train-oov15-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov15-noise/words-bangla-train-oov15-noise-C-npc-rebuilt.wav",
+  "sha256": "15094f89950813cbe8fb3349490b8266b829b9fa8f962b9cda984ec6e58e8a92"
+ },
+ {
+  "case_id": "words-bangla-train-oov17-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov17-instrumental/words-bangla-train-oov17-instrumental-C-npc-rebuilt.wav",
+  "sha256": "cb7af7acc1eb31f2cb976f7b5dde78cf298dff69e084a08598a806b511de786b"
+ },
+ {
+  "case_id": "words-bangla-train-oov19-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov19-noise/words-bangla-train-oov19-noise-C-npc-rebuilt.wav",
+  "sha256": "f56dca7a2f63e06772daec4a1e4bc4c63953c48e86c7091e19fa9544fc33e790"
+ },
+ {
+  "case_id": "words-bangla-train-oov21-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov21-instrumental/words-bangla-train-oov21-instrumental-C-npc-rebuilt.wav",
+  "sha256": "1d845c5aea69068565dff1275a825aa157afec9b143974a5c4e4ea25643d34f3"
+ },
+ {
+  "case_id": "words-bangla-train-oov23-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov23-noise/words-bangla-train-oov23-noise-C-npc-rebuilt.wav",
+  "sha256": "fe58892b75aa279e74f673298eafc5f28824cf1745fc8bd3709e80e84df3536f"
+ },
+ {
+  "case_id": "words-bangla-train-oov25-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov25-instrumental/words-bangla-train-oov25-instrumental-C-npc-rebuilt.wav",
+  "sha256": "828e8e45bc4ee7bdc946309300b8adbce45d0bcb709033ad67413926c1d7f388"
+ },
+ {
+  "case_id": "words-bangla-train-oov27-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov27-noise/words-bangla-train-oov27-noise-C-npc-rebuilt.wav",
+  "sha256": "5c2010c6bd6c965b9761ef7b4672b053e54cc5c956f519d93f9cef99824b3b73"
+ },
+ {
+  "case_id": "words-bangla-train-oov29-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov29-instrumental/words-bangla-train-oov29-instrumental-C-npc-rebuilt.wav",
+  "sha256": "a2742a597e021289b97f8c0e49db7a86a5109904103a81397376172e5017022f"
+ },
+ {
+  "case_id": "words-bangla-train-oov31-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov31-noise/words-bangla-train-oov31-noise-C-npc-rebuilt.wav",
+  "sha256": "68d665b7c8995a7c8d0823ff063b0f02b278580edffad29d964a7761cc5f2ce5"
+ },
+ {
+  "case_id": "words-bangla-train-oov33-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov33-instrumental/words-bangla-train-oov33-instrumental-C-npc-rebuilt.wav",
+  "sha256": "f799bdddbd7dcbc38f94166ec4b0effa55202186a85ad26f454e308efa7e454b"
+ },
+ {
+  "case_id": "words-bangla-train-oov35-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov35-noise/words-bangla-train-oov35-noise-C-npc-rebuilt.wav",
+  "sha256": "03d40d235bfe77a0787d2023416444a9cf5ab137b6eed108cf802d704f49e118"
+ },
+ {
+  "case_id": "words-bangla-train-oov37-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov37-instrumental/words-bangla-train-oov37-instrumental-C-npc-rebuilt.wav",
+  "sha256": "92489848fb38fa750961b80e02db01aebb0bbf1b2b28429d80bf2c298381c7a7"
+ },
+ {
+  "case_id": "words-bangla-train-oov39-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov39-noise/words-bangla-train-oov39-noise-C-npc-rebuilt.wav",
+  "sha256": "f8abace25f4a88cec1477721a1050eb099afbf678548669285560613dd51018a"
+ },
+ {
+  "case_id": "words-bangla-train-oov41-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov41-instrumental/words-bangla-train-oov41-instrumental-C-npc-rebuilt.wav",
+  "sha256": "aa1e8c6604de13d4c77164da2ba1bfa77ddf6d0e2a1f9f453a4e827c7c0c9b2c"
+ },
+ {
+  "case_id": "words-bangla-train-oov43-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov43-noise/words-bangla-train-oov43-noise-C-npc-rebuilt.wav",
+  "sha256": "05f22f74a500b5a61e5c815225384f3f879a8b484036f2825f466bd5398103a7"
+ },
+ {
+  "case_id": "words-bangla-train-oov45-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov45-instrumental/words-bangla-train-oov45-instrumental-C-npc-rebuilt.wav",
+  "sha256": "ba05aaca855fa2d28265001347e75f245c57fdcc8b8f64cf44832754168ab989"
+ },
+ {
+  "case_id": "words-bangla-train-oov47-noise",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov47-noise/words-bangla-train-oov47-noise-C-npc-rebuilt.wav",
+  "sha256": "a134cd8f364bc4d5e14cb36c74f1f41cf780dc98697e59a885eb92cced2f1aef"
+ },
+ {
+  "case_id": "words-bangla-train-oov49-instrumental",
+  "wav": "/home/hatch/workspace/tinytunes-symbolic/merged-gate-mini/harder/run-words-bangla-train/cases/words-bangla-train-oov49-instrumental/words-bangla-train-oov49-instrumental-C-npc-rebuilt.wav",
+  "sha256": "3d150a09a54b61b5dab9d8333ec4ed5025195d80cb2b69e532dca584f4829024"
+ }
+]

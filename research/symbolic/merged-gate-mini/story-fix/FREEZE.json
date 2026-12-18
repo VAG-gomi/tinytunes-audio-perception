@@ -1,0 +1,24 @@
+{
+ "manifest_sha256": "1f68f6def9dcc7905cf83faf6f2075af5e1cca2ae27b92568a4bc652a40c819e",
+ "seed": "11",
+ "code_sha256": "d92e7462c05bc3ba936d6aaff3b01b2bf6884ec1eb84d0a740ca9fabbc514b4d",
+ "harder_programme_sha256": "624788e3d721bb5e86b32ed833692ceeeacbb05171c4cd7c4284000239168ceb",
+ "seed22_programme_sha256": "3ba00306f79955d0f8c70b5142df33198077dc972d182dfd2ffaaf5aae42389b",
+ "modder_twin_journal_sha256": "d2a2264b7f54d94b916179c5db23aac80d47df7dc733b6a0b24c08b51937f2ff",
+ "choices": [
+  "reuse harder producer/synth/ensemble globals rebound; fresh dirs",
+  "splits train1024+hard256 cal5x128 adm halves mixture25 holdout mixture25 ear16 fresh 1/fam surf rotate shape fam%4 rep7",
+  "very weak floor A-only admission AUC.70 surf.60 common ban cap4; stats train; threshold 5th pct all-train rank64 strict<; freeze hash before B scored",
+  "budget B pre truth<=1/128 disable trigger>1/8 or zero cap2 order truth desc family; post<=1; AUC mean>=.60 median>=.75",
+  "producer teacher>=96/128 B ensemble-proxy>=96/128 B STOP pre-adm",
+  "conformal shape0 fit64 shape1 select64; qhat+dominance fit64; alpha smallest feasible select64 unknown<=12.5 singleton<=10",
+  "channel combiner128 arch confidence128 stacker combiner temp conf",
+  "arms15 extreme diagnostic margin; stability gain+6/pad2s transforms holdout diagnostic extra flip<=5%",
+  "ear MP3 101 limiter owner-names-first sealed; after adm locks",
+  "hunt-fix test_fix.py pre-draw admission lock named"
+ ],
+ "burned_registry_sha256": "7eb3b0977691a6e7118c0dcb1e28fe5bbc99e2af8b144aa4cbd49d1d7146005f",
+ "hunt_fix_regression": true,
+ "hunt_tail": "{\n \"determinism\": \"24/24\",\n \"gain_pm6db_proposal_changes\": [],\n \"gain_pm6db_stable\": \"48/48\",\n \"silence_append_2s_proposal_changes\": [],\n \"renamed_A\": \"refused (refused: /tmp/tmp90mz1xmd/Case01B.mp3 not in sealed recon ma\\u2026)\",\n \"tampered_recon\": \"refused (hash mismatch)\",\n \"shuffled_map\": \"refused (index validation)\",\n \"empty\": \"refused (honest refusal)\",\n \"corrupt\": \"refused (honest refusal)\",\n \"mp3_vs_wav_transcode_agreement\": \"24/24\",\n \"mp3_vs_wav_disagreements\": [],\n \"calibration_toy\": {\n  \"fit\": {\n   \"temperature\": 3.25,\n   \"nll\": 0.664792500745014,\n   \"fitted_on\": \"caller-declared calibration split only\"\n  },\n  \"curve_n\": 1000,\n  \"note\": \"synthetic toy only; no T fitted on cases\"\n },\n \"label_class_counts\": {\n  \"voice-supporting\": 22,\n  \"identity\": 448,\n  \"resemblance\": 31,\n  \"generic\": 20\n },\n \"class_map_sha256\": \"cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2\",\n \"resampler_used\": \"soxr\"\n}\n",
+ "frozen_before_draw": true
+}
