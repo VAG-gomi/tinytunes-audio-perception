@@ -1,0 +1,284 @@
+{
+ "glide_stereo": {
+  "checks": {
+   "core_C": true,
+   "connections_C": true,
+   "naming_A": true,
+   "naming_C": true,
+   "naming_B": true,
+   "stereo_C": true,
+   "fingerprint_C": true,
+   "reanalysis_core": true,
+   "reanalysis_naming": true
+  },
+  "ttml_tensors": {
+   "__metadata__": true,
+   "fingerprint_harmonics": true,
+   "melody_pitch_hz": true,
+   "naming_label_ids": true,
+   "partial_amp_q": true,
+   "partial_bin": true,
+   "partial_neigh_q": true,
+   "partial_phase_q": true,
+   "picture_db": true,
+   "picture_frequencies_hz": true,
+   "residual_band_q": true,
+   "stereo": true,
+   "timeline": true
+  },
+  "frame_trial": [
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.0213,
+    "env_cv": 0.041,
+    "centroid_hz": 305.1,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.0233,
+    "env_cv": 0.0473,
+    "centroid_hz": 337.6,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.0259,
+    "env_cv": 0.0238,
+    "centroid_hz": 373.7,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.0283,
+    "env_cv": 0.0177,
+    "centroid_hz": 413.5,
+    "agree": true
+   }
+  ],
+  "frame_agree": 4,
+  "frame_blocks": 4,
+  "snr_ref_trial_db": 27.350081111401778,
+  "snr_bundle_db": 27.35056585316101,
+  "npc_vs_ttp_decode_identical": true,
+  "ttp_bytes_ref": 1082372,
+  "ttp_bytes_bundle": 1082372,
+  "gain_bundle": 1.0054278136975336,
+  "total_ms_single": 579.17
+ },
+ "silence_mono": {
+  "checks": {
+   "core_C": true,
+   "connections_C": true,
+   "naming_A": true,
+   "naming_C": true,
+   "naming_B": true,
+   "stereo_C": true,
+   "fingerprint_C": true,
+   "reanalysis_core": true,
+   "reanalysis_naming": true
+  },
+  "ttml_tensors": {
+   "__metadata__": true,
+   "melody_pitch_hz": true,
+   "naming_label_ids": true,
+   "partial_amp_q": true,
+   "partial_bin": true,
+   "partial_neigh_q": true,
+   "partial_phase_q": true,
+   "picture_db": true,
+   "picture_frequencies_hz": true,
+   "residual_band_q": true,
+   "stereo": true,
+   "timeline": true
+  },
+  "frame_trial": [
+   {
+    "trial": "long",
+    "rule": "long",
+    "flux": 0.0,
+    "env_cv": 0.0,
+    "centroid_hz": 0.0,
+    "agree": true
+   },
+   {
+    "trial": "long",
+    "rule": "long",
+    "flux": 0.0,
+    "env_cv": 0.0,
+    "centroid_hz": 0.0,
+    "agree": true
+   },
+   {
+    "trial": "long",
+    "rule": "long",
+    "flux": 0.0,
+    "env_cv": 0.0,
+    "centroid_hz": 0.0,
+    "agree": true
+   },
+   {
+    "trial": "long",
+    "rule": "long",
+    "flux": 0.0,
+    "env_cv": 0.0,
+    "centroid_hz": 0.0,
+    "agree": true
+   }
+  ],
+  "frame_agree": 4,
+  "frame_blocks": 4,
+  "snr_ref_trial_db": Infinity,
+  "snr_bundle_db": Infinity,
+  "npc_vs_ttp_decode_identical": true,
+  "ttp_bytes_ref": 30404,
+  "ttp_bytes_bundle": 30404,
+  "gain_bundle": 1,
+  "total_ms_single": 407.33
+ },
+ "two_trains_stereo": {
+  "checks": {
+   "core_C": true,
+   "connections_C": true,
+   "naming_A": true,
+   "naming_C": true,
+   "naming_B": true,
+   "stereo_C": true,
+   "fingerprint_C": true,
+   "reanalysis_core": true,
+   "reanalysis_naming": true
+  },
+  "ttml_tensors": {
+   "__metadata__": true,
+   "fingerprint_harmonics": true,
+   "melody_pitch_hz": true,
+   "naming_label_ids": true,
+   "partial_amp_q": true,
+   "partial_bin": true,
+   "partial_neigh_q": true,
+   "partial_phase_q": true,
+   "picture_db": true,
+   "picture_frequencies_hz": true,
+   "residual_band_q": true,
+   "stereo": true,
+   "timeline": true
+  },
+  "frame_trial": [
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.3022,
+    "env_cv": 1.3476,
+    "centroid_hz": 246.5,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.3471,
+    "env_cv": 0.9928,
+    "centroid_hz": 247.3,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.3226,
+    "env_cv": 1.0174,
+    "centroid_hz": 287.6,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.3022,
+    "env_cv": 1.3476,
+    "centroid_hz": 246.5,
+    "agree": true
+   }
+  ],
+  "frame_agree": 4,
+  "frame_blocks": 4,
+  "snr_ref_trial_db": 20.240351543271736,
+  "snr_bundle_db": 20.24145583841595,
+  "npc_vs_ttp_decode_identical": true,
+  "ttp_bytes_ref": 541850,
+  "ttp_bytes_bundle": 541850,
+  "gain_bundle": 1.0060328684734652,
+  "total_ms_single": 519.12
+ },
+ "noise_stereo": {
+  "checks": {
+   "core_C": true,
+   "connections_C": true,
+   "naming_A": true,
+   "naming_C": true,
+   "naming_B": true,
+   "stereo_C": true,
+   "fingerprint_C": true,
+   "reanalysis_core": true,
+   "reanalysis_naming": true
+  },
+  "ttml_tensors": {
+   "__metadata__": true,
+   "melody_pitch_hz": true,
+   "naming_label_ids": true,
+   "partial_amp_q": true,
+   "partial_bin": true,
+   "partial_neigh_q": true,
+   "partial_phase_q": true,
+   "picture_db": true,
+   "picture_frequencies_hz": true,
+   "residual_band_q": true,
+   "stereo": true,
+   "timeline": true
+  },
+  "frame_trial": [
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.2904,
+    "env_cv": 0.0319,
+    "centroid_hz": 11033.8,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.289,
+    "env_cv": 0.0267,
+    "centroid_hz": 11000.5,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.2884,
+    "env_cv": 0.0257,
+    "centroid_hz": 11067.1,
+    "agree": true
+   },
+   {
+    "trial": "short",
+    "rule": "short",
+    "flux": 0.289,
+    "env_cv": 0.0282,
+    "centroid_hz": 11054.7,
+    "agree": true
+   }
+  ],
+  "frame_agree": 4,
+  "frame_blocks": 4,
+  "snr_ref_trial_db": 3.1480438486867808,
+  "snr_bundle_db": 3.148409073063272,
+  "npc_vs_ttp_decode_identical": true,
+  "ttp_bytes_ref": 1096253,
+  "ttp_bytes_bundle": 1096253,
+  "gain_bundle": 1.2756982230113663,
+  "total_ms_single": 610.17
+ }
+}
