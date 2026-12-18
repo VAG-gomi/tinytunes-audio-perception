@@ -479,66 +479,140 @@ pub fn name_from_features(f: &NamingFeatures) -> Json {
              format!("partials {}, flatness {}", py_num(f.partial_frac),
                      f.flatness.map(py_num).unwrap_or_else(|| "None".into())))
         };
-    let mut conf_value = match name {
-        "silence / below audibility gate" => 0.95,
-        "too short to name, content UNKNOWN" => 0.95,
-        "DC offset, no audible oscillation" => 0.95,
-        "ultrasonic content above audibility gate" => 0.90,
-        "high-frequency tonal sound above core bound" => 0.85,
-        "high-frequency noise-like sound above core bound" => 0.80,
-        "sparse events in silence" => 0.90,
-        "noise-like sound, no stable pitch" => 0.90,
-        "percussive / rhythmic hits" => 0.85,
-        "sustained pitched source, voice-like" => 0.95,
-        "sustained tonal bed / pad, no single pitch" => 0.85,
-        "sustained pitched source, voice-like range" => 0.90,
-        "dense bass-heavy sound" => 0.75,
-        "tonal layered sound with rhythmic layer" => 0.80,
-        _ => 0.50,
-    };
-    // Margin-aware confidence (pilot fix, naming.py parity).
-    let margin_note: String = match name {
+    // Stage-2 margin law: edge <=0.75, decisive >=edge+0.10,
+    // route-true basis, content null behind gates.
+    // Fixture-expansion recalibration: NAMING_EDGE_SHIFT is
+    // the single parameter fitted on the fit half only
+    // (FIXTURE-EXPANSION-PLAN.md s3); Python parity exact.
+    const NAMING_EDGE_SHIFT: f64 = 0.05;
+    fn clamp01(v: f64) -> f64 { v.clamp(0.0, 1.0) }
+    fn scaled(edge: f64, cap: f64, margin: f64) -> f64 {
+        let edge = edge + NAMING_EDGE_SHIFT;
+        let cap = (cap + NAMING_EDGE_SHIFT).min(0.95);
+        round_dp(edge + (cap - edge) * clamp01(margin), 2)
+    }
+    let (conf_value, token, margin_note): (f64, &str, String) = match name {
+        "silence / below audibility gate" => {
+            if f.peak_db <= -60.0 {
+                (scaled(0.70,0.95,(-60.0-f.peak_db)/40.0), "margin:silence-peak-gate",
+                 format!("peak-gate route: peak {} dBFS margin below -60 dBFS gate", py_num(f.peak_db)))
+            } else {
+                (scaled(0.70,0.95,(-60.0-f.rms_db)/40.0), "margin:silence-rms-gate",
+                 format!("RMS-gate route: RMS {} dBFS margin below -60 dBFS gate, crest {}", py_num(f.rms_db), py_num(f.crest)))
+            }
+        }
+        "too short to name, content UNKNOWN" => (
+            scaled(0.70,0.95,(4096.0/SR44-f.duration_sec)/(4096.0/SR44)), "margin:too-short",
+            format!("duration {} s reversed-distance margin under one naming frame ({:.3} s)", py_num(f.duration_sec), 4096.0/SR44)),
+        "DC offset, no audible oscillation" => {
+            let share01=clamp01((f.dc_share-0.99)/0.01);
+            let offset=f.dc_offset.abs();
+            let offset01=if offset>0.0 { clamp01((offset/1e-3).log10()/2.0) } else { 0.0 };
+            (scaled(0.70,0.95,share01.min(offset01)), "margin:dc-dual",
+             format!("DC dual margin: dc_share {} over 0.99 and |dc_offset| {} over 0.001", py_num(f.dc_share), py_num(offset)))
+        }
+        "ultrasonic content above audibility gate" => (
+            scaled(0.70,0.90,(f.ultrasonic_share-0.9)/0.1), "margin:ultrasonic-share",
+            format!("ultrasonic share {} margin over 0.9 gate", py_num(f.ultrasonic_share))),
         "sparse events in silence" => {
-            conf_value = round_dp(0.65 + 0.30
-                * ((f.quiet_fraction - 0.5) / 0.4).clamp(0.0, 1.0), 2);
-            format!("quiet fraction {} margin over duty-cycle gate",
-                    py_num(f.quiet_fraction))
+            let m=clamp01((f.quiet_fraction-0.5)/0.4)
+                .min(clamp01((3.0-f.onset_rate)/3.0))
+                .min(clamp01(f.env_cv-1.0));
+            (scaled(0.70,0.90,m), "margin:sparse-duty-cycle",
+             format!("quiet fraction {} margin over duty-cycle gate, onset rate {}/s, envelope variation {}", py_num(f.quiet_fraction), py_num(f.onset_rate), py_num(f.env_cv)))
+        }
+        "high-frequency tonal sound above core bound" |
+        "high-frequency noise-like sound above core bound" => {
+            let tonal=name.starts_with("high-frequency tonal");
+            let mut routes=Vec::new(); let mut margins=Vec::new();
+            if f.above_core_share>=0.5 { routes.push(format!("above-core share {:.1}%",f.above_core_share*100.0)); margins.push(clamp01((f.above_core_share-0.5)/0.5)); }
+            if f.centroid_hz.map(|c|c>=8000.0).unwrap_or(false) { routes.push(format!("centroid {} Hz",py_num(f.centroid_hz.unwrap()))); margins.push(clamp01((f.centroid_hz.unwrap()-8000.0)/8000.0)); }
+            let partial01=if tonal { clamp01((f.partial_frac-0.88)/0.12) } else { clamp01((0.88-f.partial_frac)/0.88) };
+            let m=margins.into_iter().fold(0.0f64,f64::max).min(partial01);
+            (scaled(0.70,if tonal{0.85}else{0.80},m), "margin:hf-core-bound",
+             format!("core-bound route(s) fired: {}; partial fraction {} {} 0.88 tonal split", routes.join(", "), py_num(f.partial_frac), if tonal{"over"}else{"at/under"}))
         }
         "noise-like sound, no stable pitch" => {
-            let flat = f.flatness.unwrap_or(0.0);
-            conf_value = round_dp(0.72 + 0.18
-                * ((flat - 0.30) / 0.30).clamp(0.0, 1.0), 2);
-            format!("flatness {} margin over noise gate", py_num(flat))
+            let flat=f.flatness.unwrap_or(0.0); let mut routes=Vec::new(); let mut margins=Vec::new();
+            if f.partial_frac<0.82 && f.pitch_confidence<0.5 {
+                routes.push(format!("partial route (partials {} under 0.82, pitch confidence {} under 0.5)",py_num(f.partial_frac),py_num(f.pitch_confidence)));
+                margins.push(clamp01((0.82-f.partial_frac)/0.82).min(clamp01((0.5-f.pitch_confidence)/0.5)));
+            }
+            if flat>=0.30 && f.pitch_confidence<=0.75 {
+                routes.push(format!("flatness route (flatness {} over 0.30, pitch confidence {} at/under 0.75)",py_num(flat),py_num(f.pitch_confidence)));
+                margins.push(clamp01((flat-0.30)/0.30).min(clamp01((0.75-f.pitch_confidence)/0.75)));
+            }
+            (scaled(0.70,0.90,margins.into_iter().fold(0.0f64,f64::max)), "margin:noise-route",
+             format!("noise route(s) fired: {}",routes.join("; ")))
         }
         "percussive / rhythmic hits" => {
-            conf_value = round_dp(0.68 + 0.17
-                * ((f.env_cv - 0.62) / 0.38).clamp(0.0, 1.0), 2);
-            format!("envelope variation {} margin", py_num(f.env_cv))
+            let mut legs=Vec::new(); let mut margins=Vec::new();
+            if f.onset_rate>=2.5 && f.env_cv>0.8 { legs.push("leg 1 (onset >= 2.5/s, env_cv > 0.8)"); margins.push(clamp01((f.onset_rate-2.5)/2.5).min(clamp01((f.env_cv-0.8)/0.4))); }
+            if f.onset_rate>=4.0 && f.env_cv>=0.62 { legs.push("leg 2 (onset >= 4/s, env_cv >= 0.62)"); margins.push(clamp01((f.onset_rate-4.0)/4.0).min(clamp01((f.env_cv-0.62)/0.38))); }
+            (scaled(0.70,0.85,margins.into_iter().fold(0.0f64,f64::max)), "margin:percussive-legs",
+             format!("percussive {} fired: {} onsets/s, envelope variation {}",legs.join(", "),py_num(f.onset_rate),py_num(f.env_cv)))
+        }
+        "sustained pitched source, voice-like" => {
+            let pitch=f.pitch_median_hz.unwrap_or(200.0);
+            let m=clamp01((f.pitch_confidence-0.8)/0.2).min(clamp01((200.0-pitch)/140.0)).min(clamp01((f.partial_frac-0.9)/0.1)).min(clamp01((2.0-f.onset_rate)/2.0));
+            (scaled(0.70,0.95,m), "margin:voice-like",
+             format!("pitch {} Hz (bound 200), pitch confidence {} over 0.8, partials {} over 0.9, onsets {}/s under 2",py_num(pitch),py_num(f.pitch_confidence),py_num(f.partial_frac),py_num(f.onset_rate)))
+        }
+        "sustained tonal bed / pad, no single pitch" => {
+            let m=clamp01((f.partial_frac-0.98)/0.02).min(clamp01((0.6-f.pitch_confidence)/0.6));
+            (scaled(0.70,0.85,m), "margin:tonal-bed",
+             format!("partials {} over 0.98, pitch confidence {} under 0.6",py_num(f.partial_frac),py_num(f.pitch_confidence)))
+        }
+        "sustained pitched source, voice-like range" => {
+            let pitch=f.pitch_median_hz.unwrap_or(70.0);
+            let m=clamp01((f.pitch_confidence-0.6)/0.4).min(clamp01((pitch-70.0).min(500.0-pitch)/215.0)).min(clamp01((f.partial_frac-0.9)/0.1)).min(clamp01(1.0-f.onset_rate));
+            (scaled(0.70,0.90,m), "margin:voice-like-range",
+             format!("pitch {} Hz inside 70-500 bounds, pitch confidence {} over 0.6, partials {} over 0.9, onsets {}/s under 1",py_num(pitch),py_num(f.pitch_confidence),py_num(f.partial_frac),py_num(f.onset_rate)))
         }
         "dense bass-heavy sound" => {
-            conf_value = round_dp(0.65 + 0.20
-                * ((f.bass - 0.35) / 0.50).clamp(0.0, 1.0), 2);
-            format!("bass share {} margin", py_num(f.bass))
+            let m=clamp01((f.partial_frac-0.88)/0.10).min(clamp01((f.bass-0.35)/0.50));
+            (scaled(0.65,0.75,m), "margin:dense-bass",
+             format!("bass share {} over 0.35, partials {} over 0.88",py_num(f.bass),py_num(f.partial_frac)))
         }
-        "mixed sound, texture only" => {
-            conf_value = 0.50;
-            "generic bucket; no specific texture claimed".to_string()
-        }
-        _ => "base rule confidence".to_string(),
+        "tonal layered sound with rhythmic layer" => (
+            scaled(0.70,0.80,(f.partial_frac-0.88)/0.10), "margin:tonal-layered",
+            format!("partials {} over 0.88",py_num(f.partial_frac))),
+        _ => (0.50, "margin:mixed-generic", "generic bucket; no specific texture claimed".to_string()),
     };
-    let basis = format!("margin-aware rule evidence strength ({}); calibrated-on-fixtures 2026-12-14, blind test owed", margin_note);
+    let basis = format!("[{}] margin-aware rule evidence strength ({}); own-threshold margin only, precedence/rival margin not scored; edge shift +{:.2} fitted on fit half of fixture-expansion calibration; proof uncalibrated, blind test owed", token, margin_note, NAMING_EDGE_SHIFT);
+    let content_unknown = matches!(name,
+        "silence / below audibility gate" | "too short to name, content UNKNOWN" |
+        "DC offset, no audible oscillation" | "ultrasonic content above audibility gate");
+    let content_detail = if content_unknown {
+        obj(vec![("confidence",Json::Null),("level",s("unknown")),
+            ("basis",s("[content-unknown] gate certainty is not content certainty: what is sounding behind this gate is UNKNOWN")),
+            ("basis_token",s("content-unknown")),("proof_state",s("unknown")),
+            ("proof_detail",s("absent evidence: confidence is null/unknown, not a numeric floor; basis_token names the missing evidence"))])
+    } else {
+        obj(vec![("confidence",num(conf_value)),("level",s(level(conf_value))),
+            ("basis",s("[content-named] texture content named from present deciding evidence; identity stays UNKNOWN where evidence does not separate it")),
+            ("basis_token",s("content-named")),("proof_state",s("uncalibrated")),
+            ("proof_detail",s("margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed"))])
+    };
+    let content_value = if content_unknown { Json::Null } else { num(conf_value) };
     let mut result = match obj(vec![
         ("confidence", obj(vec![
             ("confidence", num(conf_value)),
-            ("level", s(if conf_value >= 0.75 { "high" } else if conf_value >= 0.4 { "medium" } else { "low" })),
+            ("level", s(level(conf_value))),
             ("basis", s(&basis)),
-            ("proof_state", s("calibrated-on-fixtures")),
+            ("basis_token", s(token)),
+            ("proof_state", s("uncalibrated")),
+            ("proof_detail", s("margin-aware rule evidence strength; stage-2 margin formulas not yet calibrated on the expanded fixture set; blind naming test owed")),
+            ("content_confidence", content_value.clone()),
+            ("content_confidence_detail", content_detail.clone()),
         ])),
+        ("content_confidence", content_value),
+        ("content_confidence_detail", content_detail),
         ("name", s(name)), ("name_label", s("INFERRED")),
         ("evidence", s(&evidence)), ("evidence_label", s("OBSERVED")),
         ("unknown", s(unknown)), ("unknown_label", s("UNKNOWN")),
         ("proof_state", s("tuned-on-known")),
-        ("proof_detail", s("texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN")),
+        ("proof_detail", s("texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN; gate confidence and content confidence are separate claims (content_confidence is null/unknown where content is UNKNOWN); antiphase naming is Python-door only, excluded from Rust parity (naming divergence by door)")),
         ("features", features_json(f)),
     ]) {
         Json::Obj(m) => m,
@@ -574,6 +648,8 @@ pub fn naming_json(samples: &[f64]) -> Json {
             ("unknown_label", s("UNKNOWN")),
             ("proof_state", s("tuned-on-known")),
             ("confidence", named.get("confidence").cloned().unwrap()),
+            ("content_confidence", named.get("content_confidence").cloned().unwrap_or(Json::Null)),
+            ("content_confidence_detail", named.get("content_confidence_detail").cloned().unwrap_or(Json::Null)),
         ]) {
             Json::Obj(m) => m,
             _ => unreachable!(),
@@ -830,121 +906,368 @@ pub fn discards_summary_line(source: &Json) -> String {
     parts.join("; ") + "."
 }
 fn level(v: f64) -> &'static str {
-    if v >= 0.75 { "high" } else if v >= 0.4 { "medium" } else { "low" }
+    if v >= 0.85 { "high" } else if v >= 0.60 { "medium" } else { "low" }
 }
 pub fn confidence_json(result: &Json) -> Result<Json, String> {
-    let source = result.get("source").cloned().unwrap_or(Json::Obj(vec![]));
-    let duration = source.get("duration_sec").and_then(|v| v.as_f64())
-        .filter(|d| *d != 0.0).unwrap_or(1.0);
-    let summary = result.get("summary").ok_or("result.summary missing")?;
-    let melody = result.get("melody").ok_or("result.melody missing")?;
-    let tempo_window = summary.get("tempo_window_sec").and_then(|v| v.as_arr());
-    let tempo_bpm = summary.get("estimated_tempo_bpm").and_then(|v| v.as_f64());
-    let (tempo_coverage, tempo_basis) = match (tempo_window, tempo_bpm) {
-        (Some(w), Some(bpm)) if w.len() >= 2 && bpm != 0.0 => {
-            let cov = (w[1].as_f64().unwrap_or(0.0) - w[0].as_f64().unwrap_or(0.0)) / duration;
-            (cov, format!("supporting window covers {:.0}% of file", cov * 100.0))
-        }
-        _ => (0.0, "no supporting tempo window; tempo unknown".to_string()),
-    };
-    let getn = |o: &Json, k: &str| o.get(k).and_then(|v| v.as_f64()).unwrap_or(0.0);
-    let total_frames = getn(melody, "yin_frames") + getn(melody, "ac_only_frames")
-        + getn(melody, "interp_frames");
-    let yin_share = if total_frames > 0.0 { getn(melody, "yin_frames") / total_frames } else { 0.0 };
-    let timeline = result.get("timeline").and_then(|v| v.as_arr()).unwrap_or(&[]);
-    let sections = result.get("sections").and_then(|v| v.as_arr()).unwrap_or(&[]);
-    let mut jumps = Vec::new();
-    for section in sections.iter().skip(1) {
-        let start = getn(section, "start_sec");
-        if timeline.is_empty() { break; }
-        let index = (0..timeline.len())
-            .min_by(|&a, &b| {
-                (timeline[a].get("start_sec").and_then(|v| v.as_f64()).unwrap_or(getn(&timeline[a], "end_sec") - 0.25) - start).abs()
-                    .partial_cmp(&(timeline[b].get("start_sec").and_then(|v| v.as_f64()).unwrap_or(getn(&timeline[b], "end_sec") - 0.25) - start).abs()).unwrap()
-            }).unwrap();
-        if index > 0 && index < timeline.len() {
-            jumps.push((getn(&timeline[index], "rms_db")
-                - getn(&timeline[index - 1], "rms_db")).abs());
-        }
+    // Stage-2 matrix, D6 N1: direct-discard UNKNOWN under
+    // unknown discards; indirect capped 0.85. Null UNKNOWN.
+    fn entry(value: f64, basis: String, token: &str, cap: f64) -> Json {
+        let v = round_dp(value.clamp(0.0, 1.0), 2).min(cap);
+        obj(vec![("confidence", num(v)), ("level", s(level(v))),
+            ("basis", s(&format!("[{}] {}", token, basis))),
+            ("basis_token", s(token)), ("proof_state", s("uncalibrated")),
+            ("proof_detail", s("stage-2 evidence-strength formulas; parked uncalibrated until the expanded calibration run earns calibrated-on-fixtures per field/input class; not blind-tested probability"))])
     }
-    let (sharpness, sections_basis) = if !jumps.is_empty() {
-        let avg = mean(&jumps);
-        ((avg / 6.0).min(1.0),
-         format!("loudness-only labels, boundary jump avg {:.1} dB", avg))
-    } else {
-        (0.0, "single section, no boundaries".to_string())
-    };
-    let checks = result.get("self_check").and_then(|v| v.get("checks"))
+    fn unknown(token: &str, basis: &str) -> Json {
+        obj(vec![("confidence", Json::Null), ("level", s("unknown")),
+            ("basis", s(&format!("[{}] {}", token, basis))),
+            ("basis_token", s(token)), ("proof_state", s("unknown")),
+            ("proof_detail", s("absent evidence: confidence is null/unknown, not a numeric floor; basis_token names the missing evidence"))])
+    }
+    fn indirect(e: Json) -> Json {
+        if e.get("confidence").map(|v| v.is_null()).unwrap_or(true) { return e; }
+        if let Json::Obj(m) = e {
+            let mut out = Vec::new();
+            for (k, v) in m {
+                match k.as_str() {
+                    "confidence" => out.push((k, num(v.as_f64().unwrap_or(0.0).min(0.85)))),
+                    "level" => out.push((k, s("high"))), // fixed below by value check
+                    "basis" => out.push((k, s(&format!("{}; [unknown-discards-indirect] unknown discards could change this evidence though the formula uses no discard term: capped at 0.85, proof uncalibrated for the fallback class", v.as_str().unwrap_or(""))))),
+                    "basis_token" => out.push((k, s("unknown-discards-indirect"))),
+                    _ => out.push((k, v)),
+                }
+            }
+            // level must match capped value
+            let capped = out.iter().find(|(k,_)| k=="confidence").and_then(|(_,v)| v.as_f64()).unwrap_or(0.0);
+            for (k, v) in out.iter_mut() { if k == "level" { *v = s(level(capped)); } }
+            Json::Obj(out)
+        } else { e }
+    }
+    let empty = Json::Obj(vec![]);
+    let source = result.get("source").unwrap_or(&empty);
+    let summary = result.get("summary").unwrap_or(&empty);
+    let melody = result.get("melody").unwrap_or(&empty);
+    let timeline: &[Json] = result.get("timeline").and_then(|v| v.as_arr()).unwrap_or(&[]);
+    let sections: &[Json] = result.get("sections").and_then(|v| v.as_arr()).unwrap_or(&[]);
+    let picture_rows: &[Json] = result.get("picture").and_then(|p| p.get("windows_db"))
         .and_then(|v| v.as_arr()).unwrap_or(&[]);
-    let passed = if checks.is_empty() { 0.0 } else {
-        checks.iter().filter(|c| matches!(c.get("passed"), Some(Json::Bool(true)))).count() as f64
-            / checks.len() as f64
-    };
-    // discard adjustments
-    let b = discard_bounds(&source);
-    let mut factor = 1.0;
-    let mut notes: Vec<String> = Vec::new();
-    if let Some(bw) = b.bandwidth_p95 {
-        if bw < 8000.0 {
-            let bw_factor = 0.55 + 0.45 * (bw / 8000.0);
-            factor *= bw_factor;
-            notes.push(format!(
-                "encoder bandwidth p95 {} Hz cuts into measured 50-8000 Hz range (x{:.2})",
-                py_int(bw), bw_factor));
-        }
-    }
-    if let Some(rate) = b.bitrate_max {
-        if rate <= 96.0 {
-            let rate_factor = if rate <= 64.0 { 0.85 } else { 0.92 };
-            factor *= rate_factor;
-            notes.push(format!("low bitrate {} (x{:.2})",
-                               b.bitrate_detail.as_deref().unwrap_or("None"), rate_factor));
-        }
-    }
-    if b.unknown_discards {
-        notes.push("discards unknown (FFmpeg fallback): no discard reduction can be computed".into());
-    }
-    let stereo: (f64, String) = if b.channels.map(|c| c < 2.0).unwrap_or(false) {
-        (0.0, "source is mono; no stereo placement exists to measure".into())
-    } else if b.unknown_discards {
-        (0.4, "stereo sharing unknown (FFmpeg fallback reports no discards)".into())
-    } else {
-        let ms = b.ms_share.unwrap_or(0.0);
-        let inten = b.intensity_share.unwrap_or(0.0);
-        let value = 0.65 * (1.0 - 0.5 * ms - 0.5 * inten);
-        let basis = if ms != 0.0 || inten != 0.0 {
-            format!("encoder shared stereo: {:.0}% mid/side, {:.0}% intensity frames",
-                    ms * 100.0, inten * 100.0)
-        } else if b.lossless {
-            "lossless stereo, no encoder sharing".into()
-        } else {
-            "no joint-stereo sharing reported".into()
-        };
-        (value, basis)
-    };
+    let texture = result.get("texture").unwrap_or(&empty);
+    let b = discard_bounds(source);
+    let discards = source.get("discards")
+        .or_else(|| source.get("decoder_report").and_then(|r| r.get("discards")));
+    let discards_empty = discards.and_then(|d| d.as_arr()).map(|a| a.is_empty()).unwrap_or(true);
+    let unknown_discards = b.unknown_discards
+        || b.decoder.as_deref() == Some("ffmpeg")
+        || (b.decoder.is_none() && discards_empty);
+    let duration = source.get("duration_sec").and_then(|v| v.as_f64())
+        .or_else(|| timeline.last().and_then(|f| f.get("end_sec")).and_then(|v| v.as_f64()));
+    let rms: Vec<f64> = timeline.iter()
+        .filter_map(|f| f.get("rms_db").and_then(|v| v.as_f64())).collect();
+    let frames = timeline.len();
+    let sounding = rms.iter().filter(|v| **v > -60.0).count();
+    let silent = !rms.is_empty() && sounding == 0;
+    let too_short = duration.map(|d| d < 0.25).unwrap_or(false);
+    let checks: &[Json] = result.get("self_check").and_then(|v| v.get("checks"))
+        .and_then(|v| v.as_arr()).unwrap_or(&[]);
+    let passed = checks.iter()
+        .filter(|c| matches!(c.get("passed"), Some(Json::Bool(true)))).count();
+    let check_share = if checks.is_empty() { None }
+        else { Some(passed as f64 / checks.len() as f64) };
+    let mut factor = 1.0; let mut notes: Vec<String> = Vec::new();
+    if let Some(bw) = b.bandwidth_p95 { if bw < 8000.0 {
+        let f = 0.55 + 0.45 * (bw / 8000.0); factor *= f;
+        notes.push(format!("encoder bandwidth p95 {} Hz cuts into measured 50-8000 Hz range (x{:.2})", py_int(bw), f));
+    }}
+    if let Some(rate) = b.bitrate_max { if rate <= 96.0 {
+        let f = if rate <= 64.0 { 0.85 } else { 0.92 }; factor *= f;
+        notes.push(format!("low bitrate {} (x{:.2})", b.bitrate_detail.as_deref().unwrap_or("None"), f));
+    }}
     let discard_note = if notes.is_empty() { String::new() }
         else { format!("; {}", notes.join("; ")) };
-    let fields: Vec<(&str, f64, String)> = vec![
-        ("loudness_bands", passed * factor,
-         format!("direct measurement, self-check{}", discard_note)),
-        ("tempo", tempo_coverage, tempo_basis),
-        ("melody_pitch", 0.3 + 0.7 * yin_share,
-         format!("YIN anchors {:.0}% of frames, rest autocorrelation", yin_share * 100.0)),
-        ("sections", 0.7 + 0.3 * sharpness, sections_basis),
-        ("separation_timbre_peakiness", 0.86,
-         "measured on 64-bin picture 50-8000 Hz, mono; calibrated-on-fixtures".into()),
-        ("picture", 0.86 * factor,
-         format!("64 bins, mono 16 kHz, no phase/stereo/above-8k{}", discard_note)),
-        ("stereo_space", stereo.0, stereo.1),
+    let pitch_hz: Option<&[Json]> = melody.get("pitch_hz").and_then(|v| v.as_arr());
+    let pitched = pitch_hz.map(|a| a.iter().filter(|v| v.as_f64().is_some()).count());
+    let picture_sounding = picture_rows.iter().filter(|row| {
+        row.as_arr().map(|a| a.iter().any(|v| v.as_f64().map(|x| x > -139.0).unwrap_or(false))).unwrap_or(false)
+    }).count();
+    let naming = result.get("naming").unwrap_or(&empty);
+    let nf = naming.get("features").unwrap_or(&empty);
+    let dc_named = naming.get("name").and_then(|v| v.as_str())
+            .map(|n| n.starts_with("DC offset")).unwrap_or(false)
+        || (nf.get("dc_share").and_then(|v| v.as_f64()).unwrap_or(0.0) >= 0.99
+            && nf.get("dc_offset").and_then(|v| v.as_f64()).unwrap_or(0.0).abs() >= 1e-3);
+    let timbre = result.get("timbre").unwrap_or_else(|| texture.get("timbre").unwrap_or(&empty));
+    let centroid = timbre.get("median_centroid_hz").and_then(|v| v.as_f64());
+    let rolloff = timbre.get("median_rolloff_hz").and_then(|v| v.as_f64());
+    let dc_like = (sounding > 0 && !picture_rows.is_empty()
+            && picture_sounding == 0 && pitched.unwrap_or(0) == 0)
+        || (sounding > 0 && pitched.unwrap_or(0) == 0
+            && centroid.map(|c| c <= 150.0).unwrap_or(false)
+            && rolloff.map(|r| r <= 250.0).unwrap_or(true)
+            && !rms.is_empty()
+            && rms.iter().cloned().fold(f64::MIN, f64::max)
+                - rms.iter().cloned().fold(f64::MAX, f64::min) < 3.0);
+    let is_dc = dc_named || dc_like;
+    let antiphase = discards.and_then(|d| d.as_arr())
+        .map(|a| a.iter().any(|d| d.get("kind").and_then(|v| v.as_str()) == Some("stereo-cancellation")))
+        .unwrap_or(false);
+    let direct_unknown = |field: &str| unknown("unknown-discards-direct",
+        &format!("{}: discards unknown (decoder reports no encoder bandwidth/bitrate/sharing, FFmpeg fallback shape), so the discard reduction this field claims cannot be computed; UNKNOWN, not unreduced", field));
+
+    // loudness_bands (direct)
+    let loudness = if frames == 0 {
+        unknown("no-timeline-frames", "no timeline frames: no loudness was measured")
+    } else if rms.is_empty() {
+        unknown("missing-timeline-rms", "timeline frames carry no rms_db: loudness evidence missing from this result shape")
+    } else if unknown_discards {
+        direct_unknown("loudness_bands")
+    } else if check_share.is_none() {
+        unknown("missing-self-checks", "no self-checks present: loudness measurement is unverified in this result shape")
+    } else if silent {
+        let loudest = rms.iter().cloned().fold(f64::MIN, f64::max);
+        entry(0.95 * check_share.unwrap(),
+            format!("silence floor measured over {} frames, loudest window {:.1} dB ({:.1} dB below the -60 dB gate); {}/{} self-checks passed; fixed silence-floor confidence, not margin-aware; confidence is in the measured silence/bands, not in musical content{}",
+                frames, loudest, -60.0 - loudest, passed, checks.len(), discard_note),
+            "silence-measured", 0.95)
+    } else if is_dc {
+        entry(0.95 * check_share.unwrap() * factor,
+            format!("DC/sub-picture-range offset measured (sounding RMS, energy at/below picture low edge, no pitched frames); level/bands are offset evidence, no pitched or musical content claimed; {}/{} self-checks passed{}",
+                passed, checks.len(), discard_note),
+            "dc-measured", 0.95)
+    } else {
+        entry(0.95 * check_share.unwrap() * factor,
+            format!("direct measurement over {} frames ({} sounding); {}/{} self-checks passed{}",
+                frames, sounding, passed, checks.len(), discard_note),
+            "loudness-measured", 0.95)
+    };
+    // tempo (indirect)
+    let tempo_bpm = summary.get("estimated_tempo_bpm").and_then(|v| v.as_f64());
+    let tempo_window = summary.get("tempo_window_sec").and_then(|v| v.as_arr());
+    let support = summary.get("tempo_support_fraction").and_then(|v| v.as_f64())
+        .or_else(|| result.get("rhythm").and_then(|r| r.get("tempo_support_fraction")).and_then(|v| v.as_f64()));
+    let mut tempo = if frames == 0 {
+        unknown("no-timeline-frames", "no timeline frames: no tempo evidence")
+    } else if silent || is_dc {
+        unknown("no-tempo-evidence", "silence/DC carries no beat: tempo UNKNOWN")
+    } else if too_short {
+        unknown("too-short", "under one full window: no tempo evidence")
+    } else if tempo_bpm.is_none() || tempo_window.map(|w| w.len() != 2).unwrap_or(true) {
+        unknown("no-tempo-evidence", "no supporting tempo window; tempo unknown")
+    } else if support.is_none() {
+        unknown("missing-tempo-support-fraction", "tempo_support_fraction missing from this result shape: coverage alone does not earn tempo confidence")
+    } else if duration.map(|d| d == 0.0).unwrap_or(true) {
+        unknown("missing-duration", "duration missing: tempo coverage cannot be computed")
+    } else {
+        let w = tempo_window.unwrap();
+        let coverage = ((w[1].as_f64().unwrap_or(0.0) - w[0].as_f64().unwrap_or(0.0))
+            / duration.unwrap()).clamp(0.0, 1.0);
+        let sup = support.unwrap().clamp(0.0, 1.0);
+        entry((coverage * sup).min(0.95),
+            format!("supporting window covers {:.0}% of file; tempo support fraction {:.2} of kept inter-onset gaps in the best window within tolerance of the median gap; octave rival not scored",
+                coverage * 100.0, sup),
+            "tempo-coverage-support", 0.95)
+    };
+    if unknown_discards { tempo = indirect(tempo); }
+    // melody_pitch (indirect)
+    let melody_source = melody.get("source").and_then(|v| v.as_arr());
+    let mut melody_e = if frames == 0 {
+        unknown("no-timeline-frames", "no timeline frames: no melody evidence")
+    } else if silent || is_dc {
+        unknown("no-pitched-frames", "silence/DC: no pitched frames; melody UNKNOWN")
+    } else if pitch_hz.map(|a| a.is_empty()).unwrap_or(true) {
+        unknown("missing-melody-pitch", "melody pitch_hz missing from this result shape: pitched share cannot be derived from count keys (semantics differ across shapes)")
+    } else if pitched.unwrap_or(0) == 0 {
+        unknown("no-pitched-frames", "0 pitched frames: no melody line was measured")
+    } else if melody_source.is_none() {
+        unknown("missing-melody-source", "melody source missing from this result shape: anchor quality cannot be judged")
+    } else {
+        let (mut yin, mut ac, mut interp) = (0usize, 0usize, 0usize);
+        for (p, src) in pitch_hz.unwrap().iter().zip(melody_source.unwrap()) {
+            if p.as_f64().is_none() { continue; }
+            match src.as_str() { Some("yin") => yin += 1, Some("ac") => ac += 1,
+                Some("interp") => interp += 1, _ => {} }
+        }
+        let anchored = yin + ac + interp;
+        let quality = if anchored > 0 {
+            (yin as f64 + 0.75 * ac as f64 + 0.4 * interp as f64) / anchored as f64
+        } else { 0.4 };
+        let share = pitched.unwrap() as f64 / pitch_hz.unwrap().len() as f64;
+        entry(0.95 * (0.6 * quality + 0.4 * share),
+            format!("{}/{} frames pitched ({:.0}%); anchors yin {}, autocorrelation {}, interpolated {} of pitched frames",
+                pitched.unwrap(), pitch_hz.unwrap().len(), share * 100.0, yin, ac, interp),
+            "melody-anchors", 0.95)
+    };
+    if unknown_discards { melody_e = indirect(melody_e); }
+    // sections (indirect)
+    let mut sections_e = if frames == 0 {
+        unknown("no-timeline-frames", "no timeline frames: no sections to judge")
+    } else if silent || is_dc {
+        unknown("silent-no-boundary-evidence", "silence/DC: no loudness boundaries to judge; section confidence UNKNOWN")
+    } else if too_short {
+        unknown("too-short", "under one full window: no section boundaries")
+    } else if sections.len() < 2 {
+        unknown("single-section-no-boundaries",
+            &format!("{} loudness section(s) over {} frames: no boundaries to judge; boundary confidence UNKNOWN", sections.len(), frames))
+    } else {
+        let mut jumps = Vec::new();
+        for section in sections.iter().skip(1) {
+            let start = match section.get("start_sec").and_then(|v| v.as_f64()) {
+                Some(v) => v, None => continue };
+            let index = (0..timeline.len()).min_by(|&a, &bb| {
+                let sa = timeline[a].get("start_sec").and_then(|v| v.as_f64())
+                    .unwrap_or_else(|| timeline[a].get("end_sec").and_then(|v| v.as_f64()).unwrap_or(0.25) - 0.25);
+                let sb = timeline[bb].get("start_sec").and_then(|v| v.as_f64())
+                    .unwrap_or_else(|| timeline[bb].get("end_sec").and_then(|v| v.as_f64()).unwrap_or(0.25) - 0.25);
+                (sa - start).abs().partial_cmp(&(sb - start).abs()).unwrap()
+            }).unwrap_or(0);
+            if index > 0 {
+                if let (Some(a), Some(bb)) = (
+                    timeline[index].get("rms_db").and_then(|v| v.as_f64()),
+                    timeline[index - 1].get("rms_db").and_then(|v| v.as_f64())) {
+                    jumps.push((a - bb).abs());
+                }
+            }
+        }
+        if jumps.is_empty() {
+            unknown("missing-boundary-evidence",
+                &format!("{} sections but boundary jumps cannot be computed from this timeline shape", sections.len()))
+        } else {
+            let avg = mean(&jumps);
+            let sharpness = (avg / 6.0).min(1.0);
+            entry(0.90 * (0.7 + 0.3 * sharpness),
+                format!("loudness-only labels, {} sections, boundary jump avg {:.1} dB; musical structure not claimed", sections.len(), avg),
+                "sections-boundary-sharpness", 0.90)
+        }
+    };
+    if unknown_discards { sections_e = indirect(sections_e); }
+    // separation (direct)
+    let overall_harmonic = result.get("separation")
+        .and_then(|v| v.get("overall_harmonic_fraction")).and_then(|v| v.as_f64())
+        .or_else(|| texture.get("overall_harmonic_fraction").and_then(|v| v.as_f64()))
+        .or_else(|| texture.get("separation")
+            .and_then(|v| v.get("overall_harmonic_fraction")).and_then(|v| v.as_f64()));
+    let separation = if frames == 0 {
+        unknown("no-timeline-frames", "no timeline frames: no separation evidence")
+    } else if unknown_discards {
+        direct_unknown("separation_timbre_peakiness")
+    } else if silent || is_dc || sounding == 0 {
+        unknown("no-sounding-windows", "no sounding windows: harmonic fraction is absent on silence/DC; separation UNKNOWN")
+    } else if overall_harmonic.is_none() {
+        unknown("missing-separation-evidence", "overall_harmonic_fraction missing from this result shape: separation evidence absent")
+    } else {
+        let share = if !picture_rows.is_empty() {
+            picture_sounding as f64 / picture_rows.len() as f64
+        } else { sounding as f64 / rms.len().max(1) as f64 };
+        entry(0.86 * (0.7 + 0.3 * share),
+            format!("measured on 64-bin picture 50-8000 Hz, mono; sounding picture share {:.0}%; cap 0.86 until recalibration earns more", share * 100.0),
+            "separation-picture", 0.86)
+    };
+    // picture (direct)
+    let picture = if frames == 0 || picture_rows.is_empty() {
+        unknown(if frames == 0 { "no-timeline-frames" } else { "no-picture-windows" },
+            "no picture windows: the 64-bin picture was not measured in this result shape")
+    } else if unknown_discards {
+        direct_unknown("picture")
+    } else if silent {
+        entry(0.95 * factor,
+            format!("silence picture measured over {} windows at the -140 dB floor; confidence is in the measured silence picture, not in musical content; 64 bins, mono 16 kHz, no phase/stereo/above-8k{}", picture_rows.len(), discard_note),
+            "silence-picture-measured", 0.95)
+    } else if is_dc {
+        entry(0.95 * factor,
+            format!("DC/sub-picture-range offset: picture energy concentrated at the low edge while RMS sounds; basis names DC, no spectral content claimed beyond offset; 64 bins, mono 16 kHz{}", discard_note),
+            "dc-picture-measured", 0.95)
+    } else {
+        let share = picture_sounding as f64 / picture_rows.len() as f64;
+        entry(0.95 * factor * (0.85 + 0.15 * share),
+            format!("64 bins, mono 16 kHz, no phase/stereo/above-8k; sounding picture share {:.0}%{}", share * 100.0, discard_note),
+            "picture-measured", 0.95)
+    };
+    // stereo_space (direct)
+    let stereo_windows: &[Json] = result.get("stereo").and_then(|v| v.get("windows"))
+        .and_then(|v| v.as_arr()).unwrap_or(&[]);
+    let stats: Vec<&Json> = stereo_windows.iter().filter(|w|
+        w.get("correlation").and_then(|v| v.as_f64()).is_some()
+        && w.get("width_side_share").and_then(|v| v.as_f64()).is_some()
+        && w.get("balance").and_then(|v| v.as_f64()).is_some()).collect();
+    let dual_mono = !stats.is_empty() && stats.iter().all(|w|
+        w.get("correlation").unwrap().as_f64().unwrap() >= 0.999
+        && w.get("width_side_share").unwrap().as_f64().unwrap() <= 0.001
+        && w.get("balance").unwrap().as_f64().unwrap().abs() <= 0.01);
+    let one_channel = !stats.is_empty() && stats.iter().all(|w|
+        w.get("balance").unwrap().as_f64().unwrap().abs() >= 0.99);
+    let stereo = if frames == 0 {
+        unknown("no-timeline-frames", "no timeline frames: no stereo evidence")
+    } else if unknown_discards {
+        direct_unknown("stereo_space")
+    } else if b.channels.is_none() {
+        unknown("channels-missing", "channel count missing from decoder report: stereo evidence absent, not measured absence of sharing")
+    } else if b.channels.map(|c| c < 2.0).unwrap_or(false) {
+        unknown("mono-no-stereo-evidence", "source is mono; no stereo placement exists to measure (abstention, not zero confidence)")
+    } else if sounding == 0 && !antiphase {
+        unknown("silent-no-sounding-stereo", "no sounding stereo evidence (silent/near-silent stereo): stereo_space UNKNOWN, no silent floor")
+    } else if dual_mono {
+        unknown("dual-mono-no-stereo-evidence", "every stereo window is dual-mono (correlation ~1, width ~0, balance ~0): no stereo evidence")
+    } else if one_channel {
+        unknown("one-channel-silent-no-stereo-evidence", "every stereo window has one silent channel (|balance| ~1): no stereo evidence")
+    } else if b.ms_share.is_some() || b.intensity_share.is_some() {
+        // Claim: decoded placement represents source placement.
+        // Evidence factor from sounding share; class cap from
+        // discard evidence (Python parity, stereo plan 2026-12-17).
+        let sounding_share = if rms.is_empty() { 0.0 }
+            else { sounding as f64 / rms.len() as f64 };
+        let ef = 0.85 + 0.15 * sounding_share;
+        let ms = b.ms_share.unwrap_or(0.0); let inten = b.intensity_share.unwrap_or(0.0);
+        entry(0.65 * (1.0 - 0.5 * ms - 0.5 * inten) * ef,
+            format!("encoder shared stereo: {:.0}% mid/side, {:.0}% intensity frames; sounding share {:.0}% of timeline frames; formula cap 0.65, shared class uncalibrated (no encoder ground truth for placement loss)", ms * 100.0, inten * 100.0, sounding_share * 100.0),
+            "stereo-shared", 0.65)
+    } else if b.lossless {
+        let sounding_share = if rms.is_empty() { 0.0 }
+            else { sounding as f64 / rms.len() as f64 };
+        let ef = 0.85 + 0.15 * sounding_share;
+        // Cap 0.88 fitted on fit half only (stereo plan sec. 4).
+        entry(0.88 * ef,
+            format!("lossless stereo: decoded channels sample-identical to source, placement (balance/correlation/width) is a deterministic measured transform; sounding share {:.0}% of timeline frames; formula cap 0.88 fitted on fit half of stereo calibration plan; core picture mono is a separate bound", sounding_share * 100.0),
+            "stereo-lossless", 0.88)
+    } else if discards.and_then(|d| d.as_arr()).map(|a| a.iter().any(|d|
+            d.get("kind").and_then(|v| v.as_str()) == Some("aac-tools"))).unwrap_or(false) {
+        let sounding_share = if rms.is_empty() { 0.0 }
+            else { sounding as f64 / rms.len() as f64 };
+        let ef = 0.85 + 0.15 * sounding_share;
+        let aac = discards.and_then(|d| d.as_arr()).unwrap().iter()
+            .find(|d| d.get("kind").and_then(|v| v.as_str()) == Some("aac-tools")).unwrap();
+        let ms_bands = aac.get("ms_bands").and_then(|v| v.as_f64()).unwrap_or(0.0);
+        let inten_bands = aac.get("intensity_bands").and_then(|v| v.as_f64()).unwrap_or(0.0);
+        let sharing = ms_bands != 0.0 || inten_bands != 0.0;
+        entry(0.65 * (if sharing { 0.75 } else { 1.0 }) * ef,
+            format!("AAC tools counted {} M/S bands, {} intensity bands; sounding share {:.0}% of timeline frames; formula cap 0.65, AAC class uncalibrated (no encoder ground truth for placement loss)", py_int(ms_bands), py_int(inten_bands), sounding_share * 100.0),
+            "stereo-aac-tools", 0.65)
+    } else if b.decoder.as_deref() == Some("tinytunes-mp3") {
+        let sounding_share = if rms.is_empty() { 0.0 }
+            else { sounding as f64 / rms.len() as f64 };
+        let ef = 0.85 + 0.15 * sounding_share;
+        entry(0.65 * ef,
+            format!("owned MP3 decoder counted no joint-stereo frames; sounding share {:.0}% of timeline frames; formula cap 0.65, lossy no-joint class uncalibrated (quantization placement loss not measured)", sounding_share * 100.0),
+            "stereo-no-joint-counted", 0.65)
+    } else {
+        unknown("stereo-sharing-unknown", "no joint-stereo discard entry and no decoder evidence proving coding mode: absence of an entry is not measured absence of sharing")
+    };
+    let mut fields: Vec<(String, Json)> = vec![
+        ("loudness_bands".into(), loudness),
+        ("tempo".into(), tempo),
+        ("melody_pitch".into(), melody_e),
+        ("sections".into(), sections_e),
+        ("separation_timbre_peakiness".into(), separation),
+        ("picture".into(), picture),
+        ("stereo_space".into(), stereo),
     ];
-    Ok(Json::Obj(fields.into_iter().map(|(name, value, basis)| {
-        (name.to_string(), obj(vec![
-            ("confidence", num(format!("{:.2}", value).parse::<f64>().unwrap())),
-            ("level", s(level(value))),
-            ("basis", s(&basis)),
-            ("proof_state", s("calibrated-on-fixtures")),
-        ]))
-    }).collect()))
+    if antiphase && frames > 0 {
+        for (name, value) in fields.iter_mut() {
+            if name != "stereo_space" {
+                *value = unknown("antiphase-mono-unknown",
+                    "antiphase stereo cancels in mono decode: mono hearing of this field is UNKNOWN, not silence");
+            }
+        }
+    }
+    Ok(Json::Obj(fields))
 }
 
 // ---------------- eye ----------------
@@ -1565,6 +1888,52 @@ mod tests6 {
         assert_eq!(named.get("name_label").and_then(|v| v.as_str()), Some("INFERRED"));
     }
     #[test]
+    fn naming_edge_shift_margin_law_parity() {
+        // Hand-computed Python parity at fitted edge shift:
+        // scaled(edge+delta, min(cap+delta,0.95), margin),
+        // delta in [0,0.05] fitted on fit half only.
+        let base = NamingFeatures {
+            bass: 0.85, mid: 0.1, treble: 0.05,
+            centroid_hz: Some(200.0), flatness: Some(0.1),
+            partial_frac: 0.98, residual_frac: 0.02,
+            env_cv: 0.1, onset_rate: 0.0, crest: 1.4,
+            quiet_fraction: 0.0, bed_level_db: -20.0,
+            pitch_median_hz: Some(600.0), pitch_confidence: 0.7,
+            rms_db: -20.0, peak_db: -10.0, dc_offset: 0.0,
+            dc_share: 0.0, ultrasonic_share: 0.0,
+            above_core_share: 0.0, duration_sec: 6.0,
+        };
+        let conf = |f: &NamingFeatures| {
+            let named = name_from_features(f);
+            (named.get("name").and_then(|v| v.as_str())
+                 .unwrap().to_string(),
+             named.get("confidence").unwrap()
+                 .get("confidence").unwrap().as_f64().unwrap(),
+             named.get("confidence").unwrap()
+                 .get("basis").unwrap().as_str().unwrap()
+                 .to_string())
+        };
+        // Dense bass decisive: cap 0.75+delta.
+        let (name, value, basis) = conf(&base);
+        assert_eq!(name, "dense bass-heavy sound");
+        assert_eq!(value, 0.80);
+        assert!(basis.contains("edge shift +0.05"), "{}", basis);
+        assert!(basis.contains("fitted on fit half"), "{}", basis);
+        // Tonal layered decisive: cap 0.80+delta.
+        let mut f = NamingFeatures { bass: 0.1, ..base };
+        f.partial_frac = 0.98;
+        let (name, value, _basis) = conf(&f);
+        assert_eq!(name, "tonal layered sound with rhythmic layer");
+        assert_eq!(value, 0.85);
+        // Voice-like decisive: cap stays 0.95.
+        f.pitch_confidence = 1.0;
+        f.pitch_median_hz = Some(60.0);
+        f.partial_frac = 1.0;
+        let (name, value, _basis) = conf(&f);
+        assert_eq!(name, "sustained pitched source, voice-like");
+        assert_eq!(value, 0.95);
+    }
+    #[test]
     fn naming_duty_cycle_sparse_vs_eventful_noise() {
         // Pilot fix: sparse requires actual quiet between
         // events; a sounding noise bed with pops is noise-like.
@@ -1659,10 +2028,56 @@ mod tests6 {
     }
     #[test]
     fn confidence_levels() {
+        // Empty shape: every field null/unknown, no floors.
         let result = parse_json(r#"{"source":{"duration_sec":60,"decoder":"tinytunes-wav","discards":[],"decoder_report":{"decoder":"tinytunes-wav","channels":2,"discards":[]}},"summary":{"estimated_tempo_bpm":120,"tempo_window_sec":[0,60]},"melody":{"yin_frames":10,"ac_only_frames":0,"interp_frames":0},"timeline":[],"sections":[],"self_check":{"checks":[{"passed":true}]}}"#).unwrap();
         let c = confidence_json(&result).unwrap();
-        assert_eq!(c.get("tempo").unwrap().get("confidence").unwrap().as_f64(), Some(1.0));
-        assert_eq!(c.get("stereo_space").unwrap().get("level").unwrap().as_str(), Some("medium"));
+        for field in ["loudness_bands","tempo","melody_pitch","sections","separation_timbre_peakiness","picture","stereo_space"] {
+            let e = c.get(field).unwrap();
+            assert!(e.get("confidence").unwrap().is_null(), "{}", field);
+            assert_eq!(e.get("level").unwrap().as_str(), Some("unknown"), "{}", field);
+            assert_eq!(e.get("proof_state").unwrap().as_str(), Some("unknown"), "{}", field);
+        }
+        // Silent lossless stereo: loudness/picture numeric silence
+        // basis, stereo UNKNOWN (no 0.65 silent floor).
+        let silent = parse_json(r#"{"source":{"duration_sec":1,"decoder":"tinytunes-wav","discards":[],"decoder_report":{"decoder":"tinytunes-wav","channels":2,"discards":[]}},"summary":{},"melody":{"pitch_hz":[null,null],"source":[null,null]},"timeline":[{"start_sec":0,"end_sec":0.25,"rms_db":-120},{"start_sec":0.25,"end_sec":0.5,"rms_db":-120}],"sections":[{"start_sec":0}],"picture":{"windows_db":[[-140,-140],[-140,-140]]},"self_check":{"checks":[{"passed":true},{"passed":true}]}}"#).unwrap();
+        let c = confidence_json(&silent).unwrap();
+        assert_eq!(c.get("loudness_bands").unwrap().get("confidence").unwrap().as_f64(), Some(0.95));
+        assert_eq!(c.get("loudness_bands").unwrap().get("basis_token").unwrap().as_str(), Some("silence-measured"));
+        assert!(c.get("stereo_space").unwrap().get("confidence").unwrap().is_null());
+        assert!(c.get("tempo").unwrap().get("confidence").unwrap().is_null());
+    }
+    #[test]
+    fn stereo_confidence_classes_parity() {
+        // Hand-computed Python-parity values:
+        // value = class_cap * sharing * (0.85+0.15*sounding_share).
+        let shape = |source: &str, rms: &str| parse_json(&format!(
+            r#"{{"source":{{"duration_sec":10,{}}},"summary":{{}},"melody":{{"pitch_hz":[440],"source":["yin"]}},"timeline":[{{"start_sec":0,"end_sec":0.25,"rms_db":{}}},{{"start_sec":0.25,"end_sec":0.5,"rms_db":-10}}],"sections":[{{"start_sec":0}}],"picture":{{"windows_db":[[-20,-30]]}},"separation":{{"overall_harmonic_fraction":0.9}},"self_check":{{"checks":[{{"passed":true}}]}}}}"#,
+            source, rms)).unwrap();
+        let lossless = shape(r#""decoder":"tinytunes-wav","discards":[],"decoder_report":{"decoder":"tinytunes-wav","channels":2,"discards":[]}"#, "-20");
+        let e = confidence_json(&lossless).unwrap();
+        let e = e.get("stereo_space").unwrap();
+        assert_eq!(e.get("confidence").unwrap().as_f64(), Some(0.88));
+        assert_eq!(e.get("basis_token").unwrap().as_str(), Some("stereo-lossless"));
+        // Half sounding: 0.88 * 0.925 = 0.814 -> 0.81.
+        let half = shape(r#""decoder":"tinytunes-wav","discards":[],"decoder_report":{"decoder":"tinytunes-wav","channels":2,"discards":[]}"#, "-120");
+        let e = confidence_json(&half).unwrap();
+        assert_eq!(e.get("stereo_space").unwrap().get("confidence").unwrap().as_f64(), Some(0.81));
+        // Shared: 0.65*(1-0.2-0.05)=0.4875 -> 0.49.
+        let shared = shape(r#""decoder":"tinytunes-mp3","discards":[{"kind":"joint-stereo","joint_frame_share":0.5,"ms_frame_share":0.4,"intensity_frame_share":0.1}],"decoder_report":{"decoder":"tinytunes-mp3","channels":2}"#, "-20");
+        let e = confidence_json(&shared).unwrap();
+        let e = e.get("stereo_space").unwrap();
+        assert_eq!(e.get("confidence").unwrap().as_f64(), Some(0.49));
+        assert!(e.get("basis").unwrap().as_str().unwrap().contains("shared class uncalibrated"));
+        // AAC sharing: 0.65*0.75=0.4875 -> 0.49 (branch parity).
+        let aac = shape(r#""decoder":"tinytunes-aac","discards":[{"kind":"aac-tools","ms_bands":12,"intensity_bands":3}],"decoder_report":{"decoder":"tinytunes-aac","channels":2}"#, "-20");
+        let e = confidence_json(&aac).unwrap();
+        let e = e.get("stereo_space").unwrap();
+        assert_eq!(e.get("confidence").unwrap().as_f64(), Some(0.49));
+        assert_eq!(e.get("basis_token").unwrap().as_str(), Some("stereo-aac-tools"));
+        // MP3 no-joint counted: 0.65.
+        let no_joint = shape(r#""decoder":"tinytunes-mp3","discards":[],"decoder_report":{"decoder":"tinytunes-mp3","channels":2}"#, "-20");
+        let e = confidence_json(&no_joint).unwrap();
+        assert_eq!(e.get("stereo_space").unwrap().get("confidence").unwrap().as_f64(), Some(0.65));
     }
     #[test]
     fn eye_contains_sections() {

@@ -9,10 +9,11 @@ pub mod dec_wav_flac;
 pub mod dec_mp3;
 pub mod dec_aac;
 pub mod step6;
+pub mod connections;
 
 pub const SAMPLE_RATE: u32 = 16_000;
 pub const WINDOW_SECONDS: f64 = 0.25;
-pub const SCHEMA_VERSION: &str = "tinytunes.audio-perception/v1";
+pub const SCHEMA_VERSION: &str = "tinytunes.audio-perception/v2";
 
 pub const BASS_CUTOFF_HZ: f64 = 250.0;
 pub const TREBLE_CUTOFF_HZ: f64 = 2000.0;

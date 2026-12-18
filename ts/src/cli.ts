@@ -15,6 +15,28 @@ interface Melody { frame_sec: number; pitch_hz: number[]; source: string[]; cont
 interface Rhythm {
   beats_sec: number[]; tempo_bpm: number | null;
   tempo_window: [number, number] | null;
+  // Share of onset windows supporting the selected tempo.
+  // Missing/null support means tempo confidence is UNKNOWN.
+  tempo_support_fraction?: number | null;
+}
+// Schema v2: confidence null = UNKNOWN (absent evidence),
+// distinct from a measured numeric 0.0.  Never coerce to 0.
+type ConfidenceLevel = "high" | "medium" | "low" | "unknown";
+type ProofState = "measured" | "estimated" | "tuned-on-known" |
+  "calibrated-on-fixtures" | "uncalibrated" | "unknown" | "blind-tested";
+interface ConfidenceEntry {
+  confidence: number | null; level: ConfidenceLevel;
+  basis: string; proof_state: ProofState;
+  content_confidence?: number | null;
+  [key: string]: unknown;
+}
+interface ConfidenceBlock {
+  loudness_bands?: ConfidenceEntry; tempo?: ConfidenceEntry;
+  melody_pitch?: ConfidenceEntry; sections?: ConfidenceEntry;
+  separation_timbre_peakiness?: ConfidenceEntry;
+  picture?: ConfidenceEntry; stereo_space?: ConfidenceEntry;
+  naming?: ConfidenceEntry;
+  [key: string]: ConfidenceEntry | undefined;
 }
 interface Texture {
   separation: { window_sec: number; harmonic_fraction: number[];
@@ -36,8 +58,23 @@ interface Structure {
   unknowns: { topic: string; what: string; evidence: string }[];
   unknowns_timeline: { start_sec: number; unknowns: string[] }[];
 }
+interface ConnectionsField { schema: string; t0_sec: number; frame_sec: number;
+  frames: number; coverage: number;
+  unknown_spans: { start_sec: number; end_sec: number; reason: string }[];
+  grade: string; grade_detail?: string; [key: string]: unknown }
+interface Connections { schema: "tinytunes.connections/v1" | "tinytunes.connections/v2";
+  producer: Record<string, unknown>;
+  formant_track?: ConnectionsField; independence?: ConnectionsField;
+  lattice_track?: ConnectionsField; split_spectra?: ConnectionsField;
+  picture_phase?: ConnectionsField; stereo_fine?: ConnectionsField;
+  omitted_fields?: string[] }
 interface CoreResult {
-  schema_version: string; sample_rate: number; window_seconds: number;
+  // v1 is historical only; new producers emit v2.
+  schema_version: "tinytunes.audio-perception/v1" |
+    "tinytunes.audio-perception/v2" | string;
+  proof_state_schema?: "tinytunes.proof-state/v2" | string;
+  confidence?: ConfidenceBlock;
+  sample_rate: number; window_seconds: number;
   engine: string; frequencies_hz: number[]; windows: WindowResult[];
   melody: Melody; rhythm: Rhythm;
   texture: Texture; peakiness: Peakiness; structure: Structure;
@@ -61,7 +98,7 @@ interface DecodeResult { engine: string; decoder: string;
   fallback_reason?: string; [key: string]: unknown }
 interface Step4Result { engine: string; [key: string]: unknown }
 const step4Modes: string[] = ["split", "lattice", "partials", "ttp-encode", "ttp-decode", "decode",
-  "naming", "stereo", "fingerprint", "confidence", "eye", "npc", "listening"];
+  "naming", "stereo", "fingerprint", "confidence", "eye", "npc", "listening", "connections"];
 const input: string = process.argv[2] ?? "-";
 const proc = step4Modes.includes(input)
   ? spawnSync(bin, process.argv.slice(2), { maxBuffer: 64 * 1024 * 1024 })

@@ -5,7 +5,7 @@
 h1{font-size:20px}h2{font-size:15px;color:#9cf;margin:18px 0 6px}
 canvas{width:100%;background:#000;border-radius:8px}
 .bar{height:14px;background:#333;border-radius:7px;overflow:hidden}
-.fill{height:100%;background:#4caf50}.low{background:#e53935}
+.fill{height:100%;background:#4caf50}.unknown{background:#888}.low{background:#e53935}
 .medium{background:#fb8c00}
 .row{display:grid;grid-template-columns:170px 1fr 130px;gap:8px;
 align-items:center;margin:4px 0;font-size:13px}
@@ -57,8 +57,8 @@ document.getElementById('seglist').innerHTML=D.segments.map(s=>
 document.getElementById('conf').innerHTML=
  Object.entries(D.confidence).map(([k,v])=>
  `<div class="row"><span>${k}</span><div class="bar">`+
- `<div class="fill ${v.level}" style="width:${v.confidence*100}%"></div></div>`+
- `<span>${v.confidence} ${v.level}</span></div><small>${v.basis}</small>`).join('');
+ `<div class="fill ${v.level}" style="width:${v.confidence===null?0:v.confidence*100}%"></div></div>`+
+ `<span>${v.confidence===null?'UNKNOWN':v.confidence} ${v.level}${('content_confidence' in v)?` content: ${v.content_confidence===null?'UNKNOWN':v.content_confidence}`:''}</span></div><small>${v.basis}</small>`).join('');
 document.getElementById('sum').textContent=
  JSON.stringify(D.summary,null,1);
 </script></body></html>

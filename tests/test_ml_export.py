@@ -24,13 +24,17 @@ class MlExportTests(unittest.TestCase):
             self.assertGreater(result["file_bytes"], 0)
             meta, tensors = read_safetensors(out)
             self.assertEqual(meta["format"],
-                             "tinytunes-ml/v2 safetensors-compatible")
+                             "tinytunes-ml/v3 safetensors-compatible")
             self.assertEqual(tensors["picture_db"][1], [4, 2])
             self.assertEqual(tensors["naming_label_ids"][2], [0])
             self.assertEqual(tensors["partial_bin"][1][1:], [2, 16])
             self.assertEqual(tensors["partial_neigh_q"][0], "I8")
             self.assertEqual(tensors["partial_neigh_q"][1][1:], [2, 16, 4])
             self.assertEqual(tensors["residual_band_q"][1][1:], [2, 24])
+            self.assertEqual(tensors["confidence"][1], [8])
+            self.assertEqual(tensors["confidence_unknown_mask"][1], [8])
+            self.assertEqual(meta["confidence_mask_state"], "present")
+            self.assertEqual(meta["naming_run"], "true")
             self.assertEqual(meta["top_k"], "16")
             self.assertEqual(meta["residual_bands"], "24")
             self.assertIn("quantization_discards", meta)
@@ -51,7 +55,7 @@ class ProofStateTests(unittest.TestCase):
             result = ml_export_file(analysis, left, left, out)
             meta, _ = read_safetensors(out)
             self.assertEqual(meta["label_proof_state"], "tuned-on-known")
-            self.assertEqual(meta["confidence_calibration"], "calibrated-on-fixtures")
+            self.assertEqual(meta["confidence_calibration"], "uncalibrated")  # parked until stage-2 calibration earns it
             self.assertIn("naming_label_ids", meta["tensor_proof_states_json"])
             self.assertIn("partial_neigh_q", meta["tensor_proof_states_json"])
             self.assertEqual(result["proof_state"]["label_proof_state"],

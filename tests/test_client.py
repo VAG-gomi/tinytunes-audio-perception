@@ -53,7 +53,7 @@ class ClientTests(unittest.TestCase):
         self.assertIn("POST /v1/analyze", self.client.capabilities()["endpoints"])
         with tempfile.TemporaryDirectory() as directory:
             analysis = self.client.analyze_file(self.make_fixture(directory), max_seconds=1)
-            self.assertEqual(analysis.schema_version, "tinytunes.audio-perception/v1")
+            self.assertEqual(analysis.schema_version, "tinytunes.audio-perception/v2")
             self.assertGreater(len(analysis.timeline), 0)
             self.assertIn("Signal observations", analysis.agent_context())
 
@@ -64,7 +64,7 @@ class ClientTests(unittest.TestCase):
                 "analyze_audio",
                 {"audio_path": str(self.make_fixture(directory)), "max_seconds": 1},
             )
-            self.assertEqual(result["schema_version"], "tinytunes.audio-perception/v1")
+            self.assertEqual(result["schema_version"], "tinytunes.audio-perception/v2")
 
     def test_options_and_ml_export_pass_through(self):
         with tempfile.TemporaryDirectory() as directory:

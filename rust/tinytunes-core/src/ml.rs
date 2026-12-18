@@ -87,13 +87,30 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
         }
         tensors.push(Tensor { name: "naming_label_ids", dtype: "I64", shape: vec![wins.len()], payload: p });
     }
-    let mut conf_names: Vec<String> = Vec::new();
-    if let Some(Json::Obj(m)) = analysis.get("confidence") {
-        conf_names = m.iter().map(|(k, _)| k.clone()).collect();
-        conf_names.sort();
-        let vals: Vec<f64> = conf_names.iter().map(|k| analysis.get("confidence").and_then(|c| c.get(k)).and_then(|v| v.get("confidence")).and_then(|v| v.as_f64()).unwrap_or(0.0)).collect();
-        tensors.push(t_f32("confidence", vec![vals.len()], &vals));
+    // Fixed-8 confidence + unknown mask (stage-2 D5): seven
+    // fields in canonical order + naming slot always present.
+    // Null/absent/not-run = value 0.0 + mask 1; measured 0.0
+    // keeps mask 0. NaN forbidden.
+    let conf_fields = ["loudness_bands","tempo","melody_pitch","sections","separation_timbre_peakiness","picture","stereo_space"];
+    let mut conf_names: Vec<String> = conf_fields.iter().map(|v| v.to_string()).collect();
+    conf_names.push("naming".into());
+    let mut vals: Vec<f64> = Vec::new();
+    let mut mask: Vec<f64> = Vec::new();
+    for k in &conf_fields {
+        match analysis.get("confidence").and_then(|c| c.get(k)).and_then(|v| v.get("confidence")) {
+            Some(Json::Num(n)) if n.is_finite() => { vals.push(*n); mask.push(0.0); }
+            _ => { vals.push(0.0); mask.push(1.0); }
+        }
     }
+    let naming_entry = analysis.get("confidence").and_then(|c| c.get("naming"))
+        .or_else(|| analysis.get("naming").and_then(|n| n.get("confidence")));
+    let naming_run = naming_entry.is_some();
+    match naming_entry.and_then(|v| v.get("content_confidence").or_else(|| v.get("confidence"))) {
+        Some(Json::Num(n)) if n.is_finite() => { vals.push(*n); mask.push(0.0); }
+        _ => { vals.push(0.0); mask.push(1.0); }
+    }
+    tensors.push(t_f32("confidence", vec![8], &vals));
+    tensors.push(t_f32("confidence_unknown_mask", vec![8], &mask));
     if let Some(wins) = analysis.get("stereo").and_then(|s| s.get("windows")).and_then(|v| v.as_arr()) {
         if !wins.is_empty() {
             let keys = ["balance", "correlation", "width_side_share", "centroid_full_hz"];
@@ -172,7 +189,7 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
     let vocab_json = format!("[{}]", vocab.iter().map(|v| json_quote(v)).collect::<Vec<_>>().join(","));
     let conf_json = format!("[{}]", conf_names.iter().map(|v| json_quote(v)).collect::<Vec<_>>().join(","));
     let meta: Vec<(&str, String)> = vec![
-        ("format", "tinytunes-ml/v2 safetensors-compatible".into()),
+        ("format", "tinytunes-ml/v3 safetensors-compatible".into()),
         ("spec", "docs/ml-format.md".into()),
         ("sample_rate", SR.to_string()), ("frame", FRAME.to_string()),
         ("hop", HOP.to_string()), ("top_k", TOP_K.to_string()),
@@ -186,10 +203,19 @@ pub fn ml_export(analysis: &Json, left: &[f64], right: &[f64]) -> (Vec<u8>, usiz
         ("quantization_discards", "partial amplitude 8-bit log dB, phase 8-bit, top-16 peaks/frame/channel, neighbour ratios I8 scale 64, residual 24 log bands; rebuild is construction/enhancement, not waveform identity".into()),
         ("judgement", "owner ear is the final bar".into()),
         ("label_proof_state", "tuned-on-known".into()),
-        ("label_proof_detail", "texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN".into()),
-        ("confidence_calibration", "calibrated-on-fixtures".into()),
-        ("confidence_proof_detail", "calibrated on known-truth synthetic fixtures 2026-12-14 (docs/confidence-calibration.md); not blind-tested probability".into()),
-        ("tensor_proof_states_json", "{\"confidence\": \"calibrated-on-fixtures\", \"fingerprint_harmonics\": \"measured\", \"melody_pitch_hz\": \"measured\", \"naming_label_ids\": \"tuned-on-known\", \"partial_amp_q\": \"measured\", \"partial_bin\": \"measured\", \"partial_neigh_q\": \"measured\", \"partial_phase_q\": \"measured\", \"picture_db\": \"measured\", \"picture_frequencies_hz\": \"measured\", \"residual_band_q\": \"measured\", \"stereo\": \"measured\", \"timeline\": \"measured\"}".into()),
+        ("label_proof_detail", "texture-only names; rules tuned on known kinds/songs; blind naming test owed (docs/blind-naming-protocol.md); identity/words UNKNOWN; gate confidence and content confidence are separate claims (content_confidence is null/unknown where content is UNKNOWN); antiphase naming is Python-door only, excluded from Rust parity (naming divergence by door)".into()),
+        ("proof_state_schema", "tinytunes.proof-state/v2".into()),
+        ("naming_run", if naming_run { "true".into() } else { "false".into() }),
+        ("naming_content_unknown", if naming_entry.map(|v| matches!(v.get("content_confidence"), Some(Json::Null))).unwrap_or(false) { "true".into() } else { "false".into() }),
+        ("confidence_mask_state", "present".into()),
+        ("confidence_unknown_mask", "confidence_unknown_mask F32[8]; 1=null/absent/not-run, 0=numeric (including measured 0.0)".into()),
+        ("source_schema_version", analysis.get("schema_version").and_then(|v| v.as_str()).unwrap_or("tinytunes.audio-perception/v2").into()),
+        ("schema_version", analysis.get("schema_version").and_then(|v| v.as_str()).unwrap_or("tinytunes.audio-perception/v2").into()),
+        ("historical_v1", "false".into()),
+        ("confidence_calibration", "uncalibrated".into()),
+        ("confidence_proof_detail", "stage-2 evidence-strength formulas; parked uncalibrated until the expanded calibration run earns calibrated-on-fixtures per field/input class; not blind-tested probability".into()),
+        ("tensor_proof_states_json", "{\"confidence\": \"uncalibrated\", \"confidence_unknown_mask\": \"measured\", \"fingerprint_harmonics\": \"estimated\", \"melody_pitch_hz\": \"estimated\", \"naming_label_ids\": \"tuned-on-known\", \"partial_amp_q\": \"estimated\", \"partial_bin\": \"estimated\", \"partial_neigh_q\": \"estimated\", \"partial_phase_q\": \"estimated\", \"picture_db\": \"measured\", \"picture_frequencies_hz\": \"measured\", \"residual_band_q\": \"estimated\", \"stereo\": \"measured\", \"timeline\": \"measured\"}".into()),
+        ("tensor_proof_details_json", "{\"confidence\": \"uncalibrated: stage-2 evidence-strength values; per-field proof_state in analysis JSON; null slots are unknown and identified by confidence_unknown_mask\", \"confidence_unknown_mask\": \"measured: deterministic encoding of JSON null vs numeric confidence (1=null/absent/not-run, 0=numeric including measured 0.0)\", \"fingerprint_harmonics\": \"estimated: harmonic fingerprint selection relative to a chosen fundamental\", \"melody_pitch_hz\": \"estimated: Viterbi line-following over harmonic-lattice/YIN/autocorrelation candidates; selection-dependent; null-pitch frames encode 0 Hz in the tensor (value-absence bound, not a measured pitch)\", \"naming_label_ids\": \"tuned-on-known: texture rule labels; blind naming test owed; identity/words UNKNOWN\", \"partial_amp_q\": \"estimated: quantized amplitude of selected partials (quantized value of a selected bin)\", \"partial_bin\": \"estimated: top-K spectral peak selection (bin choice is selection-dependent)\", \"partial_neigh_q\": \"estimated: quantized neighbour ratios of selected partials\", \"partial_phase_q\": \"estimated: quantized phase of selected partials\", \"picture_db\": \"measured: deterministic 64-bin picture from decoded samples; floor clipping at -140 dB is a stated bound, clipped bins are floor values, not measured levels\", \"picture_frequencies_hz\": \"measured: deterministic log-spaced bin centre frequencies (constants of the picture geometry)\", \"residual_band_q\": \"estimated: residual after selected-partial removal, quantized; selection-dependent like partial_*\", \"stereo\": \"measured: deterministic balance/correlation/width/centroid transforms of decoded channels; silent-window 0.0 values are a value bound, not absence encoding\", \"timeline\": \"measured: deterministic window RMS/band transforms; band shares gated to 0.0 on silent windows are estimated/gated values, not measured shares\"}".into()),
         ("proof_state_law", "unproven labels must not be trusted as ground truth by ML consumers".into()),
     ];
     let mut header = String::from("{\"__metadata__\":{");
