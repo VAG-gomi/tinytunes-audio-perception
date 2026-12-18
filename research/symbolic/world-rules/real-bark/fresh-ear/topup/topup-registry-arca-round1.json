@@ -1,0 +1,39 @@
+{
+ "admitted": [
+  {
+   "freesound_id": "479645",
+   "stratum": "layered",
+   "source": "ARCA23K (Zenodo 5117901)",
+   "uploader": "craigsmith",
+   "title": "R29-55-Two Dogs Bark in Room.wav",
+   "description": "Two dogs barking in large room. Very short.",
+   "tags": [
+    "Vintage",
+    "Optical",
+    "Animals",
+    "Dogs"
+   ],
+   "labels": [
+    "Bark"
+   ],
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "licence": "CC0",
+   "source_url": "https://freesound.org/people/craigsmith/sounds/479645",
+   "attribution": "\"R29-55-Two Dogs Bark in Room.wav\" by craigsmith (Freesound 479645), http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_s": 5.0,
+   "input_lufs": -27.2,
+   "input_true_peak_dbtp": -17.16,
+   "gain_to_target_db": 11.2,
+   "local_file": "fresh-ear/topup/pool/479645.wav",
+   "local_sha256": "16022dac2d498f61d2052494093c9d4accf91d6670cc87243cc77bfd30168d20",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "ARCA23K split-zip range-extracted single file via Zenodo (declared)"
+  }
+ ],
+ "rejections": {
+  "echo:duration": 2,
+  "layered:duration": 4,
+  "layered:loudness_infeasible": 1
+ }
+}

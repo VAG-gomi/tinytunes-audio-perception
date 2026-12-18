@@ -1,0 +1,155 @@
+{
+ "material": "disjoint synthetic calibration, seed 20261215, not sweep/holdout/burned",
+ "rows": [
+  {
+   "case": "moving_formant_voice",
+   "formant_movement": 0.6394,
+   "independence": 0.0,
+   "coherence_single": 1.0,
+   "cycle_stability": 0.0,
+   "raw": {
+    "formant_excursion_ratio": 1.2099,
+    "phrase_raw": 0.5458,
+    "trajectory_raw": 0.8671,
+    "dominant_excursion_cents": 710.8,
+    "pitch_jitter_cents_dom": 250.2,
+    "independence_raw": 0.0001,
+    "band_decorrelation": 0.0001,
+    "separate_band_onset_fraction": 0.0,
+    "band_coherence": 0.9999,
+    "band_share": {
+     "bass": 0.0851,
+     "mid": 0.9125,
+     "high": 0.0024
+    },
+    "space": "UNKNOWN"
+   }
+  },
+  {
+   "case": "static_formant_hum",
+   "formant_movement": 0.0,
+   "independence": 0.0,
+   "coherence_single": 1.0,
+   "cycle_stability": 1.0,
+   "raw": {
+    "formant_excursion_ratio": 1.0,
+    "phrase_raw": 0.0,
+    "trajectory_raw": 0.0,
+    "dominant_excursion_cents": 0.0,
+    "pitch_jitter_cents_dom": 0.0,
+    "independence_raw": 0.0,
+    "band_decorrelation": 0.0,
+    "separate_band_onset_fraction": 0.0,
+    "band_coherence": 1.0,
+    "band_share": {
+     "bass": 0.085,
+     "mid": 0.915,
+     "high": 0.0
+    },
+    "space": "UNKNOWN"
+   }
+  },
+  {
+   "case": "single_bark_like",
+   "formant_movement": 0.0,
+   "independence": 0.0,
+   "coherence_single": 1.0,
+   "cycle_stability": 1.0,
+   "raw": {
+    "formant_excursion_ratio": 1.0242,
+    "phrase_raw": 0.5429,
+    "trajectory_raw": 0.0,
+    "dominant_excursion_cents": 0.0,
+    "pitch_jitter_cents_dom": 0.0,
+    "independence_raw": 0.0,
+    "band_decorrelation": 0.0001,
+    "separate_band_onset_fraction": 0.0,
+    "band_coherence": 0.9999,
+    "band_share": {
+     "bass": 0.0027,
+     "mid": 0.9761,
+     "high": 0.0212
+    },
+    "space": "UNKNOWN"
+   }
+  },
+  {
+   "case": "voice_plus_independent_bed",
+   "formant_movement": 0.2442,
+   "independence": 1.0,
+   "coherence_single": 0.0,
+   "cycle_stability": 0.0,
+   "raw": {
+    "formant_excursion_ratio": 1.111,
+    "phrase_raw": 0.0,
+    "trajectory_raw": 0.5235,
+    "dominant_excursion_cents": 1449.4,
+    "pitch_jitter_cents_dom": 580.9,
+    "independence_raw": 0.7771,
+    "band_decorrelation": 0.5948,
+    "separate_band_onset_fraction": 1.0,
+    "band_coherence": 0.4052,
+    "band_share": {
+     "bass": 0.0258,
+     "mid": 0.5745,
+     "high": 0.3997
+    },
+    "space": "UNKNOWN"
+   }
+  },
+  {
+   "case": "two_independent_trains",
+   "formant_movement": 0.8855,
+   "independence": 1.0,
+   "coherence_single": 0.0,
+   "cycle_stability": 0.0,
+   "raw": {
+    "formant_excursion_ratio": 1.2714,
+    "phrase_raw": 0.0,
+    "trajectory_raw": 0.7176,
+    "dominant_excursion_cents": 924.6,
+    "pitch_jitter_cents_dom": 457.5,
+    "independence_raw": 0.7657,
+    "band_decorrelation": 0.5741,
+    "separate_band_onset_fraction": 1.0,
+    "band_coherence": 0.4259,
+    "band_share": {
+     "bass": 0.3781,
+     "mid": 0.6219,
+     "high": 0.0
+    },
+    "space": "UNKNOWN"
+   }
+  },
+  {
+   "case": "single_bass_repeater",
+   "formant_movement": 0.0,
+   "independence": 0.0685,
+   "coherence_single": 0.0,
+   "cycle_stability": 0.0,
+   "raw": {
+    "formant_excursion_ratio": 1.0,
+    "phrase_raw": 0.0,
+    "trajectory_raw": 0.8882,
+    "dominant_excursion_cents": 1200.0,
+    "pitch_jitter_cents_dom": 439.6,
+    "independence_raw": 0.3705,
+    "band_decorrelation": 0.6737,
+    "separate_band_onset_fraction": 0.0,
+    "band_coherence": 0.3263,
+    "band_share": {
+     "bass": 0.9626,
+     "mid": 0.0374,
+     "high": 0.0
+    },
+    "space": "UNKNOWN"
+   }
+  }
+ ],
+ "checks": {
+  "formant_moving_gt_static": true,
+  "independence_layered_gt_single_bark": true,
+  "independence_two_trains_gt_bass_single": true
+ },
+ "all_checks_pass": true
+}

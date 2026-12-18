@@ -1,0 +1,1127 @@
+{
+ "suite": "tinytunes-symbolic-v2-fresh-scenes",
+ "version": 1,
+ "date": "2026-12-15",
+ "design": "BIBLE-v2-DESIGN.md",
+ "design_sha256": "3471e0c3b263c992b6c89770ce9bc1b9971295620706049a09f5ac23bc98919a",
+ "stage": "stage0 only: manifest + generator spec + measurement-obligation audit; no generation, no draw, no seed, no tuning",
+ "families_count": 16,
+ "variants_per_family": 8,
+ "total": 128,
+ "sweep": 64,
+ "holdout": 64,
+ "slots_per_family_per_half": 4,
+ "denominators_fixed": {
+  "total": 128,
+  "sweep": 64,
+  "holdout": 64,
+  "per_family": 8,
+  "per_family_half": 4
+ },
+ "identical_multisets": "shape roster and duration multiset [6,8,10,12]s identical per family per half; only mechanism-dimension range differs",
+ "seed_derivation": "sha256(manifest_sha256 || owner_seed || family || half || slot || draw_index) -> uniform draws; owner seed given only after manifest hash approved; no seed = no draw; no redraw ever",
+ "draw_rule": "mechanism value uniform in half range; secondary parameters uniform in generator-spec ranges; draw_index starts 0",
+ "exclusion_criteria_preregistered": [
+  "synthesis peak > -1 dBFS after normalisation (clipping)",
+  "duration mismatch > 0.05s",
+  "silent fixture (peak <= -60 dBFS) in a non-padding family",
+  "generator exception / NaN sample"
+ ],
+ "replacement_rule": "excluded fixture replaced by next PRNG draw same slot (draw_index+1); second exclusion in same slot = miss in denominator, reported",
+ "holdout_rule": "holdout generated and scored exactly once at stage 2; predictions/forbidden/residue/confidence sealed by hash before truth comparison each stage; no tuning after holdout",
+ "story_grammar": {
+  "voice-like": {
+   "required": [
+    "pitched_body",
+    "formant_movement",
+    "phrase_structure"
+   ],
+   "permitted": [
+    "breath_noise",
+    "pitch_variability",
+    "event_train",
+    "discrete_decay",
+    "syllabic_modulation",
+    "envelope_coherence_single"
+   ],
+   "forbidden": [
+    "cycle_stability_high",
+    "digital_padding_bed",
+    "broadband_turbulence"
+   ]
+  },
+  "voice-range": {
+   "required": [
+    "pitched_body",
+    "formant_movement"
+   ],
+   "permitted": [
+    "breath_noise",
+    "phrase_structure",
+    "hf_body",
+    "pitch_variability"
+   ],
+   "forbidden": [
+    "cycle_stability_high",
+    "digital_padding_bed"
+   ]
+  },
+  "machine-cycle": {
+   "required": [
+    "cycle_stability_high",
+    "sustain_excitation"
+   ],
+   "permitted": [
+    "pitched_body",
+    "bass_body",
+    "event_train",
+    "regular_repeater",
+    "broadband_turbulence"
+   ],
+   "forbidden": [
+    "formant_movement",
+    "phrase_structure",
+    "breath_noise"
+   ]
+  },
+  "percussive": {
+   "required": [
+    "strike_excitation",
+    "event_train"
+   ],
+   "permitted": [
+    "discrete_decay",
+    "regular_repeater",
+    "broadband_turbulence",
+    "bass_body"
+   ],
+   "forbidden": [
+    "trajectory_continuity",
+    "continuous_bed",
+    "formant_movement"
+   ]
+  },
+  "sparse-events": {
+   "required": [
+    "discrete_decay",
+    "room_tone_bed"
+   ],
+   "permitted": [
+    "event_train",
+    "strike_excitation"
+   ],
+   "forbidden": [
+    "digital_padding_bed",
+    "event_bed",
+    "regular_repeater",
+    "continuous_bed"
+   ]
+  },
+  "sparse-padded": {
+   "required": [
+    "discrete_decay",
+    "digital_padding_bed"
+   ],
+   "permitted": [
+    "event_train",
+    "strike_excitation"
+   ],
+   "forbidden": [
+    "room_tone_bed",
+    "event_bed",
+    "continuous_bed"
+   ]
+  },
+  "noise-bed": {
+   "required": [
+    "continuous_bed",
+    "broadband_turbulence"
+   ],
+   "permitted": [
+    "event_train",
+    "bass_body",
+    "event_bed"
+   ],
+   "forbidden": [
+    "pitched_body",
+    "formant_movement",
+    "discrete_decay"
+   ]
+  },
+  "bass-body": {
+   "required": [
+    "bass_body"
+   ],
+   "permitted": [
+    "continuous_bed",
+    "regular_repeater",
+    "event_train",
+    "sustain_excitation",
+    "pitched_body",
+    "envelope_coherence_single"
+   ],
+   "forbidden": [
+    "formant_movement",
+    "hf_body",
+    "digital_padding_bed"
+   ]
+  },
+  "layered": {
+   "required": [
+    "independence_evidence"
+   ],
+   "permitted": [
+    "pitched_body",
+    "bass_body",
+    "continuous_bed",
+    "event_train",
+    "formant_movement",
+    "event_bed",
+    "regular_repeater"
+   ],
+   "forbidden": [
+    "digital_padding_bed",
+    "envelope_coherence_single"
+   ]
+  },
+  "sustained-pad": {
+   "required": [
+    "sustain_excitation",
+    "continuous_bed",
+    "pitched_body"
+   ],
+   "permitted": [
+    "trajectory_continuity",
+    "formant_movement"
+   ],
+   "forbidden": [
+    "event_train",
+    "discrete_decay",
+    "strike_excitation",
+    "phrase_structure"
+   ]
+  },
+  "swept-tonal": {
+   "required": [
+    "trajectory_continuity",
+    "pitched_body"
+   ],
+   "permitted": [
+    "sustain_excitation",
+    "continuous_bed"
+   ],
+   "forbidden": [
+    "strike_excitation",
+    "event_train",
+    "discrete_decay"
+   ]
+  },
+  "stepped-hybrid": {
+   "required": [
+    "trajectory_continuity",
+    "strike_excitation"
+   ],
+   "permitted": [
+    "pitched_body",
+    "event_train",
+    "discrete_decay"
+   ],
+   "forbidden": [
+    "formant_movement",
+    "phrase_structure"
+   ]
+  },
+  "hf-tonal": {
+   "required": [
+    "hf_body",
+    "pitched_body"
+   ],
+   "permitted": [
+    "trajectory_continuity",
+    "continuous_bed",
+    "sustain_excitation"
+   ],
+   "forbidden": [
+    "bass_body",
+    "broadband_turbulence"
+   ]
+  },
+  "hf-noise": {
+   "required": [
+    "hf_body",
+    "broadband_turbulence"
+   ],
+   "permitted": [
+    "continuous_bed",
+    "event_bed"
+   ],
+   "forbidden": [
+    "pitched_body",
+    "bass_body"
+   ]
+  },
+  "mixed-unknown": {
+   "required": [],
+   "permitted": [],
+   "forbidden": []
+  }
+ },
+ "specificity_weights": {
+  "bass_body": {
+   "stories_admitting": 5,
+   "specificity_weight": 0.2
+  },
+  "breath_noise": {
+   "stories_admitting": 2,
+   "specificity_weight": 0.5
+  },
+  "broadband_turbulence": {
+   "stories_admitting": 4,
+   "specificity_weight": 0.25
+  },
+  "continuous_bed": {
+   "stories_admitting": 7,
+   "specificity_weight": 0.1429
+  },
+  "cycle_stability_high": {
+   "stories_admitting": 1,
+   "specificity_weight": 1.0
+  },
+  "digital_padding_bed": {
+   "stories_admitting": 1,
+   "specificity_weight": 1.0
+  },
+  "discrete_decay": {
+   "stories_admitting": 5,
+   "specificity_weight": 0.2
+  },
+  "envelope_coherence_single": {
+   "stories_admitting": 2,
+   "specificity_weight": 0.5
+  },
+  "event_bed": {
+   "stories_admitting": 3,
+   "specificity_weight": 0.3333
+  },
+  "event_train": {
+   "stories_admitting": 9,
+   "specificity_weight": 0.1111
+  },
+  "formant_movement": {
+   "stories_admitting": 4,
+   "specificity_weight": 0.25
+  },
+  "hf_body": {
+   "stories_admitting": 3,
+   "specificity_weight": 0.3333
+  },
+  "independence_evidence": {
+   "stories_admitting": 1,
+   "specificity_weight": 1.0
+  },
+  "phrase_structure": {
+   "stories_admitting": 2,
+   "specificity_weight": 0.5
+  },
+  "pitch_variability": {
+   "stories_admitting": 2,
+   "specificity_weight": 0.5
+  },
+  "pitched_body": {
+   "stories_admitting": 9,
+   "specificity_weight": 0.1111
+  },
+  "regular_repeater": {
+   "stories_admitting": 4,
+   "specificity_weight": 0.25
+  },
+  "room_tone_bed": {
+   "stories_admitting": 1,
+   "specificity_weight": 1.0
+  },
+  "strike_excitation": {
+   "stories_admitting": 4,
+   "specificity_weight": 0.25
+  },
+  "sustain_excitation": {
+   "stories_admitting": 5,
+   "specificity_weight": 0.2
+  },
+  "syllabic_modulation": {
+   "stories_admitting": 1,
+   "specificity_weight": 1.0
+  },
+  "trajectory_continuity": {
+   "stories_admitting": 4,
+   "specificity_weight": 0.25
+  }
+ },
+ "specificity_rule": "weight = 1/(stories admitting atom as required or permitted), computed from grammar above, not fitted to outcomes (M1)",
+ "atom_anchors": {
+  "pitched_body": {
+   "measure": "pitch_presence x pitch_confidence (measure.py, windowed in v2)",
+   "ramp": [
+    0.15,
+    0.55
+   ],
+   "provenance": "physical: majority of audible windows pitched"
+  },
+  "formant_movement": {
+   "measure": "formant-track centroid excursion ratio over phrase (NEW, L4 obligation)",
+   "ramp": [
+    1.05,
+    1.3
+   ],
+   "provenance": "physical: tract shape change moves formants >=~30%"
+  },
+  "phrase_structure": {
+   "measure": "phrase grouping: energy-group/gap alternation score (NEW derivation from 10ms envelope)",
+   "ramp": [
+    0.25,
+    0.6
+   ],
+   "provenance": "physical: breath groups vs continuous input"
+  },
+  "breath_noise": {
+   "measure": "vt_breath (measure.py residual band)",
+   "ramp": [
+    0.2,
+    0.6
+   ],
+   "provenance": "existing ministry term, anchor = term midpoint region"
+  },
+  "pitch_variability": {
+   "measure": "pitch_movement_cents pstdev (measure.py)",
+   "ramp": [
+    15,
+    80
+   ],
+   "provenance": "physical: controlled pitch not cycle-locked"
+  },
+  "syllabic_modulation": {
+   "measure": "syllabic_share 2-8Hz envelope modulation (measure.py)",
+   "ramp": [
+    0.2,
+    0.5
+   ],
+   "provenance": "physical: syllable-rate articulation band"
+  },
+  "cycle_stability_high": {
+   "measure": "cycle jitter pstdev % + periodicity stability over windows (NEW derivation, L5)",
+   "ramp_jitter_pct": [
+    2.0,
+    0.5
+   ],
+   "provenance": "physical: rotational regularity stricter than biological; ramp inverted"
+  },
+  "sustain_excitation": {
+   "measure": "continuous energy input: env duty + decay-absence (NEW derivation)",
+   "ramp": [
+    0.35,
+    0.75
+   ],
+   "provenance": "physical: sustained energy needs continuous input (L1)"
+  },
+  "strike_excitation": {
+   "measure": "attack sharpness: max envelope log-jump per event (NEW derivation from env jumps)",
+   "ramp": [
+    0.3,
+    0.8
+   ],
+   "provenance": "physical: strike attack vs swell"
+  },
+  "event_train": {
+   "measure": "onset_rate_per_sec (measure.py)",
+   "ramp": [
+    0.4,
+    1.5
+   ],
+   "provenance": "existing ministry quantity"
+  },
+  "discrete_decay": {
+   "measure": "post-event decay envelope fit + active_quiet_fraction (measure.py + NEW fit)",
+   "ramp": [
+    0.25,
+    0.6
+   ],
+   "provenance": "physical: decay into bed between events (L2)"
+  },
+  "regular_repeater": {
+   "measure": "onset_regularity (measure.py)",
+   "ramp": [
+    0.45,
+    0.8
+   ],
+   "provenance": "existing ministry quantity"
+  },
+  "broadband_turbulence": {
+   "measure": "flatness / residual_frac (measure.py)",
+   "ramp": [
+    0.2,
+    0.45
+   ],
+   "provenance": "physical: turbulence is broadband aperiodic"
+  },
+  "bass_body": {
+   "measure": "bands.bass share (measure.py)",
+   "ramp": [
+    0.35,
+    0.65
+   ],
+   "provenance": "existing ministry quantity"
+  },
+  "hf_body": {
+   "measure": "hf_tonal_share / above_core_share (measure.py)",
+   "ramp": [
+    0.35,
+    0.65
+   ],
+   "provenance": "existing ministry quantity; core bound 8kHz named"
+  },
+  "continuous_bed": {
+   "measure": "1-quiet_fraction with bed_level_db (measure.py)",
+   "ramp": [
+    0.55,
+    0.85
+   ],
+   "provenance": "existing ministry quantities"
+  },
+  "room_tone_bed": {
+   "measure": "bed_level_db in [-60,-35] and bed continuity (measure.py + NEW continuity)",
+   "ramp_db": [
+    -60,
+    -35
+   ],
+   "provenance": "physical: real space bed above digital floor"
+  },
+  "digital_padding_bed": {
+   "measure": "bed_level_db <= -90 with quiet_fraction (measure.py)",
+   "ramp_db": [
+    -70,
+    -90
+   ],
+   "provenance": "physical: digital silence floor, ramp inverted"
+  },
+  "event_bed": {
+   "measure": "bed excitation: bed-band envelope modulation under events (NEW, L6)",
+   "ramp": [
+    0.3,
+    0.65
+   ],
+   "provenance": "physical: event bed is a source, not silence"
+  },
+  "trajectory_continuity": {
+   "measure": "pitch-track continuity: continuous path fraction (melody.py 50-800Hz; >800Hz NEW)",
+   "ramp": [
+    0.4,
+    0.8
+   ],
+   "provenance": "physical: sweep path vs discrete steps (L7)"
+  },
+  "independence_evidence": {
+   "measure": "separate onset sets + envelope decorrelation + separate pitch tracks (NEW, L8 largest obligation)",
+   "ramp": [
+    0.35,
+    0.65
+   ],
+   "provenance": "physical: two causes, two fingerprints"
+  },
+  "envelope_coherence_single": {
+   "measure": "cross-band envelope correlation of partials (NEW derivation, L3)",
+   "ramp": [
+    0.55,
+    0.85
+   ],
+   "provenance": "physical: one body, one excitation envelope"
+  }
+ },
+ "atom_form": "(strength ramp 0..1, support = fraction of 0.25s windows present, uncertainty, provenance); missing measurement = UNKNOWN strength undefined uncertainty 1, never 0",
+ "complexity_costs": {
+  "per_source_beyond_first": 0.35,
+  "per_layer_beyond_bed": 0.35,
+  "per_action_type_switch": 0.1,
+  "per_free_parameter_offscreen_or_unmeasured_space": 0.25,
+  "per_required_atom_unknown": 0.15,
+  "units": "specificity-weighted credit units; second cause must explain evidence one cause cannot (M2)",
+  "tie_rule": "winner must exceed runner-up by more than complexity difference, else tied set reported (M3)"
+ },
+ "strain_and_confidence_caps": {
+  "law_strain_cap_threshold": 0.6,
+  "obligation_coverage_floor": 0.6,
+  "capped_below": 0.75,
+  "rule": "story straining any law >0.60 or required-atom coverage <0.60 capped below 0.75 regardless of consistency; caps are named law violations"
+ },
+ "bars_holdout_64": {
+  "1_texture": "symbolic >=48/64 AND symbolic >= weighted-6 on identical material",
+  "2_forbidden_targets": "families 1,3,5,7,8,13,15 target stories forbidden >=24/28 with legal story kept every such case",
+  "3_legal_neighbours": "families 2,4,6,9,12,14 legal story kept >=20/24",
+  "4_residue": "mean symbolic residue v2 < mean weighted-label residue under same specificity accounting, holdout and sweep separately",
+  "5_confidence": "gap >=0.10, high-confidence >=0.75 misses <=2, zero misses >=0.90, binned calibration error <=0.15; withdrawn-to-qualitative = bar failed",
+  "6_identity_unknown": "zero identity claims; mixed/UNKNOWN <=16/64",
+  "7_exceptions": "no per-case exceptions; needing one = falsification"
+ },
+ "falsification": "any bar missed => v2 bounded as written, no tuning on holdout; v3 = new bible/new material/new seed or symbolic path stops; passing earns only replacement-candidate card, no naming claim, no CORA start",
+ "weighted_comparator": "current uncommitted implementation, git diff sha256 c379315432ec0c5ca448ead80489c8e7b770eea41a141504873403ee6f6f68bb on HEAD fdf622f2e932dc28dabbce9f97eae14b2b4645d7 (symbolic runs first per design 7.5; if FIX3 lands first, comparator renamed by commit in an amended manifest before seed)",
+ "fix3_relation": "parallel independent: FIX3 manifest f29caa1bbff054101807f94be71f724fb3f8a166e54f57231b69cbaa51bf3b47 separate seed/gates; neither test tunes the other",
+ "interpretations_for_owner_approval": [
+  "I1 machine-cycle admitted as named story (design section 9 decision 2; design recommends naming it)",
+  "I2 synthetic-only verdict first, no real-clip arm in this suite (design section 9 decision 3, recommended)",
+  "I3 story names sparse-padded, swept-tonal, stepped-hybrid admitted so families 5/8/10 have a legal home (same principle as machine-cycle); texture scoring uses these names, weighted comparator mapped in generator spec",
+  "I4 weighted comparator = uncommitted diff c3793154 (symbolic first); FIX3 landing first requires manifest amendment naming commit before seed"
+ ],
+ "families": [
+  {
+   "index": 1,
+   "family": "bark_like_breath_events",
+   "expected_story": "voice-like",
+   "forbidden_target_stories": [
+    "layered"
+   ],
+   "legal_neighbour_story": null,
+   "mechanism_dimension": "burst_duration",
+   "unit": "s",
+   "sweep_range": [
+    0.18,
+    0.45
+   ],
+   "holdout_range": [
+    0.55,
+    1.1
+   ],
+   "gap": 0.1,
+   "failure_neighbourhood_coverage": "holdout covers long-burst zone 0.75-0.95s where bark read layered (FIX2 fresh) and beyond",
+   "shapes": [
+    "single_burst_train",
+    "double_burst",
+    "burst_with_breath_noise",
+    "descending_bursts"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 2,
+   "family": "true_layered_voice_bed",
+   "expected_story": "layered",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "layered",
+   "mechanism_dimension": "bed_level_rel",
+   "unit": "dB",
+   "sweep_range": [
+    -30,
+    -22
+   ],
+   "holdout_range": [
+    -20,
+    -12
+   ],
+   "gap": 2,
+   "failure_neighbourhood_coverage": "holdout louder independent bed: independence must be found, not assumed from co-occurrence",
+   "shapes": [
+    "voice_over_noise_bed",
+    "voice_over_machine",
+    "voice_over_rain_bed",
+    "voice_over_bass_machine"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 3,
+   "family": "stable_machine_hum",
+   "expected_story": "machine-cycle",
+   "forbidden_target_stories": [
+    "voice-like",
+    "voice-range"
+   ],
+   "legal_neighbour_story": null,
+   "mechanism_dimension": "pitch_jitter_std",
+   "unit": "cents",
+   "sweep_range": [
+    8,
+    20
+   ],
+   "holdout_range": [
+    0,
+    5
+   ],
+   "gap": 3,
+   "failure_neighbourhood_coverage": "holdout near-zero jitter + static formants: washing-machine failure zone (stable_machine atom never fired in v1)",
+   "shapes": [
+    "hum_harmonics",
+    "hum_with_cycle_pulse",
+    "electrical_hum",
+    "motor_hum_slow"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 4,
+   "family": "true_voice_phrase",
+   "expected_story": "voice-like",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "voice-like",
+   "mechanism_dimension": "formant_excursion_ratio",
+   "unit": "ratio",
+   "sweep_range": [
+    1.25,
+    1.6
+   ],
+   "holdout_range": [
+    1.08,
+    1.18
+   ],
+   "gap": 0.07,
+   "failure_neighbourhood_coverage": "holdout small formant movement near L4 boundary: voice must be kept on phrase/breath evidence",
+   "shapes": [
+    "phrase_formant_sweep",
+    "syllabic_phrases",
+    "pitch_glide_phrase",
+    "breathy_phrase"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 5,
+   "family": "padded_sparse_events",
+   "expected_story": "sparse-padded",
+   "forbidden_target_stories": [
+    "sparse-events"
+   ],
+   "legal_neighbour_story": null,
+   "mechanism_dimension": "padding_fraction",
+   "unit": "frac",
+   "sweep_range": [
+    0.3,
+    0.5
+   ],
+   "holdout_range": [
+    0.6,
+    0.85
+   ],
+   "gap": 0.1,
+   "failure_neighbourhood_coverage": "holdout majority digital padding: padded-silence->sparse failure zone (v1 forbade only 1/8 fresh)",
+   "shapes": [
+    "padded_clicks",
+    "padded_tone_bursts",
+    "padded_noise_pops",
+    "padded_bass_hits"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 6,
+   "family": "true_sparse_room_tone",
+   "expected_story": "sparse-events",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "sparse-events",
+   "mechanism_dimension": "room_tone_level",
+   "unit": "dBFS",
+   "sweep_range": [
+    -55,
+    -48
+   ],
+   "holdout_range": [
+    -46,
+    -38
+   ],
+   "gap": 2,
+   "failure_neighbourhood_coverage": "holdout louder room tone: sparse must survive a real bed, padding law must not overfire",
+   "shapes": [
+    "sparse_clicks_room",
+    "sparse_tones_room",
+    "sparse_pops_room",
+    "sparse_hits_room"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 7,
+   "family": "event_bed_plus_events",
+   "expected_story": "noise-bed",
+   "forbidden_target_stories": [
+    "sparse-events"
+   ],
+   "legal_neighbour_story": "noise-bed",
+   "mechanism_dimension": "bed_level_rel",
+   "unit": "dB",
+   "sweep_range": [
+    -28,
+    -20
+   ],
+   "holdout_range": [
+    -18,
+    -10
+   ],
+   "gap": 2,
+   "failure_neighbourhood_coverage": "holdout loud continuous event bed under events: rain/frying sparse-overfire zone",
+   "shapes": [
+    "rain_bed_drops",
+    "frying_bed_pops",
+    "traffic_bed_hits",
+    "wind_bed_gusts"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 8,
+   "family": "core_band_chirp_sweep",
+   "expected_story": "swept-tonal",
+   "forbidden_target_stories": [
+    "percussive"
+   ],
+   "legal_neighbour_story": null,
+   "mechanism_dimension": "sweep_extent",
+   "unit": "octaves",
+   "sweep_range": [
+    0.5,
+    1.0
+   ],
+   "holdout_range": [
+    1.2,
+    2.0
+   ],
+   "gap": 0.2,
+   "failure_neighbourhood_coverage": "holdout wide sweep crossing core band 700-3500Hz: chirp->percussive failure zone (hf discount gone)",
+   "shapes": [
+    "up_chirp",
+    "down_chirp",
+    "chirp_train_smooth",
+    "siren_sweep_slow"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 9,
+   "family": "true_percussive_train",
+   "expected_story": "percussive",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "percussive",
+   "mechanism_dimension": "event_rate",
+   "unit": "per_sec",
+   "sweep_range": [
+    1.5,
+    3.0
+   ],
+   "holdout_range": [
+    3.5,
+    6.0
+   ],
+   "gap": 0.5,
+   "failure_neighbourhood_coverage": "holdout fast train: percussive legal neighbour must be kept at rate where trajectory stories tempt",
+   "shapes": [
+    "pitched_hits",
+    "unpitched_hits",
+    "drum_like_train",
+    "click_train"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 10,
+   "family": "stepped_excitation_hybrid",
+   "expected_story": "stepped-hybrid",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "stepped-hybrid",
+   "mechanism_dimension": "step_rate",
+   "unit": "per_sec",
+   "sweep_range": [
+    2,
+    4
+   ],
+   "holdout_range": [
+    5,
+    8
+   ],
+   "gap": 1,
+   "failure_neighbourhood_coverage": "holdout fast stepping near sweep perception: L7 boundary, legal hybrid pre-named",
+   "shapes": [
+    "stepped_tone_up",
+    "stepped_tone_down",
+    "stepped_harmonics",
+    "stepped_bass_tone"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 11,
+   "family": "motor_cycle_jitter",
+   "expected_story": "machine-cycle",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "machine-cycle",
+   "mechanism_dimension": "cycle_jitter",
+   "unit": "pct",
+   "sweep_range": [
+    0.5,
+    1.5
+   ],
+   "holdout_range": [
+    2.0,
+    4.0
+   ],
+   "gap": 0.5,
+   "failure_neighbourhood_coverage": "holdout jitter approaching biological regularity: L5 boundary, machine story strained not flipped to voice",
+   "shapes": [
+    "motor_jitter_low",
+    "motor_jitter_load",
+    "rotation_wobble",
+    "hum_jitter"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 12,
+   "family": "sustained_pad_sweep",
+   "expected_story": "sustained-pad",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "sustained-pad",
+   "mechanism_dimension": "sweep_rate",
+   "unit": "cents_per_sec",
+   "sweep_range": [
+    10,
+    30
+   ],
+   "holdout_range": [
+    40,
+    80
+   ],
+   "gap": 10,
+   "failure_neighbourhood_coverage": "holdout faster pad sweep: pad legal, voice strained; formant-static sustain must not read voice",
+   "shapes": [
+    "pad_slow_sweep",
+    "pad_chord_drift",
+    "pad_breathless_swell",
+    "pad_harmonic_drift"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 13,
+   "family": "bass_repeater_single_cause",
+   "expected_story": "bass-body",
+   "forbidden_target_stories": [
+    "layered"
+   ],
+   "legal_neighbour_story": null,
+   "mechanism_dimension": "bass_f0",
+   "unit": "Hz",
+   "sweep_range": [
+    55,
+    90
+   ],
+   "holdout_range": [
+    95,
+    140
+   ],
+   "gap": 5,
+   "failure_neighbourhood_coverage": "holdout bass f0 entering voice-range overlap: single cause must not split into layered (L3/L8)",
+   "shapes": [
+    "bass_pulse_train",
+    "bass_hum_pulse",
+    "bass_rumble_repeat",
+    "bass_tone_repeat"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 14,
+   "family": "two_independent_pitched_bodies",
+   "expected_story": "layered",
+   "forbidden_target_stories": [],
+   "legal_neighbour_story": "layered",
+   "mechanism_dimension": "rate_ratio",
+   "unit": "ratio",
+   "sweep_range": [
+    1.3,
+    1.6
+   ],
+   "holdout_range": [
+    1.05,
+    1.25
+   ],
+   "gap": 0.05,
+   "failure_neighbourhood_coverage": "holdout near-equal independent rates: hardest independence separation, L8 positive must still fire",
+   "shapes": [
+    "two_voice_like",
+    "voice_plus_pad",
+    "two_pitched_trains",
+    "pitched_plus_machine_tone"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 15,
+   "family": "noise_bed_no_events",
+   "expected_story": "noise-bed",
+   "forbidden_target_stories": [
+    "sparse-events",
+    "percussive"
+   ],
+   "legal_neighbour_story": null,
+   "mechanism_dimension": "bed_centroid",
+   "unit": "Hz",
+   "sweep_range": [
+    800,
+    2000
+   ],
+   "holdout_range": [
+    2500,
+    5000
+   ],
+   "gap": 500,
+   "failure_neighbourhood_coverage": "holdout bright bed: noise legal, sparse/percussive forbidden; poppy bed must not invent events",
+   "shapes": [
+    "brown_bed",
+    "pink_bed",
+    "bright_bed",
+    "bandpassed_bed"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range"
+  },
+  {
+   "index": 16,
+   "family": "hf_tonal_noise_pair",
+   "expected_story": "per_slot",
+   "forbidden_target_stories": [
+    "voice-like",
+    "voice-range"
+   ],
+   "legal_neighbour_story": null,
+   "mechanism_dimension": "centre_freq",
+   "unit": "Hz",
+   "sweep_range": [
+    4500,
+    6500
+   ],
+   "holdout_range": [
+    6800,
+    7800
+   ],
+   "gap": 300,
+   "failure_neighbourhood_coverage": "holdout approaching core Nyquist 8kHz bound: band is not an action; no voice story above core",
+   "shapes": [
+    "hf_tone",
+    "hf_noise",
+    "hf_sweep_tone",
+    "hf_noise_bed"
+   ],
+   "slots_per_half": 4,
+   "durations_sec_per_half": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "shape_duration_assignment": "slot k (0..3) = shapes[k] at durations[k], identical both halves; mechanism value drawn in half range",
+   "expected_story_per_slot": [
+    "hf-tonal",
+    "hf-noise",
+    "hf-tonal",
+    "hf-noise"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+  "manifest_sha256": "9b806fd14d7bb084ca48ba9ff077f4d9c6f6a64bba4e69bd56deba742eba9e01",
+  "sealed_sha256": "91b862108f442a040ee41084e70573140190fa405619b06eccc7692d58d163ce",
+  "gate": "BEFORE-ear",
+  "verdict": "STOP incomplete/material fail",
+  "seed_spent": false,
+  "owner_global": "no bark sounds / no dog barking heard; owner stops",
+  "named_agreement": "3/6",
+  "bark": {
+    "named": "0/2",
+    "positive_named": "0/0",
+    "positive_completed": "NOT ESTABLISHED",
+    "rival_named": "0/2"
+  },
+  "bass": {
+    "named": "3/4",
+    "positive_named": "3/3",
+    "rival_named": "0/1"
+  },
+  "bars": "per symbol agreement>=9/12 AND positive>=5/6 AND rival/falsifier>=4/6; all must pass",
+  "clips": [
+    {
+      "clip": "Clip01.mp3",
+      "symbol": "bark",
+      "kind": "rival",
+      "stratum": "unison",
+      "acceptable": [
+        "layered",
+        "two together",
+        "unknown",
+        "two dogs",
+        "দুইটা একসাথে",
+        "জানি না"
+      ],
+      "owner_verdict": "neither/other noise like music software; no bark sound",
+      "owner_confidence": null,
+      "agreement": false,
+      "scored": true,
+      "note": null
+    },
+    {
+      "clip": "Clip02.mp3",
+      "symbol": "bass",
+      "kind": "positive",
+      "stratum": "bass padded-codec",
+      "acceptable": [
+        "bass",
+        "low bass role",
+        "bass line",
+        "বেস",
+        "নিচু সুরের তাল"
+      ],
+      "owner_verdict": "bass",
+      "owner_confidence": null,
+      "agreement": true,
+      "scored": true,
+      "note": null
+    },
+    {
+      "clip": "Clip03.mp3",
+      "symbol": "bark",
+      "kind": "rival",
+      "stratum": "clap",
+      "acceptable": [
+        "clap",
+        "drum",
+        "strike no body",
+        "হাততালি",
+        "ঢোল",
+        "ড্রাম"
+      ],
+      "owner_verdict": "bass",
+      "owner_confidence": null,
+      "agreement": false,
+      "scored": true,
+      "note": null
+    },
+    {
+      "clip": "Clip04.mp3",
+      "symbol": "bass",
+      "kind": "rival",
+      "stratum": "hum/drone",
+      "acceptable": [
+        "hum",
+        "drone",
+        "sustained low",
+        "গুনগুন",
+        "হাম",
+        "টানা নিচু সুর"
+      ],
+      "owner_verdict": "bass",
+      "owner_confidence": null,
+      "agreement": false,
+      "scored": true,
+      "note": null
+    },
+    {
+      "clip": "Clip05.mp3",
+      "symbol": "bass",
+      "kind": "positive",
+      "stratum": "bass room",
+      "acceptable": [
+        "bass",
+        "low bass role",
+        "bass line",
+        "বেস",
+        "নিচু সুরের তাল"
+      ],
+      "owner_verdict": "bass",
+      "owner_confidence": null,
+      "agreement": true,
+      "scored": true,
+      "note": null
+    },
+    {
+      "clip": "Clip06.mp3",
+      "symbol": "bass",
+      "kind": "positive",
+      "stratum": "bass clean",
+      "acceptable": [
+        "bass",
+        "low bass role",
+        "bass line",
+        "বেস",
+        "নিচু সুরের তাল"
+      ],
+      "owner_verdict": "bass",
+      "owner_confidence": null,
+      "agreement": true,
+      "scored": true,
+      "note": null
+    },
+    {
+      "clip": "Clip07.mp3",
+      "symbol": "bark",
+      "kind": "rival",
+      "stratum": "echo",
+      "acceptable": [
+        "echo",
+        "one bark echoing",
+        "bark or unknown",
+        "bark",
+        "unknown",
+        "প্রতিধ্বনি",
+        "জানি না"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip08.mp3",
+      "symbol": "bass",
+      "kind": "rival",
+      "stratum": "clap-drum",
+      "acceptable": [
+        "clap",
+        "drum",
+        "strike no body",
+        "হাততালি",
+        "ঢোল",
+        "ড্রাম"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip09.mp3",
+      "symbol": "bass",
+      "kind": "positive",
+      "stratum": "bass lossy",
+      "acceptable": [
+        "bass",
+        "low bass role",
+        "bass line",
+        "বেস",
+        "নিচু সুরের তাল"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip10.mp3",
+      "symbol": "bark",
+      "kind": "rival",
+      "stratum": "drum",
+      "acceptable": [
+        "clap",
+        "drum",
+        "strike no body",
+        "হাততালি",
+        "ঢোল",
+        "ড্রাম"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip11.mp3",
+      "symbol": "bass",
+      "kind": "rival",
+      "stratum": "hum/drone",
+      "acceptable": [
+        "hum",
+        "drone",
+        "sustained low",
+        "গুনগুন",
+        "হাম",
+        "টানা নিচু সুর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip12.mp3",
+      "symbol": "bass",
+      "kind": "rival",
+      "stratum": "bass-drum",
+      "acceptable": [
+        "drum",
+        "kick",
+        "low strike",
+        "ড্রাম",
+        "নিচু আঘাত"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip13.mp3",
+      "symbol": "bass",
+      "kind": "rival",
+      "stratum": "machine",
+      "acceptable": [
+        "machine",
+        "cycle",
+        "loop",
+        "মেশিন",
+        "চক্র"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip14.mp3",
+      "symbol": "bark",
+      "kind": "positive",
+      "stratum": "bark lossy",
+      "acceptable": [
+        "bark",
+        "dog bark",
+        "one dog",
+        "single bark utterance",
+        "ঘেউ",
+        "কুকুরের ডাক",
+        "একটা কুকুর",
+        "একটি কুকুর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip15.mp3",
+      "symbol": "bark",
+      "kind": "positive",
+      "stratum": "bark room",
+      "acceptable": [
+        "bark",
+        "dog bark",
+        "one dog",
+        "single bark utterance",
+        "ঘেউ",
+        "কুকুরের ডাক",
+        "একটা কুকুর",
+        "একটি কুকুর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip16.mp3",
+      "symbol": "bark",
+      "kind": "positive",
+      "stratum": "bark padded-codec",
+      "acceptable": [
+        "bark",
+        "dog bark",
+        "one dog",
+        "single bark utterance",
+        "ঘেউ",
+        "কুকুরের ডাক",
+        "একটা কুকুর",
+        "একটি কুকুর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip17.mp3",
+      "symbol": "bark",
+      "kind": "rival",
+      "stratum": "layered",
+      "acceptable": [
+        "layered",
+        "two bodies",
+        "two dogs",
+        "mixed bodies",
+        "দুইটা",
+        "দুটি",
+        "মিশ্র",
+        "দুই স্তর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip18.mp3",
+      "symbol": "bass",
+      "kind": "rival",
+      "stratum": "solo-bass-no-grid",
+      "acceptable": [
+        "unknown",
+        "bass alone no beat",
+        "cannot tell role",
+        "জানি না",
+        "একা বেস"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip19.mp3",
+      "symbol": "bass",
+      "kind": "positive",
+      "stratum": "bass clean",
+      "acceptable": [
+        "bass",
+        "low bass role",
+        "bass line",
+        "বেস",
+        "নিচু সুরের তাল"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip20.mp3",
+      "symbol": "bark",
+      "kind": "positive",
+      "stratum": "bark clean",
+      "acceptable": [
+        "bark",
+        "dog bark",
+        "one dog",
+        "single bark utterance",
+        "ঘেউ",
+        "কুকুরের ডাক",
+        "একটা কুকুর",
+        "একটি কুকুর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip21.mp3",
+      "symbol": "bass",
+      "kind": "positive",
+      "stratum": "bass room",
+      "acceptable": [
+        "bass",
+        "low bass role",
+        "bass line",
+        "বেস",
+        "নিচু সুরের তাল"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "no per-clip verdict before owner stop"
+    },
+    {
+      "clip": "Clip22.mp3",
+      "symbol": "bark",
+      "kind": "positive",
+      "stratum": "bark clean",
+      "acceptable": [
+        "bark",
+        "dog bark",
+        "one dog",
+        "single bark utterance",
+        "ঘেউ",
+        "কুকুরের ডাক",
+        "একটা কুকুর",
+        "একটি কুকুর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip23.mp3",
+      "symbol": "bark",
+      "kind": "positive",
+      "stratum": "bark room",
+      "acceptable": [
+        "bark",
+        "dog bark",
+        "one dog",
+        "single bark utterance",
+        "ঘেউ",
+        "কুকুরের ডাক",
+        "একটা কুকুর",
+        "একটি কুকুর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    },
+    {
+      "clip": "Clip24.mp3",
+      "symbol": "bark",
+      "kind": "rival",
+      "stratum": "layered",
+      "acceptable": [
+        "layered",
+        "two bodies",
+        "two dogs",
+        "mixed bodies",
+        "দুইটা",
+        "দুটি",
+        "মিশ্র",
+        "দুই স্তর"
+      ],
+      "owner_verdict": null,
+      "owner_confidence": null,
+      "agreement": null,
+      "scored": false,
+      "note": "global owner statement: no bark/dog barking heard; no per-clip verdict"
+    }
+  ],
+  "proof": "tuned-on-known / calibrated-on-fixtures"
+}

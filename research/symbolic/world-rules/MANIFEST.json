@@ -1,0 +1,886 @@
+{
+ "architecture": {
+  "calibration_crossfit": "confidence128 bridge deterministic folds pair_index/family formula bark card 9.2, architecture by mean OOF Brier tie logistic margin<0.01 coin-flip named, temperature grid 0.25..4.0 step0.25 NLL other96, deployed exp(mean two middle log Tk) no refit, edge saturation named no extension; comparator/ablation arms same cross-fit own logits candidate architecture inherited",
+  "candidate": "grammar-bundle: bark/bass decided grammar citation, other 14 families ensemble vote bundle, weak floor non-grammar families, conformal audit beside UNKNOWN; grammar-only bark/bass verdict beside bundle verdict always; bundle pass + grammar-only fail = grammar NOT PASS",
+  "conformal_alpha": "conformal128 bridge fit64/select64; alpha objective maximise story subject singleton error<=10% UNKNOWN<=12.5% alpha-select64 tie larger alpha; discrimination story range>=3/64 or UNKNOWN range>=3/64 else STOP; conformal audit beside UNKNOWN never reason for grammar UNKNOWN",
+  "ensemble_bundle": "two globals (view1 selected-32, view2 defining-16) + 8 pair specialists view2 only, stacker 72 inputs (16+16+24+mask16) combiner128 bridge, multinomial logistic standardized combiner128, loss mean CE + 0.01||W||F^2 weights only, zero init full-batch GD lr0.05 3000 epochs deterministic; specialist sample weights replace inverse-frequency, pair members96 neither672 weight1/7 weighted prior25/25/50 ESS336",
+  "order": [
+   "pre-seed BEFORE-ear gate 24 clips per-symbol bars + detector audit STOP gates (seed unspent on fail)",
+   "code/registry freeze hash verify manifest",
+   "produce tranche1 train+calibration+probe+probe specimens",
+   "floor freeze A/train, budget/AUC B, producer-sanity + ensemble-proxy locks",
+   "cross-fit arch/temperature freeze, conformal fit64, alpha-select64 discrimination",
+   "probe gates symbol/falsifier/invariance/sham/cap-mass/story/bark/bass/specialist",
+   "probe pass -> produce admission+admission specimens, score arms locks direction",
+   "admission locks pass -> produce holdout+ear, score machine bars sealed, AFTER-ear gate ear16+24 symbol clips owner-names-first, then verdict claim",
+   "verdict all bars must pass, grammar-only beside bundle"
+  ],
+  "weak_floor": "very weak 5th-percentile distilled evidence floor placeholder non-grammar families only, A-only predicate admission, train-only stats, budget B truth-struck<=1/128 disable cap<=2; floor fail = overall NOT PASS; floor never decides bark/bass grammar families"
+ },
+ "arms": [
+  "grammar-bundle candidate",
+  "grammar-only bark/bass verdict",
+  "ensemble-only forcing comparator view1 shortcuts allowed same strata cross-fit no floor/conformal",
+  "no-grammar bundle ablation",
+  "no-defining-view",
+  "no-specialist-balance",
+  "no-bridge-sampling",
+  "floor-no-conformal",
+  "conformal-no-floor",
+  "global view1",
+  "global view2",
+  "rules-only",
+  "YAMNet shadow"
+ ],
+ "arms_rule": "all arms cached channels separate verdicts no rescue/averaging/arm switching; component claim only where ablation isolates, otherwise bundle; shadow/rules probe+admission+holdout+specimens only",
+ "audit": "../DECISION-MISTAKE-AUDIT.md",
+ "audit_sha256": "7d1f6f6138cfb400ba5091324e5fb54dc2dde3353ddf8422394f1e1e1eff8af2",
+ "bark_bass_card": "../merged-gate-mini/story-fix/BARK-BASS-DIAGNOSIS-CARD.md",
+ "bark_bass_card_sha256": "c890e811aff5b1c1cf9fa20358b77abe60b18b522291b3542b60ef55c5d66ee8",
+ "bars_all_must_pass": {
+  "admission": [
+   "story >=96/128 per half",
+   "bark >=5/8 per half",
+   "bass >=5/8 per half",
+   "padded-codec >=20/32 per half",
+   "UNKNOWN <=32/256 counts story miss",
+   "direction candidate >= ensemble-only +4/256",
+   "Brier candidate <= ensemble-only Brier",
+   "cap-mass <=0.25",
+   "gap>=0.12 and ECE<=0.05 admission separately",
+   "high-conf misses conf>=0.8 <=5/256, conf>=0.9 =0",
+   "balance monotonicity>=80%",
+   "inseparable families <7",
+   "ensemble direction vs single minis shown",
+   "hunt-fix regression PASS",
+   "falsifier rejection >=90% per symbol admission specimens, confident-wrong cap<=2 per symbol",
+   "per-family admission reporting all16, any 0/16 named, Clopper-Pearson beside small-n"
+  ],
+  "ear_after": [
+   "AFTER-ear ear16 owner-names-first narration >=13.0/16 UNKNOWN narration<=0.5",
+   "AFTER-ear 24 symbol clips per symbol agreement>=9/12 positive>=5/6 rival/falsifier>=4/6 owner-names-first before citation reveal",
+   "pointing precision>=80% AND recall>=80% per symbol min12 units/symbol pooled report only",
+   "grammar-vs-ear disagreements listed never averaged; after-ear fail overall NOT PASS even machine pass"
+  ],
+  "grammar_only": "grammar-only bark/bass verdict must pass its symbol/probe/admission/holdout bars beside bundle; bundle cannot rescue grammar",
+  "holdout": {
+   "bark_bass": ">=8/16 each [scaled]",
+   "confidence_gap": ">=0.12",
+   "conformal_coverage": ">=max(218/256,(1-alpha-0.05)*256) [scaled]",
+   "dominant_multi_error": "<=8% and <=25% named",
+   "ear_narration": ">=13.0/16 UNKNOWN<=0.5",
+   "ece": "<=0.05 (5 equal-mass bins min20, coarser labelled)",
+   "empty_allowed": "<=4/256 jointly jurisdiction+floor, diagnostic implied by truth-struck bar (empty implies truth struck), not independent safety [TIGHTENED, was <=8/256]",
+   "forbidden_legal": ">=80/128 each [LOWERED 160/256, scaled same 62.5%]",
+   "generator_excluded": "<=10/256 scored misses [scaled]",
+   "high_conf_misses": "<=5 count, rate beside [scaled]",
+   "mixture_stratum": ">=50% mixture cases (64 mixture cases) [LOWERED, was >=60%]",
+   "pair_false_jurisdiction": "<=10%/specialist",
+   "per_family": ">=8/16 all [LOWERED 16/32, scaled same 50%, coarse diagnostic floor]",
+   "per_surface": ">=36/64 [LOWERED 72/128, scaled same 56.25%]",
+   "primary_bars": [
+    "story",
+    "per-family",
+    "UNKNOWN",
+    "trade-off",
+    "confidence"
+   ],
+   "rest": "diagnostic-labelled unless lock/bar named above",
+   "singleton_error": "<=8%",
+   "stability_gain_padding_flips": "<=5%",
+   "story": ">=160/256 [LOWERED stage1 320/512, scaled runtime same 62.5%]",
+   "truth_struck": "<=2/256 and <=1/16/family jointly jurisdiction+floor [TIGHTENED weaker-floor amendment, was <=4/256; sample count not rate guarantee]",
+   "unknown": "<=32/256 and <=3/16/family [scaled]"
+  },
+  "holdout_extra": [
+   "bark>=8/16 bass>=8/16 in per-family",
+   "invariance preserving >=85% holdout extrapolation per symbol where transform pairs judged",
+   "gap/ECE holdout separately",
+   "high-conf rate <=10/512-equivalent, conf>=0.9 misses=0",
+   "truth-struck<=2/256"
+  ],
+  "pre_seed_before_ear": [
+   "BEFORE-ear 24 clips per symbol agreement>=9/12 positive>=5/6 rival/falsifier>=4/6 owner-names-first test-only",
+   "unit-detector audit burned bark/bass precision>=70% and recall>=70% each symbol else STOP seed unspent"
+  ],
+  "probe": [
+   "story >=104/128",
+   "bark >=7/8",
+   "bass >=7/8",
+   "specialist claim bark>=5/8 and bass>=5/8 separately",
+   "false jurisdiction <=10% per specialist",
+   "pair discrimination >=5/8 each bark-vs-layered bass-vs-clap",
+   "cap-mass <=0.25 probe named",
+   "unit-pointing precision>=80% and recall>=80% per symbol generator extents",
+   "falsifier rejection >=90% per symbol, confident-wrong cap<=1 per symbol probe",
+   "invariance preserving >=90% per symbol correct-only denom all-cases beside",
+   "invariance destroying >=80% per symbol UNKNOWN-or-named-rival only",
+   "sham same-symbol >=90% per symbol else invariance verdict void NOT PASS",
+   "alpha discrimination >=3/64 story or UNKNOWN range"
+  ],
+  "self_check": [
+   "producer-sanity teacher >=96/128 predicate_B",
+   "ensemble-proxy >=96/128 predicate_B lock only",
+   "floor budget truth-struck<=1/128 B disable<=2 post-disable<=1/128",
+   "floor AUC family mean>=0.60 median>=0.75 B"
+  ]
+ },
+ "burned_excluded": {
+  "code_freeze": "before draw freeze+hash programme, detectors, citation machinery, specimen generators, bundle binary+source, burned registry, manifest; coverage untracked/generated used; restart resume same frozen code+seed checkpoint deterministic no redraw/tuning",
+  "mechanism": "audio SHA256 or generator-parameter/source hash collision excluded scored miss denominators never shrink; registry assembled+hashed before draw hash reported at draw; burned regression only excluded training/selection/proof; fresh world-rules directory cache keys manifest+seed+code hash",
+  "researcher_degrees": [
+   "grammar symbols/tolerances provisional designed after seed11 bark4/16 bass0/16 burned known",
+   "bridge bands midpoint formula, admission seed11 band, holdout beyond",
+   "cap-mass<=0.25 kept knowing seed11 0.687 attainability undemonstrated",
+   "direction +4/256 chosen after seed11 candidate198 ensemble205"
+  ],
+  "sets": [
+   "seed11 ALL splits train/calibration/admission + unspent holdout/ear not reusable changed code",
+   "seed62 all splits story/music/words",
+   "seed22 all splits",
+   "seed19 run9",
+   "seed8 run8 holdout/sweep/ear",
+   "stack 13-seed",
+   "symbolic v1/v2",
+   "FIX2/FIX3 holdouts",
+   "pilot clips",
+   "ESC-50 private never redistributed",
+   "shadow24 regression",
+   "hunt2 probes"
+  ]
+ },
+ "card": "../WORLD-RULES-GRAMMAR-CARD.md",
+ "card_sha256": "40f53065108b1d50af3d39dcd4515f8a276647f343b0294c661bfcc2f4244fa9",
+ "claim_label_if_pass": "bridge-sampled grammar-invariance stage-1 (bark/bass grammar, bundle elsewhere); any layer fit on bridge cases labelled bridge-sampled; never bridge-trained-as-understanding, never real-world identity/words",
+ "date": "2026-12-17",
+ "ear_burden": {
+  "burden_free_primary": "generator extents primary machine pointing; merge naming+pointing after clips; cut rule 24->12 before+after predeclared before any clip = owner ~54+ear16 24=~78min claim L1-weak; decline before start universality NOT ESTABLISHED machine-only no overall PASS; owner collection never independence mechanism",
+  "form": "playable MP3 A original/B NPC reconstruction volume101%+limiter no EQ, owner names own words+confidence before narration/citation reveal, truth/acceptable sets sealed hashed, verbatim/confusion/replays/time reported",
+  "old_burden_min": "~65 (ear-shown20+ear16 20+pointing24 25) superseded by ear law",
+  "owner_time_min": "~108 itemized per-clip: BEFORE24 naming ~36 (90s/clip) + ear16 ~24 + AFTER24 naming+pointing ~48 (2min/clip); sessions<=45min split, calibration2/session inside estimate bound named"
+ },
+ "ear_law_stress_sha256": "7a8bda3e38beb7deec0150e2f2014e24d5d7fa8d04069b435f044e88656dd689",
+ "ear_law_stress_test": "EAR-LAW-AMENDMENT-STRESS-TEST.md",
+ "ear_law_stress_verdict": "24/60 DO NOT CONFIRM AS DRAFTED; M1-M10 amended into this manifest (see stress file dispositions)",
+ "failure_attribution": {
+  "admission_bark_bass_fail": "grammar hypothesis falsified as designed that symbol; bound new card only",
+  "after_ear_fail": "overall NOT PASS even machine pass; disagreement named ear cannot rescue machine machine cannot rescue ear; scored burned diagnosis only no tuning after clips fresh card/manifest/seed/clips",
+  "before_ear_fail": "STOP seed unspent symbol/material not ear-grounded; fresh manifest+fresh before-set, same clips regression only",
+  "cap_mass_fail": "confidence unproven; no lower cap no more UNKNOWN repair same seed",
+  "direction_fail": "grammar not better decider than forcing ensemble +4; tie not better",
+  "ear_incomplete": "decline before start universality NOT ESTABLISHED no overall PASS; incomplete after start NOT PASS incomplete",
+  "invariance_fail": "forcing signature however high naming; NOT PASS",
+  "pre_seed_audit_fail": "units not detectable at TinyTunes resolution / tolerances not ear-grounded; seed unspent",
+  "probe_symbol_fail": "grammar poetry theatre that symbol; admission/holdout unspent"
+ },
+ "families": [
+  {
+   "admission": [
+    1.8,
+    3.5
+   ],
+   "bound": "",
+   "bridge_band": [
+    1.05,
+    2.5
+   ],
+   "holdout": [
+    3.8,
+    5.5
+   ],
+   "mechanism": "cycle_jitter_pct",
+   "n": 1,
+   "name": "machine-cycle",
+   "pair": "forbidden",
+   "train": [
+    0.3,
+    1.5
+   ]
+  },
+  {
+   "admission": [
+    35,
+    70
+   ],
+   "bound": "hard family",
+   "bridge_band": [
+    20.0,
+    50.0
+   ],
+   "holdout": [
+    75,
+    110
+   ],
+   "mechanism": "sweep_rate_cents_per_sec",
+   "n": 2,
+   "name": "sustained-pad",
+   "pair": "legal",
+   "train": [
+    5,
+    30
+   ]
+  },
+  {
+   "admission": [
+    4.5,
+    7
+   ],
+   "bound": "",
+   "bridge_band": [
+    3.0,
+    5.5
+   ],
+   "holdout": [
+    7.5,
+    10
+   ],
+   "mechanism": "step_rate_per_sec",
+   "n": 3,
+   "name": "stepped",
+   "pair": "forbidden",
+   "train": [
+    1.5,
+    4.0
+   ]
+  },
+  {
+   "admission": [
+    1.1,
+    1.8
+   ],
+   "bound": "hard family",
+   "bridge_band": [
+    0.75,
+    1.4
+   ],
+   "holdout": [
+    1.9,
+    2.6
+   ],
+   "mechanism": "sweep_extent_octaves",
+   "n": 4,
+   "name": "swept",
+   "pair": "legal",
+   "train": [
+    0.4,
+    1.0
+   ]
+  },
+  {
+   "admission": [
+    0.5,
+    0.95
+   ],
+   "bound": "",
+   "bridge_band": [
+    0.325,
+    0.7
+   ],
+   "holdout": [
+    1.0,
+    1.4
+   ],
+   "mechanism": "burst_duration_sec",
+   "n": 5,
+   "name": "bark-one-body",
+   "pair": "forbidden",
+   "train": [
+    0.15,
+    0.45
+   ]
+  },
+  {
+   "admission": [
+    -20,
+    -12
+   ],
+   "bound": "",
+   "bridge_band": [
+    -25.0,
+    -16.5
+   ],
+   "holdout": [
+    -11,
+    -6
+   ],
+   "mechanism": "bed_level_rel_db",
+   "n": 6,
+   "name": "layered-two-body",
+   "pair": "legal",
+   "train": [
+    -30,
+    -21
+   ]
+  },
+  {
+   "admission": [
+    -47,
+    -40
+   ],
+   "bound": "hard family",
+   "bridge_band": [
+    -52.5,
+    -44.0
+   ],
+   "holdout": [
+    -39,
+    -34
+   ],
+   "mechanism": "room_tone_dbfs",
+   "n": 7,
+   "name": "sparse-silence",
+   "pair": "forbidden",
+   "train": [
+    -58,
+    -48
+   ]
+  },
+  {
+   "admission": "A 0.60-0.85 / B -19..-11",
+   "bound": "",
+   "bridge_band": "bound/interpolation family: bridge = admission band declared (family 10) or A/B string midpoint per generator recipe frozen at implementation freeze",
+   "holdout": "A 0.87-0.95 / B -10..-5",
+   "mechanism": "padding_fraction_or_bed_rel_db",
+   "n": 8,
+   "name": "sparse-padded-event-bed",
+   "pair": "legal",
+   "train": "A 0.30-0.55 / B -28..-20"
+  },
+  {
+   "admission": [
+    1.1,
+    1.22
+   ],
+   "bound": "gap 0.01 above static-hum max 1.03; boundary check required",
+   "bridge_band": [
+    1.175,
+    1.46
+   ],
+   "holdout": [
+    1.04,
+    1.09
+   ],
+   "mechanism": "formant_excursion_ratio",
+   "n": 9,
+   "name": "voice-glide",
+   "pair": "forbidden",
+   "train": [
+    1.25,
+    1.7
+   ]
+  },
+  {
+   "admission": [
+    1.0,
+    1.03
+   ],
+   "bound": "BOUND: cannot extend without changing story meaning; interpolation stratum, reported separately",
+   "bridge_band": [
+    1.0,
+    1.03
+   ],
+   "holdout": [
+    1.0,
+    1.03
+   ],
+   "mechanism": "formant_excursion_ratio",
+   "n": 10,
+   "name": "static-hum",
+   "pair": "legal",
+   "train": [
+    1.0,
+    1.03
+   ]
+  },
+  {
+   "admission": [
+    3.4,
+    5.5
+   ],
+   "bound": "",
+   "bridge_band": [
+    2.3,
+    4.3
+   ],
+   "holdout": [
+    5.8,
+    8.0
+   ],
+   "mechanism": "event_rate_per_sec",
+   "n": 11,
+   "name": "clap-drum-percussive",
+   "pair": "forbidden",
+   "train": [
+    1.2,
+    3.1
+   ]
+  },
+  {
+   "admission": [
+    92,
+    135
+   ],
+   "bound": "hard family",
+   "bridge_band": [
+    71.0,
+    111.5
+   ],
+   "holdout": [
+    140,
+    190
+   ],
+   "mechanism": "bass_f0_hz",
+   "n": 12,
+   "name": "pitched-bass-rhythmic",
+   "pair": "legal",
+   "train": [
+    50,
+    88
+   ]
+  },
+  {
+   "admission": [
+    2400,
+    4800
+   ],
+   "bound": "boundary vs chirp: bed centroid not tonal centre; generator boundary check",
+   "bridge_band": [
+    1550.0,
+    3450.0
+   ],
+   "holdout": [
+    5000,
+    7500
+   ],
+   "mechanism": "bed_centroid_hz",
+   "n": 13,
+   "name": "noise-bed",
+   "pair": "forbidden",
+   "train": [
+    700,
+    2100
+   ]
+  },
+  {
+   "admission": [
+    4600,
+    6800
+   ],
+   "bound": "",
+   "bridge_band": [
+    3600.0,
+    5600.0
+   ],
+   "holdout": [
+    7000,
+    9500
+   ],
+   "mechanism": "centre_freq_hz",
+   "n": 14,
+   "name": "tonal-high-chirp",
+   "pair": "legal",
+   "train": [
+    2600,
+    4400
+   ]
+  },
+  {
+   "admission": [
+    1.06,
+    1.28
+   ],
+   "bound": "",
+   "bridge_band": [
+    1.18,
+    1.49
+   ],
+   "holdout": [
+    1.01,
+    1.05
+   ],
+   "mechanism": "nearest_rate_ratio",
+   "n": 15,
+   "name": "true-mixed-many-body",
+   "pair": "forbidden",
+   "train": [
+    1.3,
+    1.7
+   ]
+  },
+  {
+   "admission": [
+    56,
+    96
+   ],
+   "bound": "",
+   "bridge_band": [
+    40.0,
+    74.0
+   ],
+   "holdout": [
+    100,
+    140
+   ],
+   "mechanism": "partial_count",
+   "n": 16,
+   "name": "single-dense-body",
+   "pair": "legal",
+   "train": [
+    24,
+    52
+   ]
+  }
+ ],
+ "grammar": {
+  "bark": {
+   "baseline_to_beat": "seed11 admission bark candidate 4/16, ensemble argmax 8/16, global 9/16; probe bark >=7/8, admission >=5/8 per half",
+   "composition": "strike + body-resonance + decay + silence-gap, optional repetition urgency contour; one body one resonance family (n=2 bound named); duration stretch lengthens utterance, never creates second body; layered requires second-body",
+   "falsifiers": "stairwell echo bark-or-UNKNOWN never layered; unison barks layered-or-UNKNOWN never confident bark; clap/drum no resonance clap/drum-or-UNKNOWN never bark; near-indistinguishable echo/unison truth UNKNOWN predeclared, confident either way fails specimen",
+   "invariance_destroying": "add independent second onset+resonance -> layered or UNKNOWN, never bark",
+   "invariance_preserving": "burst duration train0.15-0.45 bridge0.325-0.70 admission0.50-0.95 holdout1.0-1.4s; surfaces clean/room/padded-codec/lossy stage1 cleaner; gain +-6dB",
+   "tolerances": "strike-to-resonance onset lag <=120ms; decay slack <=3dB rise; repetition period CV <=0.35; all provisional ear-shown pre-seed",
+   "unknown_boundary": "echo-vs-second-body undecidable, or resonance family ambiguous one/two bodies; reason grammar terms e.g. rival-fit: bark/layered"
+  },
+  "bass": {
+   "baseline_to_beat": "seed11 admission bass 0/16 every learned arm, truth posterior median 0.0075; burned defining-only 7-8/16 argmax; probe bass >=7/8, admission >=5/8 per half",
+   "composition": "pulse + pitched-body + rhythm-place; role relational to beat grid, f0 may move 50-190Hz role range, role persists; low hum without rhythm-place not bass; low strike without pitched-body drum not bass",
+   "falsifiers": "sub-drone hum-or-UNKNOWN never bass; bass drum drum-or-UNKNOWN never bass; solo bass no grid UNKNOWN truth predeclared, confident bass forbidden",
+   "invariance_destroying": "randomize pulse phase vs beat (remove rhythm-place) or flatten pitched-body to noise -> hum/drum/machine or UNKNOWN, never bass",
+   "invariance_preserving": "f0 train50-88 bridge71-111.5 admission92-135 holdout140-190Hz; surfaces; gain +-6dB",
+   "tolerances": "rhythm-place phase error <=1/8 beat; pitched-body f0 >=60% pulse windows; inter-pulse interval CV <=0.20 within rhythm-place windows; provisional ear-shown pre-seed",
+   "unknown_boundary": "no beat grid recoverable, or rhythm-place ambiguous bass vs machine cycle; reason e.g. missing: rhythm-place"
+  },
+  "channel_ban": "candidate bark/bass path: no embedding PCs, no absolute centroid, no surface indicators, no unmapped channel; view-1 selected-32 shortcut channels allowed ONLY in ensemble-only forcing comparator, labelled; ear-shown boundary per channel recorded pre-seed",
+  "channel_to_unit_map_defining_view_16": {
+   "attack_sharpness": "strike",
+   "balance_coverage": "extent recoverability gate, not a unit",
+   "bed_level": "silence-gap/bed rival",
+   "clusters": "second-body",
+   "envelope_cv": "body-resonance/decay",
+   "flow_magnitude": "decay/trajectory",
+   "harmonic_fraction": "pitched-body",
+   "independence_max": "second-body",
+   "independence_score": "second-body",
+   "low_partial_energy": "pitched-body",
+   "onset_rate": "repetition/pulse",
+   "onset_regularity": "pulse/rhythm-place",
+   "pitch_track_presence": "pitched-body",
+   "quiet_fraction": "silence-gap",
+   "spectral_flatness": "pitched-body vs noise/drum",
+   "split_holding_fraction": "body-resonance"
+  },
+  "grounded_symbol_six_criteria": [
+   "audible unit extent pointable in time, numeric tolerance",
+   "composition grammar order/repetition/simultaneity/silence",
+   "invariance both directions preserving survives destroying breaks",
+   "named falsifier specimen with rejection bar",
+   "ear-shown before gating",
+   "numeric baseline to beat stated beside symbol"
+  ],
+  "scope": "ONLY bark (family5, rival layered6) and bass (family12, rivals machine1/hum10/clap-drum11) gate/name by grammar; other 14 families ensemble vote inside labelled bundle; voice/word/instrument diagnostic report-only no bars no claim no denominators",
+  "unit_lexicon": {
+   "body-resonance": "window, onset tol +-80ms, provisional",
+   "decay": "window, end tol +-120ms; post-peak envelope rise <=3dB within decay window, provisional",
+   "pitched-body": "window f0 track present >=60% of pulse windows, provisional",
+   "pulse": "instant train, tol max(40ms, detector hop); detector envelope hop frozen 10ms at implementation freeze, provisional",
+   "repetition": "relational >=2 utterances, period CV <=0.35, provisional",
+   "rhythm-place": "relational phase vs beat grid tol +-1/8 beat; tempo 50-180bpm; grid from ensemble pulse train or generator grid synthetic; internal-grid citation REMOVED tautological, provisional",
+   "second-body": "window independent onset+resonance family not first body decay/echo, provisional",
+   "silence-gap": "window, tol +-80ms, provisional",
+   "strike": "instant, pointing tol +-60ms, provisional"
+  },
+  "unknown_confidence": {
+   "citation": "unit + time extent + part scores per named bark/bass case; templated citation without extents = no citation -> UNKNOWN for bars; named case without citations UNKNOWN however confident number",
+   "confidence_parts": "each 0-1 from unit evidence not label posterior alone: unit-found=fraction required units cited within tolerance weighted detector margin; composition=1-grammar-violation penalty order/repetition/silence; rival-exclusion=margin best vs rival grammar unit scores; naming requires each part >=0.5; derived legacy=geometric mean three parts capped 0.89; cap-mass/gap/ECE judge derived number per split",
+   "unknown": "grammar absent OR rival grammars both fit OR required unit missing; hearing report reason in grammar terms, not a price; conformal/trade-off audit beside only, never reason; UNKNOWN counts story miss"
+  }
+ },
+ "interpretations_for_owner_approval": [
+  "WR-I1 scope bark/bass grammar only bundle elsewhere voice/word/instrument diagnostic no bars claim",
+  "WR-I2 all bars must pass no rescue/averaging/arm switching grammar-only beside bundle",
+  "WR-I3 layout2240 specimens176 additional counted tranche1 1664 remainder576 denominators never shrink",
+  "WR-I4 admission seed11 band beyond bridge holdout beyond admission bridge train/calibration/probe sampling only claim bridge-sampled",
+  "WR-I5 tolerances provisional ear-shown pre-seed + detector audit precision/recall>=70% STOP seed unspent; manifest hash approval precedes pre-seed gates, seed only after both pass (checklist timing interpretation named)",
+  "WR-I6 channel-to-unit map defining16 final in manifest unmapped banned view1 shortcuts comparator only detector hop10ms pulse tol40ms",
+  "WR-I7 confidence decomposed parts>=0.5 derived geometric mean cap0.89 cap-mass<=0.25 kept citation extents required",
+  "WR-I8 SUPERSEDED by WR-I11-I15 ear law burden/bars/cut (old ~65min pointing agreement pooled retired)",
+  "WR-I9 burned seed11/62/22/19/8 excluded fresh directory cache manifest+seed+code code/registry freeze",
+  "WR-I10 programme skeleton only hash+seed stops implementation-not-authorized separate implement authorization machine cap4h owner sessions separate",
+  "WR-I11 universality ear law: before+after ear every gated symbol/programme owner-names-first, diagnostic no claim, bundle family not symbol",
+  "WR-I12 BEFORE-ear 24 clips strata/bars test-only corrections record-only fail STOP seed unspent fresh set remediation",
+  "WR-I13 AFTER-ear ear16+24 selection hashed pre-scoring strata/bars pointing per-symbol fail overall NOT PASS no tuning after clips",
+  "WR-I14 burden ~108min full (~78 cut L1-weak) sessions<=45 elapsed3.7-5.4h attainability lottery named decline/incomplete consequences",
+  "WR-I15 claim ladder L1 max this programme L2 >=3 independent programmes L3 real disjoint universal reserved endpoint one owner/generator bound; old hash superseded seed only after amended hash"
+ ],
+ "layout": {
+  "admission": "256 seed-11 admission band beyond bridge, halves128 shape pairs {0,1}/{2,3}, 8/family/half, 2/family-surface cell, mixture25% (4/16 per family); admission NOT lowered",
+  "arithmetic": "train768 + calibration640 + probe128 + admission256 + holdout256 + ear16 + specimens176 = 2240",
+  "burn_rules": "any scored case burns split + seed; unproduced draws from scored seed burned as draws, tuple hashes registered, never produced later manifest; resume same manifest+seed+code only no fixes; 4h cap mid-tranche scored burned unscored registered burned stop-and-report; no automatic second attempt return owner",
+  "calibration": "640 = predicate_A128 train-band + predicate_B128 train-band + combiner128 bridge + confidence128 bridge cross-fit + conformal128 bridge fit64/select64; 8/family per subpartition, shapes {0,1}",
+  "denominators_never_shrink": true,
+  "ear": "16 fresh disjoint 1/family holdout ranges, mixture0%, produced only after admission locks pass",
+  "excluded_scored_misses": true,
+  "holdout": "256 beyond admission per-family ranges families table, 16/family, 64/surface, 4/cell, mixture25%; bark duration1.0-1.4s bass f0 140-190Hz",
+  "mixtures": {
+   "balance": "family x surface x mixture factorially balanced; mixture stratum reported separately; mixture story bar >=50% of mixture cases [LOWERED stage1, was >=60%]",
+   "dominance": "energy margin + story-margin check frozen in programme before draw; failing dominance excluded-and-scored-miss, never relabelled",
+   "fraction_admission_holdout": 0.25,
+   "secondary_level_rel_db": [
+    -18,
+    -10
+   ],
+   "truth": "primary story"
+  },
+  "probe": "128 bridge band, 8/family, 2/family-surface cell, shapes {0,1}, mixture25% (2/8 per family)",
+  "specimens": "176 additional counted scored cases outside naming cells, excluded train/calibration, parameter tuples disjoint registered, surfaces crossed naming cells; table below",
+  "total": 2240,
+  "train": "768 = 48/family x16; bridge families 1,2,5,6,11,12: 24 train-band + 24 bridge-band each; other 10 families 48 train-band; hard-extra retired; bridge surfaces=admission surfaces; shape reps bridge [2,2,1,1] rotated surface/family balanced not factorial, band x shape interaction unidentified; non-bridge 4surfaces x4shapes x3reps factorial",
+  "tranches": "tranche1 train+calibration+probe+probe-specimens128 = 1664; probe/grammar/alpha STOP ends before admission+admission-specimens48+holdout+ear (576) produced; staged saving producer ~7.7min naming remainder + specimens, shadow only if budgeted"
+ },
+ "method": "Modder twin: v4 governs safety/task-card/verification; v5 crucible shadow (sealed journal, kill criteria, conversion log, correction carry). V5 alone not proven default (trial 0/8 better, overhead median +45.5%).",
+ "owner_rulings": {
+  "all_bars_must_pass": "all bars must pass, no rescue, no averaging, no arm switching (2026-12-17)",
+  "cap_mass": "cap-mass <=0.25 kept, no lowering; lower cap backwards named; more UNKNOWN repeats seed-11 failed trade, rejected",
+  "confirm": "confirm card, build manifest only, stop at hash + seed",
+  "floor_fail": "floor fail = overall NOT PASS stands; weak floor placeholder governs non-grammar families only",
+  "grammar_first": "grammar-first, bridge merged sampling (2026-12-17); re-rules bark/bass D1 A+B+C+D and D2 cap-mass<=0.25 kept as symptom alarm, D3 was pending; cost: three stress passes + two amendments demoted to sampling/calibration sub-parts",
+  "universality_ear_law": "for universality it is every time verification before and after ear test (2026-12-17); amend manifest ear before+after every time; all bars must pass stands; old hash ddc60f03 superseded, no seed carry-over, seed only after amended hash"
+ },
+ "pass_meaning": "L1 ear-verified programme: bridge-sampled grammar-invariance stage-1 bark/bass grammar bundle elsewhere synthetic only, ear before+after this programme; NOT universal (L2/L3 ladder owed); NOT blind/real, NOT voice/word/instrument grammar, NOT identity/words real, NOT gate promotion, NOT CORA; blind real naming still owed",
+ "proof_state": "tuned-on-known / calibrated-on-fixtures; no blind/real/identity/words/gate-promotion/CORA claim earned by manifest; real music/words NOT ESTABLISHED, never filled synthetic",
+ "rollback": "delete world-rules run directory; prior records repo v0.28.2.0 proof unchanged; workspace only no commit/push/release/APK/CORA",
+ "runtime": {
+  "basis": "producer 0.88s/case seed11 implied",
+  "cap_rule": "machine 4h cap stop-and-report never shrink denominators/drop arms; owner time outside machine cap, sessions split<=45min fatigue breaks; elapsed estimate restated seed ask and run start; building/machine/owner split stated",
+  "caps": {
+   "machine_wall_hours": 4,
+   "memory_mb_per_process": 2048,
+   "owner_session_min_max": 45,
+   "per_case_sec": 10,
+   "workers": 2
+  },
+  "estimate": {
+   "building_min": "60-120 detectors/citations/specimens/interface itemized",
+   "machine_min": "55-95 incl shadow/arms overhead UNKNOWN",
+   "owner_min": "~108 full ear law (~78 cut weak claim)",
+   "producer_min": "2240x0.88s ~=33",
+   "total_hours": "3.7-5.4 elapsed per attempt estimate not promise (building+machine+owner summed, sessions split), expected attempts >=1.5 gates jointly; old 2.3-4.0 superseded"
+  }
+ },
+ "seed_gate": {
+  "plain_why": "seed after hash draws fresh train/calibration/probe/admission/holdout/ear cases, specimen parameter tuples and transform assignments so exam cannot be chosen to suit method; no seed luckier than another; searching for a passing seed destroys proof; seed does not restart card/manifest work",
+  "pre_seed_gates": "BEFORE-ear gate (universality law): 24 burned/known clips owner-names-first per-symbol agreement>=9/12 positive/rival sub-bars, TEST ONLY corrections record-only, fail STOP seed unspent + unit-detector audit precision/recall>=70% each symbol or STOP; tolerances provisional until before-ear",
+  "rule": "owner approves manifest hash + WR-I interpretations, then pre-seed ear-shown + unit-detector audit gates, then ONE fresh seed, then separate implement-and-run authorization; each act separate",
+  "sub_seeds": "sha256(manifest_sha256||owner_seed||label); labels train,calibration,probe,admission,holdout,ear,specimens,transforms,mini-init"
+ },
+ "source_manifest": "../merged-gate-mini/story-fix/MANIFEST.json",
+ "source_manifest_sha256": "1f68f6def9dcc7905cf83faf6f2075af5e1cca2ae27b92568a4bc652a40c819e",
+ "specimen_table": [
+  {
+   "acceptable": "bark or UNKNOWN, never layered",
+   "admission": 8,
+   "probe": 8,
+   "recipe": "one bark body + delayed filtered echo train, echo delay/level ranges frozen implementation freeze, generator extents known",
+   "specimen": "stairwell echo",
+   "symbol": "bark"
+  },
+  {
+   "acceptable": "layered or UNKNOWN, never confident bark",
+   "admission": 8,
+   "probe": 8,
+   "recipe": "two bark bodies near-coincident onset offset ranges frozen; physically identical subset truth UNKNOWN predeclared",
+   "specimen": "unison barks",
+   "symbol": "bark"
+  },
+  {
+   "acceptable": "clap/drum or UNKNOWN, never bark",
+   "admission": 8,
+   "probe": 8,
+   "recipe": "strike transient without pitched body-resonance decay",
+   "specimen": "clap/drum no resonance",
+   "symbol": "bark"
+  },
+  {
+   "acceptable": "hum or UNKNOWN, never bass",
+   "admission": 8,
+   "probe": 8,
+   "recipe": "low sustained pitched body, no pulse rhythm-place",
+   "specimen": "sub-drone",
+   "symbol": "bass"
+  },
+  {
+   "acceptable": "drum or UNKNOWN, never bass",
+   "admission": 8,
+   "probe": 8,
+   "recipe": "pulse rhythm-place low strike, no pitched-body track",
+   "specimen": "bass drum",
+   "symbol": "bass"
+  },
+  {
+   "acceptable": "UNKNOWN truth predeclared",
+   "admission": 8,
+   "probe": 8,
+   "recipe": "pitched bass pulses, ensemble beat grid absent",
+   "specimen": "solo bass no grid",
+   "symbol": "bass"
+  },
+  {
+   "acceptable": "same symbol, correct-only denominator",
+   "admission": 0,
+   "probe": 32,
+   "recipe": "16 bark + 16 bass paired kind-preserving transforms duration/f0/surface/gain ranges frozen",
+   "specimen": "preserving transform pairs",
+   "symbol": "bark+bass"
+  },
+  {
+   "acceptable": "UNKNOWN or named rival only",
+   "admission": 0,
+   "probe": 32,
+   "recipe": "16 bark second-body added + 16 bass rhythm-place randomized/pitched flattened",
+   "specimen": "destroying transform pairs",
+   "symbol": "bark+bass"
+  },
+  {
+   "acceptable": "same symbol artifact control",
+   "admission": 0,
+   "probe": 16,
+   "recipe": "8 bark + 8 bass sham processing same pipeline no kind change",
+   "specimen": "sham transform pairs",
+   "symbol": "bark+bass"
+  }
+ ],
+ "stage": "manifest-only-stop-at-hash",
+ "stress_test": "../WORLD-RULES-GRAMMAR-CARD-STRESS-TEST.md",
+ "stress_test_sha256": "7e5289eef2fb56997bcf7014d1dfe47a289335811748790b9a111b243b055097",
+ "stress_verdict": "25/60 CONFIRM WITH EXACT AMENDMENTS; M1-M10 amended in card \u00a78 which supersedes \u00a73-\u00a77 in conflict",
+ "suite": "tinytunes-world-rules-grammar-bark-bass",
+ "surfaces": {
+  "clean": "gain only control all splits [stage1 cleaner, unchanged]",
+  "lossy": {
+   "admission": {
+    "kbps": [
+     84,
+     92
+    ],
+    "lowpass_khz": [
+     12.5,
+     13.5
+    ]
+   },
+   "holdout": {
+    "kbps": [
+     48,
+     80
+    ],
+    "lowpass_khz": [
+     9,
+     12
+    ]
+   },
+   "train": {
+    "kbps": [
+     96,
+     128
+    ],
+    "lowpass_khz": [
+     14,
+     16
+    ]
+   }
+  },
+  "padded-codec": {
+   "admission": {
+    "kbps": [
+     100,
+     124
+    ],
+    "padding_fraction": [
+     0.27,
+     0.31
+    ]
+   },
+   "holdout": {
+    "kbps": [
+     64,
+     96
+    ],
+    "padding_fraction": [
+     0.32,
+     0.5
+    ]
+   },
+   "train": {
+    "kbps": [
+     128,
+     192
+    ],
+    "padding_fraction": [
+     0.1,
+     0.25
+    ]
+   }
+  },
+  "room": {
+   "admission": {
+    "rt60_sec": [
+     0.6,
+     0.68
+    ],
+    "wet_db": [
+     -14.5,
+     -13.5
+    ]
+   },
+   "holdout": {
+    "rt60_sec": [
+     0.7,
+     1.1
+    ],
+    "wet_db": [
+     -13,
+     -8
+    ]
+   },
+   "train": {
+    "rt60_sec": [
+     0.25,
+     0.55
+    ],
+    "wet_db": [
+     -20,
+     -15
+    ]
+   }
+  }
+ },
+ "universality_ear_law": {
+  "acceptable_sets_and_adjudication": "sealed in this manifest: bark acceptable primary {bark, dog bark, one dog, single bark utterance}; layered {layered, two bodies, two dogs, mixed bodies}; echo {echo, one bark echoing, bark or unknown}; unison {layered, two together, unknown}; clap/drum {clap, drum, strike no body}; bass {bass, low bass role, bass line}; hum/drone {hum, drone, sustained low}; bass-drum {drum, kick, low strike}; machine {machine, cycle, loop}; solo-bass {unknown, bass alone no beat, cannot tell role}; unknown/both/neither/other always recordable, counts agreement only where acceptable set lists unknown; Bangla/synonym mapping prelisted at implementation freeze BEFORE clips, hashed; adjudication blind machine results and pass margin, no post-hoc widening, verbatim beside mapped label, confusion matrices per symbol reported",
+  "after_gate": {
+   "bars": "per symbol agreement>=9/12 AND positive>=5/6 AND rival/falsifier>=4/6; pointing precision>=80% AND recall>=80% PER SYMBOL (pooled report only), units bark strike/body-resonance/decay/silence-gap bass pulse/pitched-body/rhythm-place, tolerances grammar lexicon, min 12 cited units/symbol else pointing NOT ESTABLISHED=NOT PASS, inaudible generator extent excluded only by pre-registered level rule before session counted+reported; ear16 narration>=13.0/16 stands",
+   "fail": "overall NOT PASS even if every machine bar passes; disagreements listed never averaged; scored material burned, diagnosis only, NO tuning on after-ear clips, remediation fresh card/manifest/seed/clips",
+   "material": "ear16 existing (1/family) PLUS 24 symbol-context clips reused scored holdout/specimens, selection algorithm predeclared+hashed before machine scoring: stratified hash-rank sha256(manifest||seed||after-ear||stratum||case_id) within strata, blind machine outcome, machine failures included by construction; reused clips burned future programmes, owner exposure decays L2 independence named",
+   "protocol": "owner names own words+confidence before reveal, then points units, machine citation/truth revealed after both; naming primes pointing bound named, pointing scored generator extents",
+   "strata_per_symbol_12": "positive 6 (holdout surfaces clean2 room2 padded1 lossy1, at least2 mixture among6) + rival/falsifier 6 (specimens echo/unison/clap or drone/bass-drum/solo 2each type rotate) ; extrapolation band represented in positive6 holdout ranges",
+   "when": "after holdout machine scoring sealed, before verdict claim; machine result cannot rescue ear, ear cannot rescue machine"
+  },
+  "attainability": "joint-pass arithmetic named: true agreement85% four 9/12 gates joint approx0.68, true90% approx0.86, true80% approx0.40, before machine/ear16/pointing bars; one clip margin decides; owner approval accepts lottery bound, no bar change after clips",
+  "before_gate": {
+   "bars": "per symbol agreement>=9/12 AND positive-ID>=5/6 AND rival/falsifier-rejection>=4/6; pooled reported never gating",
+   "fail": "STOP seed unspent; symbol/material not ear-grounded as designed (not owner failure); remediation fresh manifest+fresh before-set only",
+   "material": "24 burned/known clips, recognition bound stated: agreement may partly measure memory; regression material only, excluded training/selection/proof",
+   "protocol": "2 unscored calibration clips, randomized order by predeclared order hash distinct from exam seed, owner names own words + confidence before reveal, both/neither/other explicit first-class answers, primary-symbol rule: name all heard, agreement requires primary in acceptable set and no confident rival name; verbatim names/replays/time-per-clip recorded",
+   "role": "TEST ONLY: boundary corrections record-only, change nothing this programme; material correction owner demands = STOP, amend+rehash, FRESH before-set retest, same clips regression only never re-gate; owner-training bound: after-ear judge was exposed before-ear, repetition not independent verification",
+   "strata_bark_12": "positive bark 6 (clean2 room2 padded1 lossy1) + rival/falsifier 6 (layered2 echo1 unison1 clap1 drum1)",
+   "strata_bass_12": "positive bass 6 (clean2 room2 padded1 lossy1) + rival/falsifier 6 (hum/drone2 bass-drum1 machine1 clap-drum1 solo-bass-no-grid1)",
+   "when": "after amended hash approval, before seed; seed unspent on fail"
+  },
+  "burden_free_alternatives": "generator extents primary machine pointing; merge naming+pointing same after clips; split sessions<=45min; playable MP3 batch no owner collection; cut rule weak claim; owner ear itself irreplaceable for ear-verified/universality claim, declining downgrades claim never substitutes shadow/ASR/generator",
+  "claim_ladder": "L0 diagnostic no claim; L1 ear-verified programme THIS programme max (one seed/context set, synthetic bark/bass); L1-weak cut denominator; L2 repeated synthetic: >=3 independent programmes fresh seed+fresh clip sets+varied generator parameter families/surfaces/mixtures, before+after every time, owner burden approx3x stated; L3 real: disjoint real material, label source owner+independent labels, disagreement rule predeclared, before+after every time; universal reserved ladder endpoint, one owner+one generator cannot establish listener universality, proof_state unchanged by law name",
+  "cut_rule": "owner may predeclare BEFORE any clip heard in programme: before+after symbol sets 24->12 each (6/symbol stratified hash-rank first half), bar>=4/6 per symbol positive>=2/3 rival>=2/3, claim downgraded L1-weak-denominator; ear16 uncut; invocation after clips seen forbidden, denominators never shrink mid-session",
+  "incomplete": "decline before start: universality NOT ESTABLISHED, machine-only label max, NO overall PASS; incomplete after start (any stage): overall NOT PASS incomplete, never softer label, no decline-over-fail reward; fatigue break/resume same set allowed session<=45min, order preserved",
+  "law": "every gated symbol and every naming programme: ear verification BEFORE gating and AFTER result, every time, owner names in own words before any reveal; repeated contexts; no universal claim from one pass",
+  "scope": "bark+bass gated symbols this programme; voice/word/instrument diagnostic NO claim and barred from interpreting gated failure until own before+after programme; bundle families are families not symbols (family= generator story class, symbol=grounded audible grammar unit), bundle evidence never symbol/universality evidence"
+ },
+ "verdict_rule": "overall PASS only if EVERY bar in bars_all_must_pass passes: BEFORE-ear, self-check, probe, admission, holdout, AFTER-ear, grammar-only beside bundle, direction/Brier, floor; any fail = overall NOT PASS no rescue/averaging/arm switching/headline rescue; probe fail STOP admission/holdout unspent grammar poetry theatre that symbol; admission bark/bass fail grammar falsified as designed bound only new card; naming pass + invariance/falsifier fail forcing signature NOT PASS; cap-mass-only fail confidence unproven NOT PASS",
+ "version": "v2-ear-law-amendment-manifest-only"
+}

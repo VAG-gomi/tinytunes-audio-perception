@@ -1,0 +1,109 @@
+{
+  "positive": {
+    "remainder": 36,
+    "inband": 16,
+    "licence": 36,
+    "file_hash": 36,
+    "loud_ok": 26,
+    "tierA": 36,
+    "eligible_disj_after": 12,
+    "eligible_disj_all": 10,
+    "uploaders_disj_all": 10,
+    "tiers": {
+      "A-proxy": 36
+    },
+    "need_upper": 9
+  },
+  "echo": {
+    "remainder": 2,
+    "inband": 1,
+    "licence": 2,
+    "file_hash": 2,
+    "loud_ok": 1,
+    "tierA": 2,
+    "eligible_disj_after": 0,
+    "eligible_disj_all": 0,
+    "uploaders_disj_all": 0,
+    "tiers": {
+      "A-proxy": 2
+    },
+    "need_upper": 2
+  },
+  "layered": {
+    "remainder": 5,
+    "inband": 3,
+    "licence": 5,
+    "file_hash": 5,
+    "loud_ok": 3,
+    "tierA": 4,
+    "eligible_disj_after": 1,
+    "eligible_disj_all": 0,
+    "uploaders_disj_all": 0,
+    "tiers": {
+      "C": 1,
+      "A-proxy": 4
+    },
+    "need_upper": 2
+  },
+  "imitation": {
+    "remainder": 2,
+    "inband": 2,
+    "licence": 2,
+    "file_hash": 2,
+    "loud_ok": 1,
+    "tierA": 2,
+    "eligible_disj_after": 1,
+    "eligible_disj_all": 1,
+    "uploaders_disj_all": 1,
+    "tiers": {
+      "A-via-acquire.py-description": 2
+    },
+    "need_upper": 2
+  },
+  "clap_drum": {
+    "remainder": 6,
+    "inband": 4,
+    "licence": 6,
+    "file_hash": 6,
+    "loud_ok": 2,
+    "tierA": 6,
+    "eligible_disj_after": 1,
+    "eligible_disj_all": 1,
+    "uploaders_disj_all": 1,
+    "tiers": {
+      "A-proxy": 6
+    },
+    "need_upper": 3
+  },
+  "knock": {
+    "remainder": 5,
+    "inband": 5,
+    "licence": 5,
+    "file_hash": 5,
+    "loud_ok": 0,
+    "tierA": 5,
+    "eligible_disj_after": 0,
+    "eligible_disj_all": 0,
+    "uploaders_disj_all": 0,
+    "tiers": {
+      "A-proxy": 5
+    },
+    "need_upper": 4
+  },
+  "other": {
+    "remainder": 4,
+    "inband": 3,
+    "licence": 4,
+    "file_hash": 4,
+    "loud_ok": 3,
+    "tierA": 1,
+    "eligible_disj_after": 0,
+    "eligible_disj_all": 0,
+    "uploaders_disj_all": 0,
+    "tiers": {
+      "B/C-human-voice-labels": 3,
+      "A-proxy": 1
+    },
+    "need_upper": 2
+  }
+}

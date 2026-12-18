@@ -1,0 +1,97 @@
+{
+  "rule_sha256": "b17e5a23b9cf645eba2b53c82080d0b0e79197772289a757efccb255f32769a4",
+  "yield_pass": 1,
+  "results": [
+    {
+      "id": "54823",
+      "route": "FSD50K",
+      "uploader": "Satoration",
+      "licence": "CC-BY",
+      "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+      "title": "dog Genij barking in the hall.wav",
+      "second_event_flag": "none",
+      "source_duration_s": 28.733,
+      "noise_floor_dbfs": -55.52,
+      "onset_threshold_dbfs": -43.52,
+      "onset_candidates": 6,
+      "rejections": {
+        "low_frequency": 1,
+        "active_fraction": 1,
+        "tonal_sustained": 4
+      },
+      "verdict": "FAIL",
+      "chosen": null
+    },
+    {
+      "id": "183992",
+      "route": "FSD50K",
+      "uploader": "qubodup",
+      "licence": "CC0",
+      "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "Supermarket Dog.flac",
+      "second_event_flag": "growl tags; owner-discipline speech risk; hedged echo text",
+      "source_duration_s": 24.443,
+      "noise_floor_dbfs": -51.88,
+      "onset_threshold_dbfs": -39.88,
+      "onset_candidates": 7,
+      "rejections": {
+        "tonal_sustained": 5,
+        "window_out_of_file": 2
+      },
+      "verdict": "FAIL",
+      "chosen": null
+    },
+    {
+      "id": "450180",
+      "route": "ARCA23K",
+      "uploader": "kyles",
+      "licence": "CC0",
+      "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "sled dog bark whine distant echo.flac",
+      "second_event_flag": "whine in title/description/tags",
+      "source_duration_s": 17.309,
+      "noise_floor_dbfs": -36.11,
+      "onset_threshold_dbfs": -24.11,
+      "onset_candidates": 0,
+      "rejections": {},
+      "verdict": "FAIL",
+      "chosen": null
+    },
+    {
+      "id": "66620",
+      "route": "ARCA23K",
+      "uploader": "GaryBard",
+      "licence": "CC-BY",
+      "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+      "title": "Cowbell_Dog_03_GaryBard.wav",
+      "second_event_flag": "cowbell in title",
+      "source_duration_s": 17.464,
+      "noise_floor_dbfs": -29.66,
+      "onset_threshold_dbfs": -17.66,
+      "onset_candidates": 12,
+      "rejections": {
+        "loudness_feasibility": 2
+      },
+      "verdict": "PASS",
+      "chosen": {
+        "start_s": 3.61,
+        "end_s": 7.61,
+        "onset_s": 3.86,
+        "active_fraction": 0.275,
+        "peak_dbfs": -1.59,
+        "tonal_fraction_of_active": 0.043,
+        "clusters": 6,
+        "lf_fraction": 0.018,
+        "wav_lufs": -17.28,
+        "wav_true_peak": -1.59,
+        "mp3_lufs": -16.78,
+        "mp3_true_peak": -1.09,
+        "gain_db": 0.76,
+        "gain_iterations": 2,
+        "excerpt_wav": "/home/hatch/workspace/tinytunes-symbolic/world-rules/real-bark/fresh-ear/echo-probe/echo-66620-excerpt.wav",
+        "excerpt_mp3": "/home/hatch/workspace/tinytunes-symbolic/world-rules/real-bark/fresh-ear/echo-probe/echo-66620-excerpt.mp3",
+        "excerpt_mp3_sha256": "d24178a979012cac4db4523b704c48be115aa49c5727657bc9e16e7a41366903"
+      }
+    }
+  ]
+}

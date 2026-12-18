@@ -1,0 +1,195 @@
+{
+ "admitted": [
+  {
+   "freesound_id": "138323",
+   "stratum": "knock",
+   "source": "FSD50K",
+   "uploader": "Tdude9000",
+   "title": "Wooden_Cane_Knocking_on_Door_FourTimes.wav",
+   "description": "Door being knocked with a cane.  Four hits.",
+   "tags": [
+    "door",
+    "cane",
+    "knocking"
+   ],
+   "labels": [
+    "Knock",
+    "Door",
+    "Domestic_sounds_and_home_sounds"
+   ],
+   "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+   "licence": "CC-BY",
+   "source_url": "https://freesound.org/s/138323/",
+   "attribution": "\"Wooden_Cane_Knocking_on_Door_FourTimes.wav\" by Tdude9000 (Freesound 138323), http://creativecommons.org/licenses/by/3.0/",
+   "duration_s": 1.277,
+   "input_lufs": -13.13,
+   "input_true_peak_dbtp": 0.42,
+   "gain_to_target_db": -2.87,
+   "local_file": "fresh-ear/topup/pool/138323.wav",
+   "local_sha256": "de9930c5360015d2a913b67259517863fbc1393971c6ea6bf5461692904d7a46",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "342552",
+   "stratum": "knock",
+   "source": "FSD50K",
+   "uploader": "Terry93D",
+   "title": "Door knock (Hurried)",
+   "description": "A hurried door knocking sound. (Created with AudioSauna.)",
+   "tags": [
+    "knocks",
+    "door",
+    "knocking"
+   ],
+   "labels": [
+    "Knock",
+    "Door",
+    "Domestic_sounds_and_home_sounds"
+   ],
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "licence": "CC0",
+   "source_url": "https://freesound.org/s/342552/",
+   "attribution": "\"Door knock (Hurried)\" by Terry93D (Freesound 342552), http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_s": 1.498,
+   "input_lufs": -22.44,
+   "input_true_peak_dbtp": -6.72,
+   "gain_to_target_db": 6.44,
+   "local_file": "fresh-ear/topup/pool/342552.wav",
+   "local_sha256": "e55bb2adce275f8816b9acb8015a533d14bf3b88457c147191a324d5b7c75169",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "144510",
+   "stratum": "knock",
+   "source": "FSD50K",
+   "uploader": "FreqMan",
+   "title": "Door Knock - with urgency.wav",
+   "description": "I needed a door knock that didn't sound so nice - but wasn't a pounding. Recorded with Zoom H4 on a metal residential exterior door.",
+   "tags": [
+    "knock",
+    "door",
+    "urgent"
+   ],
+   "labels": [
+    "Knock",
+    "Door",
+    "Domestic_sounds_and_home_sounds"
+   ],
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "licence": "CC0",
+   "source_url": "https://freesound.org/s/144510/",
+   "attribution": "\"Door Knock - with urgency.wav\" by FreqMan (Freesound 144510), http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_s": 1.904,
+   "input_lufs": -14.51,
+   "input_true_peak_dbtp": 0.07,
+   "gain_to_target_db": -1.49,
+   "local_file": "fresh-ear/topup/pool/144510.wav",
+   "local_sha256": "bc51351e16a91d0c2913225f3b623bd6ad4698b2c719ed50cf9ab8db2fead9b5",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "112268",
+   "stratum": "clap_drum",
+   "source": "FSD50K",
+   "uploader": "edbles",
+   "title": "dunnuhdunuhclapclap-clapclapclap.mp3",
+   "description": "Field recording of that thing people do where they go dun dun dun dun dun clap clap clap.",
+   "tags": [
+    "chant",
+    "claps",
+    "dun-dun-dun-dun-dun"
+   ],
+   "labels": [
+    "Clapping",
+    "Hands"
+   ],
+   "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+   "licence": "CC-BY",
+   "source_url": "https://freesound.org/s/112268/",
+   "attribution": "\"dunnuhdunuhclapclap-clapclapclap.mp3\" by edbles (Freesound 112268), http://creativecommons.org/licenses/by/3.0/",
+   "duration_s": 3.683,
+   "input_lufs": -13.44,
+   "input_true_peak_dbtp": 0.7,
+   "gain_to_target_db": -2.56,
+   "local_file": "fresh-ear/topup/pool/112268.wav",
+   "local_sha256": "f400de37c3a3ae945189909c7bd3009e18cd294506484c510d16c55acbb0af34",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "73088",
+   "stratum": "clap_drum",
+   "source": "FSD50K",
+   "uploader": "LG",
+   "title": "Hit basement 06.wav",
+   "description": "I clap my hands in a basement at various distances from the microphone. Sony PCM-D50",
+   "tags": [
+    "basement",
+    "clap",
+    "hit",
+    "reverb"
+   ],
+   "labels": [
+    "Clapping",
+    "Hands"
+   ],
+   "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+   "licence": "CC-BY",
+   "source_url": "https://freesound.org/s/73088/",
+   "attribution": "\"Hit basement 06.wav\" by LG (Freesound 73088), http://creativecommons.org/licenses/by/3.0/",
+   "duration_s": 1.715,
+   "input_lufs": -28.85,
+   "input_true_peak_dbtp": -13.07,
+   "gain_to_target_db": 12.85,
+   "local_file": "fresh-ear/topup/pool/73088.wav",
+   "local_sha256": "8f8e17e6c89a2a4f0a0cf9ffc58178b52cf907eaa0221f45c575c5f3adc45172",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  },
+  {
+   "freesound_id": "194260",
+   "stratum": "clap_drum",
+   "source": "FSD50K",
+   "uploader": "datwilightz",
+   "title": "Clap 1 - room.wav",
+   "description": "This is a record from our radio-station inside the rooms and we\u00b4ve recorded with a zoomH2.",
+   "tags": [
+    "room",
+    "clap",
+    "zoomh2"
+   ],
+   "labels": [
+    "Clapping",
+    "Hands"
+   ],
+   "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+   "licence": "CC-BY",
+   "source_url": "https://freesound.org/s/194260/",
+   "attribution": "\"Clap 1 - room.wav\" by datwilightz (Freesound 194260), http://creativecommons.org/licenses/by/3.0/",
+   "duration_s": 2.0,
+   "input_lufs": -17.09,
+   "input_true_peak_dbtp": -1.1,
+   "gain_to_target_db": 1.09,
+   "local_file": "fresh-ear/topup/pool/194260.wav",
+   "local_sha256": "f42011f2ee370d2aaa53497e339f1cfa67f94a602165128ffc2a0a8c841884d6",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "FSD50K per-file clip via HF mirror of Zenodo FSD50K (declared); preview-codec surface not used"
+  }
+ ],
+ "rejections": {
+  "knock:duration": 54,
+  "knock:loudness_infeasible": 163,
+  "clap_drum:loudness_infeasible": 50,
+  "clap_drum:duration": 38,
+  "clap_drum:uploader_duplicate": 1
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "admitted": [
+  {
+   "freesound_id": "533187",
+   "stratum": "layered",
+   "source": "ARCA23K (Zenodo 5117901)",
+   "uploader": "Sasan12",
+   "title": "DogsBarking.mp3",
+   "description": "Dogs barking at each other recorded with my phone",
+   "tags": [
+    "Outside",
+    "Field-Recording",
+    "Outdoors",
+    "Dogs",
+    "Park"
+   ],
+   "labels": [
+    "Bark"
+   ],
+   "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+   "licence": "CC-BY",
+   "source_url": "https://freesound.org/people/Sasan12/sounds/533187",
+   "attribution": "\"DogsBarking.mp3\" by Sasan12 (Freesound 533187), http://creativecommons.org/licenses/by/3.0/",
+   "duration_s": 3.841,
+   "input_lufs": -28.52,
+   "input_true_peak_dbtp": -12.82,
+   "gain_to_target_db": 12.52,
+   "local_file": "fresh-ear/topup/pool/533187.wav",
+   "local_sha256": "45b77c3cb96ed0709b6aa0840f78964e33a8aa1bf6c9aca4112ad63b44380561",
+   "tier": "A",
+   "privacy_screen": "pass_text_screen",
+   "audio_route": "ARCA23K split-zip range-extracted single file via Zenodo (declared)"
+  }
+ ],
+ "rejections": {
+  "layered:duration": 6
+ }
+}
