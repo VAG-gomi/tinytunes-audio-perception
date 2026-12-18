@@ -1,0 +1,20 @@
+[package]
+name = "tinytunes-bundle"
+version = "0.1.0"
+edition = "2021"
+description = "TinyTunes displacement single-process producer bundle (workspace only, std only)"
+license = "MIT"
+
+[lib]
+name = "tinytunes_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tinytunes-bundle"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
