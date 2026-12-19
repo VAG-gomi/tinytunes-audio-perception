@@ -1,0 +1,510 @@
+{
+ "allocation": {
+  "S6_unidentifiable": {
+   "disjoint_pass": true,
+   "tranches": {
+    "exam": {
+     "allocated": 30,
+     "families": {
+      "Engine": 15,
+      "Train": 15
+     },
+     "need": 30,
+     "pass": true
+    }
+   },
+   "uploaders": 25
+  },
+  "blow_liquid": {
+   "disjoint_pass": true,
+   "tranches": {
+    "exam": {
+     "allocated": 30,
+     "families": {
+      "Boiling": 15,
+      "Gurgling": 15
+     },
+     "need": 30,
+     "pass": true
+    }
+   },
+   "uploaders": 27
+  },
+  "blow_metal": {
+   "disjoint_pass": true,
+   "tranches": {
+    "dev": {
+     "allocated": 10,
+     "families": {
+      "Brass": 3,
+      "Harmonica": 6,
+      "Trumpet": 1
+     },
+     "need": 10,
+     "pass": true
+    },
+    "dev_reserve": {
+     "allocated": 8,
+     "families": {
+      "Brass": 1,
+      "Harmonica": 5,
+      "Trumpet": 2
+     },
+     "need": 8,
+     "pass": true
+    },
+    "exam": {
+     "allocated": 40,
+     "families": {
+      "Brass": 20,
+      "Harmonica": 15,
+      "Trumpet": 5
+     },
+     "need": 40,
+     "pass": true
+    }
+   },
+   "uploaders": 39
+  },
+  "liquid_liquid": {
+   "disjoint_pass": true,
+   "tranches": {
+    "dev": {
+     "allocated": 10,
+     "families": {
+      "Drip": 1,
+      "Pour": 2,
+      "Rain": 1,
+      "Splash": 1,
+      "Stream": 5
+     },
+     "need": 10,
+     "pass": true
+    },
+    "dev_reserve": {
+     "allocated": 8,
+     "families": {
+      "Drip": 1,
+      "Pour": 1,
+      "Rain": 1,
+      "Splash": 1,
+      "Stream": 4
+     },
+     "need": 8,
+     "pass": true
+    },
+    "exam": {
+     "allocated": 40,
+     "families": {
+      "Drip": 5,
+      "Pour": 5,
+      "Rain": 5,
+      "Splash": 5,
+      "Stream": 20
+     },
+     "need": 40,
+     "pass": true
+    }
+   },
+   "uploaders": 55
+  },
+  "pluck_string": {
+   "disjoint_pass": true,
+   "tranches": {
+    "dev": {
+     "allocated": 10,
+     "families": {
+      "Guitar": 5,
+      "Harp": 5
+     },
+     "need": 10,
+     "pass": true
+    },
+    "dev_reserve": {
+     "allocated": 8,
+     "families": {
+      "Guitar": 4,
+      "Harp": 4
+     },
+     "need": 8,
+     "pass": true
+    },
+    "exam": {
+     "allocated": 40,
+     "families": {
+      "Guitar": 20,
+      "Harp": 20
+     },
+     "need": 40,
+     "pass": true
+    }
+   },
+   "uploaders": 40
+  },
+  "strike_membrane": {
+   "disjoint_pass": true,
+   "tranches": {
+    "dev": {
+     "allocated": 10,
+     "families": {
+      "Bass_drum": 5,
+      "Snare": 5
+     },
+     "need": 10,
+     "pass": true
+    },
+    "dev_reserve": {
+     "allocated": 8,
+     "families": {
+      "Bass_drum": 4,
+      "Snare": 4
+     },
+     "need": 8,
+     "pass": true
+    },
+    "exam": {
+     "allocated": 40,
+     "families": {
+      "Bass_drum": 5,
+      "Drum_only": 17,
+      "Snare": 5,
+      "Tabla": 13
+     },
+     "need": 40,
+     "pass": true
+    }
+   },
+   "uploaders": 41
+  },
+  "strike_metal": {
+   "disjoint_pass": true,
+   "tranches": {
+    "dev": {
+     "allocated": 10,
+     "families": {
+      "Bell": 4,
+      "Cymbal": 1,
+      "Gong": 5
+     },
+     "need": 10,
+     "pass": true
+    },
+    "dev_reserve": {
+     "allocated": 8,
+     "families": {
+      "Bell": 3,
+      "Cymbal": 1,
+      "Gong": 4
+     },
+     "need": 8,
+     "pass": true
+    },
+    "exam": {
+     "allocated": 40,
+     "families": {
+      "Bell": 15,
+      "Cymbal": 5,
+      "Gong": 20
+     },
+     "need": 40,
+     "pass": true
+    }
+   },
+   "uploaders": 47
+  },
+  "vocalize_vocal_tract": {
+   "disjoint_pass": true,
+   "tranches": {
+    "dev": {
+     "allocated": 10,
+     "families": {
+      "Bark": 5,
+      "Bird": 1,
+      "Singing": 1,
+      "Speech": 3
+     },
+     "need": 10,
+     "pass": true
+    },
+    "dev_reserve": {
+     "allocated": 8,
+     "families": {
+      "Bark": 3,
+      "Bird": 1,
+      "Singing": 1,
+      "Speech": 3
+     },
+     "need": 8,
+     "pass": true
+    },
+    "exam": {
+     "allocated": 40,
+     "families": {
+      "Bark": 20,
+      "Bird": 5,
+      "Singing": 5,
+      "Speech": 10
+     },
+     "need": 40,
+     "pass": true
+    }
+   },
+   "uploaders": 47
+  }
+ },
+ "allocation_order_scarcest_first": [
+  "pluck_string",
+  "blow_metal",
+  "strike_membrane",
+  "blow_liquid",
+  "strike_metal",
+  "S6_unidentifiable",
+  "vocalize_vocal_tract",
+  "liquid_liquid"
+ ],
+ "burned_uploaders_excluded": 75,
+ "cells": {
+  "S6_unidentifiable": {
+   "action": "UNKNOWN",
+   "body": "UNKNOWN",
+   "candidates": 950,
+   "capped_le3": 348,
+   "composition_capped": 297,
+   "dev": 0,
+   "exam": 30,
+   "excluded": {
+    "burned-uploader": 66,
+    "burned/seen-id": 144,
+    "licence": 206,
+    "modifier": 52,
+    "privacy/child": 2
+   },
+   "family_capped": {
+    "Engine": 205,
+    "Train": 148
+   },
+   "gate": 45,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 214,
+    "CC0": 266
+   },
+   "screened": 480,
+   "uploaders": 224
+  },
+  "blow_liquid": {
+   "action": "blow",
+   "body": "liquid",
+   "candidates": 236,
+   "capped_le3": 135,
+   "composition_capped": 133,
+   "dev": 0,
+   "exam": 30,
+   "excluded": {
+    "burned-uploader": 11,
+    "burned/seen-id": 3,
+    "licence": 18,
+    "modifier": 11,
+    "privacy/child": 1
+   },
+   "family_capped": {
+    "Boiling": 66,
+    "Gurgling": 69
+   },
+   "gate": 45,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 116,
+    "CC0": 76
+   },
+   "screened": 192,
+   "uploaders": 106
+  },
+  "blow_metal": {
+   "action": "blow",
+   "body": "metal",
+   "candidates": 1225,
+   "capped_le3": 89,
+   "composition_capped": 89,
+   "dev": 10,
+   "exam": 40,
+   "excluded": {
+    "burned-uploader": 54,
+    "licence": 61,
+    "modifier": 42
+   },
+   "family_capped": {
+    "Brass": 27,
+    "Harmonica": 33,
+    "Trumpet": 35
+   },
+   "gate": 60,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 544,
+    "CC0": 524
+   },
+   "screened": 1068,
+   "uploaders": 57
+  },
+  "liquid_liquid": {
+   "action": "liquid-event",
+   "body": "liquid",
+   "candidates": 1327,
+   "capped_le3": 615,
+   "composition_capped": 615,
+   "dev": 10,
+   "exam": 40,
+   "excluded": {
+    "burned-uploader": 82,
+    "burned/seen-id": 74,
+    "licence": 173,
+    "modifier": 124,
+    "privacy/child": 1
+   },
+   "family_capped": {
+    "Drip": 138,
+    "Pour": 120,
+    "Rain": 133,
+    "Splash": 166,
+    "Stream": 109
+   },
+   "gate": 60,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 397,
+    "CC0": 476
+   },
+   "screened": 873,
+   "uploaders": 403
+  },
+  "pluck_string": {
+   "action": "pluck",
+   "body": "string",
+   "candidates": 2091,
+   "capped_le3": 233,
+   "composition_capped": 81,
+   "dev": 10,
+   "exam": 40,
+   "excluded": {
+    "burned-uploader": 117,
+    "burned/seen-id": 144,
+    "licence": 388,
+    "modifier": 568
+   },
+   "family_capped": {
+    "Guitar": 193,
+    "Harp": 40
+   },
+   "gate": 60,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 486,
+    "CC0": 388
+   },
+   "screened": 874,
+   "uploaders": 123
+  },
+  "strike_membrane": {
+   "action": "strike",
+   "body": "membrane",
+   "candidates": 1171,
+   "capped_le3": 170,
+   "composition_capped": 170,
+   "dev": 10,
+   "exam": 40,
+   "excluded": {
+    "burned-uploader": 12,
+    "burned/seen-id": 38,
+    "licence": 113,
+    "modifier": 129,
+    "privacy/child": 1
+   },
+   "family_capped": {
+    "Bass_drum": 57,
+    "Drum_only": 30,
+    "Snare": 107,
+    "Tabla": 13
+   },
+   "gate": 60,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 620,
+    "CC0": 258
+   },
+   "screened": 878,
+   "uploaders": 91
+  },
+  "strike_metal": {
+   "action": "strike",
+   "body": "metal",
+   "candidates": 1306,
+   "capped_le3": 304,
+   "composition_capped": 304,
+   "dev": 10,
+   "exam": 40,
+   "excluded": {
+    "burned-uploader": 34,
+    "licence": 107,
+    "modifier": 421,
+    "privacy/child": 9
+   },
+   "family_capped": {
+    "Bell": 114,
+    "Cymbal": 134,
+    "Gong": 80
+   },
+   "gate": 60,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 379,
+    "CC0": 356
+   },
+   "screened": 735,
+   "uploaders": 182
+  },
+  "vocalize_vocal_tract": {
+   "action": "vocalize",
+   "body": "vocal-tract",
+   "candidates": 2879,
+   "capped_le3": 473,
+   "composition_capped": 473,
+   "dev": 10,
+   "exam": 40,
+   "excluded": {
+    "burned-uploader": 229,
+    "burned/seen-id": 363,
+    "licence": 713,
+    "modifier": 111,
+    "privacy/child": 113
+   },
+   "family_capped": {
+    "Bark": 32,
+    "Bird": 173,
+    "Singing": 167,
+    "Speech": 141
+   },
+   "gate": 60,
+   "gate_pass_metadata_upper_bound": true,
+   "licences": {
+    "CC-BY": 989,
+    "CC0": 361
+   },
+   "screened": 1350,
+   "uploaders": 270
+  }
+ },
+ "date": "2026-12-19",
+ "manifest_sha256": "3479adff3edb3c2bf35f64a5482dca85bb8bc0776f030ba56808465b5e5829bf",
+ "not_established": [
+  "isolation",
+  "duration",
+  "two-annotator truth",
+  "fingerprint/session",
+  "privacy content"
+ ],
+ "schema": "ecological-supply-counts-v6",
+ "seen_burned_ids_excluded": 1152,
+ "source": "local FSD50K metadata+ground truth; counts upper bounds",
+ "verdict": "metadata gate pass (upper bound)"
+}
