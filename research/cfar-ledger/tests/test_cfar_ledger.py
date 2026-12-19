@@ -127,3 +127,31 @@ class TestFreezeDiscipline(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestResidualPlane(unittest.TestCase):
+    def test_resid_cells_and_shares_bounded(self):
+        rng = np.random.default_rng(11)
+        x, gt = G.scene_mix(rng, 3)
+        r = analyze(x, params=dict(DEFAULT_PARAMS, resid_weight=6.0,
+                                   overclaim_weight=3.0))
+        harm = [c for c in r['candidate_pool'] if c['kind'] == 'harmonic']
+        self.assertTrue(harm)
+        for c in harm:
+            self.assertEqual(len(c['existence_features']), 39)
+            self.assertTrue(c['resid_cells'])
+            self.assertGreaterEqual(c['resid_unique_frac'], 0.0)
+            self.assertLessEqual(c['resid_unique_frac'], 1.0)
+            self.assertGreaterEqual(c['resid_missing_frac'], 0.0)
+            self.assertLessEqual(c['resid_missing_frac'], 1.0)
+        self.assertGreaterEqual(
+            r['posterior']['resid_explained_share_map'], 0.0)
+        self.assertLessEqual(
+            r['posterior']['resid_explained_share_map'], 1.0)
+        self.assertGreaterEqual(
+            r['posterior']['resid_overclaim_share_map'], 0.0)
+
+    def test_silence_resid_total_zero(self):
+        r = analyze(np.random.default_rng(0).standard_normal(SR * 4) * 1e-4)
+        self.assertEqual(r['posterior']['resid_total'], 0.0)
+        self.assertEqual(r['count'], 0)

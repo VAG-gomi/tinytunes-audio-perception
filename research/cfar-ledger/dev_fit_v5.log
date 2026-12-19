@@ -1,0 +1,50 @@
+oracle pool recall (harmonic GT in pool): 0.9546
+existence: n=12769 pos=5190
+perc_existence: n=3071 pos=1311
+perc_dim: n=1303 pos=427
+label: n=5190
+count prior argmax acc 0.8625
+penx0.15 cpw1.0 resid0.0 over0.0 prior -0.50 mix 0.805 strata [1.0, 0.9, 0.75, 0.7, 0.68] exact 0.740 coda2 0.000 buried2 0.869 washSel 0.00/0 shamPair 0.695 score 0.887
+penx0.15 cpw1.0 resid0.0 over0.0 prior -0.25 mix 0.818 strata [1.0, 0.91, 0.76, 0.7, 0.71] exact 0.740 coda2 0.000 buried2 0.844 washSel 0.00/0 shamPair 0.695 score 0.918
+penx0.15 cpw1.0 resid0.0 over0.0 prior +0.00 mix 0.818 strata [1.0, 0.93, 0.78, 0.74, 0.65] exact 0.740 coda2 0.000 buried2 0.812 washSel 0.00/0 shamPair 0.703 score 0.947
+penx0.15 cpw1.0 resid0.0 over3.0 prior +0.00 mix 0.823 strata [1.0, 0.93, 0.79, 0.74, 0.66] exact 0.738 coda2 0.000 buried2 0.806 washSel 0.00/0 shamPair 0.711 score 0.968
+penx0.15 cpw1.0 resid3.0 over0.0 prior +0.00 mix 0.810 strata [1.0, 0.9, 0.72, 0.72, 0.7] exact 0.757 coda2 0.000 buried2 0.887 washSel 0.00/0 shamPair 0.719 score 1.047
+penx0.15 cpw1.0 resid3.0 over0.0 prior +0.25 mix 0.818 strata [1.0, 0.9, 0.76, 0.74, 0.69] exact 0.755 coda2 0.000 buried2 0.875 washSel 0.00/0 shamPair 0.719 score 1.085
+penx0.15 cpw1.0 resid3.0 over3.0 prior +0.00 mix 0.820 strata [1.0, 0.9, 0.75, 0.75, 0.7] exact 0.752 coda2 0.000 buried2 0.881 washSel 0.00/0 shamPair 0.719 score 1.093
+penx0.15 cpw1.0 resid3.0 over6.0 prior +0.25 mix 0.818 strata [1.0, 0.9, 0.78, 0.75, 0.66] exact 0.745 coda2 0.000 buried2 0.850 washSel 0.00/0 shamPair 0.734 score 1.102
+penx0.15 cpw1.0 resid6.0 over0.0 prior +0.25 mix 0.818 strata [1.0, 0.9, 0.72, 0.74, 0.72] exact 0.755 coda2 0.000 buried2 0.906 washSel 0.00/0 shamPair 0.727 score 1.145
+penx0.15 cpw1.0 resid6.0 over6.0 prior +0.25 mix 0.820 strata [1.0, 0.9, 0.72, 0.74, 0.74] exact 0.755 coda2 0.000 buried2 0.894 washSel 0.00/0 shamPair 0.719 score 1.162
+penx0.3 cpw2.0 resid6.0 over0.0 prior +0.25 mix 0.838 strata [1.0, 0.9, 0.78, 0.72, 0.79] exact 0.760 coda2 0.000 buried2 0.869 washSel 0.00/0 shamPair 0.727 score 1.185
+cross-seed fit 20261218 -> eval 777001: prior 0.25 resid 6.0 over 0.0 {'mix_count': 0.8025, 'strata': {0: 1.0, 1: 0.8625, 2: 0.8375, 3: 0.5625, 4: 0.75}, 'exact_label_mix_proxy': 0.76, 'coda_false2': 0.0, 'buried_count2': 0.8625, 'wash_selected_mean': 0.0, 'wash_selected_max': 0, 'sham_agree': {'time_reverse': 0.65625, 'clipping_dc': 0.65625, 'gain_up': 1.0, 'gain_down': 1.0, 'codec_mp3': 0.8125, 'reverb': 0.59375}, 'sham_agree_paired': 0.6796875}
+cross-seed ablation resid=over=0 20261218 -> 777001: mix 0.812 strata {0: 1.0, 1: 0.8875, 2: 0.875, 3: 0.575, 4: 0.725} shamPair 0.680
+existence: n=12606 pos=5112
+perc_existence: n=3098 pos=1413
+perc_dim: n=1195 pos=385
+label: n=5112
+count prior argmax acc 0.8339285714285715
+penx0.15 cpw1.0 resid0.0 over0.0 prior -0.50 mix 0.780 strata [1.0, 0.9, 0.81, 0.54, 0.65] exact 0.765 coda2 0.000 buried2 0.844 washSel 0.00/0 shamPair 0.719 score 0.719
+penx0.15 cpw1.0 resid0.0 over0.0 prior -0.25 mix 0.795 strata [1.0, 0.91, 0.84, 0.56, 0.66] exact 0.765 coda2 0.000 buried2 0.825 washSel 0.00/0 shamPair 0.742 score 0.846
+penx0.15 cpw1.0 resid0.0 over3.0 prior -0.25 mix 0.797 strata [1.0, 0.91, 0.84, 0.56, 0.68] exact 0.765 coda2 0.000 buried2 0.812 washSel 0.00/0 shamPair 0.742 score 0.854
+penx0.15 cpw1.0 resid0.0 over6.0 prior -0.25 mix 0.802 strata [1.0, 0.91, 0.84, 0.57, 0.69] exact 0.757 coda2 0.000 buried2 0.787 washSel 0.00/0 shamPair 0.727 score 0.862
+penx0.15 cpw1.0 resid3.0 over0.0 prior +0.25 mix 0.800 strata [1.0, 0.91, 0.84, 0.55, 0.7] exact 0.767 coda2 0.000 buried2 0.856 washSel 0.00/0 shamPair 0.719 score 0.871
+penx0.15 cpw1.0 resid3.0 over3.0 prior -0.25 mix 0.802 strata [1.0, 0.91, 0.84, 0.59, 0.68] exact 0.780 coda2 0.000 buried2 0.869 washSel 0.00/0 shamPair 0.734 score 0.872
+penx0.15 cpw1.0 resid3.0 over3.0 prior +0.25 mix 0.807 strata [1.0, 0.91, 0.85, 0.56, 0.71] exact 0.765 coda2 0.000 buried2 0.825 washSel 0.00/0 shamPair 0.711 score 0.886
+penx0.15 cpw1.0 resid3.0 over6.0 prior +0.25 mix 0.807 strata [1.0, 0.91, 0.85, 0.56, 0.71] exact 0.765 coda2 0.000 buried2 0.825 washSel 0.00/0 shamPair 0.711 score 0.917
+penx0.15 cpw1.0 resid6.0 over6.0 prior +0.25 mix 0.812 strata [1.0, 0.91, 0.85, 0.59, 0.71] exact 0.780 coda2 0.000 buried2 0.869 washSel 0.00/0 shamPair 0.727 score 0.935
+penx0.15 cpw2.0 resid6.0 over6.0 prior +0.25 mix 0.810 strata [1.0, 0.86, 0.85, 0.6, 0.74] exact 0.767 coda2 0.000 buried2 0.856 washSel 0.00/0 shamPair 0.711 score 0.977
+cross-seed fit 777001 -> eval 20261218: prior 0.25 resid 6.0 over 6.0 {'mix_count': 0.795, 'strata': {0: 1.0, 1: 0.9, 2: 0.7375, 3: 0.6625, 4: 0.675}, 'exact_label_mix_proxy': 0.745, 'coda_false2': 0.0, 'buried_count2': 0.8625, 'wash_selected_mean': 0.0, 'wash_selected_max': 0, 'sham_agree': {'time_reverse': 0.75, 'clipping_dc': 0.875, 'gain_up': 1.0, 'gain_down': 1.0, 'codec_mp3': 0.71875, 'reverb': 0.53125}, 'sham_agree_paired': 0.71875}
+cross-seed ablation resid=over=0 777001 -> 20261218: mix 0.797 strata {0: 1.0, 1: 0.9125, 2: 0.725, 3: 0.65, 4: 0.7} shamPair 0.711
+existence: n=25375 pos=10302
+perc_existence: n=6169 pos=2724
+perc_dim: n=2498 pos=812
+label: n=10302
+count prior argmax acc 0.8464285714285714
+penx0.15 cpw1.0 resid0.0 over0.0 prior -0.50 mix 0.784 strata [1.0, 0.89, 0.78, 0.6, 0.66] exact 0.754 coda2 0.000 buried2 0.872 washSel 0.00/0 shamPair 0.695 score 0.723
+penx0.15 cpw1.0 resid0.0 over0.0 prior -0.25 mix 0.801 strata [1.0, 0.9, 0.79, 0.63, 0.68] exact 0.745 coda2 0.000 buried2 0.838 washSel 0.00/0 shamPair 0.703 score 0.845
+penx0.15 cpw1.0 resid0.0 over0.0 prior +0.00 mix 0.810 strata [1.0, 0.91, 0.8, 0.66, 0.69] exact 0.741 coda2 0.000 buried2 0.822 washSel 0.00/0 shamPair 0.715 score 0.905
+penx0.15 cpw1.0 resid3.0 over0.0 prior +0.25 mix 0.807 strata [1.0, 0.9, 0.8, 0.64, 0.7] exact 0.750 coda2 0.000 buried2 0.859 washSel 0.00/0 shamPair 0.711 score 0.938
+penx0.15 cpw1.0 resid3.0 over3.0 prior +0.25 mix 0.811 strata [1.0, 0.9, 0.79, 0.65, 0.71] exact 0.748 coda2 0.000 buried2 0.844 washSel 0.00/0 shamPair 0.719 score 0.976
+ablation resid=over=0 (same prior/pen/cpw): {'mix_count': 0.80375, 'strata': {0: 1.0, 1: 0.9125, 2: 0.825, 3: 0.64375, 4: 0.6375}, 'exact_label_mix_proxy': 0.73125, 'coda_false2': 0.0, 'buried_count2': 0.771875, 'wash_selected_mean': 0.0, 'wash_selected_max': 0, 'sham_agree': {'time_reverse': 0.6875, 'clipping_dc': 0.765625, 'gain_up': 1.0, 'gain_down': 1.0, 'codec_mp3': 0.765625, 'reverb': 0.640625}, 'sham_agree_paired': 0.71484375}
+ablation resid-only: mix 0.807 strata {0: 1.0, 1: 0.9, 2: 0.8, 3: 0.6375, 4: 0.7} shamPair 0.711 reverb 0.59375
+ablation over-only: mix 0.797 strata {0: 1.0, 1: 0.9125, 2: 0.8125, 3: 0.63125, 4: 0.63125} shamPair 0.719 reverb 0.625
+chosen prior 0.25 {'mix_count': 0.81125, 'strata': {0: 1.0, 1: 0.9, 2: 0.79375, 3: 0.65, 4: 0.7125}, 'exact_label_mix_proxy': 0.7475, 'coda_false2': 0.0, 'buried_count2': 0.84375, 'wash_selected_mean': 0.0, 'wash_selected_max': 0, 'sham_agree': {'time_reverse': 0.6875, 'clipping_dc': 0.78125, 'gain_up': 1.0, 'gain_down': 1.0, 'codec_mp3': 0.8125, 'reverb': 0.59375}, 'sham_agree_paired': 0.71875}

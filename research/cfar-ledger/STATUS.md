@@ -1,89 +1,90 @@
-# CFAR Stream/Event Ledger — STATUS (2026-12-19)
+# CFAR Stream/Event Ledger — STATUS (2026-12-19, redesign v5 dev verdict)
 
 ## Verdict
 
-**Stage 0a FAIL — freeze REFUSED — stage 0b NOT spent. No rescue.**
+**Dev FAIL 48/59 — fresh 0a NOT run (seed 20261221 NOT burned,
+runner refused) — freeze REFUSED — stage 0b NOT spent. No rescue.**
+Owner authorized conditional-residual subset scoring + reverb
+robustness, dev seeds only (20261218 burned + 777001 tuning).
+Dev joint bootstrap **0.000**. No stage 1, gate entry, merge,
+release, CORA. Backup staging updated at
+`~/workspace/cfar-backup-src/`; **push requires owner approval
+on the approval card — not pushed.** Remote
+`backup-clean-2026-12-18` unchanged by this work.
 
-Owner confirmed card v2: implement stage 0a/0b shadow incl. two new
-measurement ministries, stop at 0b verdict, all bars must pass.
-The card's power rule binds before 0b: joint all-pass probability at
-0a targets must be ≥50% before freezing. Measured joint = 0.000, so
-the runner refused the freeze and 0b was not spent. Spending 0b on a
-design already failing 0a bars would burn the confirmation seed for a
-predetermined FAIL. No stage-1, no gate entry, no claim upgrade.
+v4 dev verdict (45/59), v3 (48/59) and v2 fresh verdict (seed
+20261220, 43/59, burned) stand; v4 code/params/results archived
+in `archive-v4/`, v3 in `archive-v3/`, v1 in `archive-v1/`.
+Bar count 48/59 equals v3 but is not the same bars; count mix
+and stratum 3 are worse than v4, abstention/exact-label/codec
+repaired. All bars must pass — FAIL stands either way.
 
-An earlier freeze by a previous agent (joint 0.0, seed partially
-exposed in a log) was aborted and archived in `aborted-freeze-1/`;
-its numbers are not a verdict and must not be rerun or reported.
+## Dev v5 results (seed 777001 tuning-validation, 2,046 clips)
 
-## What was built (shadow only, INFERRED)
+Improved vs v4: bars 45→48/59, stratum 4 0.688→0.700,
+buried -6 dB 0.813→0.825, sham reverb 0.594→0.625, codec
+0.781→0.813 PASS, exact label mismatch 0.763→0.813 PASS,
+abstention gap 0.241→0.450 PASS, wash/babble/rain/silence/
+pad_bg false events 0.00/min PASS, tests **15/15**.
 
-- Ministry 1: per-band slice energies (31.25 ms × 8 log bands
-  50–8000 Hz, power domain) — CFAR detection plane.
-- Ministry 2: formant-track + syllable-nucleus per stream
-  (F1/F2 trajectory, nucleus detector).
-- OS-CFAR per band (time reference 16/side, guard 2/side, rank
-  24/32; CA comparator; ROC variant selection in 0a).
-- Harmonic stream tracker (matching pursuit + coherence), percussive
-  period-grid track, soft event assignment with RESIDUAL, lifecycle
-  tentative/confirmed/coasted, energy accounting with double-claim
-  measure, crossing identity with identity-UNKNOWN.
-- Posterior arbiter head (count + label presence) fitted on 0a mix
-  only, frozen design; stream list adjusted to posterior count.
-  Labels remain stream-derived.
-- No whole-clip texture name is emitted. Shadow follows body;
-  gate/UNKNOWN wins; Ledger enters no gate.
-
-## Stage 0a measured (1,348 clips, seed 20261218, generator A)
-
-Bars: 44/57 pass. Failures (all must pass — FAIL stands):
-
+Remaining failures (11, all bars must pass):
 | bar | value | threshold |
 |---|---|---|
-| count_exact_stratum_3 | 0.734 | ≥0.75 |
-| count_exact_stratum_4 | 0.734 | ≥0.75 |
-| detection_overall | 0.796 | ≥0.90 |
-| detection_snr_10db | 0.888 | ≥0.90 |
-| detection_snr_15db | 0.947 | ≥0.95 |
-| false_confirmed_per_min_pad_bg | 5.16 | ≤1.0 |
-| buried_second_-6db | 0.660 | ≥0.85 |
-| buried_second_-12db | 0.580 | ≥0.70 |
-| brier_improvement_vs_base | 0.079 | ≥0.20, CI excl. 0 |
-| count_interval_coverage_upper | 0.972 | ≤0.95 |
-| representation_synthetic | 0.875 | ≥0.90 |
-| representation_mismatch_alt_synthesis | 0.625 | ≥0.80 |
-| sham_codec_mp3 | 0.750 | ≥0.80 |
-| sham_time_reverse | 0.688 | ≥0.80 |
+| count_exact_mix | 0.798 | >=0.85 |
+| count_exact_stratum_3 / _4 | 0.575 / 0.700 | >=0.75 |
+| buried_second_-6db | 0.825 | >=0.85 |
+| crossing distinct / unknown-unidentifiable | 0.833 / 0.767 | >=0.85 / >=0.90 |
+| nucleus mismatch alt-synthesis | 0.750 | >=0.80 |
+| transform_f0_up | 0.800 | >=0.90 |
+| sham clipping / reverb / time_reverse | 0.781/0.625/0.656 | >=0.80 |
 
-Passing highlights (bounded, in-sample 0a): count_exact_mix 0.850,
-count strata 0/1/2 = 1.000/0.938/0.844, error>1 0.013, SNR 6 dB
-detection 0.884, ledger macro-F1 0.900, compute 0.031× real-time.
-Arbiter/label/confidence fits are in-sample on 0a; 0a numbers are
-development evidence, never proof.
+Regressed vs v4: count mix 0.793→0.798 (flat), stratum 3
+0.525→0.575 (better, still binding), sham time_reverse
+0.719→0.656, nucleus mismatch 0.763→0.750.
 
-## Validity bounds (not established)
+## What v5 changed
 
-- Real-stem mismatch family absent: card verdict for that
-  denominator is NOT ESTABLISHED; alt-synthesis is not a substitute.
-- CFAR alarms feed residual/hit events; streams come mainly from the
-  harmonic tracker + arbiter. JPDA, STA/LTA+AIC phase/coda, and a
-  separate continuity detector are incomplete.
-- Energy identity is a partition; double-claim is measured but
-  per-band identity is not independently barred.
-- Baselines are asymmetric in places; sensitivity inventory covers
-  named params only, not every hardcoded threshold.
-- Linguistics: generator-matched centroids, no Bangla material,
-  transform bars pooled. Synthetic fills no real denominator.
-- Proof labels unchanged: tuned-on-known / calibrated-on-fixtures
-  where calibration ran; producer confidence uncalibrated.
-  Published TinyTunes v0.28.2.0 unchanged. Texture FAIL 28/160 and
-  ear-incomplete stand. CORA waits.
+- Conditional-residual subset scoring: harmonic candidates claim
+  spectral cells (track-point frames x 36/octave log-freq bins,
+  h=1..16, claimant-independent squared-excess x frequency
+  rolloff weight); subset score += resid_weight*explained_share
+  - overclaim_weight*overclaim_share, shares vs
+  max(pool_total, floor=150) absolute-evidence denominator.
+  Chosen dev calibration: resid 3.0, over 3.0, prior +0.25,
+  penalty_scale 0.15, count_prior_weight 1.0.
+- Existence features += resid_unique_frac, resid_missing_frac
+  (missing expected harmonics h<=8, odd double weight);
+  claimed_share deliberately not a head feature.
+- Reverb robustness: double-reverb augmentation added (single
+  kept); sham reverb improved 0.594→0.625, still FAIL; flips
+  count 8/32, label 7/32.
+- Offline scorer is the identical subset function (per-mask
+  explained shares carried in posterior); cache schema-versioned
+  per-seed files; calibration objective adds stratum-3/4,
+  buried, reverb shortfall terms.
 
-## Next (needs owner ruling, not authorized here)
+## Mechanism evidence (honest)
 
-1. Detection/buried-second redesign (event emission without
-   pad-background false alarms) + representation/linguistics repair,
-   then fresh 0a; freeze only at joint ≥50%, then one fresh 0b.
-2. Or re-card: real stems, CFAR role, baselines, sensitivity scope.
-3. Stage 1 (burned-real diagnosis) only after a 0b verdict and
-   separate owner confirm.
+Pooled dev offline (in-sample): mix neither 0.804, resid-only
+0.807, over-only 0.797, both 0.811; strata 3/4 both 0.650/0.713
+vs neither 0.644/0.638; buried both 0.844 vs neither 0.772.
+**Cross-seed falsifiers do not confirm the mechanism:**
+fit 20261218→eval 777001 mix 0.803 with residual vs 0.813
+ablation; fit 777001→eval 20261218 mix 0.795 vs 0.797 ablation.
+Residual term earns a small pooled gain, not a cross-seed one;
+it is not established as the dense-mix fix. Oracle pool recall
+0.955 unchanged — pool recall is not the ceiling, existence
+discrimination in stratum 3 is.
+
+## Bounds / next
+
+Real-stem mismatch NOT ESTABLISHED (alt-synthesis labelled);
+proof tuned-on-known/calibrated-on-fixtures; producer confidence
+uncalibrated; texture FAIL 28/160 and ear-incomplete stand;
+published v0.28.2.0 unchanged; CORA waits; shadow only.
+Binding: stratum-3 tonal-vs-ghost discrimination, sham
+invariance (reverb/time-reverse), crossing identity-unknown
+measurement. Next needs owner ruling: re-card (exam/ontology or
+different organ) vs deeper discrimination; residual scoring
+alone did not earn cross-seed. Fresh seed 20261221 predeclared
+and unburned; 0b unspent.
