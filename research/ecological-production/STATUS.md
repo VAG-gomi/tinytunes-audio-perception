@@ -1,9 +1,14 @@
 # Ecological production — STATUS
 
-2026-12-19 dev proof implemented (shadow): supply recheck PASS metadata
-upper bound all 8 cells; dev 108 clips acquired licence-clean (60 used);
-cross-fitted dev action macro 0.65, body 0.58, joint 0.583 — BELOW exam
-bars (0.80/0.75/0.60), lookup comparator 0.600 not beaten, UNKNOWN over
-cap, confidence direction correct. Freeze refused by bootstrap hard
-stop; no sealed exam/seed/ear. Binding failure pluck/string.
-Report: DEV-PROOF-REPORT.md. Next: owner ruling dev iteration vs re-card.
+2026-12-19 dev proof (shadow): dev action 0.65, body 0.58, joint 0.583,
+below exam bars, freeze refused. Report: DEV-PROOF-REPORT.md.
+
+2026-12-19 dev iteration pluck/string + vocal-tract (shadow, dev only):
++37 physics features (harmonic/string, formant/syllabic, band-decay).
+Repeated-fold joint .577→.638, pooled dev+reserve joint .530→.573,
+vocal-tract rep .45→.56 — but pluck .26→.28 and string .32→.32
+unchanged, reserve held-out joint .523→.432 (overfit at n=10/cell),
+leave-one-family-out guitar/harp/bark/speech action 0. Binding failure
+= family generalization + dev size, not only features. Freeze still
+refused; no sealed exam/seed/ear. Report: DEV-ITER-REPORT.md.
+Next: owner ruling enlarge/family-balance dev (manifest change) vs re-card.

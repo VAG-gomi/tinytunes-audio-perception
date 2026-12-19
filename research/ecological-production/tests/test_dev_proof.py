@@ -16,3 +16,11 @@ class T(unittest.TestCase):
         m = d.LogReg().fit(X, y, ["a","b"])
         self.assertGreater((np.array(["a","b"])[m.predict_proba(X).argmax(1)]==y).mean(), 0.95)
 if __name__ == "__main__": unittest.main()
+
+class T2(unittest.TestCase):
+    def test_new_feats_finite(self):
+        import dev_iter as it
+        sr = d.SR; t = np.arange(sr) / sr
+        for x in [np.sin(2*np.pi*220*t)*np.exp(-3*t), np.random.default_rng(3).normal(0,0.1,sr), np.zeros(sr)]:
+            f, dims = it.new_feats(x)
+            self.assertEqual(len(f), 37); self.assertTrue(np.all(np.isfinite(f)))
