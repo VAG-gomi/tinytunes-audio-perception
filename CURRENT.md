@@ -121,3 +121,11 @@ needs the owner or an App permission grant.
 ## 2026-12-18 texture verdict
 
 Machine 28/160 FAIL all floors; confidence SCREEN_FAIL (29 high-conf misses); owner ear incomplete 5/24 answered, cannot PASS; A burned. See research/symbolic/blind-grammar/texture-manifest/acquisition/seed-draw-v9/VERDICT.md. Proof unchanged, CORA waits.
+
+## CFAR Stream/Event Ledger (2026-12-19)
+
+Stage 0a FAIL, freeze refused (joint all-pass 0.000 < 0.5), stage 0b
+NOT spent, no rescue. 44/57 bars pass on 1,348 generator-A clips;
+detection 0.796, buried -6/-12 dB 0.660/0.580, count 0.850 in-sample.
+Shadow only, INFERRED, no gate entry, no claim upgrade. Detail:
+`research/cfar-ledger/STATUS.md`. Published main/release unchanged.
