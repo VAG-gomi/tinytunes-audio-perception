@@ -129,3 +129,5 @@ NOT spent, no rescue. 44/57 bars pass on 1,348 generator-A clips;
 detection 0.796, buried -6/-12 dB 0.660/0.580, count 0.850 in-sample.
 Shadow only, INFERRED, no gate entry, no claim upgrade. Detail:
 `research/cfar-ledger/STATUS.md`. Published main/release unchanged.
+
+- Ecological production v6.1 dev proof (2026-12-19): supply recheck PASS metadata upper bound; dev action 0.65 / body 0.58 / joint 0.583 cross-fitted n=60, BELOW exam bars, freeze refused, no exam/seed/ear. See research/ecological-production/DEV-PROOF-REPORT.md.
