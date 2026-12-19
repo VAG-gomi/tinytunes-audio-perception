@@ -1,0 +1,18 @@
+import sys, pathlib, unittest
+import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import dev_proof as d
+class T(unittest.TestCase):
+    def test_features_finite(self):
+        sr = d.SR; t = np.arange(sr) / sr
+        for x in [np.sin(2*np.pi*440*t)*0.5, np.random.default_rng(1).normal(0,0.1,sr), np.zeros(sr)]:
+            f, tau = d.production_feat(x)
+            self.assertTrue(np.all(np.isfinite(f))); self.assertGreater(tau, 0)
+            self.assertTrue(np.all(np.isfinite(d.baseline_feat(x))))
+    def test_logreg_learns(self):
+        rng = np.random.default_rng(2)
+        X = np.vstack([rng.normal(-2,0.3,(20,3)), rng.normal(2,0.3,(20,3))])
+        y = np.array(["a"]*20+["b"]*20)
+        m = d.LogReg().fit(X, y, ["a","b"])
+        self.assertGreater((np.array(["a","b"])[m.predict_proba(X).argmax(1)]==y).mean(), 0.95)
+if __name__ == "__main__": unittest.main()
