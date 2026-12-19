@@ -1,0 +1,250 @@
+{
+ "production": {
+  "action_macro": 0.65,
+  "action_per_class": {
+   "strike": 0.85,
+   "pluck": 0.3,
+   "blow": 0.8,
+   "vocalize": 0.6,
+   "liquid-event": 0.7
+  },
+  "body_macro": 0.5800000000000001,
+  "body_per_class": {
+   "metal": 0.9,
+   "membrane": 0.6,
+   "string": 0.3,
+   "vocal-tract": 0.4,
+   "liquid": 0.7
+  },
+  "joint": 0.5833333333333334,
+  "per_cell_joint": {
+   "blow_metal": 0.8,
+   "liquid_liquid": 0.7,
+   "pluck_string": 0.2,
+   "strike_membrane": 0.6,
+   "strike_metal": 0.8,
+   "vocalize_vocal_tract": 0.4
+  },
+  "unknown_rate_action": 0.21666666666666667,
+  "unknown_rate_body": 0.18333333333333332,
+  "confidence_tercile_action": {
+   "bottom": 0.5,
+   "top": 0.8
+  },
+  "confidence_tercile_body": {
+   "bottom": 0.5,
+   "top": 0.7
+  },
+  "confusion_action": {
+   "strike": {
+    "strike": 17,
+    "vocalize": 1,
+    "liquid-event": 1,
+    "pluck": 1
+   },
+   "pluck": {
+    "pluck": 3,
+    "strike": 5,
+    "blow": 1,
+    "vocalize": 1
+   },
+   "blow": {
+    "blow": 8,
+    "strike": 1,
+    "vocalize": 1
+   },
+   "vocalize": {
+    "strike": 1,
+    "blow": 1,
+    "liquid-event": 1,
+    "vocalize": 6,
+    "pluck": 1
+   },
+   "liquid-event": {
+    "liquid-event": 7,
+    "strike": 2,
+    "pluck": 1
+   }
+  },
+  "confusion_body": {
+   "metal": {
+    "metal": 18,
+    "vocal-tract": 1,
+    "membrane": 1
+   },
+   "membrane": {
+    "metal": 2,
+    "membrane": 6,
+    "vocal-tract": 1,
+    "liquid": 1
+   },
+   "string": {
+    "string": 3,
+    "membrane": 2,
+    "metal": 2,
+    "vocal-tract": 3
+   },
+   "vocal-tract": {
+    "membrane": 1,
+    "metal": 3,
+    "vocal-tract": 4,
+    "string": 2
+   },
+   "liquid": {
+    "liquid": 7,
+    "vocal-tract": 2,
+    "metal": 1
+   }
+  }
+ },
+ "logmel_baseline": {
+  "action_macro": 0.51,
+  "action_per_class": {
+   "strike": 0.55,
+   "pluck": 0.2,
+   "blow": 0.8,
+   "vocalize": 0.4,
+   "liquid-event": 0.6
+  },
+  "body_macro": 0.52,
+  "body_per_class": {
+   "metal": 0.5,
+   "membrane": 0.6,
+   "string": 0.3,
+   "vocal-tract": 0.5,
+   "liquid": 0.7
+  },
+  "joint": 0.4,
+  "per_cell_joint": {
+   "blow_metal": 0.4,
+   "liquid_liquid": 0.6,
+   "pluck_string": 0.2,
+   "strike_membrane": 0.5,
+   "strike_metal": 0.3,
+   "vocalize_vocal_tract": 0.4
+  },
+  "unknown_rate_action": 0.11666666666666667,
+  "unknown_rate_body": 0.18333333333333332,
+  "confidence_tercile_action": {
+   "bottom": 0.15,
+   "top": 0.6
+  },
+  "confidence_tercile_body": {
+   "bottom": 0.3,
+   "top": 0.65
+  },
+  "confusion_action": {
+   "strike": {
+    "strike": 11,
+    "pluck": 4,
+    "liquid-event": 3,
+    "vocalize": 2
+   },
+   "pluck": {
+    "pluck": 2,
+    "strike": 7,
+    "blow": 1
+   },
+   "blow": {
+    "blow": 8,
+    "liquid-event": 2
+   },
+   "vocalize": {
+    "vocalize": 4,
+    "blow": 2,
+    "liquid-event": 1,
+    "strike": 2,
+    "pluck": 1
+   },
+   "liquid-event": {
+    "liquid-event": 6,
+    "vocalize": 1,
+    "strike": 3
+   }
+  },
+  "confusion_body": {
+   "metal": {
+    "vocal-tract": 4,
+    "metal": 10,
+    "liquid": 3,
+    "string": 1,
+    "membrane": 2
+   },
+   "membrane": {
+    "metal": 2,
+    "membrane": 6,
+    "liquid": 2
+   },
+   "string": {
+    "string": 3,
+    "membrane": 3,
+    "liquid": 1,
+    "metal": 2,
+    "vocal-tract": 1
+   },
+   "vocal-tract": {
+    "vocal-tract": 5,
+    "metal": 3,
+    "liquid": 1,
+    "string": 1
+   },
+   "liquid": {
+    "liquid": 7,
+    "metal": 2,
+    "membrane": 1
+   }
+  }
+ },
+ "cell_lookup_comparator_joint_seen": 0.6,
+ "decay_tau_s_median_by_cell": {
+  "blow_metal": 10.0,
+  "liquid_liquid": 10.0,
+  "pluck_string": 1.1371064048976205,
+  "strike_membrane": 0.2367932112945858,
+  "strike_metal": 3.3639325466834755,
+  "vocalize_vocal_tract": 6.992696039491328
+ },
+ "n": 60,
+ "rejected": [
+  {
+   "clip_id": "86344",
+   "cell": "liquid_liquid",
+   "family": "Rain",
+   "reason": "too quiet",
+   "duration_s": 22.482,
+   "rms_dbfs": -62.1
+  }
+ ],
+ "chosen_families": {
+  "blow_metal": {
+   "Brass": 3,
+   "Harmonica": 6,
+   "Trumpet": 1
+  },
+  "liquid_liquid": {
+   "Stream": 6,
+   "Pour": 2,
+   "Drip": 1,
+   "Splash": 1
+  },
+  "pluck_string": {
+   "Harp": 5,
+   "Guitar": 5
+  },
+  "strike_membrane": {
+   "Bass_drum": 5,
+   "Snare": 5
+  },
+  "strike_metal": {
+   "Gong": 5,
+   "Bell": 4,
+   "Cymbal": 1
+  },
+  "vocalize_vocal_tract": {
+   "Speech": 3,
+   "Singing": 1,
+   "Bird": 1,
+   "Bark": 5
+  }
+ }
+}
