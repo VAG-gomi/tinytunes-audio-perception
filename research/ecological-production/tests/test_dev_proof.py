@@ -24,3 +24,19 @@ class T2(unittest.TestCase):
         for x in [np.sin(2*np.pi*220*t)*np.exp(-3*t), np.random.default_rng(3).normal(0,0.1,sr), np.zeros(sr)]:
             f, dims = it.new_feats(x)
             self.assertEqual(len(f), 37); self.assertTrue(np.all(np.isfinite(f)))
+
+class T3(unittest.TestCase):
+    def test_grouped_folds_no_uploader_split(self):
+        import dev_enlarged as e
+        recs = [{"uploader": f"u{i//3}", "cell": "c" + str(i % 2)}
+                for i in range(60)]
+        fold = e.grouped_folds(recs, 0)
+        seen = {}
+        for r, f in zip(recs, fold):
+            self.assertEqual(seen.setdefault(r["uploader"], f), f)
+    def test_enlarged_quotas(self):
+        import select_enlarged_dev as s
+        self.assertTrue(all(sum(q.values()) == 30 for q in s.DEVQ.values()))
+        self.assertTrue(all(sum(q.values()) == 6 for q in s.RESQ.values()))
+        self.assertTrue(all(sum(q.values()) in (30, 40)
+                            for q in s.EXAMQ.values()))

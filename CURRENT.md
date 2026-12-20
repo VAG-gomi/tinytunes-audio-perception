@@ -131,3 +131,4 @@ Shadow only, INFERRED, no gate entry, no claim upgrade. Detail:
 `research/cfar-ledger/STATUS.md`. Published main/release unchanged.
 
 - Ecological production v6.1 dev proof (2026-12-19): supply recheck PASS metadata upper bound; dev action 0.65 / body 0.58 / joint 0.583 cross-fitted n=60, BELOW exam bars, freeze refused, no exam/seed/ear. See research/ecological-production/DEV-PROOF-REPORT.md.
+- Ecological enlarged family-balance dev (2026-12-20): 179 dev clips/157 uploaders licence-clean, repeated grouped folds base+all action 0.594 / body 0.557 / joint 0.517, LOFO joint 0.263, BELOW bars, freeze refused, no exam/seed/ear. See research/ecological-production/DEV-ENLARGE-REPORT.md.

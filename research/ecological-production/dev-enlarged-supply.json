@@ -1,0 +1,678 @@
+{
+ "allocation": {
+  "S6_unidentifiable": {
+   "exam": {
+    "allocated": 30,
+    "existing_reused": 0,
+    "families": {
+     "Engine": 15,
+     "Train": 15
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Engine": 15,
+     "Train": 15
+    },
+    "uploaders": 30
+   }
+  },
+  "blow_liquid": {
+   "exam": {
+    "allocated": 30,
+    "existing_reused": 0,
+    "families": {
+     "Boiling": 15,
+     "Gurgling": 15
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Boiling": 15,
+     "Gurgling": 15
+    },
+    "uploaders": 30
+   }
+  },
+  "blow_metal": {
+   "dev": {
+    "allocated": 30,
+    "existing_reused": 16,
+    "families": {
+     "Brass": 10,
+     "Harmonica": 10,
+     "Trumpet": 10
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Brass": 10,
+     "Harmonica": 10,
+     "Trumpet": 10
+    },
+    "uploaders": 24
+   },
+   "dev_reserve": {
+    "allocated": 6,
+    "existing_reused": 0,
+    "families": {
+     "Brass": 2,
+     "Harmonica": 2,
+     "Trumpet": 2
+    },
+    "need": 6,
+    "pass": true,
+    "quota": {
+     "Brass": 2,
+     "Harmonica": 2,
+     "Trumpet": 2
+    },
+    "uploaders": 6
+   },
+   "exam": {
+    "allocated": 40,
+    "existing_reused": 0,
+    "families": {
+     "Brass": 12,
+     "Harmonica": 14,
+     "Trumpet": 14
+    },
+    "need": 40,
+    "pass": true,
+    "quota": {
+     "Brass": 12,
+     "Harmonica": 14,
+     "Trumpet": 14
+    },
+    "uploaders": 18
+   }
+  },
+  "liquid_liquid": {
+   "dev": {
+    "allocated": 30,
+    "existing_reused": 15,
+    "families": {
+     "Drip": 6,
+     "Pour": 6,
+     "Rain": 6,
+     "Splash": 6,
+     "Stream": 6
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Drip": 6,
+     "Pour": 6,
+     "Rain": 6,
+     "Splash": 6,
+     "Stream": 6
+    },
+    "uploaders": 30
+   },
+   "dev_reserve": {
+    "allocated": 6,
+    "existing_reused": 1,
+    "families": {
+     "Drip": 2,
+     "Pour": 1,
+     "Rain": 1,
+     "Splash": 1,
+     "Stream": 1
+    },
+    "need": 6,
+    "pass": true,
+    "quota": {
+     "Drip": 2,
+     "Pour": 1,
+     "Rain": 1,
+     "Splash": 1,
+     "Stream": 1
+    },
+    "uploaders": 6
+   },
+   "exam": {
+    "allocated": 40,
+    "existing_reused": 0,
+    "families": {
+     "Drip": 8,
+     "Pour": 8,
+     "Rain": 8,
+     "Splash": 8,
+     "Stream": 8
+    },
+    "need": 40,
+    "pass": true,
+    "quota": {
+     "Drip": 8,
+     "Pour": 8,
+     "Rain": 8,
+     "Splash": 8,
+     "Stream": 8
+    },
+    "uploaders": 40
+   }
+  },
+  "pluck_string": {
+   "dev": {
+    "allocated": 30,
+    "existing_reused": 15,
+    "families": {
+     "Guitar": 15,
+     "Harp": 15
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Guitar": 15,
+     "Harp": 15
+    },
+    "uploaders": 23
+   },
+   "dev_reserve": {
+    "allocated": 6,
+    "existing_reused": 1,
+    "families": {
+     "Guitar": 3,
+     "Harp": 3
+    },
+    "need": 6,
+    "pass": true,
+    "quota": {
+     "Guitar": 3,
+     "Harp": 3
+    },
+    "uploaders": 6
+   },
+   "exam": {
+    "allocated": 40,
+    "existing_reused": 0,
+    "families": {
+     "Guitar": 20,
+     "Harp": 20
+    },
+    "need": 40,
+    "pass": true,
+    "quota": {
+     "Guitar": 20,
+     "Harp": 20
+    },
+    "uploaders": 27
+   }
+  },
+  "strike_membrane": {
+   "dev": {
+    "allocated": 30,
+    "existing_reused": 10,
+    "families": {
+     "Bass_drum": 8,
+     "Drum_only": 7,
+     "Snare": 8,
+     "Tabla": 7
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Bass_drum": 8,
+     "Drum_only": 7,
+     "Snare": 8,
+     "Tabla": 7
+    },
+    "uploaders": 21
+   },
+   "dev_reserve": {
+    "allocated": 6,
+    "existing_reused": 1,
+    "families": {
+     "Bass_drum": 2,
+     "Drum_only": 2,
+     "Snare": 1,
+     "Tabla": 1
+    },
+    "need": 6,
+    "pass": true,
+    "quota": {
+     "Bass_drum": 2,
+     "Drum_only": 2,
+     "Snare": 1,
+     "Tabla": 1
+    },
+    "uploaders": 5
+   },
+   "exam": {
+    "allocated": 40,
+    "existing_reused": 0,
+    "families": {
+     "Bass_drum": 10,
+     "Drum_only": 11,
+     "Snare": 14,
+     "Tabla": 5
+    },
+    "need": 40,
+    "pass": true,
+    "quota": {
+     "Bass_drum": 10,
+     "Drum_only": 11,
+     "Snare": 14,
+     "Tabla": 5
+    },
+    "uploaders": 26
+   }
+  },
+  "strike_metal": {
+   "dev": {
+    "allocated": 30,
+    "existing_reused": 13,
+    "families": {
+     "Bell": 10,
+     "Cymbal": 10,
+     "Gong": 10
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Bell": 10,
+     "Cymbal": 10,
+     "Gong": 10
+    },
+    "uploaders": 30
+   },
+   "dev_reserve": {
+    "allocated": 6,
+    "existing_reused": 0,
+    "families": {
+     "Bell": 2,
+     "Cymbal": 2,
+     "Gong": 2
+    },
+    "need": 6,
+    "pass": true,
+    "quota": {
+     "Bell": 2,
+     "Cymbal": 2,
+     "Gong": 2
+    },
+    "uploaders": 6
+   },
+   "exam": {
+    "allocated": 40,
+    "existing_reused": 0,
+    "families": {
+     "Bell": 14,
+     "Cymbal": 13,
+     "Gong": 13
+    },
+    "need": 40,
+    "pass": true,
+    "quota": {
+     "Bell": 14,
+     "Cymbal": 13,
+     "Gong": 13
+    },
+    "uploaders": 40
+   }
+  },
+  "vocalize_vocal_tract": {
+   "dev": {
+    "allocated": 30,
+    "existing_reused": 15,
+    "families": {
+     "Bark": 8,
+     "Bird": 8,
+     "Singing": 7,
+     "Speech": 7
+    },
+    "need": 30,
+    "pass": true,
+    "quota": {
+     "Bark": 8,
+     "Bird": 8,
+     "Singing": 7,
+     "Speech": 7
+    },
+    "uploaders": 29
+   },
+   "dev_reserve": {
+    "allocated": 6,
+    "existing_reused": 1,
+    "families": {
+     "Bark": 2,
+     "Bird": 1,
+     "Singing": 2,
+     "Speech": 1
+    },
+    "need": 6,
+    "pass": true,
+    "quota": {
+     "Bark": 2,
+     "Bird": 1,
+     "Singing": 2,
+     "Speech": 1
+    },
+    "uploaders": 6
+   },
+   "exam": {
+    "allocated": 40,
+    "existing_reused": 0,
+    "families": {
+     "Bark": 10,
+     "Bird": 10,
+     "Singing": 10,
+     "Speech": 10
+    },
+    "need": 40,
+    "pass": true,
+    "quota": {
+     "Bark": 10,
+     "Bird": 10,
+     "Singing": 10,
+     "Speech": 10
+    },
+    "uploaders": 36
+   }
+  }
+ },
+ "date": "2026-12-20",
+ "dev_selection_n": 216,
+ "exam_ids_written": false,
+ "existing_reused": 88,
+ "family_stats": {
+  "S6_unidentifiable|Engine": {
+   "capped_le3": 205,
+   "screened": 292,
+   "uploaders": 130
+  },
+  "S6_unidentifiable|Train": {
+   "capped_le3": 148,
+   "screened": 188,
+   "uploaders": 104
+  },
+  "blow_liquid|Boiling": {
+   "capped_le3": 66,
+   "screened": 68,
+   "uploaders": 55
+  },
+  "blow_liquid|Gurgling": {
+   "capped_le3": 69,
+   "screened": 124,
+   "uploaders": 54
+  },
+  "blow_metal|Brass": {
+   "capped_le3": 27,
+   "screened": 340,
+   "uploaders": 16
+  },
+  "blow_metal|Harmonica": {
+   "capped_le3": 33,
+   "screened": 124,
+   "uploaders": 24
+  },
+  "blow_metal|Trumpet": {
+   "capped_le3": 35,
+   "screened": 604,
+   "uploaders": 19
+  },
+  "liquid_liquid|Drip": {
+   "capped_le3": 138,
+   "screened": 191,
+   "uploaders": 103
+  },
+  "liquid_liquid|Pour": {
+   "capped_le3": 120,
+   "screened": 131,
+   "uploaders": 88
+  },
+  "liquid_liquid|Rain": {
+   "capped_le3": 133,
+   "screened": 148,
+   "uploaders": 101
+  },
+  "liquid_liquid|Splash": {
+   "capped_le3": 166,
+   "screened": 290,
+   "uploaders": 106
+  },
+  "liquid_liquid|Stream": {
+   "capped_le3": 109,
+   "screened": 113,
+   "uploaders": 77
+  },
+  "pluck_string|Guitar": {
+   "capped_le3": 193,
+   "screened": 681,
+   "uploaders": 103
+  },
+  "pluck_string|Harp": {
+   "capped_le3": 40,
+   "screened": 193,
+   "uploaders": 20
+  },
+  "strike_membrane|Bass_drum": {
+   "capped_le3": 57,
+   "screened": 113,
+   "uploaders": 32
+  },
+  "strike_membrane|Drum_only": {
+   "capped_le3": 30,
+   "screened": 70,
+   "uploaders": 21
+  },
+  "strike_membrane|Snare": {
+   "capped_le3": 107,
+   "screened": 654,
+   "uploaders": 61
+  },
+  "strike_membrane|Tabla": {
+   "capped_le3": 13,
+   "screened": 41,
+   "uploaders": 6
+  },
+  "strike_metal|Bell": {
+   "capped_le3": 114,
+   "screened": 180,
+   "uploaders": 82
+  },
+  "strike_metal|Cymbal": {
+   "capped_le3": 134,
+   "screened": 325,
+   "uploaders": 68
+  },
+  "strike_metal|Gong": {
+   "capped_le3": 80,
+   "screened": 230,
+   "uploaders": 48
+  },
+  "vocalize_vocal_tract|Bark": {
+   "capped_le3": 32,
+   "screened": 34,
+   "uploaders": 26
+  },
+  "vocalize_vocal_tract|Bird": {
+   "capped_le3": 173,
+   "screened": 285,
+   "uploaders": 108
+  },
+  "vocalize_vocal_tract|Singing": {
+   "capped_le3": 167,
+   "screened": 320,
+   "uploaders": 107
+  },
+  "vocalize_vocal_tract|Speech": {
+   "capped_le3": 141,
+   "screened": 711,
+   "uploaders": 65
+  }
+ },
+ "licences_selected": {
+  "CC-BY": 101,
+  "CC0": 115
+ },
+ "not_established": [
+  "isolation",
+  "two-annotator truth",
+  "fingerprint/session",
+  "privacy content",
+  "annotation attrition reserve scarce families"
+ ],
+ "plan": "DEV-ENLARGE-PLAN.md",
+ "schema": "ecological-dev-enlarge-supply-v1",
+ "screens": {
+  "S6_unidentifiable": {
+   "candidates": 950,
+   "excluded": {
+    "burned-uploader": 66,
+    "burned/seen-id": 144,
+    "licence": 206,
+    "modifier": 52,
+    "privacy/child": 2
+   },
+   "families_screened": {
+    "Engine": 292,
+    "Train": 188
+   },
+   "licences": {
+    "CC-BY": 214,
+    "CC0": 266
+   },
+   "screened": 480
+  },
+  "blow_liquid": {
+   "candidates": 236,
+   "excluded": {
+    "burned-uploader": 11,
+    "burned/seen-id": 3,
+    "licence": 18,
+    "modifier": 11,
+    "privacy/child": 1
+   },
+   "families_screened": {
+    "Boiling": 68,
+    "Gurgling": 124
+   },
+   "licences": {
+    "CC-BY": 116,
+    "CC0": 76
+   },
+   "screened": 192
+  },
+  "blow_metal": {
+   "candidates": 1225,
+   "excluded": {
+    "burned-uploader": 54,
+    "licence": 61,
+    "modifier": 42
+   },
+   "families_screened": {
+    "Brass": 340,
+    "Harmonica": 124,
+    "Trumpet": 604
+   },
+   "licences": {
+    "CC-BY": 544,
+    "CC0": 524
+   },
+   "screened": 1068
+  },
+  "liquid_liquid": {
+   "candidates": 1327,
+   "excluded": {
+    "burned-uploader": 82,
+    "burned/seen-id": 74,
+    "licence": 173,
+    "modifier": 124,
+    "privacy/child": 1
+   },
+   "families_screened": {
+    "Drip": 191,
+    "Pour": 131,
+    "Rain": 148,
+    "Splash": 290,
+    "Stream": 113
+   },
+   "licences": {
+    "CC-BY": 397,
+    "CC0": 476
+   },
+   "screened": 873
+  },
+  "pluck_string": {
+   "candidates": 2091,
+   "excluded": {
+    "burned-uploader": 117,
+    "burned/seen-id": 144,
+    "licence": 388,
+    "modifier": 568
+   },
+   "families_screened": {
+    "Guitar": 681,
+    "Harp": 193
+   },
+   "licences": {
+    "CC-BY": 486,
+    "CC0": 388
+   },
+   "screened": 874
+  },
+  "strike_membrane": {
+   "candidates": 1171,
+   "excluded": {
+    "burned-uploader": 12,
+    "burned/seen-id": 38,
+    "licence": 113,
+    "modifier": 129,
+    "privacy/child": 1
+   },
+   "families_screened": {
+    "Bass_drum": 113,
+    "Drum_only": 70,
+    "Snare": 654,
+    "Tabla": 41
+   },
+   "licences": {
+    "CC-BY": 620,
+    "CC0": 258
+   },
+   "screened": 878
+  },
+  "strike_metal": {
+   "candidates": 1306,
+   "excluded": {
+    "burned-uploader": 34,
+    "licence": 107,
+    "modifier": 421,
+    "privacy/child": 9
+   },
+   "families_screened": {
+    "Bell": 180,
+    "Cymbal": 325,
+    "Gong": 230
+   },
+   "licences": {
+    "CC-BY": 379,
+    "CC0": 356
+   },
+   "screened": 735
+  },
+  "vocalize_vocal_tract": {
+   "candidates": 2879,
+   "excluded": {
+    "burned-uploader": 229,
+    "burned/seen-id": 363,
+    "licence": 713,
+    "modifier": 111,
+    "privacy/child": 113
+   },
+   "families_screened": {
+    "Bark": 34,
+    "Bird": 285,
+    "Singing": 320,
+    "Speech": 711
+   },
+   "licences": {
+    "CC-BY": 989,
+    "CC0": 361
+   },
+   "screened": 1350
+  }
+ },
+ "verdict": "metadata allocation pass (upper bound)"
+}
